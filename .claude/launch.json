@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cobertura",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["cobertura-azuay/app.py"],
+      "port": 5000
+    }
+  ]
+}

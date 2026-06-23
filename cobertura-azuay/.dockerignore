@@ -1,0 +1,20 @@
+# El build (etapa builder) necesita data/raw/ con los shapefiles, así que NO se excluye.
+# Pero sí se excluyen los datos que el propio build regenera:
+data/raw/gadm
+data/raw/*.zip
+data/processed
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+
+# Git / editores
+.git
+.gitignore
+.vscode
+.idea
+
+# Dev / docs
+*.md
+smoke_test.py
