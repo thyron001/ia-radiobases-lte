@@ -1,0 +1,253 @@
+\chapter{Experimentación, resultados y análisis}
+\label{cap:resultados}
+En esta sección ponemos a prueba cada una de las implementaciones de códigos convencionales y también cada experimento que se mencionó en la sección \ref{cap:metodologia}. 
+
+Para los experimentos de los modelos, se emplea la metodología explicada en la sección \ref{sec:eval}, se lleva a cabo la prueba de 20 épocas, en cada época se prueban 100000 palabras, de estas salen 20 valores de \gls{BER} por cada probabilidad, estos valores se promedian y también se calculan sus respectivos intervalos de confianza.
+
+Para las implementaciones de los códigos convolucionales se usa una cantidad reducida de datos. La fuente de datos con ese código convencional es de 5000 palabras, esto debido a la complejidad computacional que tiene este programa, el cuál limita en tiempo la ejecución de épocas con mayor cantidad de palabras. Para el resto de códigos convencionales también se usan 100000 palabras. En relación al número de épocas, también se realizan 20, de esta manera se promedian y se obtienen los intervalos de confianza.
+
+Luego de tener los resultados, se proceden a realizar las gráficas de BER frente a probabilidades de error, esto en función de las tasas de codificación y al tipo de experimento realizado. Algo ha destacar es el uso de la herramienta ``automeris.io'' que se puede encontrar en \cite{b25}. Este recurso fue empleado para la extracción precisa de datos de algunas imágenes presentadas en el marco teórico, con el objetivo de generar una comparación de resultados más completa.
+
+%\section{Comparación y Evaluación del Desempeño}
+% Configuración de Experimentos de Comparación: Detallar cómo se configuraron los experimentos para comparar el desempeño de la red neuronal con los códigos convencionales.
+
+\section{Evaluación de redes sin retroalimentación con diferentes tasas de codificación frente a códigos convencionales}
+Los primeros modelos a evaluar son los mencionados en el experimento 1 y 2 pero con tasa de codificación 1/2. El resultado de estos modelos se compara con códigos polares, convolucionales y datos enviados sin codificación. El resultado obtenido se muestra en la figura \ref{f22}.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png} 
+  \caption{Comparativa redes neuronales sin retroalimentación con rate 1/2.}
+  \label{f22}
+\end{figure}
+
+En la figura \ref{f22}, observamos con colores cyan y amarillo, el resultado de los experimentos 1 y 2 respectivamente. Se puede ver que el uso de redes neuronales en este caso no resulto como lo esperado, pues con color azul se presenta el resultado de enviar la información sin codificar y podemos apreciar que estas tres curvas son parecidas. Además de eso, observamos que los códigos polares y convolucionales tienen un mejor rendimiento. Sin embargo, esto pasa solo hasta una probabilidad de 0.08 para los polares, después de eso, enviar sin codificar resulta mejor, a excepción de los códigos convolucionales, pues estos tienen mejor rendimiento casi hasta el final del intervalo de prueba.
+
+En resumen, para una tasa de codificación de 1/2, el uso de redes neuronales no es viable debido a que no se aprecia ninguna mejora a comparación de enviar los datos sin codificar y los códigos convencionales tienen un mejor rendimiento.
+
+Algo a mencionar es que a pesar de que los códigos convolucionales se ven con un mejor resultado, el punto negativo se encuentra en la eficiencia de estos para la codificación, pues este tipo de codificadores son los que más tiempo y complejidad para el proceso de codificación demostraron, teniendo que bajar el tamaño de la fuente de datos para que sea viable la simulación.
+%%%%%% Hacer tasa 1/2, tasa 1/3 y tasa 3/4
+La siguiente evaluación a realizar es con una tasa de 1/3, en este escenario se tiene algunos códigos convencionales para la comparación, esto son los códigos espinales con y sin perforación, códigos de repetición, los turbo códigos y el resultado de las redes entrenadas. En la figura \ref{f23}, se presenta la comparación con los códigos convencionales.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png} 
+  \caption{Comparativa redes neuronales sin retroalimentación con rate 1/3.}
+  \label{f23}
+\end{figure}
+
+En la figura \ref{f23}, en color cyan y rojo, se observa la curva de \gls{BER} de los experimentos 1 y 2 anteriormente mencionados. En esto se logra distinguir que los dos se encuentran montados con la curva de BER del código por repetición de tasa 1/3. Es decir, que las redes neuronales tanto para el experimento 1 y 2 descubrieron un código que tiene un comportamiento similar en el canal binario simétrico. El análisis sobre el descubrimiento que hizo el codificador se desarrollará en una sección posterior. 
+
+Este resultado, frente las gráficas de los códigos convencionales hace ver que para probabilidades bajas el uso de los códigos tradicionales evidentemente es mejor, a pesar de ello, para el caso de los turbo códigos cuando superan la probabilidad de 0.07, tiene un desempeño peor que los códigos descubiertos por las redes neuronales y los códigos de repetición. Los que se quedan fuera de competencia son los códigos espinales, pues estos tienen el peor desempeño, tanto así que para una probabilidad mayor a 0.07 en el caso de códigos espinales sin perforación y para mayores de 0.09 para los que poseen perforación, es mejor enviar la información sin codificar.
+
+En este escenario, apreciamos que el uso de técnicas de aprendizaje automático si ayuda a mejorar el rendimiento del canal. Esta mejora que realiza es similar a usar un código de repetición, pero supera a los turbo códigos y en una pequeña sección a los convolucionales para probabilidades más altas.
+
+A este punto, se pueden analizar otros factores, uno de ellos la complejidad, pues al final el uso de redes neuronales no es más que combinaciones lineales de las entradas a los modelos, mientras que el diseño de un turbo codificador o un codificador convolucional representa un esfuerzo intelectual mayor. 
+
+Así mismo, a nivel de eficiencia, en las pruebas realizadas las redes neuronales se demoran en promedio 8 minutos en realizar la prueba de las 100000 palabras durante 20 épocas. En cambio, el turbo codificador se demora un día entero y el convolucional un par de dias, por ende, en este sentido, usar el modelo basado en redes neuronales es mejor.
+
+A pesar de esto, se podría realizar algún mecanismo híbrido para que los turbo códigos o los convolucionales trabajen hasta cierta probabilidad y luego de ese umbral entren en acción los modelos de redes neuronales.
+
+Ahora en comparación a los códigos con repetición, prácticamente el comportamiento es el mismo, entonces, la decisión de usar uno u otro dependería mucho de la dificultad de implementación de los códigos. Si bien, en el código repetición la parte decisiva se encuentra en el decodificador que elige el resultado por votación, las redes neuronales son cajas negras que tienen entradas y dentro realizan combinaciones lineales para dar un resultado, entonces, la elección podría quedar a opinión del usuario.
+
+Por último, se evalúa el modelo diseñado para una tasa de codificación de 3/4, para la comparación se consiguió implementar un código de Hamming (11,15), de una tasa de codificación similar, aproximadamente de 3/4. Así mismo, se enviaron los datos sin codificar y el resultado obtenido es el que se presenta en la figura \ref{f24}.
+
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png} 
+  \caption{Comparativa redes neuronales sin retroalimentación con rate 3/4.}
+  \label{f24}
+\end{figure}
+
+De la figura \ref{f24}, se tiene un resultado esperado, pues al final aquí la red por si sola no influye altamente para la protección de errores, pues solo manda 1 bit por cada 3 de información, por ello, en este experimento era esperable que la red neuronal tenga el mismo que resultado que enviar la información sin codificar o peor, sin embargo, en este caso la red no empeoró la situación, pero tampoco la mejoró.
+
+Por otro lado, aquí los códigos de Hamming son evidentemente mejores, pero sigue el mismo patrón que experimentos anteriores, en cierto punto que es 0.09, es preferible enviar la información sin codificar. Por ello, quizá la búsqueda de otras arquitecturas de redes neuronales para mejorar esa necesidad que presentan los códigos convencionales en canales binarios simétricos sea importante a considerar.
+
+\section{Evaluación de redes con retroalimentación con diferentes tasas de codificación frente a códigos convencionales}
+\label{eval:confb}
+También se han realizado evaluaciones de las redes neuronales con retroalimentación. Claramente, para hacer las evaluaciones se han dividido las redes neuronales por su tasa de codificación. En primer lugar, se ha evaluado la red neuronal con retroalimentación para una tasa de 1/2. Esta se ha comparado con diversos códigos convencionales, los cuales podemos ver en la figura \ref{Fig:FB1_2}.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png} 
+  \caption{Comparativa de redes neuronales con retroalimentación con tasa 1/2.}
+  \label{Fig:FB1_2}
+\end{figure}
+
+En la figura \ref{Fig:FB1_2} podemos ver que el desempeño de las redes neuronales utilizadas en el experimento 4 es muy similar al desempeño de los datos sin codificar. Es decir, en estos casos tanto el codificador como el decodificador no están aprovechando el bit de codificación para crear resiliencia ante el ruido del canal. No obstante, al observar el comportamiento de todos los códigos presentados en \ref{Fig:FB1_2}, podemos ver que para probabilidades superiores a \(p = 0.08\) estos códigos se comportan de una mejor manera que los códigos polares.
+Sin embargo, esto no demuestra la utilidad de los códigos descubiertos en esta sección, ya que únicamente indica que en esos casos es mejor enviar la información sin ningún tipo de codificación.
+
+En cuanto a la tasa de codificación de 1/3, se puede ver en la figura \ref{Fig:FB1_3} las distintas curvas de \gls{BER} tanto para las redes neuronales como para códigos convencionales. 
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png} 
+  \caption{Comparativa de redes neuronales con retroalimentación con tasa 1/3.}
+  \label{Fig:FB1_3}
+\end{figure}
+
+En \ref{Fig:FB1_3} podemos observar que los resultados son un poco más alentadores que los vistos en \ref{Fig:FB1_2}. Si miramos la gráfica del experimento realizado con una red \gls{GRU}, podemos notar que esta red no tiene buenos resultados. Sin embargo, al observar la curva de \gls{BER} generada por los resultados obtenidos al utilizar una red \gls{LSTM} , podemos notar una ligera mejora en comparación con los datos sin codificar. Esta mejora se extiende a medida que la probabilidad de error baja, presentando aproximadamente el 75\% de los errores que presentan los datos al ser transmitidos sin codificación.
+
+Por último, se puede observar en \ref{Fig:FB3_4} cómo se comparan los códigos generados con una red neuronal ante los códigos Hamming en un canal binario ruidoso.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png} 
+  \caption{Comparativa de redes neuronales con retroalimentación con tasa 3/4.}
+  \label{Fig:FB3_4}
+\end{figure}
+
+En \ref{Fig:FB3_4} podemos observar un resultado similar al obtenido con la red con tasa 1/2. Si nos fijamos en la imagen, veremos que la curva de desempeño del código generado con una red neuronal que usa retroalimentación está sobrepuesta a la curva de los datos enviados sin codificación. Obviamente, la curva de desempeño de los códigos Hamming está muy por debajo de ambas. Esto quiere decir que, para esta arquitectura y esta tasa de codificación, las redes neuronales no son funcionales. Cabe mencionar también que el tiempo utilizado para la obtención de datos de las redes neuronales es significativamente mayor al tiempo tomado por el codificador y decodificador de los códigos Hamming (15,11). Es necesario aclarar que la comparación puede resultar un poco extraña debido a la diferencia de tasas; sin embargo, consideramos que la comparación es relativamente justa ya que la diferencia de tasas es de un valor aproximado de 0.01666.
+%%%%%% Hacer tasa 1/2, tasa 1/3 y tasa 3/4
+
+\subsection{Análisis sobre el uso del canal de retroalimentación}
+
+Con los resultados vistos en esta sección se considera valioso hacer una comparación entre los códigos descubiertos con el uso de retroalimentación y sin el uso de la misma, esto lo podemos ver de mejor forma en la figura \ref{Fig:FBvsFW}.\\
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=16cm]{IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rate = 1_3).png} 
+  \caption{Evaluación del funcionamiento de la retroalimentación (tasa = 1/3).}
+  \label{Fig:FBvsFW}
+\end{figure}
+
+En la figura \ref{Fig:FBvsFW} podemos ver la diferencia de resultados entre usar retroalimentación y no usarla. De manera sorpresiva, el hecho de utilizar retroalimentación genera resultados peores a los resultados generados con redes sin retroalimentación. Tal como se puede notar, las redes sin retroalimentación funcionan mucho mejor que las redes con retroalimentación. A pesar que el experimento realizado con una red \gls{LSTM}  presenta una ligera mejora no es suficiente como para que esta supere a las redes sin retroalimentación.
+
+Otro punto importante es el tiempo de ejecución. Las redes neuronales con retroalimentación se tomaban un tiempo considerablemente mayor tanto en su etapa de entrenamiento como en su etapa de prueba, esto evidentemente se debe a la complejidad que presentan las redes neuronales recurrentes, sin embargo este mayor cantidad de tiempo utilizado en el entrenamiento no se vio reflejada en los resultados finales.
+
+
+%\subsection{Estudio del BER por bit para los modelos de red}
+%%%%%%%%%%%%%% Analizar el BER por BIT para algunas de las redes
+%%%%%%%%%%%%%% propuestas
+
+
+\section{Interpretación del comportamiento de codificadores entrenados}
+%%%%% Graficas de BER vs q de error, de diferentes escenarios.
+En esta sección se busca entender que realiza el codificador de los experimentos que presentan algún resultado positivo o demuestran algún intento por corregir errores de transmisión.
+
+Para el experimento 1 con tasa de codificación 1/3, en la figura \ref{f23}, pudimos observar un comportamiento parecido al de un codificador por repetición de 1/3. A partir de eso, sospechamos que quizá el codificador descubrió el código de repetición durante su etapa de entrenamiento.
+
+Para aclarar esta hipótesis, realizamos un nuevo experimento, donde se envían solo ceros o solo unos de información, de esta manera, se puede observar con claridad como responde el codificador frente a las dos posibilidades de entrada.
+
+Se podría pensar que enviar tramas de información con solo ceros o solo unos podría sesgar de alguna forma los resultados que se obtienen, sin embargo, puesto que la probabilidad de error para cada bit es independiente y puesto que el modelo ya se encuentra entrenado, entonces, no modifica de ninguna manera el escenario de prueba o el comportamiento del modelo.
+
+Tras explicar esto, en la figura \ref{f25}, se presenta el comportamiento del codificador, donde la idea es presentar de cada 100 palabras que hace el codificador con cada uno de los bits. Un ejemplo sería que si en el bit 1 de cada 100 palabras, el bit de codificación \textnormal{c\textsubscript{1,1}} fue 1 en 30 ocasiones y 0 en 70 ocasiones, entonces, se esperaría que en esa posición la tonalidad de azul sea 30\% y la de cero sea un 70\%, lo que indicaría que se enviaron más ceros que unos.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Mateo/f25.jpg} 
+  \caption{Funcionamiento del codificador del experimento 1, en función de la información de ingreso.}
+  \label{f25}
+\end{figure}
+
+De la figura \ref{f25}, se puede ver en las imágenes superiores la reacción del codificador al entregar el bit de codificación \textnormal{c\textsubscript{1,1}} y \textnormal{c\textsubscript{1,2}} cuando la fuente de información son palabras de 50 bits donde cada bit es 1. Aquí se puede ver que el codificador establece el bit de codificación \textnormal{c\textsubscript{1,1}} como 0 en el 100\% de las ocasiones y en 1 el bit de codificación \textnormal{c\textsubscript{1,2}}. En otras palabras, descubrió que lo mejor que puede hacer para protegerse de los errores es alternar ceros y uno en los bits de codificación.
+
+Por otro lado, en las imágenes de abajo la fuente de información posee palabras de 50 bits pero donde todos los bits son 0, aquí el codificador funciona al revés, en el bit de codificación \textnormal{c\textsubscript{1,1}} siempre envía 1 y en el bit de codificación \textnormal{c\textsubscript{1,2}} envía 0.
+
+Esto es interesante, porque aparentemente el resultado sugiere que el codificador de alguna forma etiqueta al bit de información con valor 1 como 101 y al bit con valor de información 0 como 010 y realizando esto, consigue una curva de \gls{BER} similar a la de un código de repetición. 
+
+Este proceso que realiza tiene mucho sentido, pues, para que el 1, que codificado es 101, cambie a 0 debe cambiar en sus tres bits para convertirse en 010. Ahora analizando de manera un poco más detallada, el 010 también puede cambiar a 101, cambiando sus tres bits, sin embargo, observando cuantos errores es capaz de soportar sin que se confunda el 0 o el 1, nos damos cuenta que solo puede resistir el error, de un solo bit de los 3. Esto se puede ver en la tabla \ref{tab4}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Si 101 cambia\\ en un solo bit\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Si 010 cambia\\ en un solo bit\end{tabular}} \\ \hline
+111                                                                             & 110                                                                             \\ \hline
+100                                                                             & 000                                                                             \\ \hline
+001                                                                             & 011                                                                             \\ \hline
+\end{tabular}
+\caption{Posibilidades de cambio de palabras codificadas si hay un error en los símbolos resultantes del experimento 1.}
+\label{tab4}
+\end{table}
+
+Como se puede ver en \ref{tab4}, esas son todas las posibilidades existentes si hay error en 1 solo bit para cada palabra. Observamos que de alguna manera, si hay 1 solo error, el decodificador podrá identificar si se trata de un 1 o un 0.
+
+Lamentablemente, si existen dos errores, estas posibles combinaciones se mezclan, por ejemplo, si 101, cambia a 110, entonces, ya estaría entrando en una posible palabra de cero cuando hay un solo error, lo que causa confusión en el decodificador y por ende un error.
+
+Esto explica, porque la curva de \gls{BER} es similar al código de repetición, y es porque al igual que en repetición, solo se puede resolver 1 error, es decir, tienen la misma capacidad para solventar las pérdidas de información.
+
+Además de esto, es interesante ver como el codificador asigna un símbolo a 1 y un símbolo a 0, de tal forma la distancia de hamming entre las 2 palabras sea la mayor en una familia de palabras de 3 bits.
+
+El mismo análisis se lleva a cabo para el codificador del experimento 2 con tasa de codificación 1/3, en la figura \ref{f26}, se presenta el comportamiento del modelo bajo el mismo escenario de prueba que el modelo del experimento 1.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Mateo/f26.jpg} 
+  \caption{Funcionamiento del codificador del experimento 2, en función de la información de ingreso.}
+  \label{f26}
+\end{figure}
+
+En la figura \ref{f26}, observamos que ahora el modelo asigna al bit 1 como 110 y al bit 0 se le asigna 001. La distancia de hamming entre estas 2 palabras es 3, es decir, la máxima en la familia de palabras de 3 bits. Esto logra un mismo resultado que la red del experimento 1, pues si ahora seguimos la tabla \ref{tab5}, observamos que el modelo es capaz de resolver 1 error por bit.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Si 110 cambia\\ en un solo bit\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Si 001 cambia\\ en un solo bit\end{tabular}} \\ \hline
+111                                                                             & 110                                                                             \\ \hline
+100                                                                             & 000                                                                             \\ \hline
+001                                                                             & 011                                                                             \\ \hline
+\end{tabular}
+\caption{Posibilidades de cambio de palabras codificadas si hay un error en los símbolos resultantes del experimento 2.}
+\label{tab5}
+\end{table}
+
+Observando que para esta red vuelve a pasar lo mismo, notamos que de hecho, los símbolos que se pueden asignar al bit 0 o al bit 1 en una familia de palabras de 3 bits, deben cumplir con la condición de tener la distancia de hamming más alta de la familia de palabras de tres bits, es decir, la distancia debe ser 3. Con este hecho, aseguramos un código capaz de resolver un error por cada símbolo de tres bits enviados.
+
+Al igual que el experimento 1, este experimento posee una curva de \gls{BER} similar a un código de repetición, debido a que tiene la misma capacidad para solventar errores, sin embargo, la metodología que aplica para lograr esa capacidad es diferente, pues para las redes neuronales no siempre se repiten los unos o los ceros, sino que se asigna un para de símbolos con distancia de hamming 3, debido a que es la distancia más grande en una familia de palabras de 3 bits.
+
+De hecho podríamos indicar que de cierta manera para la tasa de codificación de 1/3, el código de repetición es un caso puntual del código descubierto por los modelos, pues la distancia de hamming entre 111 y 000, también es 3, entonces, son 2 posibles símbolos que se pueden asignar.
+
+Por último se analiza el código descubierto en el experimento 4, donde se usa un canal de retroalimentación, por lo que este sería un código de canales binarios simétricos con retroalimentación. El resultado obtenido del trabajo que realiza la red, con la misma metodología realizada para los experimentos 1 y 2, se presenta en la figura \ref{f27}.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Mateo/f27.jpg} 
+  \caption{Funcionamiento del codificador del experimento 4 con redes \gls{LSTM} , en función de la información de ingreso.}
+  \label{f27}
+\end{figure}
+
+Tal como se presentó en la sub-sección \ref{eval:confb}, al usar el escenario con retroalimentación e implementando capas tipo \gls{LSTM} , se obtuvo una pequeña mejora frente a enviar los datos sin codificar. En base a esto, en la figura \ref{f27}, se puede observar que independientemente si el bit enviado es 0 ó 1, el bit de codificación \textnormal{c\textsubscript{1,1}}, siempre se mantiene en 1. Lo interesante está en el bit de codificación \textnormal{c\textsubscript{1,2}}, pues al realizar varias pruebas, siempre se genera el mismo patrón, si siempre se envían bits con 1, ese patrón es el mismo en todos los casos, de igual manera, si la palabra contiene solo ceros, el patrón también es el mismo. Es decir, de alguna manera, información que llega de la retroalimentación ayuda a mejorar un poco la situación del canal, sobre todo en probabilidades bajas. 
+
+Claramente, el código que descubrió no es muy bueno, sin embargo, hay que considerar que en un canal binario simétrico la cantidad de información que se pierde es demasiada ya que solo se tiene dos estados, esto, de alguna manera puede hacer que a pesar que la información de retroalimentación llegue por un canal perfecto, no sea de mucha ayuda.
+
+Otra de las posibilidades es que al usar algoritmos basados en retropropagación del gradiente y al ser un escenario binario, el gradiente no brinda suficiente información para poder realizar un mejor trabajo. A pesar de ello el hecho de que exista alguna mejora, lleva a pesar que quizá implementando otras arquitecturas los resultados sean mejores.
+
+De la figura \ref{f27}, la mejor interpretación que podemos dar es que la retroalimentación intenta ayudar a la modificación del bit de codificación \textnormal{c\textsubscript{1,2}}, y que de hecho, algo hace bien para que el \gls{BER} baje un poco a comparación de datos sin codificación. Una generalidad es que, al enviar bits 1 como información, la mayoría de veces el bit de codificación \textnormal{c\textsubscript{1,2}} es 1, y lo mismo pasa si la información es 0, con la diferencia que ese bit de codificación en mayor proporción es cero. Esto podría llevar a encontrar algún patrón más complejo, sin embargo, hasta aquí ha llegado nuestro análisis acerca del comportamiento del codificador del experimento 4 con redes \gls{LSTM} .
+
+
+
+%%%%%%%%  Graficas de BER por bit diferentes arquitecturas %%%%%%
+
+
+%%%%%%%%  Como reacciona el encoder, grafica %%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+% Describir las métricas utilizadas para evaluar el desempeño, como BER (Bit Error Rate) vs P (probabilidad de error en el canal).
+
+
+\section{Limitaciones} 
+\label{cap4:limitaciones}
+La principal limitación que encontramos al implementar la red neuronal utilizada en esta tesis fue la dificultad de optimizarla para un \gls{BSC}. El problema radica en la cantidad de información que se entrega a la red neuronal para su aprendizaje con retropropagación. Al utilizar un canal binario simétrico, se tienen únicamente valores binarios tanto a la entrada como a la salida, por lo que la función de activación utilizada debe ser un escalón unitario que genere únicamente bits, es decir, valores de 0 o 1. En este punto, surgió un problema serio ya que la función de escalón unitario no tiene una derivada definida en la librería utilizada, y esta derivada es imprescindible para la retropropagación de la red neuronal. Como solución, optamos por mantener funciones de activación no lineales, como la función sigmoide, seguida de la función ``heaviside'' que proporcionaba los valores binarios necesarios para nuestro propósito.
+
+Sin embargo, esta no fue una solución definitiva, ya que al tener únicamente valores binarios a la salida de las redes neuronales utilizadas tanto para el codificador como para el decodificador, toda la información recibida por la red para su entrenamiento tenía una forma binaria. Esto impedía saber qué tanto fallaba la red o cuánto acertaba, sólo si su comportamiento era correcto o no. Esto evidentemente complicaba la optimización de la red, ya que no se le entregaba suficiente información. Con la red configurada de esa forma, el entrenamiento generaba resultados desalentadores, por lo que se tomaron ciertas decisiones para facilitar el entrenamiento y mejorar los resultados de la red.
+
+La primera medida fue eliminar la función ``heaviside'' a la salida del decodificador. Esto se hizo porque no presentaba ningún conflicto con el hecho de tener un canal binario, ya que lo único necesario para mantener la binariedad de la información que ingresa al canal es la función ``heaviside'' colocada a la salida del codificador. Una vez hecho esto, la cantidad de información entregada a la red para su entrenamiento aumentó considerablemente, lo cual se reflejó en los resultados obtenidos. Al eliminar la segunda función ``heaviside'', la salida de la red permitía que la herramienta usada para la medición del error pudiera precisar mejor la cantidad de error encontrado.
+
+La segunda decisión modular los bits en \gls{BPSK} antes de codificarlos para de ese modo tener una presentación antipodal. Esta modulación no genera constelaciones con valores en fase ni cuadratura, sino que únicamente presenta los bits de manera que tengan valores opuestos en términos de presentación. Aunque este pueda parecer un cambio sutil, es sumamente útil al utilizar la red, ya que los parámetros y valores de las neuronas y sus conexiones no serán multiplicados por valores de cero (en caso de tener ese valor en la cadena de bits enviada), sino que serán multiplicados por valores de -1. Esto permite que la red actúe de mejor forma, influyendo así de manera más efectiva en la información para su codificación o decodificación. Después de tomar estas dos decisiones los resultados obtenidos por parte de la red mejoraron de forma considerable, dando así paso a la experimentación.
+
+Otra limitación que se presentó al entrenar la red neuronal fue el tiempo. Estos procesos suelen ser muy exigentes a nivel de hardware, lo que resultó en tiempos bastante extensos de entrenamiento y prueba del autoencoder. Afortunadamente, PyTorch cuenta con \gls{CUDA} implementado, lo cual permitió realizar las simulaciones usando una \gls{GPU} en lugar de una \gls{CPU}.\\
+
+Finalmente una limitación que de igual forma genero problemas fue la implementación de códigos convencionales. La complejidad que conlleva implementar algunos de los códigos utilizados hizo atractiva la idea de buscar librerías o códigos ya implementados. No obstante la mayoría de códigos no están implementados para canales \gls{BSC} lo que conllevo problemas para adaptarlos. El problema principal que se tenia era que al momento de utilizar los códigos en un canal \gls{BSC}, no se obtenían buenos resultados. Este problema fue solucionado al modular todos los bits en \gls{BPSK}, lo que ayudo a que los codificadores y decodificadores tengan un mayor efecto sobre los bits.\\
+
+% Cualquier limitación que tuvo la metodología y cómo pueden afectar los resultados.
+% Propuestas de Mejoras: 
+    %Otras arquitecturas
+    %Optimizadores sin derivadas
+    %Nevergrad

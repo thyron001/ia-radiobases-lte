@@ -41,16 +41,22 @@
 
   <!-- Panel de capas (izquierda) -->
   <aside class="panel" id="panel-capas">
-    <div class="panel-cabecera">
+    <div class="panel-cabecera" data-toggle>
       <h2>Capas de cobertura</h2>
-      <span class="badge badge-azul" id="contador-capas">0</span>
+      <div class="cabecera-derecha">
+        <span class="badge badge-azul" id="contador-capas">0</span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </div>
     </div>
     <div class="panel-cuerpo" id="capas-cuerpo"><!-- generado por JS --></div>
   </aside>
 
   <!-- Leyenda (abajo izquierda) -->
   <aside class="panel" id="leyenda">
-    <div class="panel-cabecera"><h2>Nivel de señal</h2></div>
+    <div class="panel-cabecera" data-toggle>
+      <h2>Nivel de señal</h2>
+      <span class="chevron" aria-hidden="true">⌄</span>
+    </div>
     <div class="panel-cuerpo" id="leyenda-cuerpo"><!-- generado por JS --></div>
   </aside>
 

@@ -1,0 +1,4157 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  23 JUN 2026 16:35
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./TFG.tex
+(TFG.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@chapter=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(etc/pkgs.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count284
+\mult@box=\box53
+\multicol@leftmargin=\dimen149
+\c@unbalance=\count285
+\c@collectmore=\count286
+\doublecol@number=\count287
+\multicoltolerance=\count288
+\multicolpretolerance=\count289
+\full@width=\dimen150
+\page@free=\dimen151
+\premulticols=\dimen152
+\postmulticols=\dimen153
+\multicolsep=\skip51
+\multicolbaselineskip=\skip52
+\partial@page=\box54
+\last@line=\box55
+\mc@boxedresult=\box56
+\maxbalancingoverflow=\dimen154
+\mult@rightbox=\box57
+\mult@grightbox=\box58
+\mult@firstbox=\box59
+\mult@gfirstbox=\box60
+\@tempa=\box61
+\@tempa=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\c@minrows=\count290
+\c@columnbadness=\count291
+\c@finalcolumnbadness=\count292
+\last@try=\dimen155
+\multicolovershoot=\dimen156
+\multicolundershoot=\dimen157
+\mult@nat@firstbox=\box97
+\colbreak@box=\box98
+\mc@col@check@num=\count293
+\g__mc_curr_col_int=\count294
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
+Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen158
+\ar@mcellbox=\box99
+\extrarowheight=\dimen159
+\NC@list=\toks19
+\extratabsurround=\skip53
+\backup@length=\skip54
+\ar@cellbox=\box100
+)
+\everycr=\toks20
+\minrowclearance=\skip55
+\rownum=\count295
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\dvipsnam.def
+File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
+TeX and XeLaTeX
+\babel@savecnt=\count296
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2101.
+\U@D=\dimen160
+\l@unhyphenated=\language79
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count297
+Package babel Info: Configuration files are deprecated, as
+(babel)             they can break document portability.
+(babel)             Reported on input line 4196.
+
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/es\babel
+-spanish.tex)
+Package babel Info: Importing font and identification data for spanish
+(babel)             from babel-es.ini. Reported on input line 4320.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/babel-spanish\spanish.l
+df
+Language: spanish.ldf 2021/05/27 v5.0q Spanish support from the babel system
+\es@quottoks=\toks21
+\es@quotdepth=\count298
+Package babel Info: Making " an active character on input line 570.
+Package babel Info: Making . an active character on input line 675.
+Package babel Info: Making < an active character on input line 722.
+Package babel Info: Making > an active character on input line 722.
+))
+LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) 
+on input line 8.
+LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1)
+ on input line 8.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks22
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+)
+\Gin@req@height=\dimen161
+\Gin@req@width=\dimen162
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/subfigure\subfigure.sty
+Package: subfigure 2002/07/30 v2.1.4 subfigure package
+\subfigtopskip=\skip56
+\subfigcapskip=\skip57
+\subfigcaptopadj=\dimen163
+\subfigbottomskip=\skip58
+\subfigcapmargin=\dimen164
+\subfiglabelskip=\skip59
+\c@subfigure=\count299
+\c@lofdepth=\count300
+\c@subtable=\count301
+\c@lotdepth=\count302
+****************************************
+* Local config file subfigure.cfg used *
+****************************************
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/subfigure\subfigure.cfg
+)
+\subfig@top=\skip60
+\subfig@bottom=\skip61
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box101
+\beforetitleunit=\skip62
+\aftertitleunit=\skip63
+\ttl@plus=\dimen165
+\ttl@minus=\dimen166
+\ttl@toksa=\toks23
+\titlewidth=\dimen167
+\titlewidthlast=\dimen168
+\titlewidthfirst=\dimen169
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count303
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count304
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen170
+\Hy@linkcounter=\count305
+\Hy@pagecounter=\count306
+ (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count307
+ (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 4066.
+Package hyperref Info: Option `breaklinks' set `true' on input line 4066.
+Package hyperref Info: Option `colorlinks' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count308
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen171
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count309
+\Field@Width=\dimen172
+\Fld@charsize=\dimen173
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring ON on input line 6096.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count310
+\c@Item=\count311
+\c@Hfootnote=\count312
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count313
+\c@bookmark@seq@number=\count314
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip64
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count315
+\lst@gtempboxa=\box102
+\lst@token=\toks24
+\lst@length=\count316
+\lst@currlwidth=\dimen174
+\lst@column=\count317
+\lst@pos=\count318
+\lst@lostspace=\dimen175
+\lst@width=\dimen176
+\lst@newlines=\count319
+\lst@lineno=\count320
+\lst@maxwidth=\dimen177
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count321
+\lst@skipnumbers=\count322
+\lst@framebox=\box103
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\inconsolata
+.sty
+Package: inconsolata 2019/05/17 v1.12
+ `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+\XKV@toks=\toks25
+\XKV@tempa@toks=\toks26
+)
+\XKV@depth=\count323
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+\zifour@ocount=\count324
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count325
+\float@exts=\toks27
+\float@box=\box104
+\@float@everytoks=\toks28
+\@floatcapt=\box105
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks29
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/svg\svg.sty
+Package: svg 2020/11/26 v2.02k (include SVG pictures)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.sty
+Package: scrbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-independen
+t basics and keyval usage)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile.st
+y
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile-ho
+ok.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hook
+s)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 370.
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.s
+ty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+\c@svg@param@lastpage=\count326
+\svg@box=\box106
+\c@svg@param@currpage=\count327
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/transparent\transparent
+.sty
+Package: transparent 2025-06-23 v1.6 Transparency with color stacks
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/transparent\transparent
+-nometadata.sty
+Package: transparent-nometadata 2025-06-23 v1.6 Transparency via pdfTeX's color
+ stack (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks30
+\pgfutil@tempdima=\dimen178
+\pgfutil@tempdimb=\dimen179
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box107
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks31
+\pgfkeys@temptoks=\toks32
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks33
+))
+\pgf@x=\dimen180
+\pgf@y=\dimen181
+\pgf@xa=\dimen182
+\pgf@ya=\dimen183
+\pgf@xb=\dimen184
+\pgf@yb=\dimen185
+\pgf@xc=\dimen186
+\pgf@yc=\dimen187
+\pgf@xd=\dimen188
+\pgf@yd=\dimen189
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count328
+\c@pgf@countb=\count329
+\c@pgf@countc=\count330
+\c@pgf@countd=\count331
+\t@pgf@toka=\toks34
+\t@pgf@tokb=\toks35
+\t@pgf@tokc=\toks36
+\pgf@sys@id@count=\count332
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count333
+\pgfsyssoftpath@bigbuffer@items=\count334
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/ragged2e\ragged2e.sty
+Package: ragged2e 2023/06/22 v3.6 ragged2e Package
+\CenteringLeftskip=\skip65
+\RaggedLeftLeftskip=\skip66
+\RaggedRightLeftskip=\skip67
+\CenteringRightskip=\skip68
+\RaggedLeftRightskip=\skip69
+\RaggedRightRightskip=\skip70
+\CenteringParfillskip=\skip71
+\RaggedLeftParfillskip=\skip72
+\RaggedRightParfillskip=\skip73
+\JustifyingParfillskip=\skip74
+\CenteringParindent=\skip75
+\RaggedLeftParindent=\skip76
+\RaggedRightParindent=\skip77
+\JustifyingParindent=\skip78
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count335
+\Gm@cntv=\count336
+\c@Gm@tempcnt=\count337
+\Gm@bindingoffset=\dimen190
+\Gm@wd@mp=\dimen191
+\Gm@odd@mp=\dimen192
+\Gm@even@mp=\dimen193
+\Gm@layoutwidth=\dimen194
+\Gm@layoutheight=\dimen195
+\Gm@layouthoffset=\dimen196
+\Gm@layoutvoffset=\dimen197
+\Gm@dimlist=\toks37
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip79
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks38
+\ex@=\dimen198
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen199
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count338
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count339
+\leftroot@=\count340
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count341
+\DOTSCASE@=\count342
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box108
+\strutbox@=\box109
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen256
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count343
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count344
+\dotsspace@=\muskip18
+\c@parentequation=\count345
+\dspbrk@lvl=\count346
+\tag@help=\toks39
+\row@=\count347
+\column@=\count348
+\maxfields@=\count349
+\andhelp@=\toks40
+\eqnshift@=\dimen257
+\alignsep@=\dimen258
+\tagshift@=\dimen259
+\tagwidth@=\dimen260
+\totwidth@=\dimen261
+\lineht@=\dimen262
+\@envbody=\toks41
+\multlinegap=\skip80
+\multlinetaggap=\skip81
+\mathdisplay@stack=\toks42
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\alltt.sty
+Package: alltt 2024/07/07 v2.0g defines alltt environment
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pmboxdraw\pmboxdraw.sty
+Package: pmboxdraw 2019/12/05 v1.4 Poor man's box drawing characters (HO)
+Now handling font encoding pmboxdraw ...
+... processing UTF-8 mapping file for font encoding pmboxdraw
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pmboxdraw\pmboxdrawenc.
+dfu
+File: pmboxdrawenc.dfu 2019/12/05 v1.4 UTF-8 support for box drawing characters
+
+   defining Unicode char U+2500 (decimal 9472)
+   defining Unicode char U+2501 (decimal 9473)
+   defining Unicode char U+2502 (decimal 9474)
+   defining Unicode char U+2503 (decimal 9475)
+   defining Unicode char U+250C (decimal 9484)
+   defining Unicode char U+250D (decimal 9485)
+   defining Unicode char U+250E (decimal 9486)
+   defining Unicode char U+250F (decimal 9487)
+   defining Unicode char U+2510 (decimal 9488)
+   defining Unicode char U+2511 (decimal 9489)
+   defining Unicode char U+2512 (decimal 9490)
+   defining Unicode char U+2513 (decimal 9491)
+   defining Unicode char U+2514 (decimal 9492)
+   defining Unicode char U+2515 (decimal 9493)
+   defining Unicode char U+2516 (decimal 9494)
+   defining Unicode char U+2517 (decimal 9495)
+   defining Unicode char U+2518 (decimal 9496)
+   defining Unicode char U+2519 (decimal 9497)
+   defining Unicode char U+251A (decimal 9498)
+   defining Unicode char U+251B (decimal 9499)
+   defining Unicode char U+251C (decimal 9500)
+   defining Unicode char U+251D (decimal 9501)
+   defining Unicode char U+251E (decimal 9502)
+   defining Unicode char U+251F (decimal 9503)
+   defining Unicode char U+2520 (decimal 9504)
+   defining Unicode char U+2521 (decimal 9505)
+   defining Unicode char U+2522 (decimal 9506)
+   defining Unicode char U+2523 (decimal 9507)
+   defining Unicode char U+2524 (decimal 9508)
+   defining Unicode char U+252C (decimal 9516)
+   defining Unicode char U+252D (decimal 9517)
+   defining Unicode char U+252E (decimal 9518)
+   defining Unicode char U+252F (decimal 9519)
+   defining Unicode char U+2530 (decimal 9520)
+   defining Unicode char U+2531 (decimal 9521)
+   defining Unicode char U+2532 (decimal 9522)
+   defining Unicode char U+2533 (decimal 9523)
+   defining Unicode char U+2534 (decimal 9524)
+   defining Unicode char U+2535 (decimal 9525)
+   defining Unicode char U+2536 (decimal 9526)
+   defining Unicode char U+2537 (decimal 9527)
+   defining Unicode char U+2538 (decimal 9528)
+   defining Unicode char U+2539 (decimal 9529)
+   defining Unicode char U+253A (decimal 9530)
+   defining Unicode char U+253B (decimal 9531)
+   defining Unicode char U+253C (decimal 9532)
+   defining Unicode char U+253D (decimal 9533)
+   defining Unicode char U+253E (decimal 9534)
+   defining Unicode char U+253F (decimal 9535)
+   defining Unicode char U+2540 (decimal 9536)
+   defining Unicode char U+2541 (decimal 9537)
+   defining Unicode char U+2542 (decimal 9538)
+   defining Unicode char U+2543 (decimal 9539)
+   defining Unicode char U+2544 (decimal 9540)
+   defining Unicode char U+2545 (decimal 9541)
+   defining Unicode char U+2546 (decimal 9542)
+   defining Unicode char U+2547 (decimal 9543)
+   defining Unicode char U+2548 (decimal 9544)
+   defining Unicode char U+2549 (decimal 9545)
+   defining Unicode char U+254A (decimal 9546)
+   defining Unicode char U+254B (decimal 9547)
+   defining Unicode char U+2550 (decimal 9552)
+   defining Unicode char U+2551 (decimal 9553)
+   defining Unicode char U+2552 (decimal 9554)
+   defining Unicode char U+2553 (decimal 9555)
+   defining Unicode char U+2554 (decimal 9556)
+   defining Unicode char U+2555 (decimal 9557)
+   defining Unicode char U+2556 (decimal 9558)
+   defining Unicode char U+2557 (decimal 9559)
+   defining Unicode char U+2558 (decimal 9560)
+   defining Unicode char U+2559 (decimal 9561)
+   defining Unicode char U+255A (decimal 9562)
+   defining Unicode char U+255B (decimal 9563)
+   defining Unicode char U+255C (decimal 9564)
+   defining Unicode char U+255D (decimal 9565)
+   defining Unicode char U+255E (decimal 9566)
+   defining Unicode char U+255F (decimal 9567)
+   defining Unicode char U+2560 (decimal 9568)
+   defining Unicode char U+2561 (decimal 9569)
+   defining Unicode char U+2562 (decimal 9570)
+   defining Unicode char U+2563 (decimal 9571)
+   defining Unicode char U+2564 (decimal 9572)
+   defining Unicode char U+2565 (decimal 9573)
+   defining Unicode char U+2566 (decimal 9574)
+   defining Unicode char U+2567 (decimal 9575)
+   defining Unicode char U+2568 (decimal 9576)
+   defining Unicode char U+2569 (decimal 9577)
+   defining Unicode char U+256A (decimal 9578)
+   defining Unicode char U+256B (decimal 9579)
+   defining Unicode char U+256C (decimal 9580)
+   defining Unicode char U+2574 (decimal 9588)
+   defining Unicode char U+2575 (decimal 9589)
+   defining Unicode char U+2576 (decimal 9590)
+   defining Unicode char U+2577 (decimal 9591)
+   defining Unicode char U+2578 (decimal 9592)
+   defining Unicode char U+2579 (decimal 9593)
+   defining Unicode char U+257A (decimal 9594)
+   defining Unicode char U+257B (decimal 9595)
+   defining Unicode char U+257C (decimal 9596)
+   defining Unicode char U+257D (decimal 9597)
+   defining Unicode char U+257E (decimal 9598)
+   defining Unicode char U+257F (decimal 9599)
+   defining Unicode char U+2580 (decimal 9600)
+   defining Unicode char U+2581 (decimal 9601)
+   defining Unicode char U+2582 (decimal 9602)
+   defining Unicode char U+2583 (decimal 9603)
+   defining Unicode char U+2584 (decimal 9604)
+   defining Unicode char U+2585 (decimal 9605)
+   defining Unicode char U+2586 (decimal 9606)
+   defining Unicode char U+2587 (decimal 9607)
+   defining Unicode char U+2588 (decimal 9608)
+   defining Unicode char U+2589 (decimal 9609)
+   defining Unicode char U+258A (decimal 9610)
+   defining Unicode char U+258B (decimal 9611)
+   defining Unicode char U+258C (decimal 9612)
+   defining Unicode char U+258D (decimal 9613)
+   defining Unicode char U+258E (decimal 9614)
+   defining Unicode char U+258F (decimal 9615)
+   defining Unicode char U+2590 (decimal 9616)
+   defining Unicode char U+2591 (decimal 9617)
+   defining Unicode char U+2592 (decimal 9618)
+   defining Unicode char U+2593 (decimal 9619)
+   defining Unicode char U+2594 (decimal 9620)
+   defining Unicode char U+2595 (decimal 9621)
+   defining Unicode char U+2596 (decimal 9622)
+   defining Unicode char U+2597 (decimal 9623)
+   defining Unicode char U+2598 (decimal 9624)
+   defining Unicode char U+2599 (decimal 9625)
+   defining Unicode char U+259A (decimal 9626)
+   defining Unicode char U+259B (decimal 9627)
+   defining Unicode char U+259C (decimal 9628)
+   defining Unicode char U+259D (decimal 9629)
+   defining Unicode char U+259E (decimal 9630)
+   defining Unicode char U+259F (decimal 9631)
+)
+\pmbd@W=\dimen263
+\pmbd@H=\dimen264
+\pmbd@L=\dimen265
+\pmbd@Thin=\dimen266
+\pmbd@Thick=\dimen267
+\pmbd@Sep=\dimen268
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen269
+\lightrulewidth=\dimen270
+\cmidrulewidth=\dimen271
+\belowrulesep=\dimen272
+\belowbottomsep=\dimen273
+\aboverulesep=\dimen274
+\abovetopsep=\dimen275
+\cmidrulesep=\dimen276
+\cmidrulekern=\dimen277
+\defaultaddspace=\dimen278
+\@cmidla=\count350
+\@cmidlb=\count351
+\@aboverulesep=\dimen279
+\@belowrulesep=\dimen280
+\@thisruleclass=\count352
+\@lastruleclass=\count353
+\@thisrulewidth=\dimen281
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip82
+\bibsep=\skip83
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count354
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tocbibind\tocbibind.sty
+Package: tocbibind 2026/06/01 v1.5l extra ToC listings
+Package tocbibind Info: The document has chapter divisions on input line 50.
+
+Package tocbibind Note: Using chapter style headings, unless overridden.
+
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tocloft\tocloft.sty
+Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 51.
+\cftparskip=\skip84
+\cftbeforetoctitleskip=\skip85
+\cftaftertoctitleskip=\skip86
+\cftbeforepartskip=\skip87
+\cftpartnumwidth=\skip88
+\cftpartindent=\skip89
+\cftbeforechapskip=\skip90
+\cftchapindent=\skip91
+\cftchapnumwidth=\skip92
+\cftbeforesecskip=\skip93
+\cftsecindent=\skip94
+\cftsecnumwidth=\skip95
+\cftbeforesubsecskip=\skip96
+\cftsubsecindent=\skip97
+\cftsubsecnumwidth=\skip98
+\cftbeforesubsubsecskip=\skip99
+\cftsubsubsecindent=\skip100
+\cftsubsubsecnumwidth=\skip101
+\cftbeforeparaskip=\skip102
+\cftparaindent=\skip103
+\cftparanumwidth=\skip104
+\cftbeforesubparaskip=\skip105
+\cftsubparaindent=\skip106
+\cftsubparanumwidth=\skip107
+\cftbeforeloftitleskip=\skip108
+\cftafterloftitleskip=\skip109
+\cftbeforefigskip=\skip110
+\cftfigindent=\skip111
+\cftfignumwidth=\skip112
+
+
+! LaTeX Error: Command \c@lofdepth already defined.
+               Or name \end... illegal, see p.192 of the manual.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.623   \newcounter{lofdepth}
+                             \setcounter{lofdepth}{1}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+! LaTeX Error: Command \c@lotdepth already defined.
+               Or name \end... illegal, see p.192 of the manual.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.624   \newcounter{lotdepth}
+                             \setcounter{lotdepth}{1}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+\cftbeforelottitleskip=\skip113
+\cftafterlottitleskip=\skip114
+\cftbeforetabskip=\skip115
+\cfttabindent=\skip116
+\cfttabnumwidth=\skip117
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/parskip\parskip.sty
+Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/eurosym\eurosym.sty
+Package: eurosym 1998/08/06 v1.1 European currency symbol ``Euro''
+\@eurobox=\box110
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/todonotes\todonotes.sty
+Package: todonotes 2024/01/05 v1.1.7 Todonotes source and documentation.
+Package: todonotes 2024/01/05
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen282
+\pgfmath@count=\count355
+\pgfmath@box=\box111
+\pgfmath@toks=\toks43
+\pgfmath@stack@operand=\toks44
+\pgfmath@stack@operation=\toks45
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count356
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen283
+\pgf@picmaxx=\dimen284
+\pgf@picminy=\dimen285
+\pgf@picmaxy=\dimen286
+\pgf@pathminx=\dimen287
+\pgf@pathmaxx=\dimen288
+\pgf@pathminy=\dimen289
+\pgf@pathmaxy=\dimen290
+\pgf@xx=\dimen291
+\pgf@xy=\dimen292
+\pgf@yx=\dimen293
+\pgf@yy=\dimen294
+\pgf@zx=\dimen295
+\pgf@zy=\dimen296
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen297
+\pgf@path@lasty=\dimen298
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen299
+\pgf@shorten@start@additional=\dimen300
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box112
+\pgf@hbox=\box113
+\pgf@layerbox@main=\box114
+\pgf@picture@serial@count=\count357
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen301
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen302
+\pgf@pt@y=\dimen303
+\pgf@pt@temp=\dimen304
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen305
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen306
+\pgf@sys@shading@range@num=\count358
+\pgf@shadingcount=\count359
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box115
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box116
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen307
+\pgf@nodesepend=\dimen308
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen309
+\pgffor@skip=\dimen310
+\pgffor@stack=\toks46
+\pgffor@toks=\toks47
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count360
+\pgfplotmarksize=\dimen311
+)
+\tikz@lastx=\dimen312
+\tikz@lasty=\dimen313
+\tikz@lastxsaved=\dimen314
+\tikz@lastysaved=\dimen315
+\tikz@lastmovetox=\dimen316
+\tikz@lastmovetoy=\dimen317
+\tikzleveldistance=\dimen318
+\tikzsiblingdistance=\dimen319
+\tikz@figbox=\box117
+\tikz@figbox@bg=\box118
+\tikz@tempbox=\box119
+\tikz@tempbox@bg=\box120
+\tikztreelevel=\count361
+\tikznumberofchildren=\count362
+\tikznumberofcurrentchild=\count363
+\tikz@fig@count=\count364
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count365
+\pgfmatrixcurrentcolumn=\count366
+\pgf@matrix@numberofcolumns=\count367
+)
+\tikz@expandcount=\count368
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count369
+\calc@Bcount=\count370
+\calc@Adimen=\dimen320
+\calc@Bdimen=\dimen321
+\calc@Askip=\skip118
+\calc@Bskip=\skip119
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count371
+\calc@Cskip=\skip120
+)
+\c@@todonotes@numberoftodonotes=\count372
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
+Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
+\csq@reset=\count373
+\csq@gtype=\count374
+\csq@glevel=\count375
+\csq@qlevel=\count376
+\csq@maxlvl=\count377
+\csq@tshold=\count378
+\csq@ltx@everypar=\toks48
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def
+File: csquotes.def 2026-05-19 v5.2p csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.cfg
+File: csquotes.cfg 
+)) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/xpatch\xpatch.sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count379
+))
+Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars
+e.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip121
+\f@nch@offset@elh=\skip122
+\f@nch@offset@erh=\skip123
+\f@nch@offset@olh=\skip124
+\f@nch@offset@orh=\skip125
+\f@nch@offset@elf=\skip126
+\f@nch@offset@erf=\skip127
+\f@nch@offset@olf=\skip128
+\f@nch@offset@orf=\skip129
+\f@nch@height=\skip130
+\f@nch@footalignment=\skip131
+\f@nch@widthL=\skip132
+\f@nch@widthC=\skip133
+\f@nch@widthR=\skip134
+\@temptokenb=\toks49
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.sty
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/l3keys2e\l3k
+eys2e.sty
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
+\g__lipsum_par_int=\count380
+\l__lipsum_a_int=\count381
+\l__lipsum_b_int=\count382
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.ltd.tex))
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.st
+y
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+\@float@every@algorithm=\toks50
+\c@algorithm=\count383
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithmic.
+sty
+Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
+\c@ALC@unique=\count384
+\c@ALC@line=\count385
+\c@ALC@rem=\count386
+\c@ALC@depth=\count387
+\ALC@tlm=\skip135
+\algorithmicindent=\skip136
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks51
+\verbatim@line=\toks52
+\verbatim@in@stream=\read4
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip137
+\multirow@cntb=\count388
+\multirow@dima=\skip138
+\bigstrutjot=\dimen322
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/preprint\authblk.sty
+Package: authblk 2001/02/27 1.3 (PWD)
+\affilsep=\skip139
+\@affilsep=\skip140
+\c@Maxaffil=\count389
+\c@authors=\count390
+\c@affil=\count391
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\helvet.sty
+Package: helvet 2020/03/25 PSNFSS-v9.3 (WaS) 
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
+\ESO@tempdima=\dimen323
+\ESO@tempdimb=\dimen324
+)
+\AM@pagewidth=\dimen325
+\AM@pageheight=\dimen326
+\AM@fboxrule=\dimen327
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pppdftex.def
+File: pppdftex.def 2026/03/30 v0.6h Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count392
+\AM@pagebox=\box121
+\AM@global@opts=\toks53
+\AM@pagecnt=\count393
+\AM@toc@title=\toks54
+\AM@lof@heading=\toks55
+\c@AM@survey=\count394
+\AM@templatesizebox=\box122
+) (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks56
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datetime\datetime.sty
+Package: datetime 2015/03/20 v2.60 Date Time Package
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fmtcount.sty
+Package: fmtcount 2025/12/02 v3.12 Displaying the values of LaTeX counters (NT,
+VB,NE)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fcprefix.sty
+Package: fcprefix 2012/09/28
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fcnumparser.st
+y
+Package: fcnumparser 2017/06/15
+\fc@digit@counter=\count395
+))
+\c@padzeroesN=\count396
+\fc@tmpcatcode=\count397
+\@DT@modctr=\count398
+\@ordinalctr=\count399
+\@orgargctr=\count400
+\@strctr=\count401
+\@tmpstrctr=\count402
+\@DT@loopN=\count403
+\@DT@X=\count404
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datetime\datetime-defau
+lts.sty
+Package: datetime-defaults 2013/09/10
+)
+\@day=\count405
+\@month=\count406
+\@year=\count407
+\c@HOUR=\count408
+\c@HOURXII=\count409
+\c@MINUTE=\count410
+\c@TOHOUR=\count411
+\c@TOMINUTE=\count412
+\c@SECOND=\count413
+\currenthour=\count414
+\currentminute=\count415
+\currentsecond=\count416
+Package datetime Info: No datetime.cfg file found, using default settings on in
+put line 308.
+\@dtctr=\count417
+\dayofyear=\count418
+\dayofweek=\count419
+LaTeX Info: Redefining \today on input line 736.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datetime\dt-spanish.def
+File: dt-spanish.def 2013/09/10
+LaTeX Info: Redefining \datespanish on input line 85.
+)
+\dt@a=\toks57
+\dt@b=\toks58
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.callouts.code.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.callouts.code.tex))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodepartlowerbox=\box123
+\pgfnodeparttwobox=\box124
+\pgfnodepartthreebox=\box125
+\pgfnodepartfourbox=\box126
+\pgfnodeparttwentybox=\box127
+\pgfnodepartnineteenbox=\box128
+\pgfnodeparteighteenbox=\box129
+\pgfnodepartseventeenbox=\box130
+\pgfnodepartsixteenbox=\box131
+\pgfnodepartfifteenbox=\box132
+\pgfnodepartfourteenbox=\box133
+\pgfnodepartthirteenbox=\box134
+\pgfnodeparttwelvebox=\box135
+\pgfnodepartelevenbox=\box136
+\pgfnodeparttenbox=\box137
+\pgfnodepartninebox=\box138
+\pgfnodeparteightbox=\box139
+\pgfnodepartsevenbox=\box140
+\pgfnodepartsixbox=\box141
+\pgfnodepartfivebox=\box142
+)))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.code.tex
+File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\arrowsize=\dimen328
+))) (etc/style.tex) (etc/acro.tex
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/base\glossar
+ies.sty
+Package: glossaries 2026/04/21 v5.1 (NLCT)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/mfirstuc\mfirstuc.sty
+Package: mfirstuc 2025/04/03 v2.09 (NLCT)
+\@glsmfirst=\toks59
+\@glsmrest=\toks60
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/xfor\xfor.sty
+Package: xfor 2009/02/05 v1.05 (NLCT)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tracklang\tracklang.sty
+Package: tracklang 2026/05/24 v1.6.8 (NLCT) Track Languages
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/tracklang\tracklang.t
+ex)
+Package tracklang Info: Tracking dialect `spanish' (language `spanish') on inpu
+t line 264.
+Package tracklang Info: Tracking dialect `spanish' (language `spanish') on inpu
+t line 264.
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator.s
+ty
+Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries-spanish\glos
+saries-spanish.ldf
+File: glossaries-spanish.ldf 2014/11/23 v1.0
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries-spanish\glos
+saries-spanish-utf8.ldf))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datatool\datatool-base.
+sty
+Package: datatool-base 2025/12/04 v3.4.3 (NLCT)
+\l__datatool_tmpa_int=\count420
+\l__datatool_tmpb_int=\count421
+\l__datatool_tmpc_int=\count422
+\l__datatool_tmpd_int=\count423
+\l__datatool_count_int=\count424
+\l__datatool_tmp_datatype_int=\count425
+\l__datatool_tmpa_dim=\dimen329
+\l__datatool_tmpb_dim=\dimen330
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datatool\datatool-l3fp.
+def
+File: datatool-l3fp.def 2025/12/04 v3.4.3 (NLCT)
+)
+\@dtl@toks=\toks61
+\@dtl@tmpcount=\count426
+\dtl@tmplength=\skip141
+\l__datatool_measure_box=\box143
+\dtl@sortresult=\count427
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/datatool\datatool-utf8.
+ldf
+File: datatool-utf8.ldf 2025/12/04 v3.4.3 (NLCT)
+)
+\@dtl@datatype=\count428
+\c_datatool_unknown_int=\count429
+\l__datatool_year_int=\count430
+\l__datatool_month_int=\count431
+\l__datatool_day_int=\count432
+\l__datatool_hour_int=\count433
+\l__datatool_minute_int=\count434
+\l__datatool_second_int=\count435
+\l__datatool_tzhour_int=\count436
+\l__datatool_tzminute_int=\count437
+\l__datatool_julian_int=\count438
+\l__datatool_local_julian_int=\count439
+\l__datatool_prefix_int=\count440
+\l__datatool_suffix_int=\count441
+\@dtl@foreach@level=\count442
+
+
+Package tracklang Warning: No `datatool' support for dialect `spanish'  on inpu
+t line 9924.
+
+\dtl@codeA=\count443
+\dtl@codeB=\count444
+)
+\gls@level=\count445
+\@gls@tmpb=\toks62
+\gls@tmplen=\skip142
+\l__glossaries_tmpa_dim=\dimen331
+\l__glossaries_tmpb_dim=\dimen332
+\glskeylisttok=\toks63
+\glslabeltok=\toks64
+\glsshorttok=\toks65
+\glslongtok=\toks66
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/styles\gloss
+ary-hypernav.sty
+Package: glossary-hypernav 2026/04/21 v5.1 (NLCT)
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/styles\gloss
+ary-list.sty
+Package: glossary-list 2026/04/21 v5.1 (NLCT)
+\glslistdottedwidth=\skip143
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/styles\gloss
+ary-long.sty
+Package: glossary-long 2026/04/21 v5.1 (NLCT)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip144
+\LTright=\skip145
+\LTpre=\skip146
+\LTpost=\skip147
+\LTchunksize=\count446
+\LTcapwidth=\dimen333
+\LT@head=\box144
+\LT@firsthead=\box145
+\LT@foot=\box146
+\LT@lastfoot=\box147
+\LT@gbox=\box148
+\LT@cols=\count447
+\LT@rows=\count448
+\c@LT@tables=\count449
+\c@LT@chunks=\count450
+\LT@p@ftn=\toks67
+)
+\glsdescwidth=\skip148
+\glspagelistwidth=\skip149
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/styles\gloss
+ary-super.sty
+Package: glossary-super 2026/04/21 v5.1 (NLCT)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/supertabular\supertabul
+ar.sty
+Package: supertabular 2025/06/26 v4.2d the supertabular environment
+\c@tracingst=\count451
+\ST@wd=\dimen334
+\ST@rightskip=\skip150
+\ST@leftskip=\skip151
+\ST@parfillskip=\skip152
+\ST@pageleft=\dimen335
+\ST@headht=\dimen336
+\ST@tailht=\dimen337
+\ST@pagesofar=\dimen338
+\ST@pboxht=\dimen339
+\ST@rowht=\dimen340
+\ST@prevht=\dimen341
+\ST@toadd=\dimen342
+\ST@dimen=\dimen343
+\ST@pbox=\box149
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/styles\gloss
+ary-tree.sty
+Package: glossary-tree 2026/04/21 v5.1 (NLCT)
+\l__glossaries_tree_max_known_level_int=\count452
+\l__glossaries_tree_offset_dim=\dimen344
+\l__glossaries_tree_namewidth_dim=\dimen345
+\l__glossaries_tree_symbolwidth_dim=\dimen346
+\l__glossaries_tree_prenamesym_width_dim=\dimen347
+\l__glossaries_tree_presubnamesym_width_dim=\dimen348
+\l__glossaries_tree_namewidth_padding_dim=\dimen349
+\l__glossaries_tree_symbolwidth_padding_dim=\dimen350
+\l__glossaries_tree_namesymbolwidth_dim=\dimen351
+\l__glossaries_tree_namesymbolwidth_padding_dim=\dimen352
+\l__glossaries_tree_level_int=\count453
+\glstreeindent=\skip153
+))
+\glswrite=\write4
+\glo@main@file=\write5
+\openout5 = `TFG.glo'.
+
+Package glossaries Info: Writing glossary file TFG.glo on input line 10.
+\glo@acronym@file=\write6
+\openout6 = `TFG.acn'.
+
+Package glossaries Info: Writing glossary file TFG.acn on input line 10.
+)
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'spanish'.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 25
+.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
+File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
+)
+(TFG.aux
+LaTeX Info: Redefining \. on input line 21.
+LaTeX Info: Redefining \% on input line 21.
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line 21.
+)
+\openout1 = `TFG.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for pmboxdraw/pmboxdraw/m/n on input line
+ 25.
+LaTeX Font Info:    ... okay on input line 25.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count454
+\scratchdimen=\dimen353
+\scratchbox=\box150
+\nofMPsegments=\count455
+\nofMParguments=\count456
+\everyMPshowfont=\toks68
+\MPscratchCnt=\count457
+\MPscratchDim=\dimen354
+\MPnumerator=\count458
+\makeMPintoPDFobject=\count459
+\everyMPtoPDFconversion=\toks69
+)
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+LaTeX Info: Redefining \. on input line 25.
+LaTeX Info: Redefining \% on input line 25.
+Package hyperref Info: Link coloring ON on input line 25.
+ (TFG.out) (TFG.out)
+\@outlinefile=\write7
+\openout7 = `TFG.out'.
+
+\c@lstlisting=\count460
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(72.2698pt, 452.96826pt, 72.2698pt)
+* v-part:(T,H,B)=(72.2698pt, 700.50723pt, 72.2698pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=452.96826pt
+* \textheight=700.50723pt
+* \oddsidemargin=-0.00018pt
+* \evensidemargin=-0.00018pt
+* \topmargin=-55.92836pt
+* \headheight=48.0pt
+* \headsep=7.92818pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=56.9055pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Couldn't patch \ttl@straight@ii
+Couldn't patch \ttl@straight@ii
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nom
+etadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+(sections/00_portada_v1.tex
+<logos/logo-univ.png, id=238, 1320.43312pt x 395.97937pt>
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 90.
+(pdftex.def)             Requested size: 236.15796pt x 45.27548pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 105
+.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 105
+.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<fig/id.png, id=241, 12.045pt x 12.045pt>
+File: fig/id.png Graphic file (type png)
+<use fig/id.png>
+Package pdftex.def Info: fig/id.png  used on input line 123.
+(pdftex.def)             Requested size: 11.99991pt x 12.0pt.
+)
+(sections/00_resumen.tex [1
+
+\openout4 = `TFG.ist'.
+
+{C:/Users/tymin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/tymi
+n/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./fig/id.png> <./
+logos/logo-univ.png>]
+LaTeX Font Info:    Font shape `T1/phv/m/it' in size <12> not available
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 27.
+<fig/CC.png, id=257, 274.77657pt x 103.88812pt>
+File: fig/CC.png Graphic file (type png)
+<use fig/CC.png>
+Package pdftex.def Info: fig/CC.png  used on input line 31.
+(pdftex.def)             Requested size: 67.94247pt x 25.68661pt.
+<fig/cc2.png, id=259, 66.2475pt x 23.33719pt>
+File: fig/cc2.png Graphic file (type png)
+<use fig/cc2.png>
+Package pdftex.def Info: fig/cc2.png  used on input line 33.
+(pdftex.def)             Requested size: 67.94247pt x 23.93607pt.
+) (sections/00_abstract.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+
+[2
+
+ <./fig/CC.png> <./fig/cc2.png>]
+File: fig/CC.png Graphic file (type png)
+<use fig/CC.png>
+Package pdftex.def Info: fig/CC.png  used on input line 31.
+(pdftex.def)             Requested size: 67.94247pt x 25.68661pt.
+File: fig/cc2.png Graphic file (type png)
+<use fig/cc2.png>
+Package pdftex.def Info: fig/cc2.png  used on input line 33.
+(pdftex.def)             Requested size: 67.94247pt x 23.93607pt.
+) (TFG.toc
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 3.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [3
+
+]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 26.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [4]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [5])
+\tf@toc=\write8
+\openout8 = `TFG.toc'.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 62.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [6] (TFG.lof
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+
+
+Package natbib Warning: Citation `hamawgn' on page 7 undefined on input line 10
+.
+
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 1
+0.
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1phv.fd
+File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
+)
+
+Package natbib Warning: Citation `turbopolarawgn' on page 7 undefined on input 
+line 11.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 7 undefined on input 
+line 12.
+
+
+Package natbib Warning: Citation `libroturboconv' on page 7 undefined on input 
+line 13.
+
+
+Package natbib Warning: Citation `spinalbsc' on page 7 undefined on input line 
+14.
+
+
+Package natbib Warning: Citation `polarbsc' on page 7 undefined on input line 1
+5.
+
+
+Package natbib Warning: Citation `l1' on page 7 undefined on input line 16.
+
+
+Package natbib Warning: Citation `l1' on page 7 undefined on input line 17.
+
+
+Package natbib Warning: Citation `b12' on page 7 undefined on input line 18.
+
+
+Package natbib Warning: Citation `b12' on page 7 undefined on input line 19.
+
+
+Package natbib Warning: Citation `b12' on page 7 undefined on input line 20.
+
+
+Package natbib Warning: Citation `b13' on page 7 undefined on input line 21.
+
+
+Package natbib Warning: Citation `b32' on page 7 undefined on input line 22.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 23.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[7
+
+]
+
+Package natbib Warning: Citation `b6' on page 8 undefined on input line 23.
+
+
+Package natbib Warning: Citation `l2' on page 8 undefined on input line 24.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[8])
+\tf@lof=\write9
+\openout9 = `TFG.lof'.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 67.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [9] (TFG.lot
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+)
+\tf@lot=\write10
+\openout10 = `TFG.lot'.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 72.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [10
+
+] (sections/00_dedicatoria_Albornoz.tex)
+(sections/00_dedicatoria_Ulloa.tex
+Underfull \hbox (badness 10000) in paragraph at lines 16--1
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[11
+
+
+]) (sections/00_agradecimientos_Albornoz.tex
+Underfull \hbox (badness 10000) in paragraph at lines 15--1
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[12
+
+]) (sections/00_agradecimientos_Ulloa.tex
+Underfull \hbox (badness 10000) in paragraph at lines 13--1
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[13
+
+])
+Underfull \hbox (badness 10000) in paragraph at lines 12--91
+
+ []
+
+No file TFG.acr.
+No file TFG.gls.
+(sections/01_Introduccion_rv.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [14
+
+]
+Cap\'{\i }tulo 1.
+
+Package natbib Warning: Citation `shannon' on page 15 undefined on input line 9
+.
+
+
+Package natbib Warning: Citation `s2' on page 15 undefined on input line 9.
+
+
+Package natbib Warning: Citation `codigosturbo' on page 15 undefined on input l
+ine 9.
+
+
+Package natbib Warning: Citation `codigosldpc' on page 15 undefined on input li
+ne 9.
+
+
+Package natbib Warning: Citation `convg' on page 15 undefined on input line 9.
+
+
+Package natbib Warning: Citation `codigosham' on page 15 undefined on input lin
+e 9.
+
+
+Package natbib Warning: Citation `polares' on page 15 undefined on input line 9
+.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 10.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[15
+
+]
+
+Package natbib Warning: Citation `s3' on page 16 undefined on input line 11.
+
+
+Package natbib Warning: Citation `s4' on page 16 undefined on input line 13.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[16]
+
+Package natbib Warning: Citation `s4' on page 17 undefined on input line 15.
+
+
+Package natbib Warning: Citation `s4' on page 17 undefined on input line 15.
+
+
+Package natbib Warning: Citation `s4' on page 17 undefined on input line 17.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 18.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[17]
+
+Package natbib Warning: Citation `s5' on page 18 undefined on input line 21.
+
+
+Package natbib Warning: Citation `s5' on page 18 undefined on input line 21.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 22.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[18]
+
+Package natbib Warning: Citation `s6' on page 19 undefined on input line 23.
+
+
+Package natbib Warning: Citation `s5' on page 19 undefined on input line 23.
+
+
+Package natbib Warning: Citation `s6' on page 19 undefined on input line 25.
+
+
+Package natbib Warning: Citation `s7' on page 19 undefined on input line 25.
+
+
+Package natbib Warning: Citation `s8' on page 19 undefined on input line 25.
+
+
+Package natbib Warning: Citation `b12' on page 19 undefined on input line 31.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[19]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 42.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [20]
+
+Package natbib Warning: Citation `b12' on page 21 undefined on input line 43.
+
+<Mateo/f1.png, id=648, 1009.52156pt x 269.50688pt>
+File: Mateo/f1.png Graphic file (type png)
+<use Mateo/f1.png>
+Package pdftex.def Info: Mateo/f1.png  used on input line 49.
+(pdftex.def)             Requested size: 452.96826pt x 120.92741pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 53.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[21]
+
+Package natbib Warning: Citation `b24' on page 22 undefined on input line 58.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 59.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[22
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.59 
+      <./Mateo/f1.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 68.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [23]) (sections/02_Trabajos relacionados_rv.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+
+[24
+
+]
+Cap\'{\i }tulo 2.
+
+Package natbib Warning: Citation `shannon' on page 25 undefined on input line 1
+7.
+
+
+Package natbib Warning: Citation `Kolmogorov1968' on page 25 undefined on input
+ line 17.
+
+
+Package natbib Warning: Citation `shulincodes' on page 25 undefined on input li
+ne 19.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 20.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[25
+
+]
+
+Package natbib Warning: Citation `shulincodes' on page 26 undefined on input li
+ne 21.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 26.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[26]
+
+Package natbib Warning: Citation `Codingfont' on page 27 undefined on input lin
+e 27.
+
+
+Package natbib Warning: Citation `shulincodes' on page 27 undefined on input li
+ne 71.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 82.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[27
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.82 \end{equation}
+                   ]
+
+Package natbib Warning: Citation `shulincodes' on page 28 undefined on input li
+ne 91.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 107.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[28]
+
+Package natbib Warning: Citation `shulincodes' on page 29 undefined on input li
+ne 108.
+
+
+Package natbib Warning: Citation `shannon' on page 29 undefined on input line 1
+16.
+
+
+Package natbib Warning: Citation `Tcover' on page 29 undefined on input line 11
+6.
+
+
+Package natbib Warning: Citation `codigosturbo' on page 29 undefined on input l
+ine 116.
+
+
+Package natbib Warning: Citation `shulincodes' on page 29 undefined on input li
+ne 116.
+
+
+Package natbib Warning: Citation `shannon' on page 29 undefined on input line 1
+25.
+
+
+Package natbib Warning: Citation `gallager1968information' on page 29 undefined
+ on input line 125.
+
+
+Package natbib Warning: Citation `lin1983error' on page 29 undefined on input l
+ine 125.
+
+
+Package natbib Warning: Citation `McEliece_2004' on page 29 undefined on input 
+line 125.
+
+
+Package natbib Warning: Citation `Kolmogorov1968' on page 29 undefined on input
+ line 125.
+
+
+Package natbib Warning: Citation `Tcover' on page 29 undefined on input line 12
+5.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 127.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[29]
+
+Package natbib Warning: Citation `hamawgn' on page 30 undefined on input line 1
+28.
+
+
+Package natbib Warning: Citation `librohammingyoutube' on page 30 undefined on 
+input line 130.
+
+
+Package natbib Warning: Citation `Hammyoutube' on page 30 undefined on input li
+ne 130.
+
+<Sebas/ham11.png, id=754, 136.28058pt x 136.69354pt>
+File: Sebas/ham11.png Graphic file (type png)
+<use Sebas/ham11.png>
+Package pdftex.def Info: Sebas/ham11.png  used on input line 133.
+(pdftex.def)             Requested size: 135.89185pt x 136.31776pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 136.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[30]
+<Sebas/hamm21.png, id=762, 211.44138pt x 223.00458pt>
+File: Sebas/hamm21.png Graphic file (type png)
+<use Sebas/hamm21.png>
+Package pdftex.def Info: Sebas/hamm21.png  used on input line 142.
+(pdftex.def)             Requested size: 181.18454pt x 191.09282pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 157.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [31
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.157 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.157 
+       <./Sebas/ham11.png> <./Sebas/hamm21.png>]
+<Sebas/hammm31.png, id=774, 210.20245pt x 212.68028pt>
+File: Sebas/hammm31.png Graphic file (type png)
+<use Sebas/hammm31.png>
+Package pdftex.def Info: Sebas/hammm31.png  used on input line 160.
+(pdftex.def)             Requested size: 203.83434pt x 206.25093pt.
+<Sebas/ham41.png, id=776, 209.78949pt x 220.93971pt>
+File: Sebas/ham41.png Graphic file (type png)
+<use Sebas/ham41.png>
+Package pdftex.def Info: Sebas/ham41.png  used on input line 171.
+(pdftex.def)             Requested size: 203.83434pt x 214.67535pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 175.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [32
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.175 
+       <./Sebas/hammm31.png>]
+
+Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
+80.
+
+<Sebas/hamawgn.jpg, id=788, 683.55376pt x 543.2295pt>
+File: Sebas/hamawgn.jpg Graphic file (type jpg)
+<use Sebas/hamawgn.jpg>
+Package pdftex.def Info: Sebas/hamawgn.jpg  used on input line 184.
+(pdftex.def)             Requested size: 339.7262pt x 269.98943pt.
+
+Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
+85.
+
+
+Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
+85.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 188.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[33
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.188 
+       <./Sebas/ham41.png>]
+
+Package natbib Warning: Citation `libroturboconv' on page 34 undefined on input
+ line 193.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 194.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[34
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.194 
+       <./Sebas/hamawgn.jpg>]
+
+Package natbib Warning: Citation `polares' on page 35 undefined on input line 1
+95.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
+ line 197.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
+ line 197.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
+ line 197.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 198.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[35]
+<Sebas/pcawgn.png, id=821, 2258.4375pt x 895.345pt>
+File: Sebas/pcawgn.png Graphic file (type png)
+<use Sebas/pcawgn.png>
+Package pdftex.def Info: Sebas/pcawgn.png  used on input line 201.
+(pdftex.def)             Requested size: 452.96826pt x 179.57132pt.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
+ line 202.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
+ line 202.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
+ line 206.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
+ line 206.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 207.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[36
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.7}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.207 
+       <./Sebas/pcawgn.png>]
+<Sebas/tcpcawgn.png, id=836, 1130.2225pt x 895.345pt>
+File: Sebas/tcpcawgn.png Graphic file (type png)
+<use Sebas/tcpcawgn.png>
+Package pdftex.def Info: Sebas/tcpcawgn.png  used on input line 211.
+(pdftex.def)             Requested size: 339.7262pt x 269.12473pt.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
+ line 212.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
+ line 212.
+
+
+Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
+ line 216.
+
+<Sebas/esquemaconv.png, id=838, 265.54063pt x 106.54663pt>
+File: Sebas/esquemaconv.png Graphic file (type png)
+<use Sebas/esquemaconv.png>
+Package pdftex.def Info: Sebas/esquemaconv.png  used on input line 221.
+(pdftex.def)             Requested size: 339.7262pt x 136.31744pt.
+
+Package natbib Warning: Citation `libroturboconv' on page 37 undefined on input
+ line 222.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 225.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[37
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.8}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.225 
+       <./Sebas/tcpcawgn.png>]
+
+Package natbib Warning: Citation `Viterbialgoritmo' on page 38 undefined on inp
+ut line 228.
+
+
+Package natbib Warning: Citation `convbsc' on page 38 undefined on input line 2
+30.
+
+
+Package natbib Warning: Citation `convg' on page 38 undefined on input line 230
+.
+
+
+Package natbib Warning: Citation `cuasibsc' on page 38 undefined on input line 
+230.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 231.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[38
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.9}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.231 
+       <./Sebas/esquemaconv.png>]
+
+Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
+32.
+
+
+Package natbib Warning: Citation `incutdecoding' on page 39 undefined on input 
+line 232.
+
+
+Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
+32.
+
+
+Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
+49.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 250.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[39]
+
+Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
+ 255.
+
+
+Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
+ 264.
+
+<Sebas/espinalbsc.jpg, id=871, 673.3155pt x 541.42274pt>
+File: Sebas/espinalbsc.jpg Graphic file (type jpg)
+<use Sebas/espinalbsc.jpg>
+Package pdftex.def Info: Sebas/espinalbsc.jpg  used on input line 268.
+(pdftex.def)             Requested size: 317.0764pt x 254.9644pt.
+
+Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
+ 269.
+
+
+Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
+ 269.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 272.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[40]
+
+Package natbib Warning: Citation `spinalbsc' on page 41 undefined on input line
+ 273.
+
+
+Package natbib Warning: Citation `polares' on page 41 undefined on input line 2
+75.
+
+
+Package natbib Warning: Citation `polarbsc' on page 41 undefined on input line 
+275.
+
+
+Package natbib Warning: Citation `polarbsc' on page 41 undefined on input line 
+275.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 276.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[41
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.10})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.276 
+       <./Sebas/espinalbsc.jpg>]
+<Sebas/polaresbsc.png, id=900, 451.2057pt x 338.7054pt>
+File: Sebas/polaresbsc.png Graphic file (type png)
+<use Sebas/polaresbsc.png>
+Package pdftex.def Info: Sebas/polaresbsc.png  used on input line 290.
+(pdftex.def)             Requested size: 271.7837pt x 204.02588pt.
+
+
+Package natbib Warning: Citation `polarbsc' on page 42 undefined on input line 
+291.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 296.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[42
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.11})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.296 
+       <./Sebas/polaresbsc.png>]
+
+Package natbib Warning: Citation `b29' on page 43 undefined on input line 302.
+
+
+Package natbib Warning: Citation `l1' on page 43 undefined on input line 308.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 309.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[43]
+<Mateo/f5.png, id=937, 684.75826pt x 457.10776pt>
+File: Mateo/f5.png Graphic file (type png)
+<use Mateo/f5.png>
+Package pdftex.def Info: Mateo/f5.png  used on input line 314.
+(pdftex.def)             Requested size: 227.62204pt x 151.94804pt.
+
+
+Package natbib Warning: Citation `l1' on page 44 undefined on input line 315.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 322.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[44
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.12})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.322 
+       <./Mateo/f5.png>]
+<Mateo/f6.png, id=949, 583.58025pt x 439.6425pt>
+File: Mateo/f6.png Graphic file (type png)
+<use Mateo/f6.png>
+Package pdftex.def Info: Mateo/f6.png  used on input line 340.
+(pdftex.def)             Requested size: 227.62204pt x 171.48pt.
+
+
+Package natbib Warning: Citation `l1' on page 45 undefined on input line 341.
+
+
+Package natbib Warning: Citation `l1' on page 45 undefined on input line 341.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 346.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[45
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.13})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.346 
+       <./Mateo/f6.png>]
+
+Package natbib Warning: Citation `l1' on page 46 undefined on input line 358.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 359.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[46]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 362.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [47]
+
+Package natbib Warning: Citation `b10' on page 48 undefined on input line 364.
+
+
+Package natbib Warning: Citation `b30' on page 48 undefined on input line 364.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 371.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[48]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 393.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [49]
+
+Package natbib Warning: Citation `b31' on page 50 undefined on input line 397.
+
+
+Package natbib Warning: Citation `b11' on page 50 undefined on input line 401.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 402.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[50]
+
+Package natbib Warning: Citation `b11' on page 51 undefined on input line 416.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 417.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[51]
+
+Package natbib Warning: Citation `b22' on page 52 undefined on input line 420.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 427.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[52]
+
+Package natbib Warning: Citation `GRUmc' on page 53 undefined on input line 431
+.
+
+
+Package natbib Warning: Citation `b23' on page 53 undefined on input line 443.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 446.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[53]
+
+Package natbib Warning: Citation `b26' on page 54 undefined on input line 456.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 459.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[54]
+
+Package natbib Warning: Citation `b26' on page 55 undefined on input line 460.
+
+
+Package natbib Warning: Citation `b28' on page 55 undefined on input line 467.
+
+
+Package natbib Warning: Citation `b28' on page 55 undefined on input line 469.
+
+
+Package natbib Warning: Citation `b28' on page 55 undefined on input line 469.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 470.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[55]
+
+Package natbib Warning: Citation `b27' on page 56 undefined on input line 472.
+
+
+Package natbib Warning: Citation `b27' on page 56 undefined on input line 474.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 475.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[56]
+
+Package natbib Warning: Citation `paperBP' on page 57 undefined on input line 4
+83.
+
+
+Package natbib Warning: Citation `paper5' on page 57 undefined on input line 49
+0.
+
+
+Package natbib Warning: Citation `paper5' on page 57 undefined on input line 49
+0.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 491.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[57]
+
+Package natbib Warning: Citation `b12' on page 58 undefined on input line 495.
+
+
+Package natbib Warning: Citation `b12' on page 58 undefined on input line 497.
+
+
+Package natbib Warning: Citation `b12' on page 58 undefined on input line 499.
+
+
+Package natbib Warning: Citation `b13' on page 58 undefined on input line 499.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 500.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[58]
+
+Package natbib Warning: Citation `b12' on page 59 undefined on input line 503.
+
+
+Package natbib Warning: Citation `b12' on page 59 undefined on input line 505.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 508.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[59]
+
+Package natbib Warning: Citation `b12' on page 60 undefined on input line 509.
+
+<Mateo/f7reto.png, id=1123, 813.0375pt x 634.62094pt>
+File: Mateo/f7reto.png Graphic file (type png)
+<use Mateo/f7reto.png>
+Package pdftex.def Info: Mateo/f7reto.png  used on input line 517.
+(pdftex.def)             Requested size: 284.52756pt x 222.08191pt.
+
+Package natbib Warning: Citation `b12' on page 60 undefined on input line 518.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 521.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[60]
+<Mateo/f8reto2.png, id=1136, 813.0375pt x 634.62094pt>
+File: Mateo/f8reto2.png Graphic file (type png)
+<use Mateo/f8reto2.png>
+Package pdftex.def Info: Mateo/f8reto2.png  used on input line 526.
+(pdftex.def)             Requested size: 227.62204pt x 177.66359pt.
+
+
+Package natbib Warning: Citation `b12' on page 61 undefined on input line 527.
+
+
+Package natbib Warning: Citation `b12' on page 61 undefined on input line 533.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 534.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[61
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.14})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.534 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.15})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.534 
+       <./Mateo/f7reto.png> <./Mateo/f8reto2.png>]
+<Mateo/f9.png, id=1148, 1071.40276pt x 384.83775pt>
+File: Mateo/f9.png Graphic file (type png)
+<use Mateo/f9.png>
+Package pdftex.def Info: Mateo/f9.png  used on input line 539.
+(pdftex.def)             Requested size: 398.33858pt x 143.08064pt.
+
+
+Package natbib Warning: Citation `b12' on page 62 undefined on input line 540.
+
+
+Package natbib Warning: Citation `b13' on page 62 undefined on input line 548.
+
+
+Package natbib Warning: Citation `b12' on page 62 undefined on input line 548.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 549.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[62
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.16})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.549 
+       <./Mateo/f9.png>]
+
+Package natbib Warning: Citation `b13' on page 63 undefined on input line 552.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 553.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[63]
+
+Package natbib Warning: Citation `b13' on page 64 undefined on input line 558.
+
+<Mateo/f10.jpg, id=1198, 443.85825pt x 339.06676pt>
+File: Mateo/f10.jpg Graphic file (type jpg)
+<use Mateo/f10.jpg>
+Package pdftex.def Info: Mateo/f10.jpg  used on input line 562.
+(pdftex.def)             Requested size: 284.52756pt x 217.35896pt.
+
+Package natbib Warning: Citation `b13' on page 64 undefined on input line 563.
+
+
+Package natbib Warning: Citation `b13' on page 64 undefined on input line 563.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 566.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[64]
+
+Package natbib Warning: Citation `b13' on page 65 undefined on input line 570.
+
+
+Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
+
+
+Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
+
+
+Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 571.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[65
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.17})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.571 
+       <./Mateo/f10.jpg>]
+
+Package natbib Warning: Citation `b14' on page 66 undefined on input line 596.
+
+
+Package natbib Warning: Citation `paper5' on page 66 undefined on input line 59
+6.
+
+
+Package natbib Warning: Citation `b14' on page 66 undefined on input line 598.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 601.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[66]
+
+Package natbib Warning: Citation `b16' on page 67 undefined on input line 604.
+
+
+Package natbib Warning: Citation `b17' on page 67 undefined on input line 604.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 609.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[67]
+
+Package natbib Warning: Citation `b3' on page 68 undefined on input line 615.
+
+
+Package natbib Warning: Citation `b4' on page 68 undefined on input line 617.
+
+<Mateo/f2.jpg, id=1269, 519.1395pt x 274.626pt>
+File: Mateo/f2.jpg Graphic file (type jpg)
+<use Mateo/f2.jpg>
+Package pdftex.def Info: Mateo/f2.jpg  used on input line 621.
+(pdftex.def)             Requested size: 398.33858pt x 210.72514pt.
+
+Package natbib Warning: Citation `b32' on page 68 undefined on input line 622.
+
+
+Package natbib Warning: Citation `b32' on page 68 undefined on input line 622.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 625.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[68]
+
+Package natbib Warning: Citation `b33' on page 69 undefined on input line 626.
+
+
+Package natbib Warning: Citation `l2' on page 69 undefined on input line 628.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 631.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[69
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.18})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.631 
+       <./Mateo/f2.jpg>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 640.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [70]
+
+Package natbib Warning: Citation `b6' on page 71 undefined on input line 643.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 654.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[71]
+
+Package natbib Warning: Citation `b6' on page 72 undefined on input line 654.
+
+<Mateo/f3.jpg, id=1305, 371.58826pt x 199.34476pt>
+File: Mateo/f3.jpg Graphic file (type jpg)
+<use Mateo/f3.jpg>
+Package pdftex.def Info: Mateo/f3.jpg  used on input line 658.
+(pdftex.def)             Requested size: 284.52756pt x 152.64728pt.
+
+Package natbib Warning: Citation `b6' on page 72 undefined on input line 659.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 666.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[72
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.19})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.666 
+       <./Mateo/f3.jpg>]
+
+Package natbib Warning: Citation `l2' on page 73 undefined on input line 667.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 670.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[73]
+
+Package natbib Warning: Citation `l2' on page 74 undefined on input line 671.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 682.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[74]
+<Mateo/f4.png, id=1338, 710.655pt x 472.164pt>
+File: Mateo/f4.png Graphic file (type png)
+<use Mateo/f4.png>
+Package pdftex.def Info: Mateo/f4.png  used on input line 686.
+(pdftex.def)             Requested size: 398.33858pt x 264.66219pt.
+
+
+Package natbib Warning: Citation `l2' on page 75 undefined on input line 687.
+
+
+Package natbib Warning: Citation `b7' on page 75 undefined on input line 692.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 693.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[75
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.20})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.693 
+       <./Mateo/f4.png>]
+
+Package natbib Warning: Citation `b7' on page 76 undefined on input line 698.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 699.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[76]
+
+Package natbib Warning: Citation `b7' on page 77 undefined on input line 700.
+
+
+Package natbib Warning: Citation `b7' on page 77 undefined on input line 702.
+
+
+Package natbib Warning: Citation `b8' on page 77 undefined on input line 702.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 706.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[77]) (sections/03_Metodología_rv.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [78]
+Cap\'{\i }tulo 3.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 15.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[79
+
+]
+
+Package natbib Warning: Citation `b18' on page 80 undefined on input line 24.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 25.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[80]
+
+Package natbib Warning: Citation `b19' on page 81 undefined on input line 31.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 36.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[81]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [82]
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 55
+.
+
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 12.0pt on input line 55.
+
+
+Package natbib Warning: Citation `libturbocodes' on page 83 undefined on input 
+line 55.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 62.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[83{C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4
+-t1-0.enc}]
+<Mateo/f11.jpg, id=1432, 461.92575pt x 130.086pt>
+File: Mateo/f11.jpg Graphic file (type jpg)
+<use Mateo/f11.jpg>
+Package pdftex.def Info: Mateo/f11.jpg  used on input line 67.
+(pdftex.def)             Requested size: 284.52756pt x 80.13043pt.
+<Mateo/f12.jpg, id=1435, 510.10574pt x 110.21175pt>
+File: Mateo/f12.jpg Graphic file (type jpg)
+<use Mateo/f12.jpg>
+Package pdftex.def Info: Mateo/f12.jpg  used on input line 74.
+(pdftex.def)             Requested size: 341.43306pt x 73.76917pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 79.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [84
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.79 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.79 
+      <./Mateo/f11.jpg> <./Mateo/f12.jpg>]
+
+Package natbib Warning: Citation `Hammyoutube' on page 85 undefined on input li
+ne 84.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 89.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[85]
+
+Package natbib Warning: Citation `b12' on page 86 undefined on input line 98.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 110.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[86]
+<Imagenes REDES/ANN SIN FB.png, id=1469, 475.33011pt x 64.01057pt>
+File: Imagenes REDES/ANN SIN FB.png Graphic file (type png)
+<use Imagenes REDES/ANN SIN FB.png>
+Package pdftex.def Info: Imagenes REDES/ANN SIN FB.png  used on input line 124.
+
+(pdftex.def)             Requested size: 426.79134pt x 57.47516pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 128.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [87]
+
+Package natbib Warning: Citation `b12' on page 88 undefined on input line 138.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 139.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[88
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.139 
+       <./Imagenes REDES/ANN SIN FB.png>]
+<Imagenes REDES/ANN antipodal.png, id=1489, 608.2725pt x 117.43875pt>
+File: Imagenes REDES/ANN antipodal.png Graphic file (type png)
+<use Imagenes REDES/ANN antipodal.png>
+Package pdftex.def Info: Imagenes REDES/ANN antipodal.png  used on input line 1
+42.
+(pdftex.def)             Requested size: 398.33858pt x 76.90948pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 150.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [89
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.150 L
+       a estructura del decodificador para el experimento 1 (y también para...
+ <./Imagenes REDES/ANN antipodal.png>]
+<Imagenes REDES/Decoder ANN.png, id=1500, 341.5962pt x 242.1045pt>
+File: Imagenes REDES/Decoder ANN.png Graphic file (type png)
+<use Imagenes REDES/Decoder ANN.png>
+Package pdftex.def Info: Imagenes REDES/Decoder ANN.png  used on input line 154
+.
+(pdftex.def)             Requested size: 284.52756pt x 201.65598pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 165.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [90
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.165 \subsubsection{Experimento 2}
+                                    <./Imagenes REDES/Decoder ANN.png>]
+<Imagenes REDES/ANN sin antipodal.png, id=1510, 529.98pt x 170.43675pt>
+File: Imagenes REDES/ANN sin antipodal.png Graphic file (type png)
+<use Imagenes REDES/ANN sin antipodal.png>
+Package pdftex.def Info: Imagenes REDES/ANN sin antipodal.png  used on input li
+ne 173.
+(pdftex.def)             Requested size: 312.9803pt x 100.65302pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 188.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[91
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.188 
+       <./Imagenes REDES/ANN sin antipodal.png>]
+<Imagenes REDES/ANN 3_4.png, id=1523, 622.325pt x 177.66376pt>
+File: Imagenes REDES/ANN 3_4.png Graphic file (type png)
+<use Imagenes REDES/ANN 3_4.png>
+Package pdftex.def Info: Imagenes REDES/ANN 3_4.png  used on input line 192.
+(pdftex.def)             Requested size: 398.33858pt x 113.72067pt.
+<Imagenes REDES/Decoder ANN3_4.png, id=1525, 407.121pt x 452.28975pt>
+File: Imagenes REDES/Decoder ANN3_4.png Graphic file (type png)
+<use Imagenes REDES/Decoder ANN3_4.png>
+Package pdftex.def Info: Imagenes REDES/Decoder ANN3_4.png  used on input line 
+201.
+(pdftex.def)             Requested size: 227.62204pt x 252.88025pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 205.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [92
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.7}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.205 L
+       a estructura del decodificador tiene como entrada la palabra codifica...
+ <./Imagenes REDES/ANN 3_4.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 211.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [93
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.8}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.211 
+       <./Imagenes REDES/Decoder ANN3_4.png>]
+<Imagenes REDES/RNN CON FB.png, id=1544, 475.33011pt x 106.9596pt>
+File: Imagenes REDES/RNN CON FB.png Graphic file (type png)
+<use Imagenes REDES/RNN CON FB.png>
+Package pdftex.def Info: Imagenes REDES/RNN CON FB.png  used on input line 219.
+
+(pdftex.def)             Requested size: 369.88582pt x 83.23392pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 227.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [94
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.9}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.227 
+       <./Imagenes REDES/RNN CON FB.png>]
+<Imagenes REDES/RNN.png, id=1554, 744.98325pt x 199.34476pt>
+File: Imagenes REDES/RNN.png Graphic file (type png)
+<use Imagenes REDES/RNN.png>
+Package pdftex.def Info: Imagenes REDES/RNN.png  used on input line 233.
+(pdftex.def)             Requested size: 398.33858pt x 106.58907pt.
+<Imagenes REDES/Decoder GRU.png, id=1556, 489.32813pt x 463.7325pt>
+File: Imagenes REDES/Decoder GRU.png Graphic file (type png)
+<use Imagenes REDES/Decoder GRU.png>
+Package pdftex.def Info: Imagenes REDES/Decoder GRU.png  used on input line 242
+.
+(pdftex.def)             Requested size: 227.62204pt x 215.71829pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 246.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [95
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.10})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.246 
+       <./Imagenes REDES/RNN.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 253.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [96
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.11})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.253 
+       <./Imagenes REDES/Decoder GRU.png>]
+<Imagenes REDES/RNN 3_4.png, id=1578, 944.02687pt x 348.55219pt>
+File: Imagenes REDES/RNN 3_4.png Graphic file (type png)
+<use Imagenes REDES/RNN 3_4.png>
+Package pdftex.def Info: Imagenes REDES/RNN 3_4.png  used on input line 270.
+(pdftex.def)             Requested size: 398.33858pt x 147.077pt.
+<Imagenes REDES/Decoder GRU3_4.png, id=1580, 382.42876pt x 396.88275pt>
+File: Imagenes REDES/Decoder GRU3_4.png Graphic file (type png)
+<use Imagenes REDES/Decoder GRU3_4.png>
+Package pdftex.def Info: Imagenes REDES/Decoder GRU3_4.png  used on input line 
+280.
+(pdftex.def)             Requested size: 199.16928pt x 206.69511pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 283.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [97]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 288.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [98
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.12})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.288 \subsection{Entrenamiento de los modelos}
+                                               
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.13})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.288 \subsection{Entrenamiento de los modelos}
+                                                <./Imagenes REDES/RNN 3_4.png> 
+<./Imagenes REDES/Decoder GRU3_4.png>]
+<Mateo/f19.jpg, id=1598, 527.571pt x 196.93575pt>
+File: Mateo/f19.jpg Graphic file (type jpg)
+<use Mateo/f19.jpg>
+Package pdftex.def Info: Mateo/f19.jpg  used on input line 295.
+(pdftex.def)             Requested size: 369.88582pt x 138.07343pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 306.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [99
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.14})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.306 
+       <./Mateo/f19.jpg>]
+
+Package natbib Warning: Citation `b34' on page 100 undefined on input line 307.
+
+
+<Mateo/f20.jpg, id=1607, 548.0475pt x 224.037pt>
+File: Mateo/f20.jpg Graphic file (type jpg)
+<use Mateo/f20.jpg>
+Package pdftex.def Info: Mateo/f20.jpg  used on input line 310.
+(pdftex.def)             Requested size: 369.88582pt x 151.20818pt.
+
+Package natbib Warning: Citation `b12' on page 100 undefined on input line 314.
+
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 321.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[100
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.15})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.321 
+       <./Mateo/f20.jpg>]
+<Mateo/f21.jpg, id=1615, 662.475pt x 253.54726pt>
+File: Mateo/f21.jpg Graphic file (type jpg)
+<use Mateo/f21.jpg>
+Package pdftex.def Info: Mateo/f21.jpg  used on input line 324.
+(pdftex.def)             Requested size: 426.79134pt x 163.3452pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 334.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [101
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.16})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.334 
+       <./Mateo/f21.jpg>]
+
+Package natbib Warning: Citation `polarbsc' on page 102 undefined on input line
+ 360.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 376.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[102]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 380.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [103
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.380 
+      ]
+
+Package natbib Warning: Citation `polarbsc' on page 104 undefined on input line
+ 385.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 405.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[104]
+
+Package natbib Warning: Citation `b12' on page 105 undefined on input line 425.
+
+
+
+Package natbib Warning: Citation `b13' on page 105 undefined on input line 425.
+
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 428.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[105
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.428 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.3}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.428 
+      ]
+
+Package natbib Warning: Citation `b13' on page 106 undefined on input line 429.
+
+
+
+Package natbib Warning: Citation `b13' on page 106 undefined on input line 429.
+
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 432.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[106]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 441.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [107]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 458.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [108]
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 465.
+<Sebas/Figure_2.png, id=1710, 774.4935pt x 405.31425pt>
+File: Sebas/Figure_2.png Graphic file (type png)
+<use Sebas/Figure_2.png>
+Package pdftex.def Info: Sebas/Figure_2.png  used on input line 468.
+(pdftex.def)             Requested size: 369.88582pt x 193.57146pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 465--471
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 471.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[109]
+<Sebas/Figure_3.png, id=1722, 790.152pt x 436.029pt>
+File: Sebas/Figure_3.png Graphic file (type png)
+<use Sebas/Figure_3.png>
+Package pdftex.def Info: Sebas/Figure_3.png  used on input line 475.
+(pdftex.def)             Requested size: 369.88582pt x 204.1153pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 481.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [110
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.17})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.481 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.18})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.481 
+       <./Sebas/Figure_2.png> <./Sebas/Figure_3.png>])
+(sections/04_Resultados_rv.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [111]
+Cap\'{\i }tulo 4.
+
+Package natbib Warning: Citation `b25' on page 112 undefined on input line 10.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[112
+
+]
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png, id=17
+48, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales sin feedback
+ (rate = 1_2).png  used on input line 22.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 22--23
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 29.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[113
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.29 
+      <./IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).pn
+g>]
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png, id=17
+57, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales sin feedback
+ (rate = 1_3).png  used on input line 38.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 38--39
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 44.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[114
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.44 
+      <./IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).pn
+g>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 53.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [115]
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png, id=17
+77, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales sin feedback
+ (rate = 3_4).png  used on input line 62.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 62--63
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 68.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[116
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.68 
+      <./IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).pn
+g>]
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png, id=17
+87, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales con feedback
+ (rate = 1_2).png  used on input line 81.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 81--82
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 85.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[117]
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png, id=17
+97, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales con feedback
+ (rate = 1_3).png  used on input line 93.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 93--94
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 97.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[118
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.97 
+      <./IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).pn
+g>]
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png, id=18
+10, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png G
+raphic file (type png)
+<use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png>
+Package pdftex.def Info: IMAGENES BER/Comparativa redes neuronales con feedback
+ (rate = 3_4).png  used on input line 105.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 105--106
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 109.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[119
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.109 P
+       odemos observar un resultado similar al obtenido con la red con tasa ...
+ <./IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png>]
+<IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rate = 1
+_3).png, id=1819, 1110.0672pt x 550.6974pt>
+File: IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rat
+e = 1_3).png Graphic file (type png)
+<use IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rate
+ = 1_3).png>
+Package pdftex.def Info: IMAGENES BER/Evaluación del funcionamiento de la retr
+oalimentación (rate = 1_3).png  used on input line 119.
+(pdftex.def)             Requested size: 455.24408pt x 225.83781pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 119--120
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 123.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[120
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.123 
+       <./IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).p
+ng>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 129.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [121
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.7}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.129 
+       <./IMAGENES BER/Evaluación del funcionamiento de la retroalimentación 
+(rate = 1_3).png>]
+<Mateo/f3correc.png, id=1839, 517.4532pt x 362.7954pt>
+File: Mateo/f3correc.png Graphic file (type png)
+<use Mateo/f3correc.png>
+Package pdftex.def Info: Mateo/f3correc.png  used on input line 146.
+(pdftex.def)             Requested size: 455.24408pt x 319.18343pt.
+
+Overfull \hbox (2.27582pt too wide) in paragraph at lines 146--147
+ [][] 
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 150.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[122]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 154.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [123
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.8}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.154 
+       <./Mateo/f3correc.png>]
+<Mateo/f25.png, id=1856, 744.53156pt x 594.72188pt>
+File: Mateo/f25.png Graphic file (type png)
+<use Mateo/f25.png>
+Package pdftex.def Info: Mateo/f25.png  used on input line 170.
+(pdftex.def)             Requested size: 426.79134pt x 340.9279pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 173.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [124]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 176.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [125
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.9}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.176 P
+       or otro lado, en las imágenes de abajo en la Figura \ref{f25} la fue...
+ <./Mateo/f25.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 201.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [126
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.201 
+      ]
+<Mateo/f26.png, id=1883, 744.53156pt x 594.72188pt>
+File: Mateo/f26.png Graphic file (type png)
+<use Mateo/f26.png>
+Package pdftex.def Info: Mateo/f26.png  used on input line 206.
+(pdftex.def)             Requested size: 426.79134pt x 340.9279pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 225.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [127
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.10})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.225 \end{table}
+                  <./Mateo/f26.png>]
+<Mateo/f27.png, id=1896, 744.53156pt x 594.72188pt>
+File: Mateo/f27.png Graphic file (type png)
+<use Mateo/f27.png>
+Package pdftex.def Info: Mateo/f27.png  used on input line 237.
+(pdftex.def)             Requested size: 426.79134pt x 340.9279pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 241.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [128
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.241 
+      ]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 245.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [129
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4.11})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.245 
+       <./Mateo/f27.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 254.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [130]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 258.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [131]
+Underfull \hbox (badness 10000) in paragraph at lines 259--260
+
+ []
+
+) (sections/XX_Conclusiones_rv.tex
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [132]
+Cap\'{\i }tulo 5.
+
+Package natbib Warning: Citation `b12' on page 133 undefined on input line 9.
+
+
+Package natbib Warning: Citation `b13' on page 133 undefined on input line 9.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[133
+
+]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 29.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [134]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 35.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [135]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 42.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [136]
+
+Package natbib Warning: Citation `b35' on page 137 undefined on input line 51.
+
+
+Package natbib Warning: Citation `b20' on page 137 undefined on input line 59.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 60.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[137])
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 113.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [138]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 118.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [139] (TFG.bbl) (sections/XX_Anexos.tex
+
+Package natbib Warning: Citation `b35' on page 140 undefined on input line 6.
+
+)
+
+Package natbib Warning: There were undefined citations.
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 134.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+[140
+
+
+] (TFG.aux
+LaTeX Info: Redefining \. on input line 21.
+LaTeX Info: Redefining \% on input line 21.
+)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2020/03/25>
+ ***********
+Package rerunfilecheck Info: File `TFG.out' has not changed.
+(rerunfilecheck)             Checksum: 0AAD8BDE9E69A57B563F34642290C7AB;15050.
+ ) 
+Here is how much of TeX's memory you used:
+ 42758 strings out of 467871
+ 848596 string characters out of 5418376
+ 1444251 words of memory out of 5000000
+ 70484 multiletter control sequences out of 15000+600000
+ 673515 words of font info for 101 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 108i,17n,111p,2490b,932s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{glo:FAIR} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.3} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RAM} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:CUDA} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:SEM} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:MSE} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:NN} has been referenced but does not exist, rep
+laced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:ONNX} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:CPU} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:SGD} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:FCN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:DRN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BCE} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:ADAM} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:PSG} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:PAM} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:QAM} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:HARQ} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LTE} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BCH} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:IQ} has been referenced but does not exist, rep
+laced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:CNN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:DNN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RNN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:ReLU} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:ANN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:AA} has been referenced but does not exist, rep
+laced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:SC} has been referenced but does not exist, rep
+laced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LLR} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:B-DMC} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RNG} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RCBQ} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:XOR} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BCJR} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:ARQ} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:GPU} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BEC} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:AWGN} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BPSK} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:FEC} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LDPC} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:IoT} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:IA} has been referenced but does not exist, rep
+laced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:DEF} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:SNR} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BER} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LSTM} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:GRU} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:BSC} has been referenced but does not exist, re
+placed by a fixed one
+
+<C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/In
+consolata-zi4r.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/amsfonts/cm/cmbx12.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tymin/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/tymin/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tymin/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/tymin/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/
+tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><
+C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cms
+y8.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/u
+hvb8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helveti
+c/uhvr8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helv
+etic/uhvro8a.pfb>
+Output written on TFG.pdf (140 pages, 5150847 bytes).
+PDF statistics:
+ 2150 PDF objects out of 2487 (max. 8388607)
+ 353 named destinations out of 1000 (max. 500000)
+ 1582 words of extra memory for PDF output out of 10000 (max. 10000000)
+
