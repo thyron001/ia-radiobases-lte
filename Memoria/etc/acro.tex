@@ -1,105 +1,82 @@
-% ACRONIMOS y GLOSARIOS
+% ACRONIMOS Y GLOSARIO
+% Lista de acronimos del trabajo de titulacion:
+% "Desarrollo de un modelo predictivo basado en inteligencia artificial para
+%  recomendar ubicaciones de nuevas estaciones base en zonas con deficiencia
+%  de cobertura 4G (LTE)".
 
-%\usepackage[toc,acronym]{glossaries}
 \usepackage[acronym]{glossaries}
-%\usepackage[toc]{glossaries} % descomentar este y comentar el siguiente para insertar las abrev dentro de la tabla de contenidos
-%\usepackage{glossaries}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%% glosario %%%%%%%%%%%%%%%%%%%%%%%%%%
+% Para incluir los acronimos dentro de la tabla de contenidos, usar:
+%\usepackage[toc,acronym]{glossaries}
 
 \makeglossaries
 
-\newglossaryentry{hub}
-{
-        name=\textit{hub},
-        description={Componente del aerogenerador, encargado de sujetar las aspas y conectarlas con el eje principal del generador eléctrico. También es el encargado de desviar el flujo de aire; que impacta en el rotor, hacia la raíz de las aspas}
-}
-% solo le puse como ejemplo
-\newglossaryentry{pitch}
-{
-        name=\textit{pitch},
-        description={Hace referencia al ángulo de paso, ataque, de inclinación, cabeceo o elevación de las aspas del rotor y su mecanismo de regulación para un aerogenerador}
-}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%   ACRONIMOS   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newglossaryentry{stall}
-{
-        name=\textit{stall},
-        description={Hace referencia al control por régimen o pérdida de sustentación del aspa de un aerogenerador, por cambios en su comportamiento aerodinámico}
-}
-
-
-
-% Otro siginicado simmilar para el hub
-%Componente que conecta las aspas con el eje principal del aerogenerador y, en última instancia, con el resto del tren motriz. El hub transmite y debe soportar todas las cargas generadas por las aspas. La mayoría de hubs suelen ser de acero, ya sea soldado o fundido.
-
-% se usa \acrshort{pmsg} para llamar al acronimo 
-%\acrfull{pmsg}
-%\acrlong{pmsg}
-% o simplemente \gls{acronimo}
-
-
-%\newacronym{dl}{DeepLearning}{}
-%\newacronym{github}{GitHub}{}
-%\newacronym{P}{P}{}
-%\newacronym{BIAS}{BIAS}{}
-
-
-\newacronym{AA}{AA}{Aprendizaje Automático}
-\newacronym{ADAM}{ADAM}{Adaptive Moment Estimation}
-\newacronym{ANN}{ANN}{Artificial Neural Network}
-\newacronym{ARQ}{ARQ}{Automatic Repeat reQuest}
-\newacronym{AWGN}{AWGN}{Additive White Gaussian Noise}
-\newacronym{BCJR}{BCJR}{Bahl, Cocke, Jelinek, and Raviv (Algoritmo)}
-\newacronym{BCE}{BCE}{Binary Cross Entropy}
-\newacronym{BCH}{BCH}{Bose–Chaudhuri–Hocquenghem (Códigos)}
-\newacronym{B-DMC}{B-DMC}{Binary Discrete Memoryless Channel}
-\newacronym{BEC}{BEC}{Binary Erasure Channel}
-\newacronym{BER}{BER}{Bit Error Rate}
-\newacronym{BPSK}{BPSK}{Binary Phase Shift Keying}
-\newacronym{BSC}{BSC}{Binary Symmetric Channel}
-\newacronym{CNN}{CNN}{Convolutional Neural Network}
-\newacronym{CPU}{CPU}{Central Processing Unit}
-\newacronym{CUDA}{CUDA}{Compute Unified Device Architecture}
-\newacronym{DEF}{DEF}{Deep Extended Feedback}
-\newacronym{DNN}{DNN}{Deep Neural Network}
-\newacronym{DRN}{DRN}{Doubly Residual Neural}
-\newacronym{FAIR}{FAIR}{Facebook AI Research}
-\newacronym{FEC}{FEC}{Forward Error Correction}
-\newacronym{FCN}{FCN}{Fully Connected Network}
-\newacronym{GPU}{GPU}{Graphics Processing Unit}
-\newacronym{GRU}{GRU}{Gated Recurrent Unit}
-
-
-\newacronym{HARQ}{HARQ}{Hybrid automatic repeat request}
+% --- Inteligencia artificial y datos ---
 \newacronym{IA}{IA}{Inteligencia Artificial}
-\newacronym{IQ}{IQ}{``In-Phase'' y ``Quadrature''}
-\newacronym{IoT}{IoT}{Internet of Things}
-\newacronym{LDPC}{LDPC}{Low-Density Parity-Check}
-\newacronym{LLR}{LLR}{Log-Likelihood Ratio}
-\newacronym{LSTM}{LSTM}{Long Short-Term Memory}
+\newacronym{AA}{AA}{Aprendizaje Automático}
+\newacronym{ML}{ML}{Machine Learning}
+\newacronym{DL}{DL}{Deep Learning}
+\newacronym{RF}{RF}{Random Forest}
+\newacronym{RNA}{RNA}{Red Neuronal Artificial}
+\newacronym{RMSE}{RMSE}{Root Mean Square Error}
+\newacronym{MAE}{MAE}{Mean Absolute Error}
+\newacronym{PPO}{PPO}{Proximal Policy Optimization}
+
+% --- Sistemas de informacion geografica ---
+\newacronym[longplural={Sistemas de Información Geográfica},shortplural={SIG}]{SIG}{SIG}{Sistema de Información Geográfica}
+\newacronym{GIS}{GIS}{Geographic Information System}
+\newacronym{DEM}{DEM}{Digital Elevation Model}
+\newacronym{GPS}{GPS}{Global Positioning System}
+\newacronym{UTM}{UTM}{Universal Transverse Mercator}
+
+% --- Tecnologias y redes moviles ---
+\newacronym{2G}{2G}{Segunda Generación de telefonía móvil}
+\newacronym{3G}{3G}{Tercera Generación de telefonía móvil}
+\newacronym{4G}{4G}{Cuarta Generación de telefonía móvil}
+\newacronym{5G}{5G}{Quinta Generación de telefonía móvil}
+\newacronym{GSM}{GSM}{Global System for Mobile Communications}
+\newacronym{GPRS}{GPRS}{General Packet Radio Service}
+\newacronym{EDGE}{EDGE}{Enhanced Data rates for GSM Evolution}
+\newacronym{UMTS}{UMTS}{Universal Mobile Telecommunications System}
+\newacronym{WCDMA}{WCDMA}{Wideband Code Division Multiple Access}
+\newacronym{HSPA}{HSPA}{High Speed Packet Access}
 \newacronym{LTE}{LTE}{Long Term Evolution}
-\newacronym{MSE}{MSE}{Mean Squared Error}
-\newacronym{NN}{NN}{Neural Network}
-\newacronym{ONNX}{ONNX}{Open Neural Network Exchange}
-\newacronym{PAM}{PAM}{Pulse Amplitude Modulation}
-\newacronym{PSG}{PSG}{Parity Symbol Generator}
-\newacronym{QAM}{QAM}{Quadrature Amplitude Modulation}
-\newacronym{RAM}{RAM}{Random Access Memory}
-\newacronym{RCBQ}{RCBQ}{Random Codes Based on Quasigroups}
-\newacronym{ReLU}{ReLU}{Rectified Linear Unit}
-\newacronym{RNN}{RNN}{Recurrent Neural Network}
-\newacronym{RNG}{RNG}{Random Number Generator}
-\newacronym{SC}{SC}{Successive Cancellation}
-\newacronym{SEM}{SEM}{Standard Error of the Mean}
-\newacronym{SGD}{SGD}{Stochastic Gradient Descent}
-\newacronym{SNR}{SNR}{Signal-to-Noise Rati}
+\newacronym{LTEA}{LTE-A}{Long Term Evolution-Advanced}
+\newacronym{NR}{NR}{New Radio}
+\newacronym{EPC}{EPC}{Evolved Packet Core}
+\newacronym{eNB}{eNodeB}{evolved Node B}
+\newacronym{gNB}{gNB}{next generation Node B}
+\newacronym{BTS}{BTS}{Base Transceiver Station}
+\newacronym{OFDMA}{OFDMA}{Orthogonal Frequency-Division Multiple Access}
+\newacronym{SCFDMA}{SC-FDMA}{Single-Carrier Frequency-Division Multiple Access}
+\newacronym{MIMO}{MIMO}{Multiple-Input Multiple-Output}
 
-\newacronym{XOR}{XOR}{Exclusive OR}
+% --- Calidad y niveles de senal ---
+\newacronym{RSSI}{RSSI}{Received Signal Strength Indicator}
+\newacronym{RSRP}{RSRP}{Reference Signal Received Power}
+\newacronym{RSRQ}{RSRQ}{Reference Signal Received Quality}
+\newacronym{SINR}{SINR}{Signal-to-Interference-plus-Noise Ratio}
+\newacronym{SNR}{SNR}{Signal-to-Noise Ratio}
+\newacronym{QoS}{QoS}{Quality of Service}
+\newacronym{KPI}{KPI}{Key Performance Indicator}
 
-%\newacronym{setpoint}{set point}{Punto en que una señal se establece bajo ciertos parámetros deseados. Es un punto de consigna para valor de la señal de la variable}
+% --- Estandarizacion ---
+\newacronym{3GPP}{3GPP}{3rd Generation Partnership Project}
+\newacronym{ITU}{ITU}{International Telecommunication Union}
+\newacronym{IMT}{IMT}{International Mobile Telecommunications}
 
+% --- Marco institucional y regulatorio de Ecuador ---
+\newacronym{ARCOTEL}{ARCOTEL}{Agencia de Regulación y Control de las Telecomunicaciones}
+\newacronym{CONATEL}{CONATEL}{Consejo Nacional de Telecomunicaciones}
+\newacronym{SENATEL}{SENATEL}{Secretaría Nacional de Telecomunicaciones}
+\newacronym{SUPERTEL}{SUPERTEL}{Superintendencia de Telecomunicaciones}
+\newacronym{CNT}{CNT}{Corporación Nacional de Telecomunicaciones EP}
+\newacronym{LOT}{LOT}{Ley Orgánica de Telecomunicaciones}
+\newacronym{INEC}{INEC}{Instituto Nacional de Estadística y Censos}
+\newacronym{TIC}{TIC}{Tecnologías de la Información y la Comunicación}
 
-
-%%%%%%%%TEORIA
-
-%\newacronym{}{}{}
+% --- Otros ---
+\newacronym{VPS}{VPS}{Virtual Private Server}
