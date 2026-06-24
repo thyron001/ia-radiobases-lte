@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  23 JUN 2026 16:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  23 JUN 2026 20:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1770,27 +1770,27 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 (sections/00_portada_v1.tex
-<logos/logo-univ.png, id=238, 1320.43312pt x 395.97937pt>
+<logos/logo-univ.png, id=166, 1320.43312pt x 395.97937pt>
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 90.
 (pdftex.def)             Requested size: 236.15796pt x 45.27548pt.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 105
+LaTeX Font Info:    Trying to load font information for U+msa on input line 107
 .
 
 (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 105
+LaTeX Font Info:    Trying to load font information for U+msb on input line 107
 .
 
 (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<fig/id.png, id=241, 12.045pt x 12.045pt>
+<fig/id.png, id=169, 12.045pt x 12.045pt>
 File: fig/id.png Graphic file (type png)
 <use fig/id.png>
-Package pdftex.def Info: fig/id.png  used on input line 123.
+Package pdftex.def Info: fig/id.png  used on input line 125.
 (pdftex.def)             Requested size: 11.99991pt x 12.0pt.
 )
 (sections/00_resumen.tex [1
@@ -1802,12 +1802,12 @@ n/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./fig/id.png> <./
 logos/logo-univ.png>]
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <12> not available
 (Font)              Font shape `T1/phv/m/sl' tried instead on input line 27.
-<fig/CC.png, id=257, 274.77657pt x 103.88812pt>
+<fig/CC.png, id=181, 274.77657pt x 103.88812pt>
 File: fig/CC.png Graphic file (type png)
 <use fig/CC.png>
 Package pdftex.def Info: fig/CC.png  used on input line 31.
 (pdftex.def)             Requested size: 67.94247pt x 25.68661pt.
-<fig/cc2.png, id=259, 66.2475pt x 23.33719pt>
+<fig/cc2.png, id=183, 66.2475pt x 23.33719pt>
 File: fig/cc2.png Graphic file (type png)
 <use fig/cc2.png>
 Package pdftex.def Info: fig/cc2.png  used on input line 33.
@@ -1823,32 +1823,29 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
  <./fig/CC.png> <./fig/cc2.png>]
 File: fig/CC.png Graphic file (type png)
 <use fig/CC.png>
-Package pdftex.def Info: fig/CC.png  used on input line 31.
+Package pdftex.def Info: fig/CC.png  used on input line 21.
 (pdftex.def)             Requested size: 67.94247pt x 25.68661pt.
 File: fig/cc2.png Graphic file (type png)
 <use fig/cc2.png>
-Package pdftex.def Info: fig/cc2.png  used on input line 33.
+Package pdftex.def Info: fig/cc2.png  used on input line 23.
 (pdftex.def)             Requested size: 67.94247pt x 23.93607pt.
-) (TFG.toc
+)
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 39.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [3
+
+] (TFG.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 3.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 27.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [3
+ [4
 
-]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 26.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [4]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [5])
+])
 \tf@toc=\write8
 \openout8 = `TFG.toc'.
 
@@ -1856,78 +1853,22 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 62.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [6] (TFG.lof
+ [5] (TFG.lof
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-
-
-Package natbib Warning: Citation `hamawgn' on page 7 undefined on input line 10
-.
-
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 1
-0.
-(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1phv.fd
-File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
-)
-
-Package natbib Warning: Citation `turbopolarawgn' on page 7 undefined on input 
-line 11.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 7 undefined on input 
-line 12.
-
-
-Package natbib Warning: Citation `libroturboconv' on page 7 undefined on input 
-line 13.
-
-
-Package natbib Warning: Citation `spinalbsc' on page 7 undefined on input line 
-14.
-
-
-Package natbib Warning: Citation `polarbsc' on page 7 undefined on input line 1
-5.
-
-
-Package natbib Warning: Citation `l1' on page 7 undefined on input line 16.
-
-
-Package natbib Warning: Citation `l1' on page 7 undefined on input line 17.
-
-
-Package natbib Warning: Citation `b12' on page 7 undefined on input line 18.
-
-
-Package natbib Warning: Citation `b12' on page 7 undefined on input line 19.
-
-
-Package natbib Warning: Citation `b12' on page 7 undefined on input line 20.
-
-
-Package natbib Warning: Citation `b13' on page 7 undefined on input line 21.
-
-
-Package natbib Warning: Citation `b32' on page 7 undefined on input line 22.
-
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 23.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[7
+ [6
 
 ]
+Overfull \hbox (2.29326pt too wide) in paragraph at lines 34--34
+ [][] [][][]\T1/phv/m/n/12 Funcionamiento del co-di-fi-ca-dor del ex-pe-ri-men-
+to 4 con re-des [][][]Long Short- 
+ []
 
-Package natbib Warning: Citation `b6' on page 8 undefined on input line 23.
-
-
-Package natbib Warning: Citation `l2' on page 8 undefined on input line 24.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[8])
+)
 \tf@lof=\write9
 \openout9 = `TFG.lof'.
 
@@ -1935,7 +1876,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 67.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [9] (TFG.lot
+ [7] (TFG.lot
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
@@ -1946,11 +1887,34 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 72.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [10
+ [8
 
 ] (sections/00_dedicatoria_Albornoz.tex)
 (sections/00_dedicatoria_Ulloa.tex
-Underfull \hbox (badness 10000) in paragraph at lines 16--1
+Underfull \hbox (badness 10000) in paragraph at lines 6--1
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[9
+
+
+]) (sections/00_agradecimientos_Albornoz.tex
+Underfull \hbox (badness 10000) in paragraph at lines 6--1
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[10
+
+]) (sections/00_agradecimientos_Ulloa.tex
+Underfull \hbox (badness 10000) in paragraph at lines 9--1
 
  []
 
@@ -1960,31 +1924,8 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
 [11
 
-
-]) (sections/00_agradecimientos_Albornoz.tex
-Underfull \hbox (badness 10000) in paragraph at lines 15--1
-
- []
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[12
-
-]) (sections/00_agradecimientos_Ulloa.tex
-Underfull \hbox (badness 10000) in paragraph at lines 13--1
-
- []
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[13
-
 ])
-Underfull \hbox (badness 10000) in paragraph at lines 12--91
+Underfull \hbox (badness 10000) in paragraph at lines 8--91
 
  []
 
@@ -1995,1094 +1936,56 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [14
+ [12
 
 ]
 Cap\'{\i }tulo 1.
-
-Package natbib Warning: Citation `shannon' on page 15 undefined on input line 9
-.
-
-
-Package natbib Warning: Citation `s2' on page 15 undefined on input line 9.
-
-
-Package natbib Warning: Citation `codigosturbo' on page 15 undefined on input l
-ine 9.
-
-
-Package natbib Warning: Citation `codigosldpc' on page 15 undefined on input li
-ne 9.
-
-
-Package natbib Warning: Citation `convg' on page 15 undefined on input line 9.
-
-
-Package natbib Warning: Citation `codigosham' on page 15 undefined on input lin
-e 9.
-
-
-Package natbib Warning: Citation `polares' on page 15 undefined on input line 9
-.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 10.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[15
-
-]
-
-Package natbib Warning: Citation `s3' on page 16 undefined on input line 11.
-
-
-Package natbib Warning: Citation `s4' on page 16 undefined on input line 13.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[16]
-
-Package natbib Warning: Citation `s4' on page 17 undefined on input line 15.
-
-
-Package natbib Warning: Citation `s4' on page 17 undefined on input line 15.
-
-
-Package natbib Warning: Citation `s4' on page 17 undefined on input line 17.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 18.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[17]
-
-Package natbib Warning: Citation `s5' on page 18 undefined on input line 21.
-
-
-Package natbib Warning: Citation `s5' on page 18 undefined on input line 21.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 22.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[18]
-
-Package natbib Warning: Citation `s6' on page 19 undefined on input line 23.
-
-
-Package natbib Warning: Citation `s5' on page 19 undefined on input line 23.
-
-
-Package natbib Warning: Citation `s6' on page 19 undefined on input line 25.
-
-
-Package natbib Warning: Citation `s7' on page 19 undefined on input line 25.
-
-
-Package natbib Warning: Citation `s8' on page 19 undefined on input line 25.
-
-
-Package natbib Warning: Citation `b12' on page 19 undefined on input line 31.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[19]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 42.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [20]
-
-Package natbib Warning: Citation `b12' on page 21 undefined on input line 43.
-
-<Mateo/f1.png, id=648, 1009.52156pt x 269.50688pt>
-File: Mateo/f1.png Graphic file (type png)
-<use Mateo/f1.png>
-Package pdftex.def Info: Mateo/f1.png  used on input line 49.
-(pdftex.def)             Requested size: 452.96826pt x 120.92741pt.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 53.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[21]
-
-Package natbib Warning: Citation `b24' on page 22 undefined on input line 58.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 59.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[22
-pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.59 
-      <./Mateo/f1.png>]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 68.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [23]) (sections/02_Trabajos relacionados_rv.tex
+) (sections/02_Trabajos relacionados_rv.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-
-[24
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [13
 
 ]
 Cap\'{\i }tulo 2.
-
-Package natbib Warning: Citation `shannon' on page 25 undefined on input line 1
-7.
-
-
-Package natbib Warning: Citation `Kolmogorov1968' on page 25 undefined on input
- line 17.
-
-
-Package natbib Warning: Citation `shulincodes' on page 25 undefined on input li
-ne 19.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 20.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[25
-
-]
-
-Package natbib Warning: Citation `shulincodes' on page 26 undefined on input li
-ne 21.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 26.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[26]
-
-Package natbib Warning: Citation `Codingfont' on page 27 undefined on input lin
-e 27.
-
-
-Package natbib Warning: Citation `shulincodes' on page 27 undefined on input li
-ne 71.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 82.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[27
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.82 \end{equation}
-                   ]
-
-Package natbib Warning: Citation `shulincodes' on page 28 undefined on input li
-ne 91.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 107.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[28]
-
-Package natbib Warning: Citation `shulincodes' on page 29 undefined on input li
-ne 108.
-
-
-Package natbib Warning: Citation `shannon' on page 29 undefined on input line 1
-16.
-
-
-Package natbib Warning: Citation `Tcover' on page 29 undefined on input line 11
-6.
-
-
-Package natbib Warning: Citation `codigosturbo' on page 29 undefined on input l
-ine 116.
-
-
-Package natbib Warning: Citation `shulincodes' on page 29 undefined on input li
-ne 116.
-
-
-Package natbib Warning: Citation `shannon' on page 29 undefined on input line 1
-25.
-
-
-Package natbib Warning: Citation `gallager1968information' on page 29 undefined
- on input line 125.
-
-
-Package natbib Warning: Citation `lin1983error' on page 29 undefined on input l
-ine 125.
-
-
-Package natbib Warning: Citation `McEliece_2004' on page 29 undefined on input 
-line 125.
-
-
-Package natbib Warning: Citation `Kolmogorov1968' on page 29 undefined on input
- line 125.
-
-
-Package natbib Warning: Citation `Tcover' on page 29 undefined on input line 12
-5.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 127.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[29]
-
-Package natbib Warning: Citation `hamawgn' on page 30 undefined on input line 1
-28.
-
-
-Package natbib Warning: Citation `librohammingyoutube' on page 30 undefined on 
-input line 130.
-
-
-Package natbib Warning: Citation `Hammyoutube' on page 30 undefined on input li
-ne 130.
-
-<Sebas/ham11.png, id=754, 136.28058pt x 136.69354pt>
-File: Sebas/ham11.png Graphic file (type png)
-<use Sebas/ham11.png>
-Package pdftex.def Info: Sebas/ham11.png  used on input line 133.
-(pdftex.def)             Requested size: 135.89185pt x 136.31776pt.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 136.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[30]
-<Sebas/hamm21.png, id=762, 211.44138pt x 223.00458pt>
-File: Sebas/hamm21.png Graphic file (type png)
-<use Sebas/hamm21.png>
-Package pdftex.def Info: Sebas/hamm21.png  used on input line 142.
-(pdftex.def)             Requested size: 181.18454pt x 191.09282pt.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 157.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [31
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.2}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.157 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.157 
-       <./Sebas/ham11.png> <./Sebas/hamm21.png>]
-<Sebas/hammm31.png, id=774, 210.20245pt x 212.68028pt>
-File: Sebas/hammm31.png Graphic file (type png)
-<use Sebas/hammm31.png>
-Package pdftex.def Info: Sebas/hammm31.png  used on input line 160.
-(pdftex.def)             Requested size: 203.83434pt x 206.25093pt.
-<Sebas/ham41.png, id=776, 209.78949pt x 220.93971pt>
-File: Sebas/ham41.png Graphic file (type png)
-<use Sebas/ham41.png>
-Package pdftex.def Info: Sebas/ham41.png  used on input line 171.
-(pdftex.def)             Requested size: 203.83434pt x 214.67535pt.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 175.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [32
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.4}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.175 
-       <./Sebas/hammm31.png>]
-
-Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
-80.
-
-<Sebas/hamawgn.jpg, id=788, 683.55376pt x 543.2295pt>
-File: Sebas/hamawgn.jpg Graphic file (type jpg)
-<use Sebas/hamawgn.jpg>
-Package pdftex.def Info: Sebas/hamawgn.jpg  used on input line 184.
-(pdftex.def)             Requested size: 339.7262pt x 269.98943pt.
-
-Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
-85.
-
-
-Package natbib Warning: Citation `hamawgn' on page 33 undefined on input line 1
-85.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 188.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[33
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.5}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.188 
-       <./Sebas/ham41.png>]
-
-Package natbib Warning: Citation `libroturboconv' on page 34 undefined on input
- line 193.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 194.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[34
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.6}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.194 
-       <./Sebas/hamawgn.jpg>]
-
-Package natbib Warning: Citation `polares' on page 35 undefined on input line 1
-95.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
- line 197.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
- line 197.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 35 undefined on input
- line 197.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 198.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[35]
-<Sebas/pcawgn.png, id=821, 2258.4375pt x 895.345pt>
-File: Sebas/pcawgn.png Graphic file (type png)
-<use Sebas/pcawgn.png>
-Package pdftex.def Info: Sebas/pcawgn.png  used on input line 201.
-(pdftex.def)             Requested size: 452.96826pt x 179.57132pt.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
- line 202.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
- line 202.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
- line 206.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 36 undefined on input
- line 206.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 207.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[36
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.7}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.207 
-       <./Sebas/pcawgn.png>]
-<Sebas/tcpcawgn.png, id=836, 1130.2225pt x 895.345pt>
-File: Sebas/tcpcawgn.png Graphic file (type png)
-<use Sebas/tcpcawgn.png>
-Package pdftex.def Info: Sebas/tcpcawgn.png  used on input line 211.
-(pdftex.def)             Requested size: 339.7262pt x 269.12473pt.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
- line 212.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
- line 212.
-
-
-Package natbib Warning: Citation `turbopolarawgn' on page 37 undefined on input
- line 216.
-
-<Sebas/esquemaconv.png, id=838, 265.54063pt x 106.54663pt>
-File: Sebas/esquemaconv.png Graphic file (type png)
-<use Sebas/esquemaconv.png>
-Package pdftex.def Info: Sebas/esquemaconv.png  used on input line 221.
-(pdftex.def)             Requested size: 339.7262pt x 136.31744pt.
-
-Package natbib Warning: Citation `libroturboconv' on page 37 undefined on input
- line 222.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 225.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[37
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.8}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.225 
-       <./Sebas/tcpcawgn.png>]
-
-Package natbib Warning: Citation `Viterbialgoritmo' on page 38 undefined on inp
-ut line 228.
-
-
-Package natbib Warning: Citation `convbsc' on page 38 undefined on input line 2
-30.
-
-
-Package natbib Warning: Citation `convg' on page 38 undefined on input line 230
-.
-
-
-Package natbib Warning: Citation `cuasibsc' on page 38 undefined on input line 
-230.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 231.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[38
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.9}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.231 
-       <./Sebas/esquemaconv.png>]
-
-Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
-32.
-
-
-Package natbib Warning: Citation `incutdecoding' on page 39 undefined on input 
-line 232.
-
-
-Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
-32.
-
-
-Package natbib Warning: Citation `convbsc' on page 39 undefined on input line 2
-49.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 250.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[39]
-
-Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
- 255.
-
-
-Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
- 264.
-
-<Sebas/espinalbsc.jpg, id=871, 673.3155pt x 541.42274pt>
-File: Sebas/espinalbsc.jpg Graphic file (type jpg)
-<use Sebas/espinalbsc.jpg>
-Package pdftex.def Info: Sebas/espinalbsc.jpg  used on input line 268.
-(pdftex.def)             Requested size: 317.0764pt x 254.9644pt.
-
-Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
- 269.
-
-
-Package natbib Warning: Citation `spinalbsc' on page 40 undefined on input line
- 269.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 272.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[40]
-
-Package natbib Warning: Citation `spinalbsc' on page 41 undefined on input line
- 273.
-
-
-Package natbib Warning: Citation `polares' on page 41 undefined on input line 2
-75.
-
-
-Package natbib Warning: Citation `polarbsc' on page 41 undefined on input line 
-275.
-
-
-Package natbib Warning: Citation `polarbsc' on page 41 undefined on input line 
-275.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 276.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[41
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.10})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.276 
-       <./Sebas/espinalbsc.jpg>]
-<Sebas/polaresbsc.png, id=900, 451.2057pt x 338.7054pt>
-File: Sebas/polaresbsc.png Graphic file (type png)
-<use Sebas/polaresbsc.png>
-Package pdftex.def Info: Sebas/polaresbsc.png  used on input line 290.
-(pdftex.def)             Requested size: 271.7837pt x 204.02588pt.
-
-
-Package natbib Warning: Citation `polarbsc' on page 42 undefined on input line 
-291.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 296.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[42
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.11})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.296 
-       <./Sebas/polaresbsc.png>]
-
-Package natbib Warning: Citation `b29' on page 43 undefined on input line 302.
-
-
-Package natbib Warning: Citation `l1' on page 43 undefined on input line 308.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 309.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[43]
-<Mateo/f5.png, id=937, 684.75826pt x 457.10776pt>
-File: Mateo/f5.png Graphic file (type png)
-<use Mateo/f5.png>
-Package pdftex.def Info: Mateo/f5.png  used on input line 314.
-(pdftex.def)             Requested size: 227.62204pt x 151.94804pt.
-
-
-Package natbib Warning: Citation `l1' on page 44 undefined on input line 315.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 322.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[44
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.12})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.322 
-       <./Mateo/f5.png>]
-<Mateo/f6.png, id=949, 583.58025pt x 439.6425pt>
-File: Mateo/f6.png Graphic file (type png)
-<use Mateo/f6.png>
-Package pdftex.def Info: Mateo/f6.png  used on input line 340.
-(pdftex.def)             Requested size: 227.62204pt x 171.48pt.
-
-
-Package natbib Warning: Citation `l1' on page 45 undefined on input line 341.
-
-
-Package natbib Warning: Citation `l1' on page 45 undefined on input line 341.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 346.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[45
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.13})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.346 
-       <./Mateo/f6.png>]
-
-Package natbib Warning: Citation `l1' on page 46 undefined on input line 358.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 359.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[46]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 362.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [47]
-
-Package natbib Warning: Citation `b10' on page 48 undefined on input line 364.
-
-
-Package natbib Warning: Citation `b30' on page 48 undefined on input line 364.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 371.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[48]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 393.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [49]
-
-Package natbib Warning: Citation `b31' on page 50 undefined on input line 397.
-
-
-Package natbib Warning: Citation `b11' on page 50 undefined on input line 401.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 402.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[50]
-
-Package natbib Warning: Citation `b11' on page 51 undefined on input line 416.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 417.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[51]
-
-Package natbib Warning: Citation `b22' on page 52 undefined on input line 420.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 427.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[52]
-
-Package natbib Warning: Citation `GRUmc' on page 53 undefined on input line 431
-.
-
-
-Package natbib Warning: Citation `b23' on page 53 undefined on input line 443.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 446.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[53]
-
-Package natbib Warning: Citation `b26' on page 54 undefined on input line 456.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 459.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[54]
-
-Package natbib Warning: Citation `b26' on page 55 undefined on input line 460.
-
-
-Package natbib Warning: Citation `b28' on page 55 undefined on input line 467.
-
-
-Package natbib Warning: Citation `b28' on page 55 undefined on input line 469.
-
-
-Package natbib Warning: Citation `b28' on page 55 undefined on input line 469.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 470.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[55]
-
-Package natbib Warning: Citation `b27' on page 56 undefined on input line 472.
-
-
-Package natbib Warning: Citation `b27' on page 56 undefined on input line 474.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 475.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[56]
-
-Package natbib Warning: Citation `paperBP' on page 57 undefined on input line 4
-83.
-
-
-Package natbib Warning: Citation `paper5' on page 57 undefined on input line 49
-0.
-
-
-Package natbib Warning: Citation `paper5' on page 57 undefined on input line 49
-0.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 491.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[57]
-
-Package natbib Warning: Citation `b12' on page 58 undefined on input line 495.
-
-
-Package natbib Warning: Citation `b12' on page 58 undefined on input line 497.
-
-
-Package natbib Warning: Citation `b12' on page 58 undefined on input line 499.
-
-
-Package natbib Warning: Citation `b13' on page 58 undefined on input line 499.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 500.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[58]
-
-Package natbib Warning: Citation `b12' on page 59 undefined on input line 503.
-
-
-Package natbib Warning: Citation `b12' on page 59 undefined on input line 505.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 508.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[59]
-
-Package natbib Warning: Citation `b12' on page 60 undefined on input line 509.
-
-<Mateo/f7reto.png, id=1123, 813.0375pt x 634.62094pt>
-File: Mateo/f7reto.png Graphic file (type png)
-<use Mateo/f7reto.png>
-Package pdftex.def Info: Mateo/f7reto.png  used on input line 517.
-(pdftex.def)             Requested size: 284.52756pt x 222.08191pt.
-
-Package natbib Warning: Citation `b12' on page 60 undefined on input line 518.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 521.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[60]
-<Mateo/f8reto2.png, id=1136, 813.0375pt x 634.62094pt>
-File: Mateo/f8reto2.png Graphic file (type png)
-<use Mateo/f8reto2.png>
-Package pdftex.def Info: Mateo/f8reto2.png  used on input line 526.
-(pdftex.def)             Requested size: 227.62204pt x 177.66359pt.
-
-
-Package natbib Warning: Citation `b12' on page 61 undefined on input line 527.
-
-
-Package natbib Warning: Citation `b12' on page 61 undefined on input line 533.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 534.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[61
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.14})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.534 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.15})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.534 
-       <./Mateo/f7reto.png> <./Mateo/f8reto2.png>]
-<Mateo/f9.png, id=1148, 1071.40276pt x 384.83775pt>
-File: Mateo/f9.png Graphic file (type png)
-<use Mateo/f9.png>
-Package pdftex.def Info: Mateo/f9.png  used on input line 539.
-(pdftex.def)             Requested size: 398.33858pt x 143.08064pt.
-
-
-Package natbib Warning: Citation `b12' on page 62 undefined on input line 540.
-
-
-Package natbib Warning: Citation `b13' on page 62 undefined on input line 548.
-
-
-Package natbib Warning: Citation `b12' on page 62 undefined on input line 548.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 549.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[62
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.16})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.549 
-       <./Mateo/f9.png>]
-
-Package natbib Warning: Citation `b13' on page 63 undefined on input line 552.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 553.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[63]
-
-Package natbib Warning: Citation `b13' on page 64 undefined on input line 558.
-
-<Mateo/f10.jpg, id=1198, 443.85825pt x 339.06676pt>
-File: Mateo/f10.jpg Graphic file (type jpg)
-<use Mateo/f10.jpg>
-Package pdftex.def Info: Mateo/f10.jpg  used on input line 562.
-(pdftex.def)             Requested size: 284.52756pt x 217.35896pt.
-
-Package natbib Warning: Citation `b13' on page 64 undefined on input line 563.
-
-
-Package natbib Warning: Citation `b13' on page 64 undefined on input line 563.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 566.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[64]
-
-Package natbib Warning: Citation `b13' on page 65 undefined on input line 570.
-
-
-Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
-
-
-Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
-
-
-Package natbib Warning: Citation `b12' on page 65 undefined on input line 570.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 571.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[65
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.17})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.571 
-       <./Mateo/f10.jpg>]
-
-Package natbib Warning: Citation `b14' on page 66 undefined on input line 596.
-
-
-Package natbib Warning: Citation `paper5' on page 66 undefined on input line 59
-6.
-
-
-Package natbib Warning: Citation `b14' on page 66 undefined on input line 598.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 601.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[66]
-
-Package natbib Warning: Citation `b16' on page 67 undefined on input line 604.
-
-
-Package natbib Warning: Citation `b17' on page 67 undefined on input line 604.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 609.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[67]
-
-Package natbib Warning: Citation `b3' on page 68 undefined on input line 615.
-
-
-Package natbib Warning: Citation `b4' on page 68 undefined on input line 617.
-
-<Mateo/f2.jpg, id=1269, 519.1395pt x 274.626pt>
-File: Mateo/f2.jpg Graphic file (type jpg)
-<use Mateo/f2.jpg>
-Package pdftex.def Info: Mateo/f2.jpg  used on input line 621.
-(pdftex.def)             Requested size: 398.33858pt x 210.72514pt.
-
-Package natbib Warning: Citation `b32' on page 68 undefined on input line 622.
-
-
-Package natbib Warning: Citation `b32' on page 68 undefined on input line 622.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 625.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[68]
-
-Package natbib Warning: Citation `b33' on page 69 undefined on input line 626.
-
-
-Package natbib Warning: Citation `l2' on page 69 undefined on input line 628.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 631.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[69
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.18})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.631 
-       <./Mateo/f2.jpg>]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 640.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [70]
-
-Package natbib Warning: Citation `b6' on page 71 undefined on input line 643.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 654.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[71]
-
-Package natbib Warning: Citation `b6' on page 72 undefined on input line 654.
-
-<Mateo/f3.jpg, id=1305, 371.58826pt x 199.34476pt>
-File: Mateo/f3.jpg Graphic file (type jpg)
-<use Mateo/f3.jpg>
-Package pdftex.def Info: Mateo/f3.jpg  used on input line 658.
-(pdftex.def)             Requested size: 284.52756pt x 152.64728pt.
-
-Package natbib Warning: Citation `b6' on page 72 undefined on input line 659.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 666.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[72
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.19})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.666 
-       <./Mateo/f3.jpg>]
-
-Package natbib Warning: Citation `l2' on page 73 undefined on input line 667.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 670.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[73]
-
-Package natbib Warning: Citation `l2' on page 74 undefined on input line 671.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 682.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[74]
-<Mateo/f4.png, id=1338, 710.655pt x 472.164pt>
-File: Mateo/f4.png Graphic file (type png)
-<use Mateo/f4.png>
-Package pdftex.def Info: Mateo/f4.png  used on input line 686.
-(pdftex.def)             Requested size: 398.33858pt x 264.66219pt.
-
-
-Package natbib Warning: Citation `l2' on page 75 undefined on input line 687.
-
-
-Package natbib Warning: Citation `b7' on page 75 undefined on input line 692.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 693.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[75
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2.20})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.693 
-       <./Mateo/f4.png>]
-
-Package natbib Warning: Citation `b7' on page 76 undefined on input line 698.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 699.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[76]
-
-Package natbib Warning: Citation `b7' on page 77 undefined on input line 700.
-
-
-Package natbib Warning: Citation `b7' on page 77 undefined on input line 702.
-
-
-Package natbib Warning: Citation `b8' on page 77 undefined on input line 702.
-
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 706.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[77]) (sections/03_Metodología_rv.tex
+) (sections/03_Metodología_rv.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [78]
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [14
+
+]
 Cap\'{\i }tulo 3.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 15.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[79
+[15
 
 ]
 
-Package natbib Warning: Citation `b18' on page 80 undefined on input line 24.
+Package natbib Warning: Citation `b18' on page 16 undefined on input line 24.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 25.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[80]
+[16]
 
-Package natbib Warning: Citation `b19' on page 81 undefined on input line 31.
+Package natbib Warning: Citation `b19' on page 17 undefined on input line 31.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 36.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[81]
+[17]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [82]
+ [18]
 LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 55
 .
 
@@ -3093,21 +1996,21 @@ LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 12.0pt on input line 55.
 
 
-Package natbib Warning: Citation `libturbocodes' on page 83 undefined on input 
+Package natbib Warning: Citation `libturbocodes' on page 19 undefined on input 
 line 55.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 62.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[83{C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4
+[19{C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4
 -t1-0.enc}]
-<Mateo/f11.jpg, id=1432, 461.92575pt x 130.086pt>
+<Mateo/f11.jpg, id=461, 461.92575pt x 130.086pt>
 File: Mateo/f11.jpg Graphic file (type jpg)
 <use Mateo/f11.jpg>
 Package pdftex.def Info: Mateo/f11.jpg  used on input line 67.
 (pdftex.def)             Requested size: 284.52756pt x 80.13043pt.
-<Mateo/f12.jpg, id=1435, 510.10574pt x 110.21175pt>
+<Mateo/f12.jpg, id=464, 510.10574pt x 110.21175pt>
 File: Mateo/f12.jpg Graphic file (type jpg)
 <use Mateo/f12.jpg>
 Package pdftex.def Info: Mateo/f12.jpg  used on input line 74.
@@ -3116,7 +2019,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 79.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [84
+ [20
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3130,23 +2033,27 @@ has been already used, duplicate ignored
 l.79 
       <./Mateo/f11.jpg> <./Mateo/f12.jpg>]
 
-Package natbib Warning: Citation `Hammyoutube' on page 85 undefined on input li
+Package natbib Warning: Citation `Hammyoutube' on page 21 undefined on input li
 ne 84.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 89.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[85]
+[21]
 
-Package natbib Warning: Citation `b12' on page 86 undefined on input line 98.
+LaTeX Warning: Reference `sec:coddepbsc' on page 22 undefined on input line 97.
+
+
+
+Package natbib Warning: Citation `b12' on page 22 undefined on input line 98.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 110.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[86]
-<Imagenes REDES/ANN SIN FB.png, id=1469, 475.33011pt x 64.01057pt>
+[22]
+<Imagenes REDES/ANN SIN FB.png, id=497, 475.33011pt x 64.01057pt>
 File: Imagenes REDES/ANN SIN FB.png Graphic file (type png)
 <use Imagenes REDES/ANN SIN FB.png>
 Package pdftex.def Info: Imagenes REDES/ANN SIN FB.png  used on input line 124.
@@ -3154,24 +2061,24 @@ Package pdftex.def Info: Imagenes REDES/ANN SIN FB.png  used on input line 124.
 (pdftex.def)             Requested size: 426.79134pt x 57.47516pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 128.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 127.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [87]
+ [23]
 
-Package natbib Warning: Citation `b12' on page 88 undefined on input line 138.
+Package natbib Warning: Citation `b12' on page 24 undefined on input line 138.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 139.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[88
+[24
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.139 
        <./Imagenes REDES/ANN SIN FB.png>]
-<Imagenes REDES/ANN antipodal.png, id=1489, 608.2725pt x 117.43875pt>
+<Imagenes REDES/ANN antipodal.png, id=517, 608.2725pt x 117.43875pt>
 File: Imagenes REDES/ANN antipodal.png Graphic file (type png)
 <use Imagenes REDES/ANN antipodal.png>
 Package pdftex.def Info: Imagenes REDES/ANN antipodal.png  used on input line 1
@@ -3179,17 +2086,16 @@ Package pdftex.def Info: Imagenes REDES/ANN antipodal.png  used on input line 1
 (pdftex.def)             Requested size: 398.33858pt x 76.90948pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 150.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 149.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [89
+ [25
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.150 L
-       a estructura del decodificador para el experimento 1 (y también para...
- <./Imagenes REDES/ANN antipodal.png>]
-<Imagenes REDES/Decoder ANN.png, id=1500, 341.5962pt x 242.1045pt>
+l.149 
+       <./Imagenes REDES/ANN antipodal.png>]
+<Imagenes REDES/Decoder ANN.png, id=531, 341.5962pt x 242.1045pt>
 File: Imagenes REDES/Decoder ANN.png Graphic file (type png)
 <use Imagenes REDES/Decoder ANN.png>
 Package pdftex.def Info: Imagenes REDES/Decoder ANN.png  used on input line 154
@@ -3197,16 +2103,16 @@ Package pdftex.def Info: Imagenes REDES/Decoder ANN.png  used on input line 154
 (pdftex.def)             Requested size: 284.52756pt x 201.65598pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 165.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 164.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [90
+ [26
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.165 \subsubsection{Experimento 2}
-                                    <./Imagenes REDES/Decoder ANN.png>]
-<Imagenes REDES/ANN sin antipodal.png, id=1510, 529.98pt x 170.43675pt>
+l.164 
+       <./Imagenes REDES/Decoder ANN.png>]
+<Imagenes REDES/ANN sin antipodal.png, id=541, 529.98pt x 170.43675pt>
 File: Imagenes REDES/ANN sin antipodal.png Graphic file (type png)
 <use Imagenes REDES/ANN sin antipodal.png>
 Package pdftex.def Info: Imagenes REDES/ANN sin antipodal.png  used on input li
@@ -3221,19 +2127,19 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 188.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[91
+[27
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.188 
        <./Imagenes REDES/ANN sin antipodal.png>]
-<Imagenes REDES/ANN 3_4.png, id=1523, 622.325pt x 177.66376pt>
+<Imagenes REDES/ANN 3_4.png, id=553, 622.325pt x 177.66376pt>
 File: Imagenes REDES/ANN 3_4.png Graphic file (type png)
 <use Imagenes REDES/ANN 3_4.png>
 Package pdftex.def Info: Imagenes REDES/ANN 3_4.png  used on input line 192.
 (pdftex.def)             Requested size: 398.33858pt x 113.72067pt.
-<Imagenes REDES/Decoder ANN3_4.png, id=1525, 407.121pt x 452.28975pt>
+<Imagenes REDES/Decoder ANN3_4.png, id=555, 407.121pt x 452.28975pt>
 File: Imagenes REDES/Decoder ANN3_4.png Graphic file (type png)
 <use Imagenes REDES/Decoder ANN3_4.png>
 Package pdftex.def Info: Imagenes REDES/Decoder ANN3_4.png  used on input line 
@@ -3243,7 +2149,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 205.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [92
+ [28
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3255,14 +2161,14 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 211.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [93
+ [29
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.211 
        <./Imagenes REDES/Decoder ANN3_4.png>]
-<Imagenes REDES/RNN CON FB.png, id=1544, 475.33011pt x 106.9596pt>
+<Imagenes REDES/RNN CON FB.png, id=574, 475.33011pt x 106.9596pt>
 File: Imagenes REDES/RNN CON FB.png Graphic file (type png)
 <use Imagenes REDES/RNN CON FB.png>
 Package pdftex.def Info: Imagenes REDES/RNN CON FB.png  used on input line 219.
@@ -3272,19 +2178,19 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 227.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [94
+ [30
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.9}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.227 
        <./Imagenes REDES/RNN CON FB.png>]
-<Imagenes REDES/RNN.png, id=1554, 744.98325pt x 199.34476pt>
+<Imagenes REDES/RNN.png, id=584, 744.98325pt x 199.34476pt>
 File: Imagenes REDES/RNN.png Graphic file (type png)
 <use Imagenes REDES/RNN.png>
 Package pdftex.def Info: Imagenes REDES/RNN.png  used on input line 233.
 (pdftex.def)             Requested size: 398.33858pt x 106.58907pt.
-<Imagenes REDES/Decoder GRU.png, id=1556, 489.32813pt x 463.7325pt>
+<Imagenes REDES/Decoder GRU.png, id=586, 489.32813pt x 463.7325pt>
 File: Imagenes REDES/Decoder GRU.png Graphic file (type png)
 <use Imagenes REDES/Decoder GRU.png>
 Package pdftex.def Info: Imagenes REDES/Decoder GRU.png  used on input line 242
@@ -3294,7 +2200,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 246.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [95
+ [31
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.10})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3305,19 +2211,24 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 253.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [96
+ [32
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.11})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.253 
        <./Imagenes REDES/Decoder GRU.png>]
-<Imagenes REDES/RNN 3_4.png, id=1578, 944.02687pt x 348.55219pt>
+<Imagenes REDES/RNN 3_4.png, id=610, 944.02687pt x 348.55219pt>
 File: Imagenes REDES/RNN 3_4.png Graphic file (type png)
 <use Imagenes REDES/RNN 3_4.png>
 Package pdftex.def Info: Imagenes REDES/RNN 3_4.png  used on input line 270.
 (pdftex.def)             Requested size: 398.33858pt x 147.077pt.
-<Imagenes REDES/Decoder GRU3_4.png, id=1580, 382.42876pt x 396.88275pt>
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 276.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [33]
+<Imagenes REDES/Decoder GRU3_4.png, id=620, 382.42876pt x 396.88275pt>
 File: Imagenes REDES/Decoder GRU3_4.png Graphic file (type png)
 <use Imagenes REDES/Decoder GRU3_4.png>
 Package pdftex.def Info: Imagenes REDES/Decoder GRU3_4.png  used on input line 
@@ -3325,28 +2236,25 @@ Package pdftex.def Info: Imagenes REDES/Decoder GRU3_4.png  used on input line
 (pdftex.def)             Requested size: 199.16928pt x 206.69511pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 283.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 286.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [97]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 288.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [98
+ [34
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.12})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.288 \subsection{Entrenamiento de los modelos}
-                                               
+l.286 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.13})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.288 \subsection{Entrenamiento de los modelos}
-                                                <./Imagenes REDES/RNN 3_4.png> 
-<./Imagenes REDES/Decoder GRU3_4.png>]
-<Mateo/f19.jpg, id=1598, 527.571pt x 196.93575pt>
+l.286 
+       <./Imagenes REDES/RNN 3_4.png> <./Imagenes REDES/Decoder GRU3_4.png>]
+
+LaTeX Warning: Reference `sec:pybsc' on page 35 undefined on input line 290.
+
+<Mateo/f19.jpg, id=630, 527.571pt x 196.93575pt>
 File: Mateo/f19.jpg Graphic file (type jpg)
 <use Mateo/f19.jpg>
 Package pdftex.def Info: Mateo/f19.jpg  used on input line 295.
@@ -3355,7 +2263,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 306.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [99
+[35
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.14})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3363,30 +2271,28 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.3.14})
 l.306 
        <./Mateo/f19.jpg>]
 
-Package natbib Warning: Citation `b34' on page 100 undefined on input line 307.
+Package natbib Warning: Citation `b34' on page 36 undefined on input line 307.
 
-
-<Mateo/f20.jpg, id=1607, 548.0475pt x 224.037pt>
+<Mateo/f20.jpg, id=639, 548.0475pt x 224.037pt>
 File: Mateo/f20.jpg Graphic file (type jpg)
 <use Mateo/f20.jpg>
 Package pdftex.def Info: Mateo/f20.jpg  used on input line 310.
 (pdftex.def)             Requested size: 369.88582pt x 151.20818pt.
 
-Package natbib Warning: Citation `b12' on page 100 undefined on input line 314.
-
+Package natbib Warning: Citation `b12' on page 36 undefined on input line 314.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 321.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 317.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[100
+[36
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.15})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.321 
-       <./Mateo/f20.jpg>]
-<Mateo/f21.jpg, id=1615, 662.475pt x 253.54726pt>
+l.317 \subsection{Evaluación de los modelos.}
+                                               <./Mateo/f20.jpg>]
+<Mateo/f21.jpg, id=647, 662.475pt x 253.54726pt>
 File: Mateo/f21.jpg Graphic file (type jpg)
 <use Mateo/f21.jpg>
 Package pdftex.def Info: Mateo/f21.jpg  used on input line 324.
@@ -3395,27 +2301,30 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 334.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [101
+ [37
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.16})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.334 
        <./Mateo/f21.jpg>]
-
-Package natbib Warning: Citation `polarbsc' on page 102 undefined on input line
- 360.
-
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 376.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 360.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[102]
+ [38]
+
+Package natbib Warning: Citation `polarbsc' on page 39 undefined on input line 
+360.
+
+
+LaTeX Warning: Reference `polaresbsc' on page 39 undefined on input line 360.
+
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 380.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [103
+[39
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3423,8 +2332,8 @@ as been already used, duplicate ignored
 l.380 
       ]
 
-Package natbib Warning: Citation `polarbsc' on page 104 undefined on input line
- 385.
+Package natbib Warning: Citation `polarbsc' on page 40 undefined on input line 
+385.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -3433,20 +2342,18 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 405.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[104]
+[40]
 
-Package natbib Warning: Citation `b12' on page 105 undefined on input line 425.
+Package natbib Warning: Citation `b12' on page 41 undefined on input line 425.
 
 
-
-Package natbib Warning: Citation `b13' on page 105 undefined on input line 425.
-
+Package natbib Warning: Citation `b13' on page 41 undefined on input line 425.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 428.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[105
+[41
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3460,31 +2367,29 @@ as been already used, duplicate ignored
 l.428 
       ]
 
-Package natbib Warning: Citation `b13' on page 106 undefined on input line 429.
+Package natbib Warning: Citation `b13' on page 42 undefined on input line 429.
 
 
-
-Package natbib Warning: Citation `b13' on page 106 undefined on input line 429.
-
+Package natbib Warning: Citation `b13' on page 42 undefined on input line 429.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 432.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[106]
+[42]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 441.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [107]
+ [43]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 458.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 457.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [108]
+ [44]
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 10.0pt on input line 465.
-<Sebas/Figure_2.png, id=1710, 774.4935pt x 405.31425pt>
+<Sebas/Figure_2.png, id=743, 774.4935pt x 405.31425pt>
 File: Sebas/Figure_2.png Graphic file (type png)
 <use Sebas/Figure_2.png>
 Package pdftex.def Info: Sebas/Figure_2.png  used on input line 468.
@@ -3498,48 +2403,47 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 471.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[109]
-<Sebas/Figure_3.png, id=1722, 790.152pt x 436.029pt>
+[45]
+<Sebas/Figure_3.png, id=757, 790.152pt x 436.029pt>
 File: Sebas/Figure_3.png Graphic file (type png)
 <use Sebas/Figure_3.png>
 Package pdftex.def Info: Sebas/Figure_3.png  used on input line 475.
 (pdftex.def)             Requested size: 369.88582pt x 204.1153pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 481.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 479.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [110
+ [46
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.17})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.481 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3.18})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.481 
-       <./Sebas/Figure_2.png> <./Sebas/Figure_3.png>])
-(sections/04_Resultados_rv.tex
+l.479 
+       <./Sebas/Figure_2.png>]) (sections/04_Resultados_rv.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [111]
+ [47
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3.18})
+ has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1 \chapter
+            {Experimentación, resultados y análisis} <./Sebas/Figure_3.png>]
 Cap\'{\i }tulo 4.
 
-Package natbib Warning: Citation `b25' on page 112 undefined on input line 10.
+Package natbib Warning: Citation `b25' on page 48 undefined on input line 10.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[112
+[48
 
 ]
-<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png, id=17
-48, 1110.0672pt x 550.6974pt>
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png, id=78
+3, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).png>
@@ -3555,7 +2459,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 29.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[113
+[49
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) 
@@ -3565,8 +2469,8 @@ has been already used, duplicate ignored
 l.29 
       <./IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_2).pn
 g>]
-<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png, id=17
-57, 1110.0672pt x 550.6974pt>
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png, id=79
+3, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 1_3).png>
@@ -3582,7 +2486,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 44.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[114
+[50
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3594,9 +2498,9 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 53.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [115]
-<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png, id=17
-77, 1110.0672pt x 550.6974pt>
+ [51]
+<IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png, id=81
+2, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).png>
@@ -3612,7 +2516,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 68.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[116
+[52
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3620,8 +2524,8 @@ has been already used, duplicate ignored
 l.68 
       <./IMAGENES BER/Comparativa redes neuronales sin feedback (rate = 3_4).pn
 g>]
-<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png, id=17
-87, 1110.0672pt x 550.6974pt>
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png, id=82
+2, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).png>
@@ -3637,9 +2541,9 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 85.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[117]
-<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png, id=17
-97, 1110.0672pt x 550.6974pt>
+[53]
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png, id=83
+2, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png>
@@ -3655,7 +2559,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 97.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[118
+[54
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3663,8 +2567,8 @@ has been already used, duplicate ignored
 l.97 
       <./IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_2).pn
 g>]
-<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png, id=18
-10, 1110.0672pt x 550.6974pt>
+<IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png, id=84
+5, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png G
 raphic file (type png)
 <use IMAGENES BER/Comparativa redes neuronales con feedback (rate = 3_4).png>
@@ -3680,7 +2584,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 109.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[119
+[55
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3689,7 +2593,7 @@ l.109 P
        odemos observar un resultado similar al obtenido con la red con tasa ...
  <./IMAGENES BER/Comparativa redes neuronales con feedback (rate = 1_3).png>]
 <IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rate = 1
-_3).png, id=1819, 1110.0672pt x 550.6974pt>
+_3).png, id=855, 1110.0672pt x 550.6974pt>
 File: IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rat
 e = 1_3).png Graphic file (type png)
 <use IMAGENES BER/Evaluación del funcionamiento de la retroalimentación (rate
@@ -3706,7 +2610,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 123.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[120
+[56
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3718,7 +2622,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 129.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [121
+ [57
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3726,7 +2630,7 @@ has been already used, duplicate ignored
 l.129 
        <./IMAGENES BER/Evaluación del funcionamiento de la retroalimentación 
 (rate = 1_3).png>]
-<Mateo/f3correc.png, id=1839, 517.4532pt x 362.7954pt>
+<Mateo/f3correc.png, id=874, 517.4532pt x 362.7954pt>
 File: Mateo/f3correc.png Graphic file (type png)
 <use Mateo/f3correc.png>
 Package pdftex.def Info: Mateo/f3correc.png  used on input line 146.
@@ -3740,19 +2644,19 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 150.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[122]
+[58]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 154.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [123
+ [59
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.154 
        <./Mateo/f3correc.png>]
-<Mateo/f25.png, id=1856, 744.53156pt x 594.72188pt>
+<Mateo/f25.png, id=891, 744.53156pt x 594.72188pt>
 File: Mateo/f25.png Graphic file (type png)
 <use Mateo/f25.png>
 Package pdftex.def Info: Mateo/f25.png  used on input line 170.
@@ -3761,12 +2665,12 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 173.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [124]
+ [60]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 176.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [125
+ [61
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.9}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3778,14 +2682,14 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 201.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [126
+ [62
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.201 
       ]
-<Mateo/f26.png, id=1883, 744.53156pt x 594.72188pt>
+<Mateo/f26.png, id=919, 744.53156pt x 594.72188pt>
 File: Mateo/f26.png Graphic file (type png)
 <use Mateo/f26.png>
 Package pdftex.def Info: Mateo/f26.png  used on input line 206.
@@ -3794,14 +2698,14 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 225.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [127
+ [63
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.10})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.225 \end{table}
                   <./Mateo/f26.png>]
-<Mateo/f27.png, id=1896, 744.53156pt x 594.72188pt>
+<Mateo/f27.png, id=931, 744.53156pt x 594.72188pt>
 File: Mateo/f27.png Graphic file (type png)
 <use Mateo/f27.png>
 Package pdftex.def Info: Mateo/f27.png  used on input line 237.
@@ -3810,7 +2714,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 241.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [128
+ [64
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3821,7 +2725,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 245.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [129
+ [65
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.11})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -3832,12 +2736,12 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 254.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [130]
+ [66]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 258.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [131]
+ [67]
 Underfull \hbox (badness 10000) in paragraph at lines 259--260
 
  []
@@ -3847,59 +2751,59 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [132]
+ [68]
 Cap\'{\i }tulo 5.
 
-Package natbib Warning: Citation `b12' on page 133 undefined on input line 9.
+Package natbib Warning: Citation `b12' on page 69 undefined on input line 9.
 
 
-Package natbib Warning: Citation `b13' on page 133 undefined on input line 9.
+Package natbib Warning: Citation `b13' on page 69 undefined on input line 9.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 14.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[133
+[69
 
 ]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 29.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [134]
+ [70]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 35.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [135]
+ [71]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 42.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [136]
+ [72]
 
-Package natbib Warning: Citation `b35' on page 137 undefined on input line 51.
+Package natbib Warning: Citation `b35' on page 73 undefined on input line 51.
 
 
-Package natbib Warning: Citation `b20' on page 137 undefined on input line 59.
+Package natbib Warning: Citation `b20' on page 73 undefined on input line 59.
 
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 60.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[137])
+[73])
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 113.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [138]
+ [74]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 118.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [139] (TFG.bbl) (sections/XX_Anexos.tex
+ [75] (TFG.bbl) (sections/XX_Anexos.tex
 
-Package natbib Warning: Citation `b35' on page 140 undefined on input line 6.
+Package natbib Warning: Citation `b35' on page 76 undefined on input line 6.
 
 )
 
@@ -3909,7 +2813,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 134.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-[140
+[76
 
 
 ] (TFG.aux
@@ -3920,15 +2824,19 @@ LaTeX Info: Redefining \% on input line 21.
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `TFG.out' has not changed.
-(rerunfilecheck)             Checksum: 0AAD8BDE9E69A57B563F34642290C7AB;15050.
+(rerunfilecheck)             Checksum: C341CC9280FB713804834AC6B70689EA;9693.
  ) 
 Here is how much of TeX's memory you used:
- 42758 strings out of 467871
- 848596 string characters out of 5418376
- 1444251 words of memory out of 5000000
- 70484 multiletter control sequences out of 15000+600000
- 673515 words of font info for 101 fonts, out of 8000000 for 9000
+ 42275 strings out of 467871
+ 841123 string characters out of 5418376
+ 1440182 words of memory out of 5000000
+ 70185 multiletter control sequences out of 15000+600000
+ 667463 words of font info for 91 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,17n,111p,2490b,932s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
@@ -3936,11 +2844,23 @@ pdfTeX warning (dest): name{glo:FAIR} has been referenced but does not exist, r
 eplaced by a fixed one
 
 
-pdfTeX warning (dest): name{Hfootnote.3} has been referenced but does not exist
+pdfTeX warning (dest): name{glo:DNN} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
 , replaced by a fixed one
 
 
 pdfTeX warning (dest): name{glo:RAM} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:CPU} has been referenced but does not exist, re
+placed by a fixed one
+
+
+pdfTeX warning (dest): name{glo:GPU} has been referenced but does not exist, re
 placed by a fixed one
 
 
@@ -3952,167 +2872,19 @@ pdfTeX warning (dest): name{glo:SEM} has been referenced but does not exist, re
 placed by a fixed one
 
 
-pdfTeX warning (dest): name{glo:MSE} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:NN} has been referenced but does not exist, rep
-laced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:ONNX} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:CPU} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist
-, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:SGD} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:FCN} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:DRN} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:BCE} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:ADAM} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:PSG} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:PAM} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:QAM} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:HARQ} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:LTE} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:BCH} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:IQ} has been referenced but does not exist, rep
-laced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:CNN} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:DNN} has been referenced but does not exist, re
-placed by a fixed one
-
-
 pdfTeX warning (dest): name{glo:RNN} has been referenced but does not exist, re
 placed by a fixed one
 
 
-pdfTeX warning (dest): name{glo:ReLU} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:ANN} has been referenced but does not exist, re
+pdfTeX warning (dest): name{glo:GRU} has been referenced but does not exist, re
 placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:AA} has been referenced but does not exist, rep
-laced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:SC} has been referenced but does not exist, rep
-laced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:LLR} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:B-DMC} has been referenced but does not exist, 
-replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:RNG} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:RCBQ} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:XOR} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:BCJR} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:ARQ} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
-, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:GPU} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:BEC} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:AWGN} has been referenced but does not exist, r
-eplaced by a fixed one
 
 
 pdfTeX warning (dest): name{glo:BPSK} has been referenced but does not exist, r
 eplaced by a fixed one
 
 
-pdfTeX warning (dest): name{glo:FEC} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:LDPC} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:IoT} has been referenced but does not exist, re
-placed by a fixed one
-
-
-pdfTeX warning (dest): name{glo:IA} has been referenced but does not exist, rep
-laced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:DEF} has been referenced but does not exist, re
+pdfTeX warning (dest): name{glo:XOR} has been referenced but does not exist, re
 placed by a fixed one
 
 
@@ -4124,34 +2896,31 @@ pdfTeX warning (dest): name{glo:BER} has been referenced but does not exist, re
 placed by a fixed one
 
 
-pdfTeX warning (dest): name{glo:LSTM} has been referenced but does not exist, r
-eplaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:GRU} has been referenced but does not exist, re
-placed by a fixed one
-
-
 pdfTeX warning (dest): name{glo:BSC} has been referenced but does not exist, re
 placed by a fixed one
 
+
+pdfTeX warning (dest): name{glo:AWGN} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LSTM} has been referenced but does not exist, r
+eplaced by a fixed one
+
 <C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/In
 consolata-zi4r.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/amsfonts/cm/cmbx12.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tymin/AppData/Local/Programs/MiK
-TeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/tymin/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tymin/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/tymin/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/
-tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><
-C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cms
-y8.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/u
-hvb8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helveti
-c/uhvr8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helv
-etic/uhvro8a.pfb>
-Output written on TFG.pdf (140 pages, 5150847 bytes).
+blic/amsfonts/cm/cmex10.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/tymin/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tymin/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/tymin/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tymin/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/
+tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Use
+rs/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/
+Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb>
+Output written on TFG.pdf (76 pages, 2594690 bytes).
 PDF statistics:
- 2150 PDF objects out of 2487 (max. 8388607)
- 353 named destinations out of 1000 (max. 500000)
- 1582 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1143 PDF objects out of 1200 (max. 8388607)
+ 181 named destinations out of 1000 (max. 500000)
+ 954 words of extra memory for PDF output out of 10000 (max. 10000000)
 
