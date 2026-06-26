@@ -1,3 +1,8 @@
 /UIC
 /Cobertura
 
+*.acn
+*.log
+*.gz
+*.synctex(busy)
+*.toc
