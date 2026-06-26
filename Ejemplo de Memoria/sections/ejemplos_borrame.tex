@@ -1,0 +1,209 @@
+\chapter{Ejemplos de uso LaTeX}\label{cap:ejemplos}
+
+\todo[inline]{Este capítulo se incluye únicamente como ayuda y referencia de uso de \LaTeX. No debe aparecer en el documento final.}
+
+Tengo un acrónimo se hace de la siguiente manera, este es mi acrónimo:
+\begin{verbatim}
+    \gls{acro}
+\end{verbatim}
+
+
+
+
+
+%Given a set of numbers, there are elementary methods to compute its \acrlong{gcd}, which is abbreviated \acrshort{gcd}. This process is similar to that used for the \acrfull{lcm}.
+
+
+\todo[inline]{hola mundo}
+
+\section{Introducción}
+En este capítulo se muestran ejemplos de uso de \LaTeX para operaciones comunes. 
+
+\section{Estilos}\label{sec:estilos}
+Se pueden aplicar estilos al texto como \textbf{negritas}, \textit{cursiva} y \underline{subrayado}. También se \textcolor{red}{pueden} \textcolor{blue}{aplicar} \textcolor{green}{colores}, y \underline{\textit{combinar}} \textbf{\textcolor{red}{estilos}}. Se recomienda usar sólo negritas para hacer énfasis, y no abusar de este recurso.
+
+\section{Listados}
+Con itemize se pueden crear listas no numeradas:
+
+\begin{itemize}
+    \item Fresas
+    \begin{itemize}
+        \item Fresas
+        \item Melocotones
+        \item Piñas
+        \item Nectarinas
+    \end{itemize}
+    \item Melocotones
+    \item Piñas
+    \item Nectarinas
+\end{itemize}
+
+De manera similar, enumerate permite crear listas numeradas:
+
+\begin{enumerate}
+    \item Elaborar la memoria del TFG
+    \begin{enumerate}
+        \item Fresas
+        \item Melocotones
+        \item Piñas
+        \item Nectarinas
+    \end{enumerate}
+    \item Elaborar la presentación
+    \item Presentar el TFG
+    \item Solicitar el título de Grado
+\end{enumerate}
+
+\section{Subsecciones}
+Se pueden definir subsecciones con el comando subsection:
+
+\subsection{Primera subsección}\label{sec:subseccion}
+Esto es una subsección
+
+\subsection{Segunda subsección}
+Esto es otra subsección.
+
+\section{Imágenes y figuras}
+Todas las imágenes y figuras del documento se incluirán en la carpeta ``fig''. Se pueden incluir de la siguiente manera: fig \ref{fig:ejemplo}
+
+\begin{figure}[htp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fig/ejemplo.png}
+    \caption{Un feroz depredador}
+    \label{fig:ejemplo}
+\end{figure}
+
+Observe que las figuras se numeran automáticamente según el capítulo y el número de figuras que hayan aparecido anteriormente en dicho capítulo. Existen muchas maneras de definir el tamaño de una figura, pero se aconseja utilizar la mostrada en este ejemplo: se define el ancho de la figura como un porcentaje del ancho total de la página, y la altura se escala automáticamente. De esta manera, el ancho máximo de una figura sería 1.0 * textwidth, lo que aseguraría que se muestra al máximo tamaño posible sin sobrepasar los márgenes del documento.
+
+Tenga en cuenta que LaTeX intenta incluir las figuras en el mismo sitio donde se declaran, pero en ocasiones no es posible por motivos de espacio. En esos casos, LaTeX colocará la figura lo más cerca posible de su declaración, puede que en una página diferente. Esto es un comportamiento normal y no debe ser evitado.
+
+\section{Referencias}
+Observe cómo en el código fuente de esta sección se ha usado varias veces el comando ``label''. Este comando permite marcar un elemento, ya sea capítulo, sección, figura, etc. para hacer una referencia numérica al mismo. Para referenciar una ``label'' se usa el comando ``ref'' incluyendo el nombre de la referencia:
+
+Este es el capítulo \ref{cap:ejemplos}.
+
+En la sección \ref{sec:estilos} se muestran ejemplos de estilos.
+
+La subsección \ref{sec:subseccion} explica...
+
+En la Figura \ref{fig:ejemplo} vemos que...
+
+Esto evita que tengamos que escribir directamente los índices de las secciones y figuras que queremos mencionar, ya que LaTeX lo hace por nosotros y además se encarga de mantenerlos actualizados en caso de que cambien (pruebe a mover este capítulo al final del documento y observe cómo se actualizan automáticamente todos los índices referenciados). Además, las referencias mediante ``ref'' actúan como hipervínculos dentro del documento que llevan al elemento referenciado al pulsar en ellas.
+
+Es habitual nombrar las ``label'' con un prefijo que indica el tipo de elemento para encontrarlo luego más fácilmente, pero no es obligatorio.
+
+\section{Extractos de código}
+
+Se pueden incluir extractos de código mediante lstlisting:
+
+\begin{lstlisting}[language=Python, caption={Código Python}, label={cod:python}, captionpos=b]
+num = float(input("Enter a number: "))
+if num > 0:
+   print("Positive number")
+elif num == 0:
+   print("Zero")
+else:
+   print("Negative number")
+\end{lstlisting}
+
+Se admite gran variedad de lenguajes:
+
+\begin{lstlisting}[language=Java, caption={Código Java}, label={cod:java}, captionpos=b]
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+    }
+}
+\end{lstlisting}
+
+Los extractos de código también se pueden referenciar mediante label/ref: Extractos de código \ref{cod:python} y \ref{cod:java}.
+
+\section{Enlaces}
+Puede enlazar una web externa mediante el comando url: \url{https://www.example.com}. También se puede vincular un enlace a un texto mediante el comando href: \href{https://www.example.com}{dominio de ejemplo}.
+
+\section{Citas y bibliografía}
+En LaTeX, los elementos de la bibliografía se almacenan en un fichero bibliográfico en un formato llamado BibTeX, en el caso de este proyecto se encuentran en ``bibliografia.bib''. Para citar un elemento se usa el comando ``cite''. Se pueden citar tanto artículos científicos \cite{borrego2019} como enlaces web \cite{webETSII}. 
+
+También se puede usar el comando ``citet'' para incluir una referencia junto con el nombre de su autor o autores: \citet{borrego2021}. Todas las citas se numeran automáticamente y se incluyen en la sección de bibliografía del documento.
+
+Observe cómo los elementos bibliográficos almacenados en ``bibliografia.bib'' tienen una etiqueta asociada, que es la que se incluye al citarlos mediante cite. Añadir una referencia al fichero bibliográfico no hace que ésta aparezca automáticamente en la sección de bibliografía del trabajo, es necesario citarla en algún lugar del mismo.
+
+\section{Ecuaciones}
+LaTeX tiene un potente motor para mostrar ecuaciones matemáticas y un amplio catálogo de símbolos matemáticos. El entorno matemático se puede activar de muchas maneras. Para incluir ecuaciones simples en un texto se pueden rodear de símbolos dólar: $1 + 2 = 3$, $\sqrt{81} = 3^2 = 9$, $\forall x \in y~\exists~z : S_z < 4$.
+
+Las ecuaciones más complejas pueden expresarse aparte y son numeradas: ecuación \ref{eq:ecuacion}.
+
+\begin{equation}\label{eq:ecuacion}
+\lim_{x\to 0}{\frac{e^x-1}{2x}}
+ \overset{\left[\frac{0}{0}\right]}{\underset{\mathrm{H}}{=}}
+ \lim_{x\to 0}{\frac{e^x}{2}}={\frac{1}{2}}
+ +7 \int_0^2
+  \left(
+    -\frac{1}{4}\left(e^{-4t_1}+e^{4t_1-8}\right)
+  \right)\,dt_1
+\end{equation}
+
+\begin{equation}
+ \begin{matrix}
+  a & b & c \\
+  d & e & f \\
+  g & h & i
+ \end{matrix}
+\end{equation}
+
+
+    \begin{align*}
+     \Delta U &= Q -W \\
+     \delta S &= T \mathrm{d}S \\
+     S &= \mathrm{k_B}\ln\Omega
+    \end{align*}
+
+Dispone \href{http://www.yann-ollivier.org/latex/texsymbols.pdf}{aquí} de un amplio listado de símbolos que pueden usarse en modo matemático.
+
+\section{Caracteres y símbolos especiales}
+Algunos caracteres y símbolos deben ser escapados para poder representarse en el documento, ya que tienen un significado especial en LaTeX. Algunos de ellos son:
+
+\begin{itemize}
+    \item El símbolo dólar \$ se usa para ecuaciones.
+    \item El tanto por ciento \% se usa para comentarios en el código fuente.
+    \item El símbolo euro \euro{} suele dar problemas si se escribe directamente.
+    \item El guión bajo \_ se usa para subíndices en modo matemático.
+    \item Las comillas deben expresarse `así' para comillas simples y ``así'' para comillas dobles. Las comillas españolas pueden expresarse \textquote{así}.
+    \item La barra invertida o contrabarra \textbackslash{} se usa para comandos LaTeX.
+    \item Otros símbolos que deben escaparse son las llaves \{ \}, el ampersand \&, la almohadilla \# y los símbolos mayor que \textgreater{} y menor que \textless{}.
+\end{itemize}
+
+\section{Tablas}
+
+Un ejemplo de tabla se indica en la tabla \ref{tabla2}.
+
+\begin{table}[htp]
+    \centering
+    \caption{Ejemplo de una tabla.}
+    \vspace{0.2cm}
+    %\scalebox{1}{
+    \begin{tabular}{lllll}
+    \textbf{valor 1} & \textbf{valor 2}          & \textbf{valor 3}            & \textbf{total}            &  valor N                         \\ \hline
+    campo 1        & \multicolumn{4}{c}{union de celdas}                                                                                         \\
+    campo 2            & 2                         & 3                         & 4                         & j                         \\
+    campo 3           &                           &                           &                           & k                         \\ \hline
+    campo 4         & \cellcolor[HTML]{FFFE65}9 & \cellcolor[HTML]{FFFE65}8 & \cellcolor[HTML]{FFFE65}8 & \cellcolor[HTML]{FFFE65}j
+    \end{tabular}
+    %}
+    \label{tabla2}
+\end{table}
+
+\begin{table}[htp]
+    \centering
+    \caption{Ejemplo de una tabla.}
+    \vspace{0.2cm}
+    %\scalebox{1}{
+    \begin{tabular}{lllll}
+    \textbf{valor 1} & \textbf{valor 2}          & \textbf{valor 3}            & \textbf{total}            &  valor N                         \\ \hline
+    campo 1        & \multicolumn{4}{c}{union de celdas}                                                                                         \\
+    campo 2            & 2                         & 3                         & 4                         & j                         \\
+    campo 3           &                           &                           &                           & k                         \\ \hline
+    campo 4         & \cellcolor[HTML]{FFFE65}9 & \cellcolor[HTML]{FFFE65}8 & \cellcolor[HTML]{FFFE65}8 & \cellcolor[HTML]{FFFE65}j
+    \end{tabular}
+    %}
+    \label{tabla3}
+\end{table}

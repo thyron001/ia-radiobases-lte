@@ -1,0 +1,484 @@
+\chapter{Metodología}
+\label{cap:metodologia}
+
+\section{Introducción y generalidades}
+\label{sec:Ch3Intro}
+Como se evidenció en la revisión del estado del arte presentada en el Capítulo \ref{chap:MarcoTeorico}, las redes neuronales han demostrado resultados prometedores en el campo de la codificación de canal frente a códigos convencionales. Sin embargo, la investigación se ha orientado mayormente a canales caracterizados por ruido aditivo Gaussiano. \gls{AWGN}. A partir de este hecho, nace la motivación de llevar esta aplicación de Deep Learning a uno de los canales más conocidos y estudiados en la teoría de codificación, este es el \gls{BSC}.
+
+El proceso para llevar a cabo nuestro objetivo se basa en tomar un enfoque experimental, en el que se puede proponer diferentes modelos y arquitecturas para descubrir y obtener modelos óptimos de redes neuronales que puedan ser aplicables a un BSC en el contexto de las dificultades propias que este canal conlleva para un codificador, dada sus condiciones propias de funcionamiento y el tipo de información que puede ser introducida y obtenida del canal (bits con valores de 0 y 1).
+
+En este sentido se han considerado dos escenarios de experimentación: El primero plantea el uso de un \gls{BSC} sin retroalimentación donde el codificador y decodificador, que tienen arquitecturas de redes neuronales como eje central de funcionamiento, y se entrenarán simultáneamente; 
+por otro lado, se contempla un segundo escenario en el que se busca evaluar las ventajas evidentes que ofrece un canal de comunicación con retroalimentación, para esto se hará uso de algunas metodologías para la generación de códigos en canales que tienen está característica. Sin embargo, llevar a cabo esto implica realizar un grupo de adaptaciones al primer escenario.
+
+Para llevar a cabo el entrenamiento de las redes neuronales, se aplicará aprendizaje supervisado, donde a partir del dataset original se aplicará la función de pérdida de entropía binaria cruzada con la información que entregue el decodificador después de haber atravesado el canal con cierta probabilidad de error $q$. Luego de esto, se contrasta los resultados con respecto a códigos convencionales seleccionados para realizar la comparación de rendimiento y se busca dar una interpretación a los resultados obtenidos con el uso de los codificadores y decodificadores basados en Deep Learning para comprender lo que la red neuronal ha descubierto. 
+
+\section{Implementación de Códigos Convencionales}
+
+Como ya se mencionó en la Sección \ref{sec:Ch3Intro}, la evaluación de un código descubierto mediante técnicas basadas en redes neuronales consiste en contrastar los resultados con aquellos obtenidos mediante las técnicas de codificación convencionales de mejor desempeño. Con este fin, se realizó un trabajo de investigación, con el objetivo de encontrar documentación, librerías y ejemplos que permitan implementar códigos convencionales sobre un canal binario simétrico. El propósito fundamental es el de de obtener gráficas de \gls{BER} frente la probabilidad de error de un BSC, para distintas técnicas convencionales de codificación de canal. Esto posibilitará poder realizar un análisis comparativo con codificadores implementados por medio de redes neuronales convencionales o recurrentes.
+
+En el marco de este trabajo de titulación se seleccionaron códigos clásicos y muy importantes en el área de la codificación como son los convolucionales y los códigos Hamming, así mismo, códigos didácticos y baja complejidad de implementación como los códigos de repetición y algunas técnicas de codificación de alto desempeño como son los turbo códigos y códigos polares.
+
+Con este grupo de técnicas clásicas, se pretende evidenciar la eficiencia que pueden tener códigos generados mediante redes neuronales y analizar ventajas y desventajas de su uso. A continuación se presenta una breve revisión de cada uno de estos códigos, así como detalles de su implementación en el contexto de este proyecto.
+
+\subsection{Códigos convolucionales}
+Los códigos convolucionales, constituyen una de las aproximaciones clásicas a la protección de errores. Estos se diferencian de los códigos de bloque, debido a que el codificador es un sistema con memoria. La literatura en el contexto de la evaluación de este tipo de códigos en el contexto de BSC es escasa, por lo que se optó por la implementación de un escenario donde se haga uso de este tipo de codificadores para ver su comportamiento en el canal de interés. Con este fin, se utilizó la librería ``CommPy'' creada por el investigador Veeresh Taranalli, y documentada en \cite{b18}. Esta librería posee un conjunto de herramientas de código abierto, que implementan algoritmos de comunicaciones digitales en Python, empleando algunas librerías tradicionales como NumPy y SciPy. En la documentación existen múltiples ejemplos de uso sobre el proceso de codificación y decodificación con el codificador convolucional. A partir de estos ejemplos se genera el escenario de prueba descrito a continuación: 
+
+Primero se define el modelo del canal binario simétrico, mediante una función que tiene implementada la misma librería. Luego de esto, se definen los respectivos parámetros del codificador convolucional, como se detalla más adelante. Antes de eso, se debe destacar que la matriz generadora se describe matemáticamente como se indica en \eqref{e9}.
+\begin{equation}
+    G\left(D\right)= \left[1+D^{2}, 1+D+D^{2}\right]
+    \label{e9}
+\end{equation}
+El primer parámetro que se define es el tamaño de la memoria, que para este codificador se usa dos elementos de retardo. Luego se define en el programa la matriz generadora del código convolucional. Para ello se emplea las representaciones (en base octal) de los polinomios generadores, en este caso ``0o5'' y ``0o7'', esto se puede comprobar en \cite{b19}, donde se menciona brevemente las representaciones octales de los polinomios generadores para una tasa de transmisión (rate) de 1/2.  Luego de esto se genera la estructura de la trama (Trellis), aquí se usa la librería \textit{CommPy}, ingresando la memoria del codificador y la matriz generadora en la función ``cc.Trellis'' de \textit{CommPy}.% Sin duda esa es la sección más teórica en la implementación del escenario. 
+
+A continuación, se establece una sección con un nivel de generalidad superior: en primer lugar, se declara las probabilidades de prueba, es decir las condiciones del canal que serán evaluadas. Para este fin se define un rango de probabilidades desde 0.0001 hasta 0.15, generando 20 puntos para obtener una cantidad de datos suficiente que nos brinde una resolución de información adecuada. Acto seguido, se plantean algunas variables relacionadas a los bloques de información para el proceso de prueba.
+
+Para la evaluación seleccionamos un número de bloque correspondiente a 100000 palabras, de la totalidad del bloque se van tomando lotes más pequeños de 100 palabras de 50 bits, es decir, el proceso de tomar un lote y pasarlo por el escenario en total se realiza 1000 veces en cada época. Para este caso, se ejecuta el experimento por 10 épocas, y en cada una se obtiene una medición del \gls{BER} promedio para cada probabilidad de error evaluada en el BSC. Finalmente, todas estas mediciones se promedian entre sí para obtener la gráfica de \gls{BER} vs probabilidad con la posibilidad de adicionalmente observar sus correspondientes intervalos de confianza. 
+
+Dentro del escenario de prueba, en primer lugar, los mensajes son codificados mediante la función ``conv\_encode", que recibe como parámetros los 50 bits de información y la estructura Trellis, con esto se tiene como resultado 100 bits y un residuo debido al funcionamiento intrínseco de los códigos convolucionales. 
+
+Esta información codificada entra a la función de canal binario simétrico y se ve afectada en función de la probabilidad. Acto seguido, la información es recibida por el decodificador, el cual usa la función ``cc.viterbi\_decode'' de la librería \textit{CommPy} para la decodificación, está función, los bits que se reciben del canal, la estructura Trellis del codificador y la profundidad de traceback que recomienda el ejemplo de uso. Con esto el resultado es una palabra de 50 bits. 
+
+Para el cálculo del \gls{BER} se usa la función ``hamming\_dist'' de la librería para contar el número de errores por palabra. Esta función tiene como parámetros el mensaje original y el decodificado, de esta forma se va comparando y se van sumando los errores encontrados. Después, simplemente se genera un cociente entre el total de errores encontrados sobre el total de bits de bits de información enviados y se obtiene el \gls{BER}.
+
+En esencia, este es el funcionamiento para el escenario con uso de códigos convolucionales. Básicamente se realiza el mismo procedimiento para un codificador convolucional de 1/3. La diferencia es que la matriz generadora cambia a la que se presenta en la ecuación \ref{e13} y también el número de memoria a 3.
+\begin{equation}
+    G\left(D\right)= \left[1+D+D^{2},1+D+D^{2},1+D^{2}\right]
+    \label{e13}
+\end{equation}
+La representación octal de la matriz generadora para 1/3 es ``0o7'', ``0o7'' y ``0o5'', con base en esto y la memoria, se sigue el mismo proceso para conseguir la construcción del codificador y el decodificador Viterbi.
+
+
+\subsection{Turbo códigos}
+
+Otro  de los códigos convencionales utilizados para comparar los resultados obtenidos con las redes neuronales corresponde a los turbo códigos. Como se menciona en la Sección \ref{chap:MarcoTeorico} donde se muestra algunos resultados de su rendimiento sobre un canal \gls{AWGN}, la documentación sobre su uso en un canal binario simétrico es escasa. 
+
+Para generar y comprobar el desempeño de los turbo códigos, este proyecto optó por la librería \texttt{pyturbo}, desarrollada por Paul David \cite{libturbocodes}. Esta librería incluye códigos referentes a un codificador turbo, decodificador turbo, un decodificador Trellis, un canal \gls{AWGN} y también un ejemplo de su uso. Este ejemplo empieza generando un entrelazador aleatorio el cual es clave para, en base a este instanciar el codificador y decodificador, posteriormente y para cada valor de \gls{SNR} se generan vectores de bits aleatorios, estos vectores pasan por el turbo codificador y después se transmiten por el canal \gls{AWGN}. Finalmente, se decodifica el vector recibido, y se calcula la tasa de error de bit para cada valor de \gls{SNR}.
+
+Tomando en cuenta este ejemplo y la disponibilidad de esta librería se creó un código que se utilizará para la codificación de mensajes y su transmisión por medio de un canal binario simétrico. El proceso de este código empieza por definir funciones de cálculo de \gls{BER}, la definición del modelo de un \gls{BSC} y la generación de turbo codificador y decodificador. Posteriormente, se crea una función que empieza generando un bloque de 100 palabras de 50 bits cada una y un bloque de 100 palabras y 156 bits cada una (150 bits es debido a la tasa de 1/3 y 6 bits extra debido a las colas de terminación de los codificadores convolucionales). 
+
+El primer bloque genera bits aleatorios que serán transmitidos y el segundo genera bits pero con una probabilidad $q$ de que el bit sea igual a 1 ya que esto será utilizado como ruido del canal. Posteriormente, estos datos se toman de palabra en palabra y se procede a codificar los datos de transmisión, de este modo, se tiene un vector de 156 bits, este vector, junto al vector de ruido son ingresados al canal binario simétrico. 
+
+A la salida del canal tenemos un vector de 156 bits afectado por el efecto del canal, estos se decodifican para de ese modo, tener un vector de 50 bits nuevamente. Finalmente, este se compara con el vector original y de esa forma se obtiene el valor de \gls{BER} para esa palabra con un q específico. Este proceso se hace varias veces para cada valor de probabilidad de error de bit $q$.
+
+\subsection{Código de Repetición}
+La lógica para codificación por repetición es sencilla, y se detalla a continuación. En primer lugar se genera la información a ser transmitida, siguiendo los mismos lineamientos mencionados para la evaluación de los códigos convolucionales. Un codificador de repetición lo que hace es leer cada bit de información y lo repite en función de un factor. Suponiendo que el factor de repetición es 3, el ejemplo que se muestra en la Figura \ref{f11} muestra el funcionamiento del codificador para una tasa de 1/3.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=10cm]{Mateo/f11.jpg} 
+  \caption{Codificador de repetición.}
+  \label{f11}
+\end{figure}
+Como se observa en la Figura \ref{f11}, cuando un bit ingresa al codificador, este se repite tres veces (factor de repetición 3). Por otro lado, el funcionamiento del decodificador es algo distinto, puesto que se debe señalar que este método funciona solo para factores de repetición impares, puesto que el decodificador tiene una lógica de votación. De esta manera, siempre se necesita que exista mayoría de unos o ceros, como se observa la Figura \ref{f12}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=12cm]{Mateo/f12.jpg} 
+  \caption{Decodificador de repetición.}
+  \label{f12}
+\end{figure}
+Note que en la Figura \ref{f12}, se dispone del mensaje que se envió en la Figura \ref{f11}, pero se ha visto afectado por efectos de enviarlo mediante el canal binario simétrico. El decodificador sabe que el factor de repetición es 3, por lo que, toma tres bits de entrada y realiza un proceso de votación. Como se observa, el decodificador logra recuperar el primer y segundo bit correctamente, sin embargo, puesto que para el tercer bit ocurre una alteración sobre los bits codificados (dos de los tres bits están complementados), entonces, no se logra recuperar correctamente. 
+
+A pesar de un funcionamiento simple que se contrasta con algunas limitaciones, este tipo de códigos son muy didácticos para realizar comparaciones con el resto de códigos.
+
+\subsection{Hamming}
+
+Finalmente, el último código convencional que será generado es el código de Hamming (15, 11); este código Hamming ha sido seleccionado debido a que contiene el tasa mas cercana a 3/4 y de esa forma será útil para compararlo con códigos descubiertos por una red neuronal con tasa 3/4. El proceso de codificación de este algoritmo se ha desarrollado inspirado en \cite{Hammyoutube}, donde se explica de manera didáctica la dinámica de los bits de paridad en un bloque de bits y cómo estos son capaces de detectar errores en un código una vez que se colocan bits de paridad. Como es ya sabido, este tipo de códigos puede corregir únicamente un error.
+
+Para la implementación del codificador, se parte de los bits a transmitir, las posiciones en las que se colocarán estos bits y la dimensión de la matriz. Posteriormente, se colocan los bits de información en sus respectivos lugares y se realiza el cálculo de los bits de paridad de cada ``porción'' de la matriz. Estos bits se colocan en sus respectivas posiciones y finalmente, se devuelve un vector codificado de 15 bits.
+
+Para la implementación del decodificador, se toman los bits que salen del canal binario simétrico y las posiciones en las que debería encontrarse la información. Mediante una implementación en bucle, se itera sobre los bits de la matriz haciendo una operación XOR entre cada una de las posiciones en las que se tiene un bit 1. Posteriormente, se verifica el resultado final de la operación \gls{XOR}: en caso de ser 0, no se ha encontrado un error; por otro lado, en caso de ser distinto de 0, se ha encontrado un error. La ventaja de este código es que, en caso de existir un error, el resultado final de la operación \gls{XOR} da la posición (en binario) donde se encuentra el error, de este modo se puede corregir volteándolo. Finalmente, de las posiciones donde se debe encontrar la información, se extraen los bits y así obtenemos el vector decodificado.
+
+
+
+\section{Descubrimiento de códigos mediante Deep Learning}
+
+%Proceso de construccion de lso diferentes modelos:
+%explicar como se llego al mejor modelo: experimentacion con parameteros, arquitecturas, enfoques (enviar o no el bit original)
+
+Como se mencionó en la Sección \ref{sec:coddepbsc}, el descubrimiento de códigos mediante Deep Learning se lleva a cabo en dos escenarios: el primero sobre un \gls{BSC} sin retroalimentación, donde se plantean dos metodologías de construcción de mensaje codificado; y
+el segundo escenario donde se empleará un canal con retroalimentación, considerando que la probabilidad de error del canal hacia adelante (forward) será diferente (generalmente mucho mayor) que la del canal hacia atrás (feedback). Este enfoque permitirá explorar nuestra metodología experimental para analizar la magnitud de la influencia que puede tener el canal de retroalimentación en el desempeño final del codificador y el decodificador. Cada experimento planteado se basa en la propuesta presentada en \cite{b12} para canales \gls{AWGN}, tomando en cuenta todas las adaptaciones necesarias que implica un modelo de canal binario.
+
+%%%%%%%%%%%%%%%%%%
+
+\subsection{Modelo de BSC}
+
+Uno de los primeros elementos a considerar es el modelo del canal binario simétrico. Un \gls{BSC} admite únicamente valores binarios para su ingreso y salida, en particular 0 y 1. Estos valores transmitidos son afectados por el ruido del canal, lo que puede provocar que los bits se ``volteen'' durante la transmisión. Se le denomina canal simétrico porque la probabilidad $q$ de que un 0 se convierta en 1 es la misma que la probabilidad de que un 1 se convierta en 0.
+
+Para implementar el modelo de un \gls{BSC} se empieza generando un vector aleatorio de bits llamado vector de ruido, el cual debe tener el mismo tamaño que el vector del mensaje. Además, el vector de ruido tiene la característica de que la probabilidad de generar un 1 en lugar de un 0 es igual a la probabilidad de que un bit se voltee. Finalmente, se realiza una operación \gls{XOR} (OR ``exclusivo'') entre los dos vectores, resultando en un mensaje afectado por el ruido.
+
+Este proceso simula perfectamente los efectos de transmisión sobre un canal binario simétrico porque al ejecutar un \gls{XOR} entre un bit del vector de mensaje y un bit del vector de ruido, el bit del mensaje cambiará de estado si el bit correspondiente del vector de ruido es 1. Dado que los bits de 1 en el vector de ruido se generan según la probabilidad de volteo de bit en el canal, la salida del canal será un mensaje con una probabilidad de error en cada bit igual a la probabilidad de torsión del canal.
+%%%%%%%%%%%%%%%%%%
+
+
+\subsection{Codificación basada en Redes Neuronales}
+
+A continuación, se presenta los diferentes escenarios en lo que se evalúa el uso de redes neuronales para el descubrimiento de códigos. Inicialmente, la Sección \ref{sec:ExpNoFeeback} presenta el enfoque propuesto para escenarios sin retroalimentación, mientras que su incorporación al modelo de canal se presenta en la Sección \ref{sec:ExpFeedback}. En total se realizarán 5 experimentos, los tres primeros experimentos serán en redes sin feedback y el resto serán en redes que usen retroalimentación. Los experimentos sin retroalimentación se diferencian en la manera que el codificador genera los datos codificados y el decodificador los toma. Por otro lado, los experimentos sin retroalimentación se diferencian en la forma en la que los datos son decodificados.
+ 
+\subsection{Codificación para un BSC sin retroalimentación}
+\label{sec:ExpNoFeeback}
+
+En general, puesto que en un modelo de comunicación convencional sin retroalimentación los codificadores no tienen acceso a la información disponible en el decodificador, lo conveniente es usar redes neuronales convencionales. Como se presenta más adelante, se puede utilizar modelos particulares de redes neuronales para sacar mayor provecho en caso que retroalimentación esté disponible.
+
+En el escenario de un BSC comunicando transmisor con receptor, nuestra propuesta se basa en utilizar simplemente redes que internamente están construidas con capas lineales las cuales están interconectadas entre sí. Esto no implica que la metodología de funcionamiento de las redes sea la misma, pues se pueden realizar algunas modificaciones en relación a cómo se componen las tramas de información codificadas como se describe más adelante. En la Figura \ref{f13}, se presenta el escenario planteado para estos experimentos sin retroalimentación.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=15cm]{Imagenes REDES/ANN SIN FB.png} 
+  \caption{Arquitectura del escenario experimental sin retroalimentación.}
+  \label{f13}
+\end{figure}
+Como puede observarse, la idea es que el transmisor envíe información codificada a través de un canal simétrico binario y que el decodificador realice el proceso de decodificación. A medida que progresa el proceso de entrenamiento, se espera que los pesos internos de las redes se hayan ajustado de tal manera que puedan solventar los errores producidos por el canal y se consiga un modelo descubierto por la red neuronal, y que sea capaz de obtener tasas de \gls{BER} comparables con otros códigos.
+
+A continuación describimos brevemente cada uno de los experimentos desarrollados para este escenario, fundamentalmente se distinguen en la manera en que la información de salida del codificador es generada, en el experimento 1 y 2 se emplea una tasa de codificación de 1/3, pero la forma de generar los bits para la transmisión es distinta y se explicará en las Subsecciones \ref{Exp1} y \ref{Exp2} respectivamente. Para el experimento \ref{Exp3} se emplea una tasa de codificación de 3/4, lo que induce cambios estructurales de la entrada y salida tanto para el codificador y decodificador, el detalle de estos cambios se revisarán en dicha Subsección. El tamaño de mensaje es de 50 bits codificados en binario plano para el experimento 1 y 2 y para el experimento 3 el tamaño del mensaje es de 12 bits.  
+
+
+\subsubsection{Experimento 1}
+\label{Exp1}
+%%%% Red entra un bit, salen 2 codificados, se envia bit de informacion--M
+%%%%% y dos bits de codificacion
+
+La estructura funcional de este experimento se inspira en la estructura propuesta en \cite{b12}. Naturalmente se realiza un conjunto de modificaciones y adaptaciones en el contexto del modelo de canal y la ausencia de retroalimentación. El proceso de obtención de un modelo entrenado con el mejor desempeño se realizaron un conjunto de pruebas, en las que se modifica una serie de parámetros que incluyen variaciones de la arquitectura de la red, y del proceso de entrenamiento sí mismo. Entre estos parámetros se puede mencionar: tamaños de lote, tasa de aprendizaje, número de épocas, tamaño de bloque, número de neuronas, probabilidades de entrenamiento y diferentes funciones de activación. El resumen de todas estas pruebas realizadas se presenta en la Tabla \ref{tab2}, en la que también se incluye los mejores resultados obtenidos para cada una de las redes empleadas. La arquitectura del codificador utiliza la estructura que se muestra en la Figura \ref{f14}, donde $c_{1}$ son los bits que se ingresan al codificador y $c_{1,1}$, junto a $c_{2,2}$ son los bits codificados (aquellos que salen de la red neuronal). 
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Imagenes REDES/ANN antipodal.png} 
+  \caption{Estructura del codificador de experimento 1 (E1).}
+  \label{f14}
+\end{figure}
+En rasgos generales, en esta estructura de codificador la trama de envío se conforma mediante un bit correspondiente al mensaje original y dos bits redundantes que se generan mediante el codificador. Este proceso se repite para cada uno de los 50 bits de cada mensaje, por lo que la palabra codificada termina con una longitud de 150 bits (tasa de 1/3). El bit original tanto para ser enviado, como para entrar en el codificador pasa por un proceso previo de señalización antipodal, donde los bits con 1 se mantienen, pero los bits con cero se convierten en -1, es decir, se realiza un proceso similar a una modulación \gls{BPSK}. Este proceso de señalización antipodal se agregó al observar que la red neuronal no reaccionaba apropiadamente cuando sus entradas tienen valores de cero y ningún modelo era capaz de recuperarse de los errores, e incluso fue peor que enviar datos sin codificar en muchos casos. La explicación a este fenómeno es que los pesos internos de las neuronas al multiplicarse por los bits de entrada marcados como cero complicaban el aprendizaje de la red.
+
+Este proceso se realiza con cada uno de los 50 bits de mensaje como se aprecia en la Figura \ref{f14}. Una vez se tiene la palabra codificada de 150 bits, esta se envía por el canal de comunicación el mismo que modifica la secuencia por los efectos del ruido. Un punto importante a señalar es qué para el proceso de aprendizaje automático, se debe considerar la probabilidad de error del canal BSC utilizada en entrenamiento, la cual ha sido elegida como 0.15, y que los resultados de la evaluación del modelo entrenado se obtienen probando diferentes valores de probabilidad. En particular se realiza un barrido desde 0.0001 hasta 0.15 (el valor usado durante el entrenamiento). 
+
+La estructura del decodificador para el experimento 1 (y también para el siguiente Experimento 2) es la que se muestra en la Figura \ref{f15}, donde $y_{1,1}$ son los bits codificados que ya han pasado por el canal.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=10cm]{Imagenes REDES/Decoder ANN.png} 
+  \caption{Estructura del decodificador de experimento 1 y 2.}
+  \label{f15}
+\end{figure}
+
+El gráfico de arriba muestra que el decodificador toma los bits de las secuencias recibidas y los toma de tres en tres en este caso, puesto que se está trabajando con una tasa de 1/3. Estos tres bits ingresan a un par de capas lineales completamente conectadas entre sí y termina con una función de activación de tipo sigmoide. Para este punto hay que mencionar que la salida de la red tiene valores reales, esto para que la función de entropía cruzada binaria pueda calcular la pérdida y el optimizador sea capaz de ajustar los pesos correspondientes. Aun así la salida final corresponde a la salida de una función de tipo heaviside, que permite obtener valores binarios.
+
+También hay que destacar que como parte de experimentación y por limitaciones de códigos a una sola tasa, se practicó diversas modificaciones pequeñas a la estructura para obtener una tasa de bits transmitidos (rate) diferente. Por ejemplo, para 1/2, la única diferencia a considerar con respecto a la Figura \ref{f14}, es que el codificador ahora genera un solo bit redundante y al momento de armar la trama de envía el bit original y el de codificación obteniendo una tasa de 1/2.
+
+Igualmente, para el decodificador, simplemente se ajusta el número de entradas, pues ahora se reciben los bits de dos, en consecuencia, del cambio de tasa de codificación.
+
+\subsubsection{Experimento 2}
+\label{Exp2}
+%%%% Red entra un bit, salen 3 codificados y se envian al canal--M
+En este experimento el objetivo es hacer que la red neuronal genere todos los bits a ser transmitidos. La estructura se muestra en la Figura \ref{f16}.
+
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=11cm]{Imagenes REDES/ANN sin antipodal.png} 
+  \caption{Estructura del codificador de experimento 2 (E2).}
+  \label{f16}
+\end{figure}
+
+La diferencia en esta estructura es que para cada bit de información que ingresa al codificador, mismo que previamente pasa por un proceso de señalización antipodal, la red genera una salida con 3 bits codificados, es decir, el bit del mensaje original no se incluye en la trama de información codificada. Con este enfoque se busca identificar cómo construye la trama el codificador tras el proceso de aprendizaje.
+
+Las tramas generadas por el decodificador se envían por el canal binario simétrico y llega al decodificador. La estructura que se emplea para el decodificador es la misma que se muestra en la Figura \ref{f15}, pues ingresan los 3 bits, el cual por dentro posee 2 capas lineales conectadas entre sí y produce una salida que pasa por una función de activación sigmoide (para el cálculo de la función de pérdida) y posteriormente una función heaviside para generar la salida definitiva del decodificador.
+
+En este experimento también se realiza una modificación para el cambio de la tasa de codificación, la consideración que se debe tener en la Figura \ref{f16}, es que ahora la red saca 2 bits y estos son enviados por el canal. Después el decodificador también sufre un cambio en la entrada para recibir únicamente los 2 bits codificados, en general el resto de la estructura es la misma.
+
+
+\subsubsection{Experimento 3}
+\label{Exp3}
+Para el tercer y último experimento de códigos sin \textit{feedback}, se ha cambiado ligeramente la arquitectura y la tasa de codificación usadas tanto para el codificador como para el decodificador. De la misma manera que en el primer experimento, se han realizado varias pruebas modificando parámetros como tamaños de lote, tasas de aprendizaje, número de épocas, tamaños de bloque, etc. Nuevamente, los mejores resultados se presentan en la Tabla \ref{tab2}.\\
+
+La arquitectura usada para el codificador de este tercer experimento la podemos ver en la Figura \ref{FIG:ANN3_4}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Imagenes REDES/ANN 3_4.png} 
+  \caption{Estructura del codificador del tercer experimento (E3).}
+  \label{FIG:ANN3_4}
+\end{figure}
+La arquitectura de este experimento se muestra de forma simplificada. Como primer paso, se transforman los bits a una representación en señalización antipodal, ya que, como se mencionó anteriormente, al existir valores de 0, estos no se ven afectados por la red neuronal y, por lo tanto, no son codificados correctamente. Una vez que se tienen los bits en forma antipodal, se arman tramas de 3 bits y se ingresan al codificador lineal, el cual, a su salida, entrega un bit de codificación. Esto se hace con todos los bits del mensaje, tomándolos en tramas de 3 bits.
+
+Posteriormente, se concatenan los bits de codificación al final de la palabra original y se transmiten a través del canal binario simétrico, donde serán afectados por el ruido del canal. Finalmente, los bits afectados por el canal serán introducidos al decodificador, cuya estructura se presenta en la Figura \ref{FIG:ANN3_4_DEC}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=8cm]{Imagenes REDES/Decoder ANN3_4.png} 
+  \caption{Estructura del decodificador del tercer experimento (E3).}
+  \label{FIG:ANN3_4_DEC}
+\end{figure}
+La estructura del decodificador tiene como entrada la palabra codificada completa, es decir, los 16 bits (en caso de que se codifiquen 12 bits), y tiene como salida una palabra de 12 bits, los cuales serán tratados como el mensaje decodificado. Finalmente, este mensaje decodificado será comparado con el mensaje original para comprobar el rendimiento del codificador/decodificador. Este experimento resulta interesante debido a dos factores. El primer factor es el hecho de que forzamos al codificador a encontrar algún tipo de relación para codificar 3 bits en uno solo, y el segundo factor es que se entrega libertad al decodificador de hallar relaciones entre toda la palabra codificada y no solo en ciertas porciones para llegar a la palabra decodificada de 12 bits.
+
+\subsection{Incorporación de retroalimentación (feedback)} 
+\label{sec:ExpFeedback}
+
+La motivación para usar canales de retroalimentación es que siempre ha sido esencial para mejorar el rendimiento de un canal de comunicación. La disponibilidad de un canal para retroalimentación brinda la posibilidad de contar con información sobre el estado de la transmisión de datos, esto ayuda a ajustar y optimizar algunos parámetros los cuales ayudan a garantizar una comunicación eficiente y confiable. Existen algunas maneras para hacer uso del canal de retroalimentación, pero la idea general siempre es que este aporte información acerca del canal de comunicación y realizar mejoras en codificación que permitan aumentar mejorar el \gls{BER} del canal.
+
+Al realizar codificación con retroalimentación, es decir, codificación que cuenta con acceso a la información que llegó al decodificador, es necesario aprovechar esta información de la menor manera. Para ello se hace uso de redes neuronales recurrentes tanto en codificador como en decodificador. Note que es importante recalcar que el canal de retroalimentación en la práctica es ruidoso (aunque un feedback perfecto puede considerarse también para la determinación de los límites teóricos de la comunicación). El nivel de ruido en el canal de retro alimentación también es relevante, puesto que de éste depende si el canal puede en realidad contribuir a disminuir los valores de \gls{BER} o en el peor de los casos exacerbarlos, lo cual es motivo de interés académico y continua investigación.
+
+Usando la retroalimentación de la transmisión para alimentar a las redes neuronales se han generado más experimentos los cuales se asemejan a los realizados en la Sección \ref{sec:ExpNoFeeback}. De esta manera se puede llevar a cabo una comparación entre los códigos obtenidos con y sin retroalimentación y así evaluar la influencia de la retroalimentación.
+
+La Figura \ref{FIG:RED_FB} muestra un esquema simplificado de la estructura utilizada, en ella se puede observar tanto el canal usado para la transmisión de datos como el canal usado para la retroalimentación.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=13cm]{Imagenes REDES/RNN CON FB.png} 
+  \caption{Arquitectura del escenario experimental con retroalimentación.}
+  \label{FIG:RED_FB}
+\end{figure}
+
+\subsubsection{Experimento 4}
+%Entra 1 bit de informacion, el feedback, dos feedbacks de codificados y al decodificador 3 bits le entran, sale 1.--M
+En la Figura \ref{f17}, se presenta la estructura del codificador para este escenario con retroalimentación. La idea tal como se observa es que tenga dos fases, en la primera se envía el bit de información del mensaje original, teniendo a consideración que tanto el canal hacia adelante como el de retroalimentación no experimentan ningún retardo, el codificador tiene acceso a feedback instantáneo. En otras palabras, en la siguiente ronda (uso del canal $i+1$) es posible que el codificador disponga del valor que entrega el canal de retroalimentación para cada bit transmitido en el uso de canal $i$. 
+
+Existe un problema evidente para el caso del primer bit a ser codificado, y del cual no se tiene feedback, por lo que las entradas de la red recurrente para este se completan con ceros. A partir del segundo bit, ya se dispone de la retroalimentación de los bits de codificación empleados en la ronda anterior. De esta manera, al codificador ingresan tanto el bit de información, como la retroalimentación de ese bit y también la retroalimentación de los bits de codificación anteriores, donde el bit de información se denota como $c_{1}$, la retroalimentación de ese bit como $\Tilde{y}_{1}$ y la retroalimentación de los bits de codificación anteriores como $\Tilde{y}_{1,1}$ y $\Tilde{y}_{1,2}$. Esto se refleja en la Figura \ref{f17}:
+
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=14cm]{Imagenes REDES/RNN.png} 
+  \caption{Estructura del codificador de experimento 4 (E4).}
+  \label{f17}
+\end{figure}
+
+
+Al igual que en los otros experimentos se aplica el proceso de cambio a señalización antipodal para las señales que ingresan al codificador se ejecuta de manera similar por la misma razón que se explicó con anterioridad. El decodificador tiene una estructura que se presenta en la Figura \ref{f18}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=8cm]{Imagenes REDES/Decoder GRU.png} 
+  \caption{Estructura del decodificador de experimento 4 (E4).}
+  \label{f18}
+\end{figure}
+
+
+Note en la Figura \ref{f18} que al igual que en caso sin retroalimentación, el decodificador toma los bits de entrada en grupos de tres, puesto que se emplea una tasa de 1/3. Estos bits ingresan en múltiples capas construidas con neuronas recurrentes de tipo \gls{GRU}. El objetivo de este enfoque es que estas capas vayan guardando la información de procesos anteriores (aprovechando la retroalimentación) y empleen esa información para llevar a cabo un mejor proceso de decodificación.
+
+Después que la información pasa por la capa de neuronas recurrentes entra a una capa lineal densa donde la salida que produce resulta del uso de una función de activación sigmoide son valores cercanos a cero o uno. Es muy importante entender que el hecho de que la salida no sea binaria no afecta en realidad al escenario de canal binario simétrico que planteamos, puesto que esa información de salida jamás vuelve a entrar al canal de vuelta, por lo que se mantiene concordancia con el objetivo principal del experimento, que es evaluar el comportamiento de las redes en este tipo de canales. Es así que las señales atraviesan una función de salida dura (heaviside) antes de ingresar a los canales hacia adelante (forward) y de retroalimentación (feedback).
+
+También debe considerarse que en el decodificador la capa de red recurrente es bidireccional, esto implica que se usan dos capas \gls{GRU} en cada paso de tiempo, una de ellas procesa la secuencia de entrada en la dirección temporal normal y la otra procesa en la dirección opuesta. También se debe tener en cuenta que el bias se encuentra activado, esto permite que la función de activación no se encuentre anclada al origen, por lo que es capaz de ajustarse mejor a los datos. 
+
+En este experimento, también se lleva a cabo modificaciones para obtener una tasa de 1/2 con el objetivo de contrastar los resultados con códigos convencionales. Con base en la Figura \ref{f17}, se debe considerar que solo se tienen 3 entradas, una es el bit del mensaje original, otra corresponde a su retroalimentación y finalmente, la retroalimentación de un bit redundante codificado. La salida del codificador entrega un solo bit de codificación. La palabra creada por el codificador consiste entonces del bit original y el codificado, de esta manera, el decodificador recibe 2 bits y entrega como resultado un solo bit decodificado.
+
+Así mismo se realizan cambios en cuanto a la estructura de las redes, pues revisando el estado del arte, se pudo apreciar que las redes \gls{LSTM}  tienen una mayor cantidad de almacenamiento interno en sus capas, por lo que se nos hizo interesante realizar las mismas pruebas pero con redes que tengan este tipo de capas. Para realizar esto, simplemente se llevó a cabo el cambio respectivo de las redes con uso de la librería. 
+
+De igual forma, se realiza el cambio para probar a tasas de codificación 1/2 y 1/3, la forma de realizarlo es exactamente la misma que ya se describió para \gls{RNN}.
+
+
+
+
+\subsubsection{Experimento 5}
+%%% Red entran tres bits, 3 bits de fb y el fb de la codificación y sale 1 codificado y al decodificador entran toda la plabra de 16 bits y salen 12 bit--S
+
+Para el quinto experimento se ha utilizado una arquitectura similar a la vista en el experimento 3. Esta también tiene una tasa de codificación 3/4, es decir que por cada 3 bits de información, se tiene uno de codificación. El esquema de la arquitectura usada para el codificador de este experimento la podemos ver en la Figura \ref{FIG:RNN3_4}.
+
+\begin{figure}[ht!]
+  \centering
+      \includegraphics[width=14cm]{Imagenes REDES/RNN 3_4.png} 
+  \caption{Estructura del codificador del quinto experimento (E5).}
+  \label{FIG:RNN3_4}
+\end{figure}
+
+Se puede divisar de forma sencilla cómo se conforma la red que sirve como codificador. En primer lugar y de forma análoga al experimento 3, se transforman los bits a una presentación antipodal para un mejor funcionamiento de la red. Posteriormente se arman tramas de 7 bits los cuales incluyen 3 bits de información, la retroalimentación recibida al enviar esos 3 bits y por último la retroalimentación correspondiente a la transmisión del bit de codificación. La salida de este codificador es 1 bit de codificación para así mantener la tasa (rate) de 3/4.
+
+Después de codificar la información se concatenan los bits de codificación al final de la palabra original y así se transmiten a por medio del canal de comunicación. Finalmente, los bits afectados por el ruido del canal serán introducidos al decodificador, cuya estructura se presenta en la Figura \ref{FIG:RNN3_4_DEC}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=7cm]{Imagenes REDES/Decoder GRU3_4.png} 
+  \caption{Estructura del decodificador del quinto experimento.}
+  \label{FIG:RNN3_4_DEC}
+\end{figure}
+Este decodificador tiene como entrada todos los bits que salen del canal, es decir, la palabra codificada completa y como salida entrega una palabra de 12 bits. Estos 12 bits serán tratados como el mensaje decodificado.
+Finalmente y de forma similar al resto de experimentos, este mensaje decodificado será comparado con el mensaje original para comprobar el rendimiento del codificador/decodificador. Este experimento resulta interesante debido a que además de los dos factores descritos en el experimento 3, se puede observar si el canal de retroalimentación tiene influencia en la codificación. 
+
+
+\subsection{Entrenamiento de los modelos}
+
+El proceso de entrenamiento en general de las redes planteadas en cada uno de los cinco experimentos explicados anteriormente se ejecuta de manera similar y siguiendo ciertos lineamientos. Como se menciona en el Capítulo \ref{chap:MarcoTeorico}, especialmente en la Sección \ref{sec:pybsc}, existe un proceso estándar que se debe considerar para entrenar redes neuronales de manera exitosa.
+
+En primer lugar, se debe considerar la fuente de los datos, cuyo proceso de construcción de la información se muestra en la Figura \ref{f19}.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=13cm]{Mateo/f19.jpg} 
+  \caption{Construcción de la información.}
+  \label{f19}
+\end{figure}
+
+
+La fuente de información se obtiene generando aleatoriamente 100000 mensajes codificados en binario plano correspondiente a palabras de 50 bits (sin embargo, se debe considerar que la única diferencia con tasa de codificación 3/4, es que el tamaño de las palabras es de 12 bits). La idea general es dividir ese bloque de información en lotes de 100 palabras de 50 bits, lo que da un total de 1000 lotes que poseen 100 palabras de 50 bits.
+
+Se tiene que considerar que, de igual manera, que antes de ingresar al entrenamiento, debe crearse una fuente de información de ruido en concordancia con la tasa de codificación que se esté trabajando. 
+%En cada ronda de entrenamiento se ingresa uno de estos lotes al modelo por cada bit de codificación que se va a generar. 
+Los lotes de ruido se generan de manera aleatoria usando una distribución de probabilidad Bernoulli, con una probabilidad de error $q$, correspondiente a la probabilidad de entrenamiento. Básicamente, se sigue la misma idea ilustrada en la Figura \ref{f19}, con la diferencia que se usa una distribución Bernoulli para la generación de ruido en cada bit de cada una de las palabras. Este lote de información de ruido se usa para modelar el canal como un simple modelo aditivo en módulo-2.
+
+Cada ronda de entrenamiento utiliza uno de estos lotes, cuando termina el lote se realiza el cálculo de la función de pérdida, específicamente, la entropía binaria cruzada, la cual es ampliamente empleada para redes neuronales que poseen salidas sigmoidales como este caso. El uso de esta función da como resultado un valor, el cuál ingresa al optimizador \textit{Adam}, correspondiente a un algoritmo de optimización de gradiente estocástico usado para el entrenamiento de redes neuronales profundas. Este optimizador mezcla dos métodos de optimización, el AdaGrad y RMSProp \cite{b34}, brindando de esta forma un método eficiente para ajustar parámetros del modelo. El último paso del entrenamiento, consiste en reajustar los pesos. Este proceso se repite hasta terminar con todos los lotes y posteriormente con cada una de las épocas de entrenamiento en la que se ingresa un nuevo bloque de datos. En la Figura \ref{f20}, se puede apreciar de manera gráfica este proceso.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=13cm]{Mateo/f20.jpg} 
+  \caption{Entrenamiento y ajuste de pesos.}
+  \label{f20}
+\end{figure}
+Se debe enfatizar que se realiza un entrenamiento simultáneo del codificador y decodificador. El modelo se planteó de esta manera ya que tomamos como inspiración la metodología de entrenamiento empleada en \cite{b12} en el que fundamentalmente se sigue la metodología de los auto-codificadores. Además que el codificador es dependiente de la información que obtiene el decodificador, existe una correlación implícita entre las dos estructuras de redes neuronales lo que obliga a una optimización simultánea.
+
+
+\subsection{Evaluación de los modelos.}
+\label{sec:eval}
+
+Para poner a prueba los modelos obtenidos tras el entrenamiento de las redes neuronales, se realiza un proceso similar a aquel usado para la optimización en cuanto al tratamiento de la información. La principal diferencia con el periodo de entrenamiento, es que ya no se realiza ninguna clase de reajuste de pesos a las estructuras internas, sino simplemente evaluar la salida para un determinado valor de entrada y estimar cuántos bits experimentaron errores de decodificación. En la Figura \ref{f21}, se presenta la arquitectura de prueba para el modelo.
+
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=15cm]{Mateo/f21.jpg} 
+  \caption{Proceso de prueba del modelo entrenado.}
+  \label{f21}
+\end{figure}
+
+El cálculo del \gls{BER} es uno de los puntos más importantes, puesto que se constituye como una de las mejores métricas para comparar el desempeño que tiene el modelo para corregir errores. Para ello, se debe entender la cantidad de datos que se comparan y cómo se calcula. 
+
+En primer lugar, sabemos tenemos definida una variable ``num block'', que indica el número de palabras en la fuente de información, en este caso 100000. El ``num block'' se divide en lotes con un número de palabras denominado ``batch size'', que en los escenarios planteados es de 100. Es decir, la cantidad de lotes existentes es de ``num block/batch size''. 
+
+Cada lote posee un número de palabras dado por ``batch size'', como ya se mencionó y cada mensaje posee 50 bits. Por ende, cuando se suman los errores se sigue este proceso. Se compara con el lote original y se marcan los bits con error como 1. Luego se suman los 50 bits de cada palabra, esto da como resultado un arreglo con 100 filas y una columna con la suma de errores de cada palabra. 
+
+Luego se suman los errores de todas las palabras, obteniendo de esta forma un valor de errores por lote. Este valor se va sumando a una variable que almacena el valor de error de cada uno de los lotes de prueba. De esta manera se obtienen los errores totales para una probabilidad. Por lo que el \gls{BER} para esa probabilidad esta dado como muestra en \eqref{e10}.
+\begin{equation}
+    \text{BER} =\frac{\text{Total de errores}}{\left(\text{block len}\right )\cdot\left(\text{batch size} \right )\cdot\left(\frac{\text{num block}}{\text{batch size}} \right )}
+    \label{e10}
+\end{equation}
+
+Lo que se simplifica a  \eqref{e11}.
+\begin{equation}
+    \text{BER}=\frac{\text{Total de errores}}{\left(\text{block len} \right )\cdot\left(\text{num block} \right )}
+    \label{e11}
+\end{equation}
+
+La ecuación \eqref{e11}, indica que la multiplicación de la longitud del bloque, por el número de palabras totales en la fuente de información no es más que la totalidad de los bits de información enviados, por ello, la función de \gls{BER} empleada puede ser reescrita como se presenta en  \eqref{e12}. 
+\begin{equation}
+    \text{BER}=\frac{\text{Total de errores}}{\text{Total de bits enviados}}
+    \label{e12}
+\end{equation}
+
+Claramente, la ecuación \eqref{e12} corresponde a la definición del \gls{BER}, que  es el número de bits erróneos, sobre el número total de bits que se transmitieron. De esta manera, aseguramos que las medidas de \gls{BER} que se obtengan en los resultados tienen coherencia respecto al proceso que se ha planteado.
+
+
+\subsection{Ajuste paramétrico de los modelos.}
+
+Este proceso, que se lleva a cabo de manera experimental está orientado a afinar el modelo para obtener los mejores resultados. A partir de los modelos de red propuestos para cada experimento se procede a la modificación de parámetros hasta obtener la combinación con mejores resultados. 
+
+Previo a la modificación de parámetros, se tuvo que tomar algunas decisiones. La primera de ellas fue la selección de la probabilidad de error en el BSC que se utiliza durante el entrenamiento, así como también aquellas probabilidades del BSC utilizado para las pruebas. En este contexto, nos basamos en el artículo \cite{polarbsc}, Figura \ref{polaresbsc}, en la que el intervalo de prueba en canales binarios simétricos, tiene como máximo 0.15 de probabilidad de error $q$ en el BSC. De esta manera creamos un marco de referencia para poder ejecutar el contraste de resultados. Con base en este antecedente se realizan múltiples pruebas con diferentes probabilidades de error en el BSC durante el entrenamiento, registrando los resultados con el fin de determinar la más adecuada. En este procedimiento se asume que la probabilidad de error del canal no debería ser muy alta como 0.15 porque existirían demasiado errores o muy baja como 0.0001 porque no habría una buena cantidad de errores a corregir. En la Tabla \ref{tab3}, se presenta el resultado obtenido de probar diferentes probabilidades de entrenamiento.
+\begin{table}[h!]
+\centering
+\caption{Análisis de mejor probabilidad de entrenamiento}
+\vspace{4mm}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Probabilidades\\ de entrenamiento\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Tasa de éxito\\ de entrenamiento\end{tabular}} \\ \hline
+0.0008                                                                             & 20\%                          \\ \hline
+0.001                                                                              & 25\%                          \\ \hline
+0.0015                                                                             & 35\%                          \\ \hline
+0.005                                                                              & 10\%                          \\ \hline
+0.01                                                                               & 10\%                          \\ \hline
+\end{tabular}
+\label{tab3}
+\end{table}
+
+En la Tabla \ref{tab3}, se menciona el término tasa de éxito de entrenamiento, en este contexto hace referencia al porcentaje de las 20 veces que se intentó entrenar la red con cada probabilidad y se logró entrenar dicho modelo, por ejemplo, tomando el caso de probabilidad de error q 0.0015, este posee 35\% como tasa de éxito de entrenamiento, lo que quiere decir, que de 20 veces que se intentó entrenar la red, en 7 ocasiones la red presentó signos positivos sobre su entrenamiento y no un estancamiento en un determinado valor de pérdida.
+
+Para obtener estas tasas de éxito de entrenamiento en función de la probabilidad, se realizó un entrenamiento repetido 20 veces en la red neuronal propuesta en el experimento 1, luego se cuenta las veces que el modelo muestra signos donde el entrenamiento está convergiendo a un resultado exitoso, siendo uno de estos signos que el \gls{BER} disminuya y también analizando que la pérdida no se mantenga oscilando en algún punto del experimento. Cada vez que se notaba una mejora en la función de pérdida se contaba como un entrenamiento exitoso. Con base en esto, la probabilidad de entrenamiento con mejor resultado fue 0.0015, ya que presenta la mayor tasa de éxito de entrenamiento.
+
+Puesto que se observó una tasa de éxito de entrenamiento no tan positiva, entonces, no puede tomarse como único parámetro de ajuste, también se consideró los valores iniciales de los pesos con los que comenzaba el modelo. Por ello, el siguiente paso a tomar fue guardar los valores de los pesos iniciales cuando existía un buen entrenamiento, lo que nos llevó a identificar experimentalmente, valores de pesos iniciales para los experimentos 1 y 2 a tasa 1/3. Al guardar esos pesos, la tasa de éxito de entrenamiento subió al 100\% para esos casos. Es decir, al cargar esos pesos como iniciales a esos modelos, siempre lograba entrenarse de forma correcta.
+
+Para el resto de modelos, los valores iniciales de los pesos resultan irrelevantes, por lo que simplemente se adopta como el mejor valor de probabilidad para entrenar la red que es 0.0015.
+
+Por otra parte, el intervalo de probabilidades de error para el canal en el proceso de evaluación los modelos, se eligió considerando como mínima probabilidad 0.0001 y como máxima 0.15, esto en base a los artículos revisados como \cite{polarbsc} en los que se presenta resultados comparables para BSC. Además, el proceso experimental demostró que al utilizar probabilidades de error en el canal más altas ocasiona que el canal sea intratable y por ende la información que se capturaba ya no era de interés.  De esta manera, se procedió a las pruebas de los diferentes parámetros, los valores usados para cada parámetro se resumen en la Tabla \ref{tab1}.
+\begin{table}[h!]
+\centering
+\caption{Parámetros y valores de prueba.}
+\vspace{4mm}
+\begin{tabular}{|c|cccccc|}
+\hline
+\textbf{Parámetros}    & \multicolumn{6}{c|}{\textbf{Valores de prueba}}                                                                                                           \\ \hline
+\textbf{Batch size}    & \multicolumn{1}{c|}{25}   & \multicolumn{1}{c|}{50}    & \multicolumn{1}{c|}{100}     & \multicolumn{1}{c|}{200}    & \multicolumn{1}{c|}{-}      &        -\\ \hline
+\textbf{Num Epoch}     & \multicolumn{1}{c|}{10}   & \multicolumn{1}{c|}{50}   & \multicolumn{1}{c|}{100}     & \multicolumn{1}{c|}{500}   & \multicolumn{1}{c|}{1000}  & \multicolumn{1}{c|}{2000}       \\ \hline
+\textbf{Num Block}     & \multicolumn{1}{c|}{500}  & \multicolumn{1}{c|}{5000}  & \multicolumn{1}{c|}{10000}   & \multicolumn{1}{c|}{25000}  & \multicolumn{1}{c|}{50000} & 100000 \\ \hline
+\textbf{Learning rate} & \multicolumn{1}{c|}{0.01} & \multicolumn{1}{c|}{0.001} & \multicolumn{1}{c|}{0.00085} & \multicolumn{1}{c|}{0.0001} & \multicolumn{1}{c|}{-}      &    -    \\ \hline
+\textbf{Num neuronas}  & \multicolumn{1}{c|}{100}  & \multicolumn{1}{c|}{300}   & \multicolumn{1}{c|}{500}     & \multicolumn{1}{c|}{-}       & \multicolumn{1}{c|}{-}      &     -   \\ \hline
+\textbf{Tasa de codificación}          & \multicolumn{1}{c|}{1/2}  & \multicolumn{1}{c|}{1/3}   & \multicolumn{1}{c|}{1/5}     & \multicolumn{1}{c|}{1/7}    & \multicolumn{1}{c|}{1/9}   & \multicolumn{1}{c|}{3/4}       \\ \hline
+\textbf{Num Capas}     & \multicolumn{1}{c|}{2}    & \multicolumn{1}{c|}{3}     & \multicolumn{1}{c|}{10}      & \multicolumn{1}{c|}{25}     & \multicolumn{1}{c|}{50}    &    -    \\ \hline
+\end{tabular}
+\label{tab1}
+\end{table}
+
+Note que los valores de prueba para cada parámetro mostrados en la Tabla \ref{tab1} se realizaron en cada una de las redes planteadas en los experimentos. Se realizaron 10 repeticiones con cada valor de cada uno de los parámetros. Luego en base al \gls{BER} resultante para el intervalo de prueba se promedia las 10 salidas que se obtuvieron con cada uno de los valores de los parámetros y se fue clasificando por categoría los resultados.  Por ejemplo, en función del promedio del \gls{BER} que se obtuvo con un ``batch size" de 25, 50, 100 y 200, se analizó en cuál se tuvo mejores resultados y el valor con mejor rendimiento fue el que se seleccionó de manera definitiva para entrenar al modelo final. En base a esta explicación, en la Tabla \ref{tab2}, se presenta los mejores parámetros obtenidos para el entrenamiento de los modelos.
+
+\begin{table}[h!]
+\centering
+\caption{Mejores valores de los parámetros para entrenamiento de los modelos.}
+\vspace{4mm}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parámetro}            & \textbf{Valores óptimos}                                                                                              \\ \hline
+\textbf{Batch size}           & 100                                                                                                                   \\ \hline
+\textbf{Num Epoch}            & \begin{tabular}[c]{@{}c@{}}Para todos los\\ experimentos: 10\\ A excepción de \\ experimento 4 con : 100\end{tabular} \\ \hline
+\textbf{Num Block}            & 100000                                                                                                                \\ \hline
+\textbf{Learning Rate}        & 0.00085                                                                                                               \\ \hline
+\textbf{Num Neuronas}         & 100                                                                                                                   \\ \hline
+\textbf{Tasa de codificación} & 1/2, 1/3 ó 3/4                                                                                                        \\ \hline
+\textbf{Num Capas RNN}        & \begin{tabular}[c]{@{}c@{}}Para experimentos\\ 4 y 5 : 2\end{tabular}                                                  \\ \hline
+\end{tabular}
+\label{tab2}
+\end{table}
+
+
+En función de los resultados presentados en la Tabla \ref{tab2} se deduce lo siguiente:  el valor de \textit{batch size} o tamaño de lote es el mismo para todos los modelos debido a que, durante el proceso de experimentación, al evaluar distintos valores de prueba no existió una diferencia sustancial en los valores de BER que pueda sugerir una inclinación hacia un valor determinado para este parámetro, por lo que se seleccionó el valor de 100.  Es importante mencionar que en los experimentos presentados en \cite{b12}, el \textit{batch size} es de 200, mientras que en \cite{b13} es de 2000, sin embargo, sus resultados demuestran que el \textit{batch size} no es un parámetro que influya significativamente el desempeño de los modelos.
+
+Por otro lado, el parámetro \textit{Num Epoch}, se seleccionó de manera similar para todos los experimentos a excepción del experimento 4. Esta diferencia surge como consecuencia del tipo de capas que posee dicho experimento, donde se hace uso de las RNN que pueden ser de tipo \gls{GRU} o \gls{LSTM}. En estas redes más complejas, al poseer capas ocultas y funciones de memoria a corto y largo plazo, se asume que se necesitan más muestras para alcanzar una mejora en el rendimiento general del modelo. Sin embargo, incrementar el número de épocas no implica que en todos los casos que se obtendrá un mejor resultado y finalmente la elección de este parámetro nace netamente de un trabajo de prueba y error hasta alcanzar un valor adecuado experimentalmente. Para el resto de casos, este parámetro se mantuvo dado que se observó experimentalmente que el desempeño del modelo no mejoró sustancialmente para un número mayor a 10 épocas de entrenamiento.
+
+Para el parámetro de \textit{Num Block}, se proyectaba de que el mejor valor para este parámetro debía ser alto, esto debido a lo revisado en \cite{b13}, donde indican que el tamaño del mensaje deja de ser relevante para lotes de entrenamiento más grande, además bajo la asunción de que mensajes cortos no producen buenos códigos como se afirma en \cite{b13}. Este hecho pudo verificarse en el proceso experimental.  Cabe destacar que entre valores seleccionados de 50000 y 100000, no existió mayor diferencia en el rendimiento del modelo, sin embargo, se optó por utilizar el valor de 100000, esperando que posteriormente en la etapa de entrenamiento, y en combinación con otros parámetros, el resultado que se obtenga mejore a consecuencia de tener más muestras de entrenamiento.
+
+El parámetro de \textit{Learning Rate} es un parámetro crítico para el entrenamiento de un modelo, pues si se elige uno muy alto, la fluctuación entre los pesos de la red cuando se ajusten será muy grande y esto podría resultar en que nunca se alcance el valor óptimo de los pesos. Si el valor de este parámetro es muy pequeño, la fluctuación ya no será tan grande, sin embargo, el tiempo para alcanzar el valor óptimo será mayor. Por ello, la elección de este parámetro también nace netamente de una acción experimental. Para cada experimento el valor de este parámetro que resultó en un mejor desempeño de los modelos fue 0.00085, esto debido a que, al probar con los valores más grandes mostrados en la Tabla \ref{tab1}, la redes no presentaron mejoría, a excepción del valor 0.001, donde ocasionalmente sí se obtuvo una mejora. Por otro lado, al probar con el valor más pequeño (0.0001), las redes se entrenaron exitosamente, pero el tiempo y el número de muestras necesarias para alcanzar una mejoría incrementó notablemente. A partir de ello, una evaluación experimental entre valores de 0.001 a 0.0001, se alcanzó el valor de 0.00085, para el cuál se hicieron las respectivas 10 repeticiones para descartar cualquier tipo casualidad y se eligió como el valor óptimo para el entrenamiento de las redes. 
+
+En relación al número de neuronas, se debe dos puntos relevantes: en primer lugar, este parámetro se refiere al número de neuronas en la capa intermedia en los dos modelos, tanto para el codificador y como para el decodificador; en segundo lugar, se tiene la selección de 100 neuronas para todos los experimentos como un resultado experimental, tras evaluar los modelos con 300 y 500 neuronas. Estos valores no produjeron alguna mejoría significativa, pero sí un aumento de la carga computacional para el entrenamiento de los modelos, incrementando considerablemente los tiempos de ejecución de los experimentos. Lo propio ocurre en relación al número de capas ocultas, en particular para el caso de los experimentos 4 y 5 que poseen retroalimentación, pues al probar con un mayor número de capas no se apreciaron mejorías y el uso de más recursos produjo un mayor tiempo de entrenamiento que no se tradujo en mejores resultados de los modelos.
+
+Finalmente, se debe mencionar que la tasa de codificación (rate) no constituye en un parámetro de afinación de los modelos sino más bien, que se escoge en función del interés práctico y de resultados previos disponibles para códigos convencionales. A consecuencia de que la implementación de códigos convencionales se ejecutó exitosamente para tasas de 1/2, 1/3 y 3/4, se optó por evaluar estas mismas tasas para los modelos neuronales. Note que estas tasas se emplean habitualmente en diferentes trabajos para evaluar diferentes códigos.
+
+
+\section{Procesamiento y generación de resultados}
+
+Para poder comprobar y analizar el desempeño de las redes neuronales propuestas en los experimentos mencionados, se crean gráficas que muestran el \gls{BER} obtenido para diferentes valores de la probabilidad de error del canal $q$. Dado que se realizan numerosas simulaciones es necesario calcular la media aritmética de todos los valores de \gls{BER} obtenidos para cada una de los valores de probabilidad de error del canal evaluada. Adicionalmente, se calcula su intervalo de confianza que se basa en la distribución t de Student, y se obtiene inicialmente el \gls{SEM}, definido como:
+\begin{equation}
+   \text{SEM} = \frac{s}{\sqrt{n}}
+\end{equation}
+donde $s$ es la desviación estándar muestral y $n$ es el tamaño de la muestra. Posteriormente, con el valor de \gls{SEM}, se calcula el intervalo de confianza utilizando la expresión:
+\begin{equation}
+    \bar{x} \pm t_{\alpha/2, \, df} \left( \frac{s}{\sqrt{n}} \right)
+\end{equation}
+Aquí, $\bar{x}$ representa la media muestral, $t_{\alpha/2, \, df}$ es el valor crítico de la distribución t de Student para un nivel de confianza del 95\% y $df$ son los grados de libertad. $s$ es el error estándar de la media y $n$ es el tamaño de la muestra.
+
+Una vez obtenidos estos datos, se genera un archivo de tipo ``.xlsx'' que contiene tres columnas: la primera con los valores de probabilidad de error, la segunda con los valores medios de \gls{BER} y la tercera con los valores del intervalo de confianza. Este archivo se utiliza finalmente, para generar las figuras. Estos archivos se procesan en MATLAB, donde se gráfica \gls{BER} vs $q$ configurando el eje donde se encuentran los valores de \gls{BER} como logarítmico.
+
+
+
+\section{Herramientas y Entorno de Desarrollo}
+
+Para desarrollar los experimentos aquí descritos, ha sido necesario utilizar herramientas que faciliten y agilicen los tiempos de ejecución de los programas. Una de las dificultades comunes al entrenar redes neuronales es enfrentan tiempos de entrenamiento excesivamente grandes. Este fenómeno se debe principalmente a que estas porciones de código realizan de manera iterativa miles de operaciones matriciales, lo que genera una carga computacional bastante alta para un computador común. Como consecuencia de esta alta carga computacional, los tiempos de ejecución son extremadamente elevados, llegando algunos a ser de varias horas e incluso días, dependiendo de los parámetros de simulación. En este punto, hemos contado con dos aliados:
+
+El primero de ellos es la librería utilizada para la generación de las redes neuronales, \textit{PyTorch}, que incluye compatibilidad con la herramienta \gls{CUDA}, la cual permite ejecutar código en la \gls{GPU}. CUDA es sumamente útil debido a que las unidades de procesamiento gráfico están diseñadas para realizar operaciones matriciales de gran magnitud en cortos periodos de tiempo, ya que están pensadas para procesamiento de video principalmente, como por ejemplo videojuegos. Obviamente, esto hace que los tiempos de entrenamiento y prueba de la red neuronal sean mucho más rápidos.
+
+El segundo aliado corresponde a la plataforma Google Colab. Esta plataforma ha permitido disponer de un servidor para ejecutar el código de las redes neuronales por un módico pago. Este servidor cuenta con una \gls{CPU} potente; sin embargo, lo más importante ha sido las características de la \gls{GPU} con la que cuenta. El entorno de ejecución de \gls{GPU} tiene gran potencia y, al pagar la suscripción, se dispone de un modo de memoria \gls{RAM}  ampliada, lo que acelera aún más la ejecución de los códigos. Esto ha hecho posible que los tiempos de entrenamiento bajen al punto de permitir experimentar con varios parámetros en las redes, obteniendo las respuestas en tiempos de entrenamiento relativamente cortos, como se presenta en la siguiente Subsección que detalla los tiempos de entrenamiento medidos utilizando la herramienta Colab para diferentes experimentos.
+
+
+\subsection{Tiempos de ejecución en la plataforma Google Colab}
+
+Esta sección se enfoca en la medición de los tiempos de ejecución de los distintos experimentos presentados en este trabajo. En particular, se utiliza la plataforma Google Colab \footnote{\url{https://colab.research.google.com/}} para todos las ejecuciones, asegurándose que todas cuenten con las mismas condiciones de hardware. Los tiempos de entrenamiento de los experimentos sin feedback se presentan en la Figura \ref{tiempossimulacion}, que muestra cómo los experimentos con una tasa de codificación menor toman una mayor cantidad de tiempo en entrenarse. Esto se justifica ya que la red neuronal debe crear una mayor cantidad de bits al codificar una palabra y así mismo descartar una mayor cantidad de bits al decodificar una palabra codificada (en el receptor). Esto se puede apreciar de mejor forma al observar que el tiempo de entrenamiento del experimento 3 (E3) es sustancialmente reducido en comparación con aquel reportado para los demás experimentos sin feedback. Note que la tasa de codificación del experimento 3 es la menor de todas teniendo una tasa de 3/4 y codificando únicamente palabras de 12 bits.\\
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=13cm]{Sebas/Figure_2.png} 
+  \caption{Tiempos de entrenamiento de experimentos sin feedback.}
+  \label{tiempossimulacion}
+\end{figure}
+Con respecto a los experimentos con feedback, se tiene tiempos de entrenamiento mayores ya que estos usan redes neuronales mas complejas como GRU y LSTM.
+\begin{figure}[H]
+  \centering
+      \includegraphics[width=13cm]{Sebas/Figure_3.png} 
+  \caption{Tiempos de entrenamiento de experimentos con feedback.}
+  \label{tiempossimulacion1}
+\end{figure}
+
+En la Figura \ref{tiempossimulacion1} se aprecia un ligero cambio en el comportamiento de los tiempos de simulación. Nótese que los experimentos realizados con redes LSTM tienen un tiempo de duración en promedio mas largo que los realizados con GRU, esto debido a un mayor requerimiento de memoria de las redes LSTM. Adicionalmente se ratifica que la red con el menor tiempo de entrenamiento es aquella con la mayor tasa de codificación (experimento 5 --E5).
+
+\glsresetall
+
+

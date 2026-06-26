@@ -1,0 +1,56 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Esquema del modelo de entrenamiento y simulación planteado.}}{22}{figure.1.1}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces {\gls {BSC} con probabilidad de error $q$} }}{27}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Matriz de Hamming con bits de información.}}{31}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Porciones de la matriz para bits de paridad.}}{31}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Matriz de codificada con bits de paridad de Hamming.}}{32}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Matriz de Hamming con error detectado.}}{33}{figure.2.5}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Probabilidad de error analítica y simulada con códigos Hamming \cite {hamawgn}, © 2005 IEEE.}}{34}{figure.2.6}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Izquierda: Resultado de códigos polares con distintos niveles de \gls {SNR} de diseño. Derecha: Resultado de códigos polares con distintas tasas de código \cite {turbopolarawgn}, © 2017 IEEE.}}{36}{figure.2.7}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Comparación del desempeño de turbo códigos y códigos polares \cite {turbopolarawgn}, © 2005 IEEE.}}{37}{figure.2.8}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Codificador convolucional, imagen adaptada de \cite {libroturboconv}.}}{38}{figure.2.9}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Desempeño de códigos espinales con y sin perforación \cite {spinalbsc}, © 2020 IEEE.}}{41}{figure.2.10}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Desempeño de códigos polares en canal BSC \cite {polarbsc}.}}{42}{figure.2.11}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Modelo de neurona artificial, imagen adaptada de \cite {l1}.}}{44}{figure.2.12}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Esquema de una red de tres capas que están completamente conectadas, imagen adaptada de \cite {l1}.}}{45}{figure.2.13}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces \gls {BER} en función del \gls {SNR} \cite {b12}, © 2020 IEEE.}}{61}{figure.2.14}%
+\contentsline {figure}{\numberline {2.15}{\ignorespaces \gls {BER} por bit \cite {b12}, © 2020 IEEE.}}{61}{figure.2.15}%
+\contentsline {figure}{\numberline {2.16}{\ignorespaces Reacción de bits de paridad generados por la red \cite {b12}, © 2020 IEEE.}}{62}{figure.2.16}%
+\contentsline {figure}{\numberline {2.17}{\ignorespaces Resultados de rendimiento entre Deep Code, códigos \gls {DEF}, Deep Code basado en \gls {LSTM} y códigos \gls {DEF}-\gls {LSTM} \cite {b13}, © 2021 IEEE.}}{65}{figure.2.17}%
+\contentsline {figure}{\numberline {2.18}{\ignorespaces Tendencias en el uso de librerías de \gls {IA} en Python del 04/06/2024, generado con Google Trends \cite {b32}.}}{69}{figure.2.18}%
+\contentsline {figure}{\numberline {2.19}{\ignorespaces Grafo del ejemplo descrito, imagen adaptada de \cite {b6}.}}{72}{figure.2.19}%
+\contentsline {figure}{\numberline {2.20}{\ignorespaces Estructura de un proyecto de PyTorch, imagen adaptada de \cite {l2}.}}{75}{figure.2.20}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Codificador de repetición.}}{84}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Decodificador de repetición.}}{84}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Arquitectura del escenario experimental sin retroalimentación.}}{88}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Estructura del codificador de experimento 1 (E1).}}{89}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Estructura del decodificador de experimento 1 y 2.}}{90}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Estructura del codificador de experimento 2 (E2).}}{91}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Estructura del codificador del tercer experimento (E3).}}{92}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Estructura del decodificador del tercer experimento (E3).}}{93}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Arquitectura del escenario experimental con retroalimentación.}}{94}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Estructura del codificador de experimento 4 (E4).}}{95}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Estructura del decodificador de experimento 4 (E4).}}{96}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Estructura del codificador del quinto experimento (E5).}}{98}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Estructura del decodificador del quinto experimento.}}{98}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Construcción de la información.}}{99}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Entrenamiento y ajuste de pesos.}}{100}{figure.3.15}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Proceso de prueba del modelo entrenado.}}{101}{figure.3.16}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Tiempos de entrenamiento de experimentos sin feedback.}}{110}{figure.3.17}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Tiempos de entrenamiento de experimentos con feedback.}}{110}{figure.3.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Comparativa redes neuronales sin retroalimentación con rate 1/2.}}{113}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Comparativa redes neuronales sin retroalimentación con rate 1/3.}}{114}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Comparativa redes neuronales sin retroalimentación con rate 3/4.}}{116}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Comparativa de redes neuronales con retroalimentación con tasa 1/2.}}{118}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Comparativa de redes neuronales con retroalimentación con tasa 1/3.}}{119}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Comparativa de redes neuronales con retroalimentación con tasa 3/4.}}{120}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Evaluación de la inclusión de retroalimentación (tasa = 1/3).}}{121}{figure.4.7}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Tiempos de procesamiento para codificación y decodificación de un batch de 100 palabras para cada experimento y codificador tradicional.}}{123}{figure.4.8}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Funcionamiento del codificador del Experimento 1, en función de la información de ingreso.}}{125}{figure.4.9}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Funcionamiento del codificador del experimento 2, en función de la información de ingreso.}}{127}{figure.4.10}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Funcionamiento del codificador del experimento 4 con redes \gls {LSTM} , en función de la información de ingreso.}}{129}{figure.4.11}%
+\addvspace {10\p@ }

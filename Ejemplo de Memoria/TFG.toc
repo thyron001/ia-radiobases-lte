@@ -1,0 +1,59 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción}{15}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Identificación del problema}{15}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Propuesta y Justificación}{19}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Alcance}{21}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Objetivos}{23}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo general}{23}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{24}{subsection.1.4.2}%
+\contentsline {chapter}{\numberline {2}Marco Teórico}{25}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introducción}{25}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Teorema de la codificación de canal ruidoso.}{25}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Técnicas de codificación convencionales}{30}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Técnicas de Codificación de Canal basada en Redes Neuronales}{43}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Conceptos y funcionamiento general de redes neuronales artificiales}{43}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Algoritmo de Retropropagación del gradiente}{48}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Técnicas de Aprendizaje profundo (Deep Learning)}{50}{subsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.3.1}Redes Neuronales Recurrentes}{50}{subsubsection.2.4.3.1}%
+\contentsline {subsubsection}{\numberline {2.4.3.2}Redes Neuronales LSTM}{52}{subsubsection.2.4.3.2}%
+\contentsline {subsubsection}{\numberline {2.4.3.3}Redes Neuronales de Memoria a Corto Plazo (GRU)}{53}{subsubsection.2.4.3.3}%
+\contentsline {subsection}{\numberline {2.4.4}Redes Neuronales Profundas (DNN)}{53}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Redes Neuronales para la codificación de canal}{54}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Deep Learning como factor de progreso en las comunicaciones digitales}{54}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Generación de códigos mediante el uso de aprendizaje profundo}{58}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Otras arquitecturas basadas en Deep Learning y feedback}{63}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Un enfoque Deep Learning para el decodificador}{66}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Python como herramienta para la implementación de redes neuronales}{68}{subsection.2.5.5}%
+\contentsline {chapter}{\numberline {3}Metodología}{79}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introducción y generalidades}{79}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Implementación de Códigos Convencionales}{80}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Códigos convolucionales}{80}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Turbo códigos}{83}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Código de Repetición}{84}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Hamming}{85}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Descubrimiento de códigos mediante Deep Learning}{86}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Modelo de BSC}{86}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Codificación basada en Redes Neuronales}{87}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Codificación para un BSC sin retroalimentación}{87}{subsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.1}Experimento 1}{88}{subsubsection.3.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.3.2}Experimento 2}{91}{subsubsection.3.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3.3}Experimento 3}{92}{subsubsection.3.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Incorporación de retroalimentación (feedback)}{93}{subsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.4.1}Experimento 4}{94}{subsubsection.3.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.3.4.2}Experimento 5}{97}{subsubsection.3.3.4.2}%
+\contentsline {subsection}{\numberline {3.3.5}Entrenamiento de los modelos}{99}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Evaluación de los modelos.}{101}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Ajuste paramétrico de los modelos.}{102}{subsection.3.3.7}%
+\contentsline {section}{\numberline {3.4}Procesamiento y generación de resultados}{107}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Herramientas y Entorno de Desarrollo}{108}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Tiempos de ejecución en la plataforma Google Colab}{109}{subsection.3.5.1}%
+\contentsline {chapter}{\numberline {4}Experimentación, resultados y análisis}{112}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Evaluación de redes sin retroalimentación con diferentes tasas de codificación frente a códigos convencionales}{113}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Evaluación de redes con retroalimentación con diferentes tasas de codificación frente a códigos convencionales}{117}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Análisis sobre el uso del canal de retroalimentación}{120}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}Evaluación de los tiempos de procesamiento de codificadores basados en Deep Learning y codificadores convencionales}{122}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Interpretación del comportamiento de codificadores entrenados}{124}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Limitaciones y complicaciones en el contexto de un BSC.}{130}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Conclusiones, recomendaciones y Líneas Futuras de Investigación}{133}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Aportes}{136}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Trabajos futuros}{137}{section.5.2}%
