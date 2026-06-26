@@ -6,3 +6,5 @@
 *.gz
 *.synctex(busy)
 *.toc
+*.log
+Memoria/TFG.pdf
