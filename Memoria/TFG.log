@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  26 JUN 2026 09:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  16 JUL 2026 15:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1874,46 +1874,46 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 Cap\'{\i }tulo 1.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 12.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 15.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
 [7
 
 ]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 21.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 24.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [8]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 29.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [9]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 40.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 43.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [10]
-<fig/cobertura_4g_elvalle.png, id=365, 1395.2125pt x 1116.17pt>
+<fig/cobertura_4g_elvalle.png, id=366, 1395.2125pt x 1116.17pt>
 File: fig/cobertura_4g_elvalle.png Graphic file (type png)
 <use fig/cobertura_4g_elvalle.png>
-Package pdftex.def Info: fig/cobertura_4g_elvalle.png  used on input line 47.
+Package pdftex.def Info: fig/cobertura_4g_elvalle.png  used on input line 50.
 (pdftex.def)             Requested size: 385.02577pt x 308.01216pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 51.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [11]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 55.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 58.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [12
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 
+l.58 
       <./fig/cobertura_4g_elvalle.png>]) (sections/02_Marco_Teorico.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
@@ -1922,21 +1922,60 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 
 [13]
 Cap\'{\i }tulo 2.
-) (sections/03_Estado_del_Arte.tex
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--32
+
+ []
+
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+[14
+
+]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [15]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [16]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [17]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [18]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [19]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [20]) (sections/03_Estado_del_Arte.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [14
-
-]
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [21]
 Cap\'{\i }tulo 3.
 ) (sections/04_Metodologia.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [15
+ [22
 
 ]
 Cap\'{\i }tulo 4.
@@ -1945,7 +1984,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [16
+ [23
 
 ]
 Cap\'{\i }tulo 5.
@@ -1954,7 +1993,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [17
+ [24
 
 ]
 Cap\'{\i }tulo 6.
@@ -1963,14 +2002,14 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 118.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [18
+ [25
 
 ] (TFG.bbl
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 76.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [19
+ [26
 
 
 ])
@@ -1978,7 +2017,7 @@ File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 127.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [20] (TFG.aux
+ [27] (TFG.aux
 LaTeX Info: Redefining \. on input line 21.
 LaTeX Info: Redefining \% on input line 21.
 )
@@ -1990,20 +2029,20 @@ Package rerunfilecheck Info: File `TFG.out' has not changed.
 (rerunfilecheck)             Checksum: 2882CFD6F3E2BFF7396B695604DD04C6;10643.
  ) 
 Here is how much of TeX's memory you used:
- 40786 strings out of 467871
- 813780 string characters out of 5418376
- 1427001 words of memory out of 5000000
- 68814 multiletter control sequences out of 15000+600000
- 655896 words of font info for 75 fonts, out of 8000000 for 9000
+ 40804 strings out of 467871
+ 813970 string characters out of 5418376
+ 1452001 words of memory out of 5000000
+ 68824 multiletter control sequences out of 15000+600000
+ 658786 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,17n,111p,2490b,926s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a
 .pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhv
 r8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/
 uhvro8a.pfb>
-Output written on TFG.pdf (20 pages, 2073186 bytes).
+Output written on TFG.pdf (27 pages, 2097266 bytes).
 PDF statistics:
- 478 PDF objects out of 1000 (max. 8388607)
- 87 named destinations out of 1000 (max. 500000)
- 430 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 522 PDF objects out of 1000 (max. 8388607)
+ 94 named destinations out of 1000 (max. 500000)
+ 472 words of extra memory for PDF output out of 10000 (max. 10000000)
 
