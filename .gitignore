@@ -14,3 +14,5 @@ Memoria/TFG.ist
 Memoria/TFG.aux
 Memoria/TFG.acn
 Memoria/TFG.toc
+*.log
+*.pdf
