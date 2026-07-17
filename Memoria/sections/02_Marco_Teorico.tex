@@ -2,190 +2,11 @@
 \label{cap:marco_teorico}
 \glsresetall
 
-En este capítulo se presentan los fundamentos teóricos que sustentan el desarrollo del presente Trabajo de Integración Curricular. En particular, la Sección~\ref{sec:fund_propagacion} describe los principios de la propagación de señales en redes móviles, los factores que condicionan la cobertura y los modelos utilizados para predecirla. La Sección~\ref{sec:tecnologias_moviles} expone la evolución de las tecnologías de telefonía móvil desde la segunda generación hasta la cuarta, junto con las perspectivas hacia la quinta. Por su parte, la Sección~\ref{sec:operadoras_ecuador} resume la historia y la evolución de las operadoras móviles en el Ecuador. La Sección~\ref{sec:planificacion_redes} aborda la planificación de redes celulares y las herramientas tradicionales que se emplean con este propósito. Finalmente, la Sección~\ref{sec:ia_geoespacial} introduce los fundamentos de inteligencia artificial aplicados a la predicción geoespacial.
 
 \section{Fundamentos de propagación de señal en redes móviles}
-\label{sec:fund_propagacion}
 
-La cobertura de una red móvil depende de la forma en que las ondas de radio viajan desde la estación base hasta el terminal del usuario. Comprender este proceso permite interpretar los mapas de cobertura utilizados en este trabajo y justificar las variables de entrada del modelo propuesto. Esta sección se organiza en cinco partes. La Sección~\ref{subsec:canal_mecanismos} describe el canal radioeléctrico móvil y los mecanismos básicos de propagación. La Sección~\ref{subsec:perdidas_desvanecimientos} explica cómo varía la potencia recibida con la distancia y con el entorno. La Sección~\ref{subsec:factores_entorno} analiza el efecto de la frecuencia, del terreno y de las características eléctricas del suelo. La Sección~\ref{subsec:balance_enlace} presenta el balance de enlace y los umbrales que definen la cobertura. Finalmente, la Sección~\ref{subsec:modelos_propagacion} revisa los modelos de propagación empleados para predecir la cobertura, junto con sus limitaciones.
-
-\subsection{El canal radioeléctrico móvil y los mecanismos de propagación}
-\label{subsec:canal_mecanismos}
-
-El canal radioeléctrico móvil es el medio por el que viaja la señal entre la estación base y el terminal del usuario. A diferencia de otros medios de transmisión, este canal no es estable. El terminal cambia de posición, y el entorno, compuesto por el relieve, las edificaciones y la vegetación, modifica la señal en cada punto. Por esta razón, la potencia que llega al receptor varía en el espacio y en el tiempo \cite{rappaport1996, hernando1997}.
-
-El caso más simple de propagación ocurre en el espacio libre, cuando existe una trayectoria directa y despejada entre las antenas. En esta condición, la pérdida básica de propagación se calcula con la Ecuación~\eqref{eq:friis}, derivada del modelo de Friis \cite{hernando1997}:
-
-\begin{equation}
-    L_{bf} = 32.45 + 20\log_{10}(f) + 20\log_{10}(d)
-    \label{eq:friis}
-\end{equation}
-
-donde $L_{bf}$ es la pérdida básica en dB, $f$ es la frecuencia en MHz y $d$ es la distancia en km. La ecuación muestra que la pérdida crece con la distancia y con la frecuencia. Este valor representa el mínimo teórico, pues en un entorno real las pérdidas siempre son mayores. Por ello, el espacio libre se emplea como referencia de comparación \cite{rappaport1996}.
-
-En un escenario móvil real, la señal llega al receptor a través de varios caminos generados por tres mecanismos básicos \cite{rappaport1996}. La reflexión se produce cuando la onda incide sobre superficies de gran tamaño en comparación con su longitud de onda, como el suelo o las fachadas de los edificios. La difracción ocurre cuando la onda encuentra el borde de un obstáculo, como la cima de un cerro, y logra curvarse para alcanzar puntos ubicados detrás de él. La dispersión (\textit{scattering}) aparece cuando la onda choca con objetos pequeños o con superficies rugosas, como la vegetación, y se reparte en múltiples direcciones. La Figura~\ref{fig:mecanismos} ilustra estos tres mecanismos junto con la trayectoria directa en un entorno móvil típico.
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[x=1cm, y=1cm, ray/.style={->, >=stealth, thick}, rayline/.style={thick}]
-        % suelo
-        \draw[thick] (0,0) -- (12.4,0);
-        % estacion base
-        \draw[very thick] (1,0) -- (1,3.4);
-        \draw[thick] (0.75,3.15) -- (1.25,3.15) -- (1,3.65) -- cycle;
-        \node[below, font=\small] at (1,-0.12) {Estación base};
-        % arbol (dispersion)
-        \draw[thick] (3.3,0) -- (3.3,0.85);
-        \draw[fill=black!12] (3.3,1.25) circle (0.42);
-        % colina (difraccion)
-        \draw[fill=black!8] (5.3,0) .. controls (6.0,2.1) and (6.9,2.1) .. (7.6,0) -- cycle;
-        % edificio (reflexion)
-        \draw[fill=black!12] (10.9,0) rectangle (11.9,3.1);
-        % terminal movil
-        \draw[fill=black!25] (9.35,0.75) rectangle (9.7,1.35);
-        \node[below, font=\small] at (9.5,-0.12) {Terminal móvil};
-        % trayectoria directa
-        \draw[ray] (1,3.4) -- (9.55,1.45);
-        \node[font=\small, above, rotate=-13] at (5.0,2.62) {Trayectoria directa};
-        % reflexion en el edificio
-        \draw[rayline] (1,3.4) -- (10.9,2.55);
-        \draw[ray] (10.9,2.55) -- (9.75,1.3);
-        \node[font=\small, above] at (10.05,2.85) {Reflexión};
-        % difraccion en la colina
-        \draw[rayline] (1,3.4) -- (6.45,1.62);
-        \draw[ray] (6.45,1.62) -- (9.4,1.0);
-        \node[font=\small, above, rotate=-12] at (7.6,1.38) {Difracción};
-        % dispersion en la vegetacion
-        \draw[rayline] (1,3.4) -- (3.5,1.55);
-        \draw[->, >=stealth, thin] (3.6,1.5) -- (4.3,2.05);
-        \draw[->, >=stealth, thin] (3.6,1.3) -- (4.35,1.15);
-        \draw[->, >=stealth, thin] (3.55,1.42) -- (9.35,0.9);
-        \node[font=\small, below] at (4.3,0.68) {Dispersión};
-    \end{tikzpicture}
-    \caption{Mecanismos básicos de propagación en un entorno móvil. Fuente: elaboración propia, con base en \cite{rappaport1996}.}
-    \label{fig:mecanismos}
-\end{figure}
-
-La existencia de una trayectoria directa define dos condiciones de propagación. Cuando las antenas se ven entre sí, el enlace opera en condición de \gls{LOS}. Cuando un obstáculo bloquea esa trayectoria, el enlace opera en condición \gls{NLOS} \cite{rappaport1996}. La visibilidad radioeléctrica es más exigente que la visual. Alrededor de la trayectoria directa se forma un volumen elipsoidal, conocido como primera zona de Fresnel, que concentra la mayor parte de la energía. Si un obstáculo invade este volumen, aparecen pérdidas adicionales aunque exista visibilidad óptica. Como criterio práctico, se recomienda mantener despejado al menos el 60~\% del radio de esta zona \cite{rappaport1996, hernando1997}. En territorios con relieve irregular, como los valles interandinos, el terreno invade con frecuencia la primera zona de Fresnel. En estos casos, la difracción se convierte en el mecanismo dominante y el perfil del terreno pasa a ser el factor que decide la cobertura \cite{hernando1997}.
-
-\subsection{Pérdida de trayectoria, ensombrecimiento y desvanecimientos}
-\label{subsec:perdidas_desvanecimientos}
-
-La potencia recibida en un canal móvil varía en tres escalas distintas \cite{rappaport1996}. La primera es la pérdida de trayectoria (\textit{path loss}), que corresponde a la disminución promedio de la potencia con la distancia. La segunda es el ensombrecimiento (\textit{shadowing}), una variación lenta causada por los obstáculos de gran tamaño presentes en el entorno. La tercera es el desvanecimiento de pequeña escala (\textit{fading}), una variación rápida producida por la propagación multitrayecto. La Figura~\ref{fig:variaciones} muestra cómo se superponen estos tres efectos a medida que el receptor se aleja del transmisor.
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}[x=1cm, y=1cm]
-        % ejes
-        \draw[->, >=stealth, thick] (0,0) -- (11.6,0);
-        \draw[->, >=stealth, thick] (0,0) -- (0,5.7);
-        \node[below, font=\small] at (5.8,-0.35) {Distancia entre el transmisor y el receptor (escala logarítmica)};
-        \node[rotate=90, font=\small] at (-0.45,2.85) {Potencia recibida (dBm)};
-        % perdida media
-        \draw[dashed, very thick] (0.6,4.9) -- (10.9,1.35);
-        % ensombrecimiento (variacion lenta)
-        \draw[thick] plot[domain=0.6:10.9, samples=160, smooth] (\x, {4.9-0.345*(\x-0.6)+0.45*sin(75*\x)+0.18*sin(31*\x+40)});
-        % desvanecimiento de pequena escala (variacion rapida)
-        \draw[thin] plot[domain=0.6:10.9, samples=500] (\x, {4.9-0.345*(\x-0.6)+0.45*sin(75*\x)+0.18*sin(31*\x+40)+0.16*sin(430*\x)+0.11*sin(950*\x+70)+0.07*sin(1240*\x)});
-        % anotaciones
-        \node[font=\small, align=center] at (2.3,5.35) {Ensombrecimiento\\(variación lenta)};
-        \draw[->, >=stealth] (2.3,5.0) -- (2.8,4.2);
-        \node[font=\small, align=center] at (9.35,4.75) {Pérdida media\\(\textit{path loss})};
-        \draw[->, >=stealth] (9.35,4.35) -- (9.68,1.9);
-        \node[font=\small, align=center] at (7.0,0.75) {Desvanecimiento de pequeña escala\\(variación rápida)};
-        \draw[->, >=stealth] (7.0,1.1) -- (6.55,2.7);
-    \end{tikzpicture}
-    \caption{Variación de la potencia recibida en función de la distancia. Fuente: elaboración propia, con base en \cite{rappaport1996}.}
-    \label{fig:variaciones}
-\end{figure}
-
-La pérdida de trayectoria se representa mediante el modelo log-distancia de la Ecuación~\eqref{eq:logdist} \cite{rappaport1996}:
-
-\begin{equation}
-    \overline{L}(d) = \overline{L}(d_0) + 10\,n\,\log_{10}\left(\frac{d}{d_0}\right)
-    \label{eq:logdist}
-\end{equation}
-
-donde $\overline{L}(d)$ es la pérdida media a la distancia $d$, $d_0$ es una distancia de referencia y $n$ es el exponente de pérdida. El exponente indica la rapidez con la que se atenúa la señal y depende del entorno. La Tabla~\ref{tab:exponentes} presenta valores típicos de este parámetro. En el espacio libre $n$ vale 2, mientras que en entornos urbanos con obstrucciones puede llegar a 5, lo que implica una atenuación mucho más rápida.
-
-\begin{table}[H]
-    \centering
-    \caption{Valores típicos del exponente de pérdida de trayectoria según el entorno. Fuente: adaptado de \cite{rappaport1996}.}
-    \label{tab:exponentes}
-    \begin{tabular}{lc}
-        \toprule
-        Entorno & Exponente de pérdida $n$ \\
-        \midrule
-        Espacio libre & 2 \\
-        Radio celular en zona urbana & 2.7 a 3.5 \\
-        Radio celular urbano con ensombrecimiento & 3 a 5 \\
-        Interior de edificios con línea de vista & 1.6 a 1.8 \\
-        Interior de edificios con obstrucciones & 4 a 6 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-El ensombrecimiento refleja el hecho de que dos puntos ubicados a la misma distancia de la estación base pueden recibir niveles de señal muy distintos. La causa son los obstáculos que se interponen en cada trayecto, como cerros, arboledas o edificaciones. Este efecto se modela como una variable aleatoria con distribución log-normal, con desviaciones típicas de entre 6 y 10 dB en entornos exteriores \cite{rappaport1996, hernando1997}. Su consecuencia práctica es que la cobertura se define en términos estadísticos. Por ello, el diseño de la red incluye una reserva de potencia, llamada margen de ensombrecimiento, para garantizar el servicio en un porcentaje alto de las ubicaciones, por lo general entre el 90 y el 95~\% \cite{rappaport1996}.
-
-El desvanecimiento de pequeña escala se origina cuando las réplicas de la señal que llegan por distintos caminos se suman con fases diferentes. El resultado son variaciones profundas y rápidas del nivel recibido, incluso en desplazamientos comparables a la longitud de onda. Cuando no existe una componente dominante, la envolvente de la señal sigue una distribución de Rayleigh. Cuando existe una trayectoria directa fuerte, sigue una distribución de Rice \cite{rappaport1996, hernando1997}. Los estudios de cobertura trabajan con la pérdida media y el ensombrecimiento, mientras que el desvanecimiento rápido se absorbe dentro de los márgenes de diseño \cite{hernando1997}.
-
-\subsection{Efecto de la frecuencia, del terreno y del suelo}
-\label{subsec:factores_entorno}
-
-Además de la distancia, tres factores del entorno determinan el alcance real de una estación base: la frecuencia de operación, el relieve del terreno y las características eléctricas del suelo.
-
-La frecuencia influye de dos maneras. Por un lado, la pérdida básica crece con la frecuencia, como indica la Ecuación~\eqref{eq:friis}. Por otro lado, la difracción pierde eficacia a medida que la frecuencia aumenta, de modo que los obstáculos generan sombras más severas \cite{rappaport1996, hernando1997}. En consecuencia, las bandas bajas, como las de 700 y 850 MHz, producen celdas extensas y penetran mejor en las edificaciones. Las bandas medias y altas, como las de 1900 y 2100 MHz, ofrecen mayor capacidad, pero exigen más estaciones para cubrir la misma área. Por esta razón, la cobertura de las tecnologías desplegadas en bandas bajas suele ser más amplia que la de aquellas que operan en bandas superiores.
-
-El terreno define la existencia de línea de vista entre la estación base y el usuario. Las elevaciones generan zonas de sombra radioeléctrica detrás de ellas, y el perfil del terreno a lo largo del trayecto determina las pérdidas por difracción \cite{hernando1997}. A este factor se suma el tipo de ocupación del suelo. Un entorno urbano denso, uno suburbano y uno rural producen niveles de atenuación diferentes, por lo que los modelos de propagación los tratan como categorías separadas \cite{rappaport1996}.
-
-Por último, el suelo participa de forma directa en la propagación. Una parte de la energía llega al receptor tras reflejarse en la superficie terrestre, y la intensidad de esa reflexión depende de la conductividad y de la permitividad del terreno \cite{rappaport1996}. Estos parámetros varían según el tipo de superficie, por ejemplo suelo húmedo, suelo seco o zonas urbanizadas, y se encuentran caracterizados por frecuencia en la Recomendación UIT-R P.527 \cite{itu_p527}. Debido a esto, la información sobre las características del suelo forma parte de los insumos habituales en los estudios de propagación y de cobertura.
-
-\subsection{Nivel de señal, balance de enlace y umbrales de cobertura}
-\label{subsec:balance_enlace}
-
-El nivel de señal se expresa en dBm, es decir, la potencia medida en decibelios con referencia a un milivatio. Esta escala logarítmica facilita el manejo del amplio rango de potencias presente en un enlace móvil, desde vatios en el transmisor hasta valores cercanos a $10^{-12}$ vatios en el receptor \cite{hernando1997}.
-
-El balance de enlace es la herramienta que relaciona la potencia transmitida con la potencia recibida. Parte de la \gls{PIRE}, que combina la potencia del transmisor con la ganancia de su antena, y descuenta las pérdidas del trayecto, como se muestra en la Ecuación~\eqref{eq:balance} \cite{hernando1997}:
-
-\begin{equation}
-    P_{RX} = \mathrm{PIRE} - L_{b} + G_{RX}
-    \label{eq:balance}
-\end{equation}
-
-donde $P_{RX}$ es la potencia recibida en dBm, $L_{b}$ es la pérdida total de propagación en dB y $G_{RX}$ es la ganancia de la antena receptora en dB. El receptor necesita un nivel mínimo de señal para operar con calidad aceptable, conocido como sensibilidad. La diferencia entre la \gls{PIRE} y la sensibilidad define la pérdida máxima que el enlace puede tolerar. Al combinar ese valor con un modelo de propagación se obtiene el alcance de la celda \cite{hernando1997, rappaport1996}.
-
-Cada generación de telefonía móvil utiliza su propia métrica para medir el nivel de señal recibido. En las redes 2G se emplea el parámetro RxLev, que corresponde al nivel de potencia recibido de la celda servidora. En las redes 3G se utiliza la \gls{RSCP}, que mide la potencia recibida del canal piloto. En las redes 4G se emplea la \gls{RSRP}, definida por el \gls{3GPP} como la potencia promedio recibida de las señales de referencia de la celda \cite{tgpp36214}. La Tabla~\ref{tab:metricas} resume estas métricas. Un aspecto importante es que la \gls{RSRP} se mide sobre un conjunto reducido de subportadoras y no sobre el canal completo. Por este motivo, sus valores numéricos resultan más bajos que los de las métricas de 2G y 3G, y los umbrales de cobertura de tecnologías distintas no son comparables entre sí de forma directa \cite{tgpp36214}.
-
-\begin{table}[H]
-    \centering
-    \caption{Métricas de nivel de señal por generación de telefonía móvil. Fuente: elaboración propia, con base en \cite{hernando1997, tgpp36214}.}
-    \label{tab:metricas}
-    \begin{tabular}{llp{6.8cm}}
-        \toprule
-        Generación & Métrica & Descripción \\
-        \midrule
-        2G & RxLev & Nivel de potencia recibida de la portadora de la celda servidora \\
-        3G & \acrshort{RSCP} & Potencia recibida del código del canal piloto \\
-        4G & \acrshort{RSRP} & Potencia promedio recibida de las señales de referencia de la celda \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-En la práctica, se considera que un punto del territorio tiene cobertura cuando el nivel de señal estimado o medido supera un umbral definido, con una probabilidad determinada. A partir de este criterio, la cobertura se representa en mapas que clasifican el territorio en niveles, por ejemplo cobertura alta, media y baja, según rangos de potencia recibida \cite{lan2011}. Los mapas de este tipo, publicados por los organismos reguladores a partir de la información declarada por las operadoras, constituyen una de las principales fuentes de datos de este trabajo.
-
-\subsection{Modelos de propagación para la predicción de cobertura}
-\label{subsec:modelos_propagacion}
-
-Medir el nivel de señal en cada punto del territorio no resulta práctico. Por ello, la cobertura se estima mediante modelos de propagación, es decir, expresiones que predicen la pérdida de trayectoria en función de la frecuencia, la distancia, las alturas de las antenas y las características del entorno. Según su origen, estos modelos se clasifican en empíricos, semiempíricos y deterministas \cite{rappaport1996, hernando1997}.
-
-Los modelos empíricos se construyen a partir de campañas de medición y ajustan fórmulas al comportamiento observado. El más difundido es el modelo de Okumura-Hata, que convierte las curvas experimentales de Okumura en expresiones matemáticas. Es válido para frecuencias de 150 a 1500 MHz y distancias de 1 a 20 km, e incluye correcciones para entornos urbanos, suburbanos y rurales \cite{rappaport1996, hernando1997}. El modelo COST 231 extiende este rango hasta 2000 MHz, lo que permite cubrir las bandas de 1800 y 1900 MHz \cite{hernando1997}. Existen también modelos semiempíricos, que combinan formulaciones teóricas, como la difracción sobre los tejados, con ajustes experimentales \cite{hernando1997}. La principal ventaja de estas dos familias es su bajo costo computacional.
-
-Los modelos deterministas calculan la propagación en cada sitio a partir de la física del problema. El ejemplo más representativo es el trazado de rayos (\textit{ray tracing}), que reconstruye las trayectorias de reflexión y difracción sobre una base cartográfica detallada del terreno y de las edificaciones. Su precisión es alta. Sin embargo, requiere información muy detallada del entorno y su tiempo de cómputo crece con la complejidad del área, lo que hace inviable su aplicación a gran escala \cite{isabona2023}.
-
-Las limitaciones de estos enfoques motivan la búsqueda de alternativas. Los modelos empíricos representan el entorno mediante parámetros fijos o valores promedio, por lo que no capturan la heterogeneidad real del relieve ni de las edificaciones, y generan errores significativos en escenarios complejos \cite{isabona2023, valavanis_lte_ga}. Los modelos deterministas, por su parte, trasladan el problema al costo computacional \cite{isabona2023}. Frente a este panorama, los enfoques basados en datos aprenden la relación entre las variables del entorno y el nivel de señal a partir de ejemplos, y alcanzan una precisión competitiva con un costo de cálculo menor \cite{yuliana2024, obiefuna2024}. Estos enfoques, que sustentan el modelo desarrollado en este trabajo, se presentan en la Sección~\ref{sec:ia_geoespacial}.
 
 \section{Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas hacia 5G}
-\label{sec:tecnologias_moviles}
 
 \subsection{2G: GSM}
 
@@ -193,7 +14,7 @@ La segunda generación de telefonía móvil, conocida como GSM (\textit{Global S
 A diferencia de sus antecesores analógicos, GSM es un sistema completamente digital que funciona con conmutación de circuitos, es decir, cuando dos personas hablan, la red reserva un camino exclusivo entre ambas durante toda la llamada. Este camino se establece a través del MSC (Mobile Switching Center), que es el corazón de la red y se encarga de conmutar las llamadas, gestionar la movilidad de los usuarios y conectarse con otras redes, incluida la red telefónica fija \cite{sauter2011gsm, penttinen2015}. En cuanto al acceso al medio, GSM combina dos técnicas: FDMA, que divide el espectro en portadoras de 200 kHz cada una, y TDMA, que divide cada portadora en 8 ranuras de tiempo dentro de una trama de 4.615 ms, de modo que hasta 8 usuarios pueden compartir una misma frecuencia \cite{mobilecomm, sauter2011gsm}. Originalmente el sistema operaba en la banda de 900 MHz, pero luego se extendió a 1800 MHz y 1900 MHz para aumentar la capacidad. La modulación empleada es GMSK, elegida por su eficiencia y robustez frente a interferencias \cite{redl1998gsm, penttinen2015}.\\
 La arquitectura de la red GSM se organiza en subsistemas bien definidos. Por un lado está el BSS (\textit{Base Station Subsystem}), encargado de toda la parte inalámbrica, compuesto por las BTS (\textit{Base Transceiver Station}), que son las antenas y transceptores que se comunican directamente con los teléfonos, y las BSC (\textit{Base Station Controller}), que controlan a varias BTS, asignan canales de radio y gestionan los traspasos entre celdas cercanas. Por otro lado está el NSS (\textit{Network Switching Subsystem}), donde se encuentra el MSC (\textit{Mobile Switching Center}), como el centro de conmutación, junto con varias bases de datos fundamentales: el HLR (\textit{Home Location Register}), que guarda los datos permanentes de cada abonado como su número y los servicios contratados, el VLR (\textit{Visitor Location Register}), que almacena información temporal de los usuarios que se encuentran en la zona de un MSC determinado, el AuC (\textit{Authentication Center}), que contiene las claves secretas para autenticar a los usuarios, y el EIR (\textit{Equipment Identity Register}), que registra la identidad de los equipos y permite bloquear teléfonos robados. Todo esto se complementa con el OMC (\textit{Operations and Maintenance Center}), desde donde el operador supervisa y administra la red, y con el subsistema de red inteligente (IN), que hace posibles servicios como las cuentas prepago \cite{sauter2011gsm, penttinen2015}.\\
 Del lado del usuario se encuentra la MS (\textit{Mobile Station}), que es el teléfono junto con la tarjeta SIM (\textit{Subscriber Identity Module}). La SIM fue una de las grandes innovaciones de GSM, ya que separa la identidad del abonado del equipo físico: en ella se guardan la identidad del usuario, las claves de autenticación y datos como los contactos, lo que permite cambiar de teléfono simplemente moviendo la tarjeta \cite{redl1998gsm, mobilecomm}. En materia de seguridad, GSM introdujo mecanismos que los sistemas analógicos no tenían: la red autentica al usuario mediante un desafío criptográfico basado en la clave almacenada en la SIM y en el AuC, y además cifra la comunicación por la interfaz de radio, protegiendo la privacidad de las conversaciones y reduciendo drásticamente la clonación y el fraude \cite{redl1998gsm, mobilecomm}.\\
-Dos capacidades hicieron de GSM un sistema verdaderamente móvil a nivel internacional: el handover y el roaming. El handover es el procedimiento por el cual una llamada en curso se transfiere de una celda a otra sin cortarse mientras el usuario se desplaza, y existen varios tipos según si el cambio ocurre entre BTS de una misma BSC, entre BSC distintas o incluso entre MSC diferentes. El roaming, por su parte, permite que un abonado utilice su teléfono en redes de otros operadores o países gracias a la interacción entre el HLR de su red de origen y el VLR de la red visitada, siempre que existan acuerdos entre operadores \cite{mobilecomm, penttinen2015}.\\
+Dos capacidades hicieron de GSM un sistema verdaderamente móvil a nivel internacional: el handover y el \textit{roaming}. El handover es el procedimiento por el cual una llamada en curso se transfiere de una celda a otra sin cortarse mientras el usuario se desplaza, y existen varios tipos según si el cambio ocurre entre BTS de una misma BSC, entre BSC distintas o incluso entre MSC diferentes. El \textit{roaming}, por su parte, permite que un abonado utilice su teléfono en redes de otros operadores o países gracias a la interacción entre el HLR de su red de origen y el VLR de la red visitada, siempre que existan acuerdos entre operadores \cite{mobilecomm, penttinen2015}.\\
 En cuanto a los servicios, GSM se diseñó principalmente para voz, con códecs que comprimen la señal a 13 kbps en su versión \textit{full rate}, además de versiones \textit{half rate} y \textit{enhanced full rate} con mejor calidad. Sin embargo, el servicio que resultó ser un éxito inesperado fue el SMS (\textit{Short Message Service}), que permite enviar mensajes de texto cortos tanto de punto a punto como en modo difusión a todas las personas de una celda. También se ofrecieron servicios de datos por conmutación de circuitos con velocidades de entre 9.6 y 14.4 kbps, fax, y servicios suplementarios como llamada en espera, desvío de llamadas, bloqueo de llamadas e identificación del número llamante \cite{redl1998gsm, sauter2011gsm}.\\
 Con el crecimiento del interés por el acceso a datos, GSM evolucionó dentro de la misma generación con dos mejoras importantes. La primera fue GPRS (\textit{General Packet Radio Service}), a veces llamada 2.5G, que agregó a la red una parte de conmutación de paquetes con nuevos nodos como el SGSN y el GGSN, permitiendo que los usuarios estén siempre conectados, paguen por volumen de datos en lugar de por tiempo, y alcancen velocidades teóricas de hasta 170 kbps, aunque en la práctica rondaban los 60 kbps \cite{sauter2011gsm, mobilecomm}. La segunda fue EDGE (\textit{Enhanced Data rates for GSM Evolution}), que sin cambiar la estructura de la red mejoró la capa física reemplazando la modulación GMSK por 8PSK e introduciendo esquemas de modulación y codificación adaptativos, con lo que se alcanzaron velocidades de hasta 270 kbps teóricos, unos 220 kbps reales \cite{sauter2011gsm, mobilecomm}. Estas mejoras prepararon el camino hacia la tercera generación, pero también prolongaron enormemente la vida útil de GSM, que llegó a ser el sistema móvil más desplegado del mundo \cite{sauter2011gsm}.\\
 Sin embargo, por más mejoras que se hicieran, GSM y sus extensiones seguían atadas a una interfaz de radio diseñada para transmitir voz, con canales estrechos de 200 kHz que limitaban de raíz cualquier aumento significativo de velocidad. Aplicaciones como la navegación web fluida, el correo con archivos adjuntos o el video, demandaban un salto que ya no podía lograrse con parches sobre la red existente. Ese salto llegó con la tercera generación, UMTS, que abandonó el esquema TDMA en favor de una nueva técnica de acceso de banda ancha y portadoras mucho más amplias, manteniendo al mismo tiempo la red central heredada de GSM y GPRS, tema que se desarrolla a continuación \cite{sauter2011gsm, penttinen2015}.
@@ -201,13 +22,26 @@ Sin embargo, por más mejoras que se hicieran, GSM y sus extensiones seguían at
 \subsection{3G: UMTS}
 
 La tercera generación de telefonía móvil llegó de la mano de UMTS (\textit{Universal Mobile Telecommunications System}), un sistema desarrollado bajo el marco IMT-2000 de la Unión Internacional de Telecomunicaciones, que utilizó las bandas cercanas a los 2 GHz para su despliegue. Su interfaz de radio, WCDMA (\textit{Wideband Code Division Multiple Access}), fue seleccionada por el ETSI en enero de 1998 y su estandarización pasó a manos del 3GPP (3rd Generation Partnership Project), organismo que desde entonces publica las especificaciones de la tecnología móvil en versiones sucesivas llamadas \textit{releases} \cite{holma2004wcdma}. El cambio más profundo de UMTS respecto a GSM está en la forma de acceder al medio. En lugar de dividir el espectro en frecuencias y ranuras de tiempo, WCDMA permite que todos los usuarios transmitan al mismo tiempo y en la misma portadora de 5 MHz, distinguiéndolos mediante códigos: cada bit de información se ensancha multiplicándolo por una secuencia de códigos a una velocidad de 3.84 millones de chips por segundo (3.84 Mcps), usando códigos de canalización OVSF para separar los canales de un mismo usuario y códigos de aleatorización para distinguir a los distintos usuarios y estaciones base \cite{holma2004wcdma, sauter2011gsm}. Este esquema trae consigo fenómenos propios, como la necesidad de un control de potencia muy preciso para evitar que la cobertura de una celda no reduzca a medida que aumenta su carga, además del efecto \textit{near-far}, donde un usuario cercano a la antena bloquea a los lejanos \cite{sauter2011gsm, penttinen2015}.\\
-En cuanto a la arquitectura, UMTS mantiene lo desarrollado en GSM pero renueva por completo la parte de acceso. El equipo de usuario (UE) está formado por el terminal y la tarjeta USIM, evolución de la SIM. La red de acceso, llamada UTRAN, se compone del \textit{Node B}, que es la estación base encargada del procesamiento de la capa física, y del RNC (\textit{Radio Network Controller}), que controla varios Node B y administra los recursos de radio, conectándose entre sí y con la red central mediante las interfaces Iub, Iur e Iu \cite{holma2004wcdma, penttinen2015}. Aquí es donde se aprecia el papel de GPRS como puente: la red central de UMTS en su primera versión (Release 99) es prácticamente la misma heredada de GSM y GPRS, con el MSC y el VLR para las llamadas por circuitos, y el SGSN y el GGSN para los datos por paquetes, además del HLR. Esto permitió a los operadores desplegar 3G reutilizando su núcleo de red existente y mantener el roaming y la gestión de movilidad ya conocidos \cite{sauter2011gsm, holma2004wcdma}. Con el Release 5 se añadió además el IMS (IP Multimedia Subsystem), pensado para ofrecer servicios multimedia sobre IP \cite{holma2004wcdma}.
+En cuanto a la arquitectura, UMTS mantiene lo desarrollado en GSM pero renueva por completo la parte de acceso. El equipo de usuario (UE) está formado por el terminal y la tarjeta USIM, evolución de la SIM. La red de acceso, llamada UTRAN, se compone del \textit{Node B}, que es la estación base encargada del procesamiento de la capa física, y del RNC (\textit{Radio Network Controller}), que controla varios \textit{Node B} y administra los recursos de radio, conectándose entre sí y con la red central mediante las interfaces Iub, Iur e Iu \cite{holma2004wcdma, penttinen2015}. La red central de UMTS en su primera versión es prácticamente la misma heredada de GSM y GPRS, con el MSC y el VLR para las llamadas por circuitos, y el SGSN y el GGSN para los datos por paquetes, además del HLR. Esto permitió a los operadores desplegar 3G reutilizando su núcleo de red existente y mantener el \textit{roaming} y la gestión de movilidad ya conocidos \cite{penttinen2015, holma2004wcdma}. Posteriormente, con el \textit{Release} 5, se añadió el IMS (\textit{IP Multimedia Subsystem}), pensado para ofrecer servicios multimedia sobre IP \cite{holma2004wcdma}.\\
+En sus inicios, UMTS ofrecía velocidades de hasta 384 kbps, con la promesa teórica de llegar a 2 Mbps, lo que ya representaba un salto enorme frente a los aproximadamente 60 kbps reales de GPRS y los 220 kbps de EDGE \cite{penttinen2015, sauter2011gsm}. Sin embargo, las mejoras más importantes llegaron después, con la familia de tecnologías conocida como HSPA (High Speed Packet Access). La primera fue HSDPA (High Speed Downlink Packet Access), estandarizada en el \textit{Release} 5 en marzo de 2002, que mejoró drásticamente la descarga de datos gracias a tres ideas clave: mover el planificador de recursos desde el RNC hacia el \textit{Node B} para que las decisiones se tomen mucho más rápido, introducir retransmisiones rápidas HARQ directamente en la capa física, y usar la modulación 16QAM, que duplica los bits por símbolo frente a la modulación anterior. Con esto las velocidades pasaron de 1.8 Mbps iniciales a 3.6, 7.2 y más de 10 Mbps \cite{holma2006hspa}. Luego, el \textit{Release} 6, estandarizado en diciembre de 2004, trajo HSUPA (High Speed Uplink Packet Access), que aplicó ideas similares al enlace de subida (HARQ rápido, planificación en el \textit{Node B} e intervalos de transmisión más cortos), alcanzando entre 1 y 4 Mbps \cite{holma2006hspa}. La evolución no se detuvo ahí: mejoras posteriores incorporaron la modulación 64QAM, las antenas MIMO (varias antenas transmitiendo en paralelo), la conectividad continua de paquetes y la agregación de varias portadoras, hasta el punto de que HSPA en su \textit{Release} 11 puede alcanzar teóricamente 336 Mbps combinando 8 portadoras con MIMO 4x4 \cite{penttinen2015umts, holma2006hspa}.\\
+En conjunto, las mejoras de UMTS sobre 2G pueden resumirse en velocidades de datos decenas de veces mayores, una latencia mucho menor que la de GPRS y EDGE, la capacidad de cursar voz y datos simultáneamente, un uso más eficiente del espectro gracias a las portadoras anchas de 5 MHz, y una plataforma pensada desde el inicio para servicios multimedia como videollamadas y navegación web en el celular \cite{penttinen2015, sauter2011gsm}.\\
+Aun así, UMTS arrastraba compromisos de diseño heredados de su época. Su red central seguía dividida en dos dominios, uno de circuitos para la voz y otro de paquetes para los datos, lo que complicaba y encarecía la operación, y su arquitectura de acceso, con el RNC como intermediario, añadía retardos difíciles de eliminar. Aunque HSPA aprovechara al máximo la portadora de 5 MHz, el crecimiento explosivo del tráfico de datos exigía anchos de banda mayores, latencias todavía más bajas y una red concebida completamente sobre IP. La respuesta del 3GPP a estas necesidades llegó en el \textit{Release} 8 con LTE (\textit{Long Term Evolution}), un sistema que abandona el CDMA, simplifica radicalmente la arquitectura y elimina por completo el dominio de circuitos, tema que se aborda a continuación \cite{penttinen2015, sauter2011gsm}.
 
-En sus inicios, UMTS ofrecía velocidades de hasta 384 kbps, con la promesa teórica de llegar a 2 Mbps, lo que ya representaba un salto enorme frente a los aproximadamente 60 kbps reales de GPRS y los 220 kbps de EDGE \cite{holma2004wcdma, sauter2011gsm}. Sin embargo, las mejoras más importantes llegaron después, con la familia de tecnologías conocida como HSPA (High Speed Packet Access). La primera fue HSDPA (High Speed Downlink Packet Access), estandarizada en el Release 5 en marzo de 2002, que mejoró drásticamente la descarga de datos gracias a tres ideas clave: mover el planificador de recursos desde el RNC hacia el Node B para que las decisiones se tomen mucho más rápido, introducir retransmisiones rápidas HARQ directamente en la capa física, y usar la modulación 16QAM, que duplica los bits por símbolo frente a la modulación anterior. Con esto las velocidades pasaron de 1.8 Mbps iniciales a 3.6, 7.2 y más de 10 Mbps \cite{holma2006hspa}. Luego, el Release 6, estandarizado en diciembre de 2004, trajo HSUPA (High Speed Uplink Packet Access), que aplicó ideas similares al enlace de subida (HARQ rápido, planificación en el Node B e intervalos de transmisión más cortos), alcanzando entre 1 y 4 Mbps \cite{holma2006hspa}. La evolución no se detuvo ahí: releases posteriores incorporaron la modulación 64QAM, las antenas MIMO (varias antenas transmitiendo en paralelo), la conectividad continua de paquetes y la agregación de varias portadoras, hasta el punto de que HSPA en su Release 11 puede alcanzar teóricamente 336 Mbps combinando 8 portadoras con MIMO 4x4 \cite{penttinen2015umts, holma2006hspa}.
+\subsection{4G: LTE}
 
-En conjunto, las mejoras de UMTS sobre 2G pueden resumirse en velocidades de datos decenas de veces mayores, una latencia mucho menor que la de GPRS, la capacidad de cursar voz y datos simultáneamente, un uso más eficiente del espectro gracias a las portadoras anchas de 5 MHz, y una plataforma pensada desde el inicio para servicios multimedia como videollamadas y navegación web en el celular \cite{holma2004wcdma, sauter2011gsm}.
+La cuarta generación de telefonía móvil se desarrolló en LTE (\textit{Long Term Evolution}) con un objetivo claro: construir un sistema pensado desde cero para los datos, capaz de asegurar la competitividad de las redes móviles a largo plazo. Sus requisitos de diseño incluían tasas de datos mucho mayores, una latencia inferior a 10 ms en el plano de usuario, mayor eficiencia espectral, flexibilidad para operar con anchos de banda desde 1.4 hasta 20 MHz, una arquitectura de red simplificada y costos de operación más bajos \cite{sesia2011lte}. El cambio de filosofía más importante frente a sus antecesoras es que LTE es un sistema completamente basado en IP: desaparece el dominio de conmutación de circuitos que GSM y UMTS habían mantenido para la voz, y absolutamente todo, incluidas las llamadas, viaja como paquetes \cite{sesia2011lte, sauter2011gsm}.\\
+En la interfaz de radio, LTE abandonó el CDMA de banda ancha de UMTS y adoptó esquemas basados en OFDM. Para el enlace de bajada utiliza OFDMA (\textit{Orthogonal Frequency Division Multiple Access}), que divide la portadora en cientos de subportadoras ortogonales muy angostas y reparte grupos de ellas entre los usuarios, lo que ofrece gran flexibilidad, robustez frente a las distorsiones del canal y receptores relativamente sencillos. Para el enlace de subida se eligió SC-FDMA (\textit{Single Carrier FDMA}), una variante con menor relación entre potencia pico y potencia promedio (PAPR), lo que reduce el consumo de energía y el costo del transmisor del teléfono \cite{sesia2011lte, penttinen2015}. A esto se suma el uso nativo de MIMO, es decir, múltiples antenas en transmisión y recepción que permiten enviar varios flujos de datos en paralelo por el mismo canal, y el prefijo cíclico, que protege la señal contra los ecos producidos por la propagación \cite{penttinen2015, sesia2011lte}. Con todo esto, LTE alcanza picos de alrededor de 300 Mbps de bajada y 75 Mbps de subida con 20 MHz de ancho de banda \cite{penttinen2015}.\\
+La arquitectura también se simplificó radicalmente y por eso se la conoce como arquitectura plana. El sistema completo se denomina EPS (\textit{Evolved Packet System}) y se divide en dos partes. La red de acceso, E-UTRAN, está formada por un único tipo de nodo, el eNodeB, que absorbe las funciones que antes repartían el \textit{Node B} y el RNC: gestiona los recursos de radio, la seguridad del enlace y los \textit{handovers}, comunicándose directamente con sus vecinos sin intermediarios, lo que reduce la latencia y la señalización \cite{sesia2011lte, penttinen2015}. La red central, llamada EPC (\textit{Evolved Packet Core}), se compone del MME (\textit{Mobility Management Entity}), que maneja la señalización, la movilidad y el registro de los usuarios, el S-GW (\textit{Serving Gateway}), que sirve para la movilidad en el plano de usuario, cuando el teléfono cambia de eNodeB, el P-GW (\textit{PDN Gateway}), que conecta con Internet y asigna las direcciones IP, el HSS (\textit{Home Subscriber Server}), heredero del HLR como base de datos de abonados, y el PCRF, encargado de las políticas de calidad de servicio y tarificación \cite{sesia2011lte, penttinen2015}. Como la voz ya no tiene una red de circuitos propia, las llamadas se cursan como voz sobre IP mediante la plataforma IMS, en lo que se conoce como VoLTE, aunque en los primeros despliegues se usaron mecanismos de \textit{fallback} que devolvían al usuario a las redes 2G o 3G durante la llamada \cite{sesia2011lte, sauter2011gsm}.\\
+Las mejoras de LTE continuaron a través de los \textit{releases} del 3GPP. El \textit{Release} 9 añadió refinamientos como las celdas domésticas (\textit{Home eNodeB} o femtoceldas) y mejoras de \textit{beamforming}, mientras que el \textit{Release} 10 dio origen a LTE-Advanced, la versión que cumplió formalmente los requisitos de la cuarta generación según la UIT. LTE-Advanced introdujo la agregación de portadoras, que permite combinar varias portadoras hasta sumar 100 MHz de ancho de banda, elevó el MIMO hasta configuraciones de 8x8 en bajada y 4x4 en subida, e incorporó técnicas de coordinación entre celdas como CoMP y eICIC para reducir la interferencia en los bordes. Con ello, las velocidades objetivo superaron 1 Gbps de bajada y 500 Mbps de subida \cite{penttinen2015, sesia2011lte}. Otras capacidades notables son las funciones de autoconfiguración y autooptimización de la red (SON), que reducen los costos de operación al automatizar tareas que antes requerían intervención manual \cite{penttinen2015}.\\
+En resumen, frente a UMTS, las mejoras de LTE fueron evidentes: velocidades de decenas a cientos de veces mayores, latencias de unos pocos milisegundos, una red completamente IP con menos nodos y menor costo, anchos de banda flexibles que facilitan el despliegue en distintos espectros, y una plataforma que convirtió al teléfono en una verdadera terminal de banda ancha móvil \cite{sesia2011lte, penttinen2015}.\\
+Sin embargo, hacia mediados de la década de 2010 empezó a quedar claro que ni siquiera LTE-Advanced bastaría para lo que venía. El tráfico de datos móviles crecía de forma explosiva, y al mismo tiempo emergían necesidades muy distintas entre sí: el Internet de las cosas (IoT), con miles de millones de dispositivos sencillos y de bajo consumo, las aplicaciones críticas como los vehículos autónomos y la industria, que exigen latencias de apenas un milisegundo y confiabilidad extrema, y la demanda de velocidades de varios gigabits que obligaba a explorar frecuencias mucho más altas, como las ondas milimétricas, junto con celdas más densas y antenas masivas. Atender estos escenarios tan diversos requería algo más que otra evolución de LTE: hacía falta una nueva interfaz de radio y una red repensada de principio a fin, y esa es precisamente la propuesta de la quinta generación con NR (\textit{New Radio}), tema que se desarrolla a continuación \cite{andrews2014}.
 
-Aun así, UMTS arrastraba compromisos de diseño heredados de su época. Su red central seguía dividida en dos dominios, uno de circuitos para la voz y otro de paquetes para los datos, lo que complicaba y encarecía la operación, y su arquitectura de acceso, con el RNC como intermediario, añadía retardos difíciles de eliminar. Además, por más que HSPA exprimiera la portadora de 5 MHz, el crecimiento explosivo del tráfico de datos exigía anchos de banda mayores, latencias todavía más bajas y una red concebida completamente sobre IP. La respuesta del 3GPP a estas necesidades llegó en el Release 8 con LTE (Long Term Evolution), un sistema que abandona el CDMA, simplifica radicalmente la arquitectura y elimina por completo el dominio de circuitos, tema que se aborda a continuación \cite{sauter2011gsm}.
+
+\subsection{Perspectivas hacia 5G: NR}
+
+Las perspectivas hacia 5G apuntan a un notorio aumento en la capacidad total de las redes respecto a 4G, a conectar una cantidad enorme y diversa de dispositivos y a reducir la latencia de ida y vuelta hasta 1 ms, unas diez veces menos que en LTE, pensando en aplicaciones como el Internet táctil, los juegos interactivos y la realidad virtual y aumentada \cite{andrews2014}. Para lograrlo se identificaron tres caminos principales: la densificación extrema de la red mediante celdas pequeñas y comunicación directa entre dispositivos, el aprovechamiento de las ondas milimétricas (bandas de 30 a 300 GHz) que ofrecen grandes cantidades de espectro pero exigen haces estrechos y direccionales para vencer las pérdidas de propagación, y el \textit{massive MIMO}, que multiplica las antenas en las estaciones base para mejorar la eficiencia espectral. A esto se sumaba la idea de una red más flexible y basada en la nube, apoyada en la virtualización de funciones (NFV) y las redes definidas por software (SDN) \cite{andrews2014}.\\
+Estas perspectivas se concretaron en el \textit{Release} 15 del 3GPP, donde se estandarizó la nueva interfaz de radio llamada NR (\textit{New Radio}). NR fue diseñada desde el inicio para ser flexible y atender tres escenarios de uso muy distintos entre sí: eMBB (banda ancha móvil mejorada), URLLC (comunicaciones ultra confiables y de baja latencia) y mMTC (comunicaciones masivas tipo máquina, orientadas a IoT). Para ello incorpora una numerología flexible, es decir, espaciamientos de subportadora y duraciones de trama ajustables según la banda y el servicio, y opera en dos rangos de frecuencia: FR1, en las bandas tradicionales, y FR2, en las ondas milimétricas (24.25 a 52.6 GHz), donde el \textit{beamforming} resulta indispensable para lograr cobertura y rendimiento \cite{3gpp2019r15}. Los \textit{releases} posteriores ampliaron el alcance de NR hacia los escenarios previstos en la visión de 5G: el \textit{Release} 16 añadió, entre otros, mejoras de confiabilidad para el URLLC industrial, comunicaciones vehiculares mediante \textit{sidelink}, operación en espectro no licenciado y posicionamiento \cite{etsi2020r16}, mientras que el \textit{Release} 17 incorporó los dispositivos de capacidad reducida (RedCap) para IoT, las redes no terrestres (NTN) para comunicación satelital y mejoras de cobertura y MIMO \cite{etsi2022r17}.\\
+Un aspecto clave del despliegue de 5G es la arquitectura \textit{Non-Standalone} (NSA), definida en el \textit{Release} 15. Se trata de un modo de operación en la que NR no funciona sola, sino apoyada sobre la infraestructura 4G existente: las estaciones base 5G (llamadas en-gNB) se conectan al núcleo de red de LTE, el EPC, en lugar de a un núcleo 5G propio. Su funcionamiento se basa en la conectividad dual EN-DC (\textit{E-UTRAN NR Dual Connectivity}), en la que el teléfono se comunica simultáneamente con dos estaciones: el eNodeB de 4G actúa como nodo maestro, encargándose de la señalización y el control de la conexión, mientras que el nodo 5G actúa como nodo secundario y aporta su capacidad para acelerar la transferencia de datos \cite{3gpp2019r15}. Esta estructura es viable desde el punto de vista práctico y económico: permite a los operadores ofrecer las ventajas inmediatas de NR, como mayor capacidad y velocidad, sin tener que reemplazar de golpe toda su red central, reutilizando la cobertura, la gestión de movilidad y la inversión ya realizada en LTE; por eso NSA se concibió como el paso intermedio natural del despliegue \cite{3gpp2019r15}.
 
 %%
 
@@ -234,13 +68,10 @@ Aun así, UMTS arrastraba compromisos de diseño heredados de su época. Su red 
 %Como punto de partida, la arquitectura de la quinta generación (5G) plantea una red centrada en el usuario, donde los recursos se asignan de forma dinámica y adaptativa según la demanda y la ubicación de cada dispositivo. Para lograr esto, se describen tres tecnologías arquitectónicas clave. En primer lugar, las Redes Heterogéneas (HetNets), que combinan macroceldas, microceldas, picoceldas y femtoceldas para aumentar la densidad de cobertura y la capacidad del sistema. En segundo lugar, la Cloud Radio Access Network (C-RAN), que centraliza el procesamiento de banda base en la nube, reduciendo la complejidad y el costo de las estaciones base remotas. En tercer lugar, las Redes Definidas por Software (SDN), que separan el plano de control del plano de datos, permitiendo una gestión más flexible, programable y automatizada de los recursos de red. 
 
 \section{Historia y evolución de operadoras móviles en Ecuador}
-\label{sec:operadoras_ecuador}
 
 
 \section{Planificación de redes celulares y herramientas tradicionales}
-\label{sec:planificacion_redes}
 
 
 \section{Fundamentos de inteligencia artificial aplicados a la predicción geoespacial}
-\label{sec:ia_geoespacial}
 
