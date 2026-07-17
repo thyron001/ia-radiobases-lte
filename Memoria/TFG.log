@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  16 JUL 2026 15:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.23)  17 JUL 2026 11:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1465,7 +1465,11 @@ File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 aryarrows.code.tex
 File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \arrowsize=\dimen328
-))) (etc/style.tex) (etc/acro.tex
+))
+(C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybabel.code.tex
+File: tikzlibrarybabel.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (etc/style.tex) (etc/acro.tex
 (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/glossaries/base\glossar
 ies.sty
 Package: glossaries 2026/04/21 v5.1 (NLCT)
@@ -1770,7 +1774,7 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 (sections/00_portada_v1.tex
-<logos/logo-univ.png, id=142, 1320.43312pt x 395.97937pt>
+<logos/logo-univ.png, id=94, 1320.43312pt x 395.97937pt>
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 5.
@@ -1787,7 +1791,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 22.
 (C:\Users\tymin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<fig/id.png, id=145, 12.045pt x 12.045pt>
+<fig/id.png, id=97, 12.045pt x 12.045pt>
 File: fig/id.png Graphic file (type png)
 <use fig/id.png>
 Package pdftex.def Info: fig/id.png  used on input line 40.
@@ -1802,12 +1806,12 @@ n/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./fig/id.png> <./
 logos/logo-univ.png>]
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <12> not available
 (Font)              Font shape `T1/phv/m/sl' tried instead on input line 27.
-<fig/CC.png, id=157, 274.77657pt x 103.88812pt>
+<fig/CC.png, id=109, 274.77657pt x 103.88812pt>
 File: fig/CC.png Graphic file (type png)
 <use fig/CC.png>
 Package pdftex.def Info: fig/CC.png  used on input line 31.
 (pdftex.def)             Requested size: 67.94247pt x 25.68661pt.
-<fig/cc2.png, id=159, 66.2475pt x 23.33719pt>
+<fig/cc2.png, id=111, 66.2475pt x 23.33719pt>
 File: fig/cc2.png Graphic file (type png)
 <use fig/cc2.png>
 Package pdftex.def Info: fig/cc2.png  used on input line 33.
@@ -1839,18 +1843,6 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 39.
 ] (TFG.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 22.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [4
-
-]
-Overfull \hbox (0.12225pt too wide) in paragraph at lines 29--29
- [][] [][][]\T1/phv/m/n/12 Evaluación com-pa-ra-ti-va de es-ce-na-rios se-gún c
-o-ber-tu-ra pro-yec-ta-da, via- 
- []
-
 )
 \tf@toc=\write8
 \openout8 = `TFG.toc'.
@@ -1858,13 +1850,16 @@ o-ber-tu-ra pro-yec-ta-da, via-
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 62.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [5] (TFG.acr) (sections/01_Introduccion.tex
+(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
+ [4
+
+] (TFG.acr)
+(sections/01_Introduccion.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [6
+ [5
 
 
 
@@ -1872,152 +1867,219 @@ Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 
 ]
 Cap\'{\i }tulo 1.
+<fig/cobertura_4g_elvalle.png, id=224, 1408.26125pt x 1125.20375pt>
+File: fig/cobertura_4g_elvalle.png Graphic file (type png)
+<use fig/cobertura_4g_elvalle.png>
+Package pdftex.def Info: fig/cobertura_4g_elvalle.png  used on input line 16.
+(pdftex.def)             Requested size: 385.02577pt x 307.6378pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 15.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 19.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[7
+[6
 
 ]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 24.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 23.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [8]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [9]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 43.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [10]
-<fig/cobertura_4g_elvalle.png, id=366, 1395.2125pt x 1116.17pt>
-File: fig/cobertura_4g_elvalle.png Graphic file (type png)
-<use fig/cobertura_4g_elvalle.png>
-Package pdftex.def Info: fig/cobertura_4g_elvalle.png  used on input line 50.
-(pdftex.def)             Requested size: 385.02577pt x 308.01216pt.
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 54.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [11]
-File: logos/logo-univ.png Graphic file (type png)
-<use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 58.
-(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [12
+ [7
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.58 
-      <./fig/cobertura_4g_elvalle.png>]) (sections/02_Marco_Teorico.tex
+l.23 A
+       las limitaciones de la planificaciÃ³n se suman las del control del se...
+ <./fig/cobertura_4g_elvalle.png (PNG copy)>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [8]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 45.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [9])
+(sections/02_Marco_Teorico.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
-
-[13]
+ [10]
 Cap\'{\i }tulo 2.
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--32
-
- []
-
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 16.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
-[14
+[11
 
 ]
+<fig/mecanismos_propagacion.png, id=303, 948.54375pt x 588.1975pt>
+File: fig/mecanismos_propagacion.png Graphic file (type png)
+<use fig/mecanismos_propagacion.png>
+Package pdftex.def Info: fig/mecanismos_propagacion.png  used on input line 30.
+
+(pdftex.def)             Requested size: 385.02577pt x 238.75719pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 36.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [15]
+ [12]
+<fig/fresnel.png, id=331, 1535.7375pt x 1031.855pt>
+File: fig/fresnel.png Graphic file (type png)
+<use fig/fresnel.png>
+Package pdftex.def Info: fig/fresnel.png  used on input line 39.
+(pdftex.def)             Requested size: 271.7837pt x 182.60841pt.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 48.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [16]
+ [13
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.48 
+     
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.48 
+      <./fig/mecanismos_propagacion.png (PNG copy)> <./fig/fresnel.png (PNG cop
+y)>]
+LaTeX Font Info:    Font shape `T1/phv/m/it' in size <10> not available
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 66.
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 101.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [14
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.101 
+      ]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 112.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [15
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.112 
+      ]
+<fig/cobertura_conecel_cuenca.png, id=377, 1076.46165pt x 315.45856pt>
+File: fig/cobertura_conecel_cuenca.png Graphic file (type png)
+<use fig/cobertura_conecel_cuenca.png>
+Package pdftex.def Info: fig/cobertura_conecel_cuenca.png  used on input line 1
+15.
+(pdftex.def)             Requested size: 452.96826pt x 132.74199pt.
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 123.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [16
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.123 
+       <./fig/cobertura_conecel_cuenca.png>]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 139.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [17]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 162.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [18]
+ [18
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.162 
+      ]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 170.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [19]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 32.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 181.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [20]) (sections/03_Estado_del_Arte.tex
+ [20]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 181.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
  [21]
-Cap\'{\i }tulo 3.
-) (sections/04_Metodologia.tex
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [22
-
-]
-Cap\'{\i }tulo 4.
-) (sections/05_Resultados.tex
+Package pdftex.def Info: logos/logo-univ.png  used on input line 189.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [22]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [23
-
-]
-Cap\'{\i }tulo 5.
-) (sections/06_Conclusiones.tex
+Package pdftex.def Info: logos/logo-univ.png  used on input line 189.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [23]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 1.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [24
-
-]
-Cap\'{\i }tulo 6.
-)
+Package pdftex.def Info: logos/logo-univ.png  used on input line 189.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [24]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 198.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [25]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 198.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [26]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 205.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [27])
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 118.
-(pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [25
-
-] (TFG.bbl
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [28]
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
-Package pdftex.def Info: logos/logo-univ.png  used on input line 76.
+Package pdftex.def Info: logos/logo-univ.png  used on input line 118.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [29] (TFG.bbl
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 78.
 (pdftex.def)             Requested size: 96.06265pt x 18.49411pt.
- [26
+
+[30
 
 
-])
+]
+File: logos/logo-univ.png Graphic file (type png)
+<use logos/logo-univ.png>
+Package pdftex.def Info: logos/logo-univ.png  used on input line 137.
+(pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
+ [31])
 File: logos/logo-univ.png Graphic file (type png)
 <use logos/logo-univ.png>
 Package pdftex.def Info: logos/logo-univ.png  used on input line 127.
 (pdftex.def)             Requested size: 95.81827pt x 18.49411pt.
- [27] (TFG.aux
+ [32] (TFG.aux
 LaTeX Info: Redefining \. on input line 21.
 LaTeX Info: Redefining \% on input line 21.
 )
@@ -2026,23 +2088,54 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `TFG.out' has not changed.
-(rerunfilecheck)             Checksum: 2882CFD6F3E2BFF7396B695604DD04C6;10643.
+(rerunfilecheck)             Checksum: 39508A71DBC2FB79CA94A680D37A6B26;5556.
  ) 
 Here is how much of TeX's memory you used:
- 40804 strings out of 467871
- 813970 string characters out of 5418376
- 1452001 words of memory out of 5000000
- 68824 multiletter control sequences out of 15000+600000
- 658786 words of font info for 77 fonts, out of 8000000 for 9000
+ 43252 strings out of 467871
+ 864263 string characters out of 5418376
+ 1459874 words of memory out of 5000000
+ 71257 multiletter control sequences out of 15000+600000
+ 664692 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 108i,17n,111p,2490b,926s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a
-.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhv
-r8a.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/
-uhvro8a.pfb>
-Output written on TFG.pdf (27 pages, 2097269 bytes).
+ 108i,17n,111p,2490b,770s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{glo:3GPP} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RSRP} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:RSCP} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:PIRE} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:NLOS} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{glo:LOS} has been referenced but does not exist, re
+placed by a fixed one
+
+<C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+ex10.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmmi12.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/amsfonts/cm/cmmi8.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/cm/cmr12.pfb><C:/Users/tymin/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tymin/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/tymin/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/tymin/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/tymin/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/tymin
+/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb>
+Output written on TFG.pdf (32 pages, 5886707 bytes).
 PDF statistics:
- 522 PDF objects out of 1000 (max. 8388607)
- 94 named destinations out of 1000 (max. 500000)
- 472 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 690 PDF objects out of 1000 (max. 8388607)
+ 116 named destinations out of 1000 (max. 500000)
+ 421 words of extra memory for PDF output out of 10000 (max. 10000000)
 

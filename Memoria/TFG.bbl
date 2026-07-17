@@ -51,32 +51,98 @@ Z.~Zhao, H.~Guo, X.~Jiang, Y.~Zhang, C.~Lu, C.~Zhang \emph{y otros}, ``A
   selection and an improved random forest model,'' \emph{PLOS ONE}, vol.~20,
   num.~4, p. e0321263, Abr. 2025.
 
-\bibitem{rafie2024}
-I.~F.~M. Rafie, S.~Y. Lim, y M.~J.~H. Chung, ``Application of machine learning
-  in urban base station placement for {5G} communications and beyond,''
-  \emph{Progress In Electromagnetics Research Letters}, vol. 124, pp. 1--7,
-  Dic. 2024.
+\bibitem{rappaport1996}
+T.~S. Rappaport, \emph{Wireless Communications: Principles and Practice}.\hskip
+  1em plus 0.5em minus 0.4em\relax Upper Saddle River, NJ, USA: Prentice Hall,
+  1996.
 
-\bibitem{fu2025}
-J.~Fu y K.~Qin, ``Optimizing advertising billboard coverage in urban networks:
-  A population-weighted greedy algorithm with spatial efficiency
-  enhancements,'' \emph{ISPRS International Journal of Geo-Information},
-  vol.~14, num.~8, p. 300, Ago. 2025.
+\bibitem{hernando1997}
+J.~M. Hernando~R{\'a}banos, \emph{Comunicaciones m{\'o}viles}.\hskip 1em plus
+  0.5em minus 0.4em\relax Madrid, Espa{\~n}a: Editorial Centro de Estudios
+  Ram{\'o}n Areces, 1997.
+
+\bibitem{desilva2011}
+D.~S. De~Silva y H.~U. Aboklosa, ``Development of a {MATLAB} toolbox for mobile
+  radio channel simulators,'' Master's thesis, University of Agder, Grimstad,
+  Noruega, 2011.
+
+\bibitem{plockelman2025}
+C.~Plockelman, ``Telecommunications report: Section 3.2 of the building height
+  guidelines (2018), cleeves riverside quarter development,'' Independent Site
+  Management Limited, Dubl{\'i}n, Irlanda, Tech. Rep., Oct. 2025.
+
+\bibitem{itu_p527}
+{UIT-R}, ``Caracter{\'i}sticas el{\'e}ctricas de la superficie de la
+  {Tierra},'' Uni{\'o}n Internacional de Telecomunicaciones, Ginebra, Suiza,
+  Tech. Rep. Recomendaci{\'o}n UIT-R P.527-6, 2021.
+
+\bibitem{tgpp36214}
+{3GPP}, ``Evolved universal terrestrial radio access ({E-UTRA}); physical
+  layer; measurements,'' 3rd Generation Partnership Project, Tech. Rep. TS
+  36.214, V19.0.0, 2025, release 19.
 
 \bibitem{lan2011}
 L.~Lan, X.~Gou, Y.~Xie, y M.~Wu, ``Intelligent {GSM} cell coverage analysis
   system based on {GIS},'' \emph{Journal of Computers}, vol.~6, num.~5, pp.
   897--904, May 2011.
 
-\bibitem{pandey2007}
-S.~Pandey, S.~Dong, P.~Agrawal, y K.~M. Sivalingam, ``A hybrid approach to
-  optimize node placements in hierarchical heterogeneous networks,'' in
-  \emph{Proc. IEEE Wireless Communications and Networking Conference (WCNC)},
-  2007, pp. 3918--3923.
-
 \bibitem{obiefuna2024}
 T.~C. Obiefuna y B.~O. Omijeh, ``{5G} network coverage hole prediction and
   detection using machine learning,'' \emph{European Journal of Engineering and
   Technology Research}, vol.~9, num.~1, pp. 1--9, Ene. 2024.
+
+\bibitem{redl1998gsm}
+S.~M. Redl, M.~K. Weber, y M.~W. Oliphant, \emph{GSM and Personal
+  Communications Handbook}.\hskip 1em plus 0.5em minus 0.4em\relax Boston, MA:
+  Artech House, 1998.
+
+\bibitem{sauter2011gsm}
+M.~Sauter, \emph{From GSM to LTE: An Introduction to Mobile Networks and Mobile
+  Broadband}.\hskip 1em plus 0.5em minus 0.4em\relax Chichester, UK: John Wiley
+  \& Sons, 2011.
+
+\bibitem{penttinen2015}
+J.~T.~J. Penttinen, \emph{3GPP Mobile Communications: WCDMA and HSPA}.\hskip
+  1em plus 0.5em minus 0.4em\relax Chichester, UK: John Wiley \& Sons, 2015,
+  ch.~12, pp. 281--513.
+
+\bibitem{mobilecomm}
+K.~Wesolowski, \emph{Mobile Communication Systems}.\hskip 1em plus 0.5em minus
+  0.4em\relax Chichester, UK: John Wiley \& Sons, 2002.
+
+\bibitem{holma2004wcdma}
+H.~Holma y A.~Toskala, \emph{WCDMA for UMTS: Radio Access for Third Generation
+  Mobile Communications}, 3ra~ed.\hskip 1em plus 0.5em minus 0.4em\relax
+  Chichester, UK: John Wiley \& Sons, 2004.
+
+\bibitem{holma2006hspa}
+------, \emph{HSDPA/HSUPA for UMTS: High Speed Radio Access for Mobile
+  Communications}.\hskip 1em plus 0.5em minus 0.4em\relax Chichester, UK: John
+  Wiley \& Sons, 2006.
+
+\bibitem{sesia2011lte}
+S.~Sesia, I.~Toufik, y M.~Baker, \emph{LTE, The UMTS Long Term Evolution: From
+  Theory to Practice}, 2da~ed.\hskip 1em plus 0.5em minus 0.4em\relax
+  Chichester, UK: John Wiley \& Sons, 2011.
+
+\bibitem{andrews2014}
+J.~G. Andrews, S.~Buzzi, W.~Choi, S.~V. Hanly, A.~Lozano, A.~C.~K. Soong, y
+  J.~C. Zhang, ``What will 5g be?'' \emph{IEEE Journal on Selected Areas in
+  Communications}, vol.~32, num.~6, pp. 1065--1082, 2014.
+
+\bibitem{3gpp2019r15}
+{3GPP}, ``Release 15 description; summary of rel-15 work items,'' 3rd
+  Generation Partnership Project (3GPP), Technical Report TR 21.915 V15.0.0,
+  2019.
+
+\bibitem{etsi2020r16}
+{ETSI}, ``5g; nr; nr and ng-ran overall description; stage-2 (3gpp ts 38.300
+  version 16.2.0 release 16),'' European Telecommunications Standards Institute
+  (ETSI), Technical Specification TS 138 300 V16.2.0, 2020.
+
+\bibitem{etsi2022r17}
+------, ``5g; nr; nr and ng-ran overall description; stage-2 (3gpp ts 38.300
+  version 17.1.0 release 17),'' European Telecommunications Standards Institute
+  (ETSI), Technical Specification TS 138 300 V17.1.0, 2022.
 
 \end{thebibliography}

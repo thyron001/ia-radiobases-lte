@@ -1,35 +1,23 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{\numberline {1}Introducción}{7}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Identificación del problema}{7}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Antecedentes}{8}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Propuesta y justificación}{10}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Objetivos}{13}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Objetivo general}{13}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{13}{subsection.1.4.2}%
-\contentsline {chapter}{\numberline {2}Marco Teórico}{14}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Fundamentos de propagación de señal en redes móviles}{14}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas hacia 5G}{14}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Historia y evolución de operadoras móviles en Ecuador}{21}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Planificación de redes celulares y herramientas tradicionales}{21}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Fundamentos de inteligencia artificial aplicados a la predicción geoespacial}{21}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Estado del Arte}{22}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Enfoques tradicionales para la planificación y ubicación de estaciones base}{22}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Aplicación de algoritmos de optimización a la ubicación de estaciones base}{22}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Modelos de aprendizaje automático para la predicción de cobertura móvil}{22}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Integración de sistemas de información geográfica con técnicas de inteligencia artificial}{22}{section.3.4}%
-\contentsline {chapter}{\numberline {4}Metodología}{23}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Descripción de la cobertura actual de la parroquia El Valle}{23}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Recopilación y estructuración de datos geoespaciales, topográficos y demográficos}{23}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Procesamiento y análisis de capas de información}{23}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Diseño e implementación del modelo predictivo basado en inteligencia artificial}{23}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Desarrollo de la plataforma de visualización interactiva}{23}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Resultados y Discusión}{24}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Análisis de zonas con cobertura deficiente en la parroquia El Valle}{24}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Escenarios de ubicación candidata generados por el modelo}{24}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Evaluación comparativa de escenarios según cobertura proyectada, viabilidad topográfica y beneficio social}{24}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Validación de resultados frente a simulaciones en herramientas tradicionales}{24}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Discusión del valor diferencial del modelo propuesto}{24}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Conclusiones y Recomendaciones}{25}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Conclusiones generales del trabajo}{25}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Recomendaciones para trabajos futuros y replicabilidad del sistema}{25}{section.6.2}%
-\contentsline {chapter}{Referencias}{26}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Introducción}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Identificación del problema y antecedentes}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Propuesta y justificación}{8}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivos}{9}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Objetivo general}{9}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Objetivos específicos}{10}{subsection.1.3.2}%
+\contentsline {chapter}{\numberline {2}Marco Teórico}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Fundamentos de propagación de señal en redes móviles}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}El canal radioeléctrico móvil y los mecanismos de propagación}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Pérdida de trayectoria, ensombrecimiento y desvanecimientos}{14}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Efecto de la frecuencia, del terreno y del suelo}{15}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Nivel de señal, balance de enlace y umbrales de cobertura}{17}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Modelos de propagación para la predicción de cobertura}{18}{subsection.2.1.5}%
+\contentsline {section}{\numberline {2.2}Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas hacia 5G}{19}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}2G: GSM}{20}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}3G: UMTS}{23}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}4G: LTE}{25}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Perspectivas hacia 5G: NR}{27}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}Historia y evolución de operadoras móviles en Ecuador}{29}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Planificación de redes celulares y herramientas tradicionales}{29}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Fundamentos de inteligencia artificial aplicados a la predicción geoespacial}{29}{section.2.5}%
+\contentsline {chapter}{Referencias}{30}{chapter*.5}%
