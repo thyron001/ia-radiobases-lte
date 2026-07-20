@@ -62,9 +62,11 @@ Estas reglas las definió el autor y no son negociables:
    muestra y para qué sirve.
 8. **Puntuación normativa.** "por ejemplo" va entre comas. Cuida la concordancia de
    género (la figura fue "tomada" o "adaptada", no "tomado"/"adaptado").
-9. **CNT sin artículo.** Escribe "CNT instaló", "de CNT", "a CNT"; nunca "la CNT". La
-   única excepción es la primera aparición con `\gls{CNT}`, donde el artículo acompaña
-   a la expansión completa ("la Corporación Nacional de Telecomunicaciones (CNT)").
+9. **ARCOTEL y CNT sin artículo.** Escribe "ARCOTEL verifica", "de ARCOTEL", "CNT
+   instaló", "de CNT"; nunca "la ARCOTEL" ni "la CNT". La única excepción es la primera
+   aparición con `\gls{...}` de cada capítulo, donde el artículo acompaña a la expansión
+   completa ("la Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL)",
+   "la Corporación Nacional de Telecomunicaciones (CNT)").
 
 ## Convenciones LaTeX del proyecto
 
