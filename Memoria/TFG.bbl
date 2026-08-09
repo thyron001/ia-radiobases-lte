@@ -102,9 +102,9 @@ M.~Sauter, \emph{From GSM to LTE: An Introduction to Mobile Networks and Mobile
   \& Sons, 2011.
 
 \bibitem{penttinen2015}
-J.~T.~J. Penttinen, \emph{3GPP Mobile Communications: WCDMA and HSPA}.\hskip
-  1em plus 0.5em minus 0.4em\relax Chichester, UK: John Wiley \& Sons, 2015,
-  ch.~12, pp. 281--513.
+J.~T.~J. Penttinen, \emph{The Telecommunications Handbook: Engineering
+  Guidelines for Fixed, Mobile and Satellite Systems}.\hskip 1em plus 0.5em
+  minus 0.4em\relax Chichester, UK: John Wiley \& Sons, 2015.
 
 \bibitem{mobilecomm}
 K.~Wesolowski, \emph{Mobile Communication Systems}.\hskip 1em plus 0.5em minus
@@ -144,5 +144,94 @@ J.~G. Andrews, S.~Buzzi, W.~Choi, S.~V. Hanly, A.~Lozano, A.~C.~K. Soong, y
 ------, ``5g; nr; nr and ng-ran overall description; stage-2 (3gpp ts 38.300
   version 17.1.0 release 17),'' European Telecommunications Standards Institute
   (ETSI), Technical Specification TS 138 300 V17.1.0, 2022.
+
+\bibitem{ley184_1992}
+{Congreso Nacional del Ecuador}, ``{Ley Especial de Telecomunicaciones, Ley No.
+  184},'' Registro Oficial No. 996, Ago. 1992.
+
+\bibitem{ley94_1995}
+------, ``{Ley Reformatoria a la Ley Especial de Telecomunicaciones, Ley No.
+  94},'' Registro Oficial No. 770, Ago. 1995.
+
+\bibitem{constitucion2008}
+{Asamblea Constituyente del Ecuador}, ``{Constituci{\'o}n de la Rep{\'u}blica
+  del Ecuador},'' Registro Oficial No. 449, Oct. 2008.
+
+\bibitem{decreto8_2009}
+{Presidencia de la Rep{\'u}blica del Ecuador}, ``{Decreto Ejecutivo No. 8},''
+  Registro Oficial No. 10, Ago. 2009, creaci{\'o}n del Ministerio de
+  Telecomunicaciones y de la Sociedad de la Informaci{\'o}n.
+
+\bibitem{lot2015}
+{Asamblea Nacional del Ecuador}, ``{Ley Org{\'a}nica de Telecomunicaciones},''
+  Tercer Suplemento del Registro Oficial No. 439, Feb. 2015.
+
+\bibitem{estupinan2019}
+A.~V. Estupi{\~n}{\'a}n, ``An{\'a}lisis de la situaci{\'o}n actual del servicio
+  p{\'u}blico de telefon{\'i}a fija frente al servicio de telefon{\'i}a
+  m{\'o}vil en el {Ecuador},'' \emph{Revista INGENIO}, vol.~1, num.~2, pp.
+  31--54, 2019.
+
+\bibitem{millicom2025}
+``{Millicom adquiri{\'o} la filial de Telef{\'o}nica en Ecuador por USD 380
+  millones y consolida su expansi{\'o}n en Sudam{\'e}rica},'' Infobae, Oct.
+  2025.
+
+\bibitem{arcotel2026}
+{ARCOTEL}, ``{Reporte Estad{\'i}stico Mensual No. 2: Febrero 2026},'' Agencia
+  de Regulaci{\'o}n y Control de las Telecomunicaciones, Quito, Ecuador, Tech.
+  Rep., 2026.
+
+\bibitem{camacho2009}
+G.~A. Camacho~Intriago, ``{Ilegalidad en la valoraci{\'o}n de los derechos de
+  concesi{\'o}n del SMA: prescindencia de disposiciones del marco regulatorio
+  de las telecomunicaciones por parte del Estado ecuatoriano en la
+  valoraci{\'o}n de los derechos de concesi{\'o}n del Servicio M{\'o}vil
+  Avanzado de CONECEL S.A. y OTECEL S.A.}'' Tesis de grado, Universidad San
+  Francisco de Quito, Quito, Ecuador, 2009.
+
+\bibitem{arcotel2024}
+{ARCOTEL}, ``{Bolet{\'i}n Estad{\'i}stico del Sector de las Telecomunicaciones:
+  Cierre 2024},'' Agencia de Regulaci{\'o}n y Control de las
+  Telecomunicaciones, Quito, Ecuador, Tech. Rep., 2024.
+
+\bibitem{mintel5g2024}
+------, ``{Cumplimiento de la Fase Preparatoria para el Despliegue de la
+  Tecnolog{\'i}a 5G: Informe 2024},'' Agencia de Regulaci{\'o}n y Control de
+  las Telecomunicaciones, Quito, Ecuador, Tech. Rep., 2025.
+
+\bibitem{primicias2025}
+``{CNT anuncia que hasta diciembre de 2025 las principales ciudades de Ecuador
+  tendr{\'a}n red m{\'o}vil 5G},'' Primicias, Oct. 2025.
+
+\bibitem{arcotel_rc2025}
+{ARCOTEL}, ``{Informe Narrativo de Rendici{\'o}n de Cuentas 2025},'' Agencia de
+  Regulaci{\'o}n y Control de las Telecomunicaciones, Quito, Ecuador, Tech.
+  Rep., 2026.
+
+\bibitem{guayanlema2018}
+G.~X. Guayanlema~C{\'o}rdova, ``{Estudio t{\'e}cnico de ocupaci{\'o}n del
+  espectro radioel{\'e}ctrico para redes de Servicio M{\'o}vil Avanzado (SMA)
+  5G en el Ecuador},'' Trabajo de titulaci{\'o}n, Universidad de las
+  Am{\'e}ricas, Quito, Ecuador, 2018.
+
+\bibitem{russell2010}
+S.~J. Russell y P.~Norvig, \emph{Artificial Intelligence: A Modern Approach},
+  3ra~ed.\hskip 1em plus 0.5em minus 0.4em\relax Upper Saddle River, NJ, USA:
+  Prentice Hall, 2010.
+
+\bibitem{james2021}
+G.~James, D.~Witten, T.~Hastie, y R.~Tibshirani, \emph{An Introduction to
+  Statistical Learning: with Applications in {R}}, 2da~ed.\hskip 1em plus 0.5em
+  minus 0.4em\relax New York, NY, USA: Springer, 2021.
+
+\bibitem{breiman2001}
+L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, num.~1, pp.
+  5--32, 2001.
+
+\bibitem{duda2001}
+R.~O. Duda, P.~E. Hart, y D.~G. Stork, \emph{Pattern Classification},
+  2da~ed.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA:
+  Wiley-Interscience, 2001.
 
 \end{thebibliography}

@@ -25,8 +25,8 @@ En un escenario móvil real, la señal llega al receptor a través de varios cam
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.85\textwidth]{fig/mecanismos_propagacion.png}
-    \caption{Mecanismos de propagación en un escenario móvil típico. Fuente: tomada de \cite{desilva2011}.}
+    \includegraphics[width=0.85\textwidth]{fig/mecanismos_propagacion_generado.png}
+    \caption{Mecanismos de propagación en un escenario móvil típico. Fuente: elaboración propia, con base en \cite{desilva2011}.}
     \label{fig:mecanismos}
 \end{figure}
 
@@ -34,8 +34,8 @@ La existencia de una trayectoria directa define dos condiciones de propagación.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.6\textwidth]{fig/fresnel.png}
-    \caption{Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente: adaptada de \cite{plockelman2025}.}
+    \includegraphics[width=0.7\textwidth]{fig/fresnel_regenerado.png}
+    \caption{Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente: elaboración propia, con base en \cite{plockelman2025}.}
     \label{fig:fresnel}
 \end{figure}
 
@@ -104,18 +104,29 @@ El desvanecimiento de pequeña escala se origina cuando las réplicas de la señ
 
 Además de la distancia, tres factores del entorno determinan el alcance real de una estación base: la frecuencia de operación, el relieve del terreno y las características eléctricas del suelo.
 
-La frecuencia influye de dos maneras. Por un lado, la pérdida básica crece con la frecuencia, como indica la Ecuación~\eqref{eq:friis}. Por otro lado, la difracción pierde eficacia a medida que la frecuencia aumenta, de modo que los obstáculos generan sombras más severas \cite{rappaport1996, hernando1997}. En consecuencia, las bandas bajas, como las de 700 y 850~MHz, producen celdas extensas y penetran mejor en las edificaciones. Las bandas medias y altas, como las de 1900 y 2100~MHz, ofrecen mayor capacidad, pero exigen más estaciones para cubrir la misma área. Por esta razón, la cobertura de las tecnologías desplegadas en bandas bajas suele ser más amplia que la de aquellas que operan en bandas superiores. La Figura~\ref{fig:cobertura_conecel} ilustra este comportamiento con los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca. La huella de la red \acrshort{2G}, desplegada en bandas más bajas, cubre el centro urbano y sus alrededores de forma casi continua. En cambio, las huellas de \acrshort{3G} y de \acrshort{4G} se concentran alrededor de los emplazamientos de las estaciones base y dejan más zonas con cobertura media o baja entre ellos.
+La frecuencia influye de dos maneras. Por un lado, la pérdida básica crece con la frecuencia, como indica la Ecuación~\eqref{eq:friis}. Por otro lado, la difracción pierde eficacia a medida que la frecuencia aumenta, de modo que los obstáculos generan sombras más severas \cite{rappaport1996, hernando1997}. En consecuencia, las bandas bajas, como las de 700 y 850~MHz, producen celdas extensas y penetran mejor en las edificaciones. Las bandas medias y altas, como las de 1900 y 2100~MHz, ofrecen mayor capacidad, pero exigen más estaciones para cubrir la misma área. Por esta razón, la cobertura de las tecnologías desplegadas en bandas bajas suele ser más amplia que la de aquellas que operan en bandas superiores. La Figura~\ref{fig:cobertura_conecel} ilustra este comportamiento con los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca. La huella de la red \acrshort{2G}, desplegada en bandas más bajas, cubre el centro urbano y sus alrededores de forma casi continua (Figura~\ref{fig:cobertura_conecel_2g}). En cambio, las huellas de \acrshort{3G} y de \acrshort{4G} se concentran alrededor de los emplazamientos de las estaciones base y dejan más zonas con cobertura media o baja entre ellos (Figuras~\ref{fig:cobertura_conecel_3g} y~\ref{fig:cobertura_conecel_4g}).
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth]{fig/cobertura_conecel_cuenca.png}
-    \caption{Comparación de los mapas predictivos de cobertura 2G, 3G y 4G (LTE) de la operadora CONECEL en la ciudad de Cuenca, clasificados por niveles. Fuente: elaboración propia a partir de datos de ARCOTEL.}
+    \subfigure[]{%
+        \includegraphics[width=0.48\textwidth]{fig/cobertura_conecel_cuenca_2g.png}%
+        \label{fig:cobertura_conecel_2g}%
+    }\hfill
+    \subfigure[]{%
+        \includegraphics[width=0.48\textwidth]{fig/cobertura_conecel_cuenca_3g.png}%
+        \label{fig:cobertura_conecel_3g}%
+    }\\
+    \subfigure[]{%
+        \includegraphics[width=0.45\textwidth]{fig/cobertura_conecel_cuenca_4g.png}%
+        \label{fig:cobertura_conecel_4g}%
+    }
+    \caption{Comparación de los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca, clasificados por niveles. (a) Cobertura 2G. (b) Cobertura 3G. (c) Cobertura 4G (LTE). Fuente: elaboración propia a partir de datos de ARCOTEL.}
     \label{fig:cobertura_conecel}
 \end{figure}
 
 El terreno define la existencia de línea de vista entre la estación base y el usuario. Las elevaciones generan zonas de sombra radioeléctrica detrás de ellas, y el perfil del terreno a lo largo del trayecto determina las pérdidas por difracción \cite{hernando1997}. A este factor se suma el tipo de ocupación del suelo. Un entorno urbano denso, uno suburbano y uno rural producen niveles de atenuación diferentes, por lo que los modelos de propagación los tratan como categorías separadas \cite{rappaport1996}.
 
-Por último, el suelo participa de forma directa en la propagación. Una parte de la energía llega al receptor tras reflejarse en la superficie terrestre, y la intensidad de esa reflexión depende de la conductividad y de la permitividad del terreno \cite{rappaport1996}. Estos parámetros varían según el tipo de superficie, por ejemplo, suelo húmedo, suelo seco o zonas urbanizadas, y se encuentran caracterizados por frecuencia en la Recomendación UIT-R P.527 \cite{itu_p527}. Debido a esto, la información sobre las características del suelo forma parte de los insumos habituales en los estudios de propagación y de cobertura.
+Por último, el suelo participa de forma directa en la propagación. Una parte de la energía llega al receptor tras reflejarse en la superficie terrestre, y la intensidad de esa reflexión depende de la conductividad y de la permitividad del terreno \cite{rappaport1996}. Estos parámetros varían según el tipo de superficie, por ejemplo, suelo húmedo, suelo seco o zonas urbanizadas, y se encuentran caracterizados por frecuencia \cite{itu_p527}. Debido a esto, la información sobre las características del suelo forma parte de los insumos habituales en los estudios de propagación y de cobertura.
 
 \subsection{Nivel de señal, balance de enlace y umbrales de cobertura}
 \label{subsec:balance_enlace}
@@ -131,7 +142,7 @@ donde $P_{RX}$ es la potencia recibida en dBm, $L_{b}$ es la pérdida total de p
 
 Cada generación de telefonía móvil utiliza su propia métrica para medir el nivel de señal recibido. En las redes \acrshort{2G} se emplea el parámetro RxLev, que corresponde al nivel de potencia recibido de la celda servidora. En las redes \acrshort{3G} se utiliza la \gls{RSCP}, que mide la potencia recibida del canal piloto. En las redes \acrshort{4G} se emplea la \gls{RSRP}, definida por el \gls{3GPP} como la potencia promedio recibida de las señales de referencia de la celda \cite{tgpp36214}. La Tabla~\ref{tab:metricas} resume estas métricas. Un aspecto importante es que la \gls{RSRP} se mide sobre un conjunto reducido de subportadoras y no sobre el canal completo. Por este motivo, sus valores numéricos resultan más bajos que los de las métricas de \acrshort{2G} y \acrshort{3G}, y los umbrales de cobertura de tecnologías distintas no son comparables entre sí de forma directa \cite{tgpp36214}.
 
-\begin{table}[H]
+\begin{table}[]
     \centering
     \caption{Métricas de nivel de señal por generación de telefonía móvil. Fuente: elaboración propia, con base en \cite{hernando1997, tgpp36214}.}
     \label{tab:metricas}
@@ -171,12 +182,95 @@ La segunda generación de telefonía móvil, conocida como GSM (\textit{Global S
 
 A diferencia de sus antecesores analógicos, GSM es un sistema completamente digital que funciona con conmutación de circuitos, es decir, cuando dos dispositivos móviles establecen una conexión, la red reserva un camino exclusivo entre ambos durante toda la llamada. Este camino se establece a través del MSC (\textit{Mobile Switching Center}), que es el corazón de la red y se encarga de conmutar las llamadas, gestionar la movilidad de los usuarios y conectarse con otras redes, incluida la red telefónica fija \cite{sauter2011gsm, penttinen2015}. En cuanto al acceso al medio, GSM combina dos técnicas: FDMA, que divide el espectro en portadoras de 200~kHz cada una, y TDMA, que divide cada portadora en 8 ranuras de tiempo dentro de una trama de 4.615~ms, de modo que hasta 8 usuarios pueden compartir una misma frecuencia \cite{mobilecomm, sauter2011gsm}. Originalmente el sistema operaba en la banda de 900~MHz, pero luego se extendió a 1800~MHz y 1900~MHz para aumentar la capacidad. La modulación empleada es GMSK, elegida por su eficiencia y robustez frente a interferencias \cite{redl1998gsm, penttinen2015}.
 
-La arquitectura de la red GSM se organiza en subsistemas bien definidos. Por un lado está el BSS (\textit{Base Station Subsystem}), encargado de toda la parte inalámbrica, compuesto por las BTS (\textit{Base Transceiver Station}), que son las antenas y transceptores que se comunican directamente con los teléfonos, y las BSC (\textit{Base Station Controller}), que controlan a varias BTS, asignan canales de radio y gestionan los traspasos entre celdas cercanas. Por otro lado está el NSS (\textit{Network Switching Subsystem}), donde se encuentra el MSC como centro de conmutación, junto con varias bases de datos fundamentales: el HLR (\textit{Home Location Register}), que guarda los datos permanentes de cada abonado como su número y los servicios contratados, el VLR (\textit{Visitor Location Register}), que almacena información temporal de los usuarios que se encuentran en la zona de un MSC determinado, el AuC (\textit{Authentication Center}), que contiene las claves secretas para autenticar a los usuarios, y el EIR (\textit{Equipment Identity Register}), que registra la identidad de los equipos y permite bloquear teléfonos robados. Todo esto se complementa con el OMC (\textit{Operations and Maintenance Center}), desde donde el operador supervisa y administra la red, y con el subsistema de red inteligente (IN), que hace posibles servicios como las cuentas prepago \cite{sauter2011gsm, penttinen2015}. La Figura~\ref{fig:arquitectura_gsm} muestra esta arquitectura y las interfaces que enlazan sus elementos: la interfaz Um conecta la estación móvil con la BTS, la interfaz Abis une la BTS con su BSC y la interfaz A comunica el BSS con el NSS, mientras que el OMC supervisa la red a través de la interfaz Q3. En la figura aparece además el transcodificador (TC), ubicado entre la BSC y el MSC mediante la interfaz Ater, que comprime la voz para transportarla de forma eficiente dentro de la red \cite{penttinen2015}.
+La arquitectura de la red GSM se organiza en subsistemas bien definidos. Por un lado está el BSS (\textit{Base Station Subsystem}), encargado de toda la parte inalámbrica, compuesto por las BTS (\textit{Base Transceiver Station}), que son las antenas y transceptores que se comunican directamente con los teléfonos, y las BSC (\textit{Base Station Controller}), que controlan a varias BTS, asignan canales de radio y gestionan los traspasos entre celdas cercanas. 
+
+Por otro lado está el NSS (\textit{Network Switching Subsystem}), donde se encuentra el MSC como centro de conmutación, junto con varias bases de datos fundamentales: el HLR (\textit{Home Location Register}), que guarda los datos permanentes de cada abonado como su número y los servicios contratados, el VLR (\textit{Visitor Location Register}), que almacena información temporal de los usuarios que se encuentran en la zona de un MSC determinado, el AuC (\textit{Authentication Center}), que contiene las claves secretas para autenticar a los usuarios, y el EIR (\textit{Equipment Identity Register}), que registra la identidad de los equipos y permite bloquear teléfonos robados. 
+
+Todo esto se complementa con el OMC (\textit{Operations and Maintenance Center}), desde donde el operador supervisa y administra la red, y con el subsistema de red inteligente (IN), que hace posibles servicios como las cuentas prepago \cite{sauter2011gsm, penttinen2015}. La Figura~\ref{fig:arquitectura_gsm} muestra esta arquitectura y las interfaces que enlazan sus elementos: la interfaz Um conecta la estación móvil con la BTS, la interfaz Abis une la BTS con su BSC y la interfaz A comunica el BSS con el NSS, mientras que el OMC supervisa la red a través de la interfaz Q3. En la figura aparece además el transcodificador (TC), ubicado entre la BSC y el MSC mediante la interfaz Ater, que comprime la voz para transportarla de forma eficiente dentro de la red \cite{penttinen2015}.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.8\textwidth]{fig/arquitectura_gsm.png}
-    \caption{Arquitectura de la red GSM con sus principales subsistemas e interfaces. Fuente: tomada de \cite{penttinen2015}.}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        elem/.style={draw=black!75, line width=0.9pt, fill=white, rounded corners=2pt,
+            minimum width=1.15cm, minimum height=0.62cm, font=\footnotesize\bfseries, inner sep=2.5pt},
+        panel/.style={draw=black!30, line width=0.6pt, rounded corners=3pt},
+        panelname/.style={font=\scriptsize\bfseries},
+        itf/.style={font=\scriptsize\itshape, inner sep=1.5pt},
+        enl/.style={black!75, line width=0.8pt}]
+        \definecolor{colacceso}{RGB}{192,57,43}
+        \definecolor{colcircuitos}{RGB}{46,117,182}
+        % paneles de subsistemas
+        \draw[panel, fill=black!6] (3.72,7.89) rectangle (14.21,9.79);
+        \node[panelname] at (8.97,9.42) {Subsistema de operación y mantenimiento (OSS)};
+        \draw[panel, fill=colacceso!8] (3.72,0.21) rectangle (9.82,7.40);
+        \node[panelname] at (6.77,0.70) {Subsistema de estación base (BSS)};
+        \draw[panel, fill=colcircuitos!8] (10.35,0.21) rectangle (14.21,7.40);
+        \node[panelname, align=center] at (12.28,0.82) {Subsistema de\\conmutación de red (NSS)};
+        % estación móvil
+        \draw[panel, fill=white] (0.12,3.38) rectangle (2.62,6.67);
+        \node[elem, minimum width=1.7cm] at (1.6,5.55) {Terminal};
+        \node[elem, minimum width=1.0cm] at (0.85,4.55) {SIM};
+        \node[panelname] at (1.37,3.7) {MS};
+        % líneas de referencia de las interfaces
+        \draw[black!45, line width=0.6pt, dashed] (3.27,1.92) -- (3.27,6.90);
+        \node[itf, anchor=south] at (3.27,6.94) {Um};
+        \draw[black!45, line width=0.6pt, dashed] (5.67,1.92) -- (5.67,6.90);
+        \node[itf, anchor=south] at (5.67,6.94) {Abis};
+        \draw[black!45, line width=0.6pt, dashed] (8.20,3.26) -- (8.20,6.90);
+        \node[itf, anchor=south] at (8.20,6.94) {Ater};
+        \draw[black!45, line width=0.6pt, dashed] (10.10,3.26) -- (10.10,6.90);
+        \node[itf, anchor=south] at (10.10,6.94) {A};
+        % elementos del BSS
+        \node[elem] (bts1) at (4.54,6.42) {BTS};
+        \node[elem] (bts2) at (4.54,5.04) {BTS};
+        \node[elem] (bts3) at (4.54,3.67) {BTS};
+        \node[elem] (bts4) at (4.54,2.29) {BTS};
+        \node[elem] (bsc1) at (7.08,6.42) {BSC};
+        \node[elem] (bsc2) at (7.08,3.67) {BSC};
+        \node[elem, minimum width=0.95cm] (tc1) at (9.16,6.42) {TC};
+        \node[elem, minimum width=0.95cm] (tc2) at (9.16,3.67) {TC};
+        % elementos del NSS (el MSC y el VLR comparten bastidor)
+        \node[elem, minimum width=2.3cm] at (12.14,6.42) {};
+        \draw[black!75, line width=0.9pt] (12.14,6.11) -- (12.14,6.73);
+        \node[font=\footnotesize\bfseries] at (11.56,6.42) {MSC};
+        \node[font=\footnotesize\bfseries] at (12.71,6.42) {VLR};
+        \node[elem] (hlr) at (12.715,5.10) {HLR};
+        \node[elem] (auc) at (12.715,3.82) {AuC};
+        \node[elem] (eir) at (12.715,2.78) {EIR};
+        \node[elem] (gcr) at (12.715,1.87) {GCR};
+        % centro de operación
+        \node[elem, minimum width=7.2cm] (omc) at (8.85,8.63) {OMC};
+        % interfaz de radio hacia la estación móvil
+        \draw[enl, -stealth] (2.62,6.43) -- (2.76,6.43) -- (2.88,6.56) -- (3.00,6.30) -- (3.12,6.43) -- (3.25,6.43);
+        % enlaces del BSS
+        \draw[enl] (5.115,6.42) -- (6.505,6.42);
+        \draw[enl] (5.115,5.04) -- (6.10,5.04) -- (6.10,6.42);
+        \draw[enl] (5.115,3.67) -- (6.505,3.67);
+        \draw[enl] (5.115,2.29) -- (6.10,2.29) -- (6.10,3.67);
+        \draw[enl] (7.655,6.42) -- (8.685,6.42);
+        \draw[enl] (7.655,3.67) -- (8.685,3.67);
+        % enlaces hacia el NSS
+        \draw[enl] (9.635,6.42) -- (10.99,6.42);
+        \draw[enl] (9.635,3.67) -- (10.75,3.67) -- (10.75,6.25) -- (10.99,6.25);
+        % enlaces internos del NSS
+        \draw[enl] (12.715,6.11) -- (12.715,5.41);
+        \node[itf, anchor=east] at (12.59,5.76) {D};
+        \draw[enl] (12.715,4.79) -- (12.715,4.13);
+        \node[itf, anchor=east] at (12.59,4.46) {H};
+        \draw[enl] (11.22,6.11) -- (11.22,1.87);
+        \draw[enl] (11.22,5.10) -- (12.14,5.10);
+        \node[itf, anchor=south] at (11.62,5.16) {C};
+        \draw[enl] (11.22,2.78) -- (12.14,2.78);
+        \node[itf, anchor=south] at (11.62,2.84) {F};
+        \draw[enl] (11.22,1.87) -- (12.14,1.87);
+        \node[itf, anchor=south] at (11.62,1.93) {I};
+        % supervisión del OMC mediante la interfaz Q3
+        \draw[enl] (7.08,8.32) -- (7.08,6.73);
+        \draw[enl] (11.47,8.32) -- (11.47,6.73);
+        \draw[black!45, line width=0.6pt, dashed] (6.77,7.71) -- (11.71,7.71);
+        \node[itf, anchor=west] at (11.85,7.71) {Q3};
+    \end{tikzpicture}
+    \caption{Arquitectura de la red GSM con sus principales subsistemas e interfaces. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_gsm}
 \end{figure}
 
@@ -199,8 +293,70 @@ En cuanto a la arquitectura, UMTS mantiene lo desarrollado en GSM pero renueva p
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth]{fig/arquitectura_umts.png}
-    \caption{Arquitectura básica del sistema UMTS con las interfaces de la UTRAN. Fuente: tomada de \cite{penttinen2015}.}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        elem/.style={draw=black!75, line width=0.9pt, fill=white, rounded corners=2pt,
+            minimum width=1.15cm, minimum height=0.62cm, font=\footnotesize\bfseries, inner sep=2.5pt},
+        panel/.style={draw=black!30, line width=0.6pt, rounded corners=3pt},
+        panelname/.style={font=\scriptsize\bfseries},
+        itf/.style={font=\scriptsize\itshape, inner sep=1.5pt},
+        enl/.style={black!75, line width=0.8pt}]
+        \definecolor{colacceso}{RGB}{192,57,43}
+        \definecolor{colcircuitos}{RGB}{46,117,182}
+        \definecolor{colpaquetes}{RGB}{39,134,66}
+        % títulos de las zonas y separadores
+        \node[panelname] at (1.27,5.74) {UE};
+        \node[panelname] at (5.00,5.74) {UTRAN};
+        \node[panelname] at (9.84,5.74) {Red central};
+        \draw[black!45, line width=0.6pt, dashed] (2.91,5.12) -- (2.91,6.31);
+        \draw[black!45, line width=0.6pt, dashed] (7.05,5.12) -- (7.05,6.31);
+        \draw[black!45, line width=0.6pt, dashed] (12.55,5.12) -- (12.55,6.31);
+        % equipo de usuario
+        \node[elem, minimum width=1.7cm, minimum height=0.85cm, align=center] (ue) at (1.39,2.58) {USIM/\\Terminal};
+        % elementos de la UTRAN
+        \node[elem, minimum width=1.3cm, fill=colacceso!8] (nodeb) at (3.94,2.58) {NodeB};
+        \node[elem, fill=colacceso!8] (rnc1) at (5.99,2.58) {RNC};
+        \node[elem, fill=colacceso!8] (rnc2) at (5.99,0.62) {RNC};
+        % dominio de circuitos
+        \node[elem, minimum width=1.3cm, minimum height=0.85cm, align=center, fill=colcircuitos!8] (mscvlr) at (8.36,4.45) {MSC/\\VLR};
+        \node[elem, minimum width=1.3cm, fill=colcircuitos!8] (gmsc) at (11.37,4.45) {GMSC};
+        % dominio de paquetes
+        \node[elem, minimum width=1.3cm, fill=colpaquetes!8] (sgsn) at (8.41,0.80) {SGSN};
+        \node[elem, minimum width=1.3cm, fill=colpaquetes!8] (ggsn) at (11.37,0.80) {GGSN};
+        % registros compartidos por ambos dominios
+        \node[elem, minimum width=2.85cm] at (9.88,2.60) {};
+        \draw[black!75, line width=0.9pt] (9.405,2.29) -- (9.405,2.91);
+        \draw[black!75, line width=0.9pt] (10.355,2.29) -- (10.355,2.91);
+        \node[font=\footnotesize\bfseries] at (8.93,2.60) {EIR};
+        \node[font=\footnotesize\bfseries] at (9.88,2.60) {HLR};
+        \node[font=\footnotesize\bfseries] at (10.83,2.60) {AuC};
+        % otras redes
+        \node[cloud, draw=black!55, line width=0.8pt, cloud puffs=10, aspect=1.6,
+            minimum width=2.4cm, minimum height=1.8cm, font=\scriptsize, align=center] (nube) at (13.94,2.71) {Otras\\redes};
+        % interfaz de radio Uu
+        \draw[enl] (2.24,2.58) -- (2.45,2.58) -- (2.60,2.74) -- (2.75,2.42) -- (2.90,2.58) -- (3.29,2.58);
+        \node[itf] at (2.80,3.16) {Uu};
+        % enlaces de la UTRAN
+        \draw[enl] (4.59,2.58) -- (5.42,2.58);
+        \node[itf] at (5.04,3.16) {Iub};
+        \draw[enl] (5.99,2.27) -- (5.99,0.93);
+        \node[itf, anchor=east] at (5.80,1.68) {Iur};
+        % interfaz Iu dividida en sus dos ramas
+        \draw[enl] (6.565,2.75) -- (7.71,4.18);
+        \node[itf] at (7.67,3.34) {IuCS};
+        \draw[enl] (6.565,2.42) -- (7.76,1.00);
+        \node[itf] at (7.67,1.91) {IuPS};
+        % enlaces de la red central
+        \draw[enl] (9.01,4.45) -- (10.72,4.45);
+        \draw[enl] (9.06,0.80) -- (10.72,0.80);
+        \draw[enl] (8.36,4.02) -- (9.68,2.91);
+        \draw[enl] (11.37,4.14) -- (10.17,2.91);
+        \draw[enl] (8.41,1.11) -- (9.68,2.29);
+        \draw[enl] (11.37,1.11) -- (10.17,2.29);
+        % salidas hacia otras redes
+        \draw[enl] (12.02,4.45) -- (nube);
+        \draw[enl] (12.02,0.80) -- (nube);
+    \end{tikzpicture}
+    \caption{Arquitectura básica del sistema UMTS con las interfaces de la UTRAN. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_umts}
 \end{figure}
 
@@ -213,16 +369,95 @@ Aun así, UMTS arrastraba compromisos de diseño heredados de su época. Su red 
 \subsection{4G: LTE}
 \label{subsec:tec_4g}
 
-La cuarta generación de telefonía móvil se defini\'o en LTE (\textit{Long Term Evolution}) con un objetivo claro: construir un sistema pensado desde cero para los datos, capaz de asegurar la competitividad de las redes móviles a largo plazo. Sus requisitos de diseño incluían tasas de datos mucho mayores, una latencia inferior a 10~ms en el plano de usuario, mayor eficiencia espectral, flexibilidad para operar con anchos de banda desde 1.4 hasta 20~MHz, una arquitectura de red simplificada y costos de operación más bajos \cite{sesia2011lte}. El cambio de filosofía más importante frente a sus antecesoras es que LTE es un sistema completamente basado en IP: desaparece el dominio de conmutación de circuitos que GSM y UMTS habían mantenido para la voz, incluidas las llamadas, viaja como paquetes \cite{sesia2011lte, sauter2011gsm}.
+La cuarta generación de telefonía móvil se defini\'o en LTE (\textit{Long Term Evolution}) con un objetivo claro: construir un sistema pensado desde cero para los datos, capaz de asegurar la competitividad de las redes móviles a largo plazo. Sus requisitos de diseño incluían tasas de datos mucho mayores, una latencia inferior a 10~ms en el plano de usuario, mayor eficiencia espectral, flexibilidad para operar con anchos de banda desde 1.4 hasta 20~MHz, una arquitectura de red simplificada y costos de operación más bajos \cite{sesia2011lte}. El cambio de filosofía más importante frente a sus antecesoras es que LTE es un sistema completamente basado en IP: desaparece el dominio de conmutación de circuitos que GSM y UMTS habían mantenido para la voz. Por lo tanto, toda la informaci\'on, viaja como paquetes \cite{sesia2011lte, sauter2011gsm}.
 
 En la interfaz de radio, LTE abandonó el CDMA de banda ancha de UMTS y adoptó esquemas basados en OFDM. Para el enlace de bajada utiliza OFDMA (\textit{Orthogonal Frequency Division Multiple Access}), que divide la portadora en cientos de subportadoras ortogonales muy angostas y reparte grupos de ellas entre los usuarios, lo que ofrece gran flexibilidad, robustez frente a las distorsiones del canal y receptores relativamente sencillos. Para el enlace de subida se eligió SC-FDMA (\textit{Single Carrier FDMA}), una variante con menor relación entre potencia pico y potencia promedio (PAPR), lo que reduce el consumo de energía y el costo del transmisor del teléfono \cite{sesia2011lte, penttinen2015}. A esto se suma el uso nativo de MIMO, es decir, múltiples antenas en transmisión y recepción que permiten enviar varios flujos de datos en paralelo por el mismo canal, y el prefijo cíclico, que protege la señal contra los ecos producidos por la propagación \cite{penttinen2015, sesia2011lte}. Con todo esto, LTE alcanza picos de alrededor de 300~Mbps de bajada y 75~Mbps de subida con 20~MHz de ancho de banda \cite{penttinen2015}.
 
-La arquitectura también se simplificó radicalmente y por eso se la conoce como arquitectura plana. El sistema completo se denomina EPS (\textit{Evolved Packet System}) y se divide en dos partes. La red de acceso, E-UTRAN (\textit{Evolved UTRAN}), está formada por un único tipo de nodo, el eNodeB, que absorbe las funciones que antes repartían el \textit{Node B} y el RNC. Es decir, gestiona los recursos de radio, la seguridad del enlace y los \textit{handovers}, comunicándose directamente con sus vecinos sin intermediarios, lo que reduce la latencia y la señalización \cite{sesia2011lte, penttinen2015}. La red central, llamada EPC (\textit{Evolved Packet Core}), se compone del MME (\textit{Mobility Management Entity}), que maneja la señalización, la movilidad y el registro de los usuarios, el S-GW (\textit{Serving Gateway}), que actúa como ancla de movilidad en el plano de usuario cuando el teléfono cambia de eNodeB, el P-GW (\textit{PDN Gateway}), que conecta con Internet y asigna las direcciones IP, el HSS (\textit{Home Subscriber Server}), heredero del HLR como base de datos de abonados, y el PCRF (\textit{Policy and Charging Rules Function}), encargado de las políticas de calidad de servicio y tarificación \cite{sesia2011lte, penttinen2015}. Como la voz ya no tiene una red de circuitos propia, las llamadas se cursan como voz sobre IP mediante la plataforma IMS, en lo que se conoce como VoLTE, aunque en los primeros despliegues se usaron mecanismos de \textit{fallback} que devolvían al usuario a las redes 2G o 3G durante la llamada \cite{sesia2011lte, sauter2011gsm}. La Figura~\ref{fig:arquitectura_lte} ilustra los elementos y las interfaces del EPS. Los eNodeB se comunican entre sí mediante la interfaz X2 y se conectan a la red central mediante las interfaces S1, que separan la señalización dirigida al MME (S1-MME) del tráfico de usuario dirigido al S-GW (S1-U). La figura muestra además la interconexión con las redes de acceso heredadas de 2G (GERAN) y de 3G (UTRAN), que se integran al EPC a través del SGSN, lo que hace posible la movilidad entre tecnologías durante el servicio \cite{penttinen2015}.
+La arquitectura también se simplificó radicalmente y por eso se la conoce como arquitectura plana. El sistema completo se denomina EPS (\textit{Evolved Packet System}) y se divide en dos partes. La red de acceso, E-UTRAN (\textit{Evolved UTRAN}), está formada por un único tipo de nodo denominado eNodeB, el cual absorbe las funciones que antes repartían el \textit{Node B} y el RNC. Es decir, gestiona los recursos de radio, la seguridad del enlace y los \textit{handovers}, comunicándose directamente con sus vecinos sin intermediarios, lo que reduce la latencia y la señalización \cite{sesia2011lte, penttinen2015}. 
+
+La red central, llamada EPC (\textit{Evolved Packet Core}), se compone del MME (\textit{Mobility Management Entity}), que maneja la señalización, la movilidad y el registro de los usuarios, el S-GW (\textit{Serving Gateway}), que actúa como ancla de movilidad en el plano de usuario cuando el teléfono cambia de eNodeB, el P-GW (\textit{PDN Gateway}), que conecta con Internet y asigna las direcciones IP, el HSS (\textit{Home Subscriber Server}), heredero del HLR como base de datos de abonados, y el PCRF (\textit{Policy and Charging Rules Function}), encargado de las políticas de calidad de servicio y tarificación \cite{sesia2011lte, penttinen2015}.
+
+Como la voz ya no tiene una red de circuitos propia, las llamadas se cursan como voz sobre IP mediante la plataforma IMS, en lo que se conoce como VoLTE, aunque en los primeros despliegues se usaron mecanismos de \textit{fallback} que devolvían al usuario a las redes 2G o 3G durante la llamada \cite{sesia2011lte, sauter2011gsm}. La Figura~\ref{fig:arquitectura_lte} ilustra los elementos y las interfaces del EPS. Los eNodeB se comunican entre sí mediante la interfaz X2 y se conectan a la red central mediante las interfaces S1, que separan la señalización dirigida al MME (S1-MME) del tráfico de usuario dirigido al S-GW (S1-U). La figura muestra además la interconexión con las redes de acceso heredadas de 2G (GERAN) y de 3G (UTRAN), que se integran al EPC a través del SGSN, lo que hace posible la movilidad entre tecnologías durante el servicio \cite{penttinen2015}.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.85\textwidth]{fig/arquitectura_lte.png}
-    \caption{Elementos e interfaces del EPS y su interconexión con las redes de acceso 2G y 3G. Fuente: tomada de \cite{penttinen2015}.}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        elem/.style={draw=black!75, line width=0.9pt, fill=white, rounded corners=2pt,
+            minimum width=1.15cm, minimum height=0.62cm, font=\footnotesize\bfseries, inner sep=2.5pt},
+        panel/.style={draw=black!30, line width=0.6pt, rounded corners=3pt},
+        panelname/.style={font=\scriptsize\bfseries},
+        itf/.style={font=\scriptsize\itshape, inner sep=1.5pt},
+        enl/.style={black!75, line width=0.8pt}]
+        \definecolor{colacceso}{RGB}{192,57,43}
+        \definecolor{colcircuitos}{RGB}{46,117,182}
+        \definecolor{colpaquetes}{RGB}{39,134,66}
+        % redes de acceso heredadas y núcleo de circuitos
+        \draw[panel, dashed, fill=colacceso!8] (3.15,8.74) rectangle (6.72,11.58);
+        \node[panelname, anchor=west] at (3.40,11.30) {GERAN};
+        \draw[panel, dashed, fill=colcircuitos!8] (6.83,8.74) rectangle (8.82,11.58);
+        \node[panelname, align=center] at (7.82,10.94) {Núcleo CS\\3GPP};
+        \draw[panel, dashed, fill=colacceso!8] (8.93,8.74) rectangle (12.46,11.58);
+        \node[panelname, anchor=west] at (9.15,11.30) {UTRAN};
+        % núcleo de paquetes heredado
+        \draw[panel, dashed, fill=colpaquetes!8] (6.26,6.26) rectangle (11.48,8.34);
+        \node[panelname, align=center, anchor=east] at (11.30,7.92) {Núcleo PS\\3GPP};
+        % zona del EPS con sus dos partes
+        \draw[fill=black!6, draw=none, rounded corners=3pt] (0.28,0.31) rectangle (11.83,4.86);
+        \node[panelname, anchor=east] at (11.65,4.66) {EPS};
+        \draw[panel, dashed, fill=colacceso!8] (0.49,0.52) rectangle (4.06,4.47);
+        \node[panelname, anchor=west] at (0.77,4.17) {E-UTRAN};
+        \draw[panel, dashed, fill=colpaquetes!8] (5.15,0.52) rectangle (11.62,4.47);
+        \node[panelname, anchor=east] at (11.40,4.17) {EPC};
+        % bloques de las redes 2G y 3G
+        \node[elem] (bts) at (4.93,10.70) {BTS};
+        \node[elem] (bsc) at (4.93,9.51) {BSC};
+        \node[elem] (msc) at (7.81,9.51) {MSC};
+        \node[elem] (nodeb) at (10.67,10.70) {NodeB};
+        \node[elem] (rnc) at (10.67,9.51) {RNC};
+        \node[elem, minimum width=1.3cm] (sgsn) at (7.66,7.03) {SGSN};
+        \node[elem, minimum width=1.3cm] (ggsn) at (10.11,7.03) {GGSN};
+        \node[elem] (hss) at (6.19,5.42) {HSS};
+        % bloques del EPS
+        \node[elem, minimum width=1.3cm] (enb1) at (2.21,3.39) {eNodeB};
+        \node[elem, minimum width=1.3cm] (enb2) at (2.21,1.57) {eNodeB};
+        \node[elem, minimum width=1.35cm] (mme) at (6.68,3.25) {MME};
+        \node[elem, minimum width=1.35cm] (sgw) at (6.68,1.50) {S-GW};
+        \node[elem, minimum width=1.35cm] (pgw) at (10.11,1.50) {P-GW};
+        % redes externas de paquetes
+        \node[cloud, draw=black!55, line width=0.8pt, cloud puffs=10, aspect=1.8,
+            minimum width=1.5cm, minimum height=1.0cm, font=\scriptsize\bfseries] (pdn1) at (12.80,7.03) {PDN};
+        \node[cloud, draw=black!55, line width=0.8pt, cloud puffs=10, aspect=1.8,
+            minimum width=1.5cm, minimum height=1.0cm, font=\scriptsize\bfseries] (pdn2) at (12.80,1.50) {PDN};
+        % enlaces de las redes heredadas
+        \draw[enl] (4.93,10.39) -- (4.93,9.82);
+        \draw[enl] (10.67,10.39) -- (10.67,9.82);
+        \draw[enl] (5.505,9.51) -- (7.235,9.51);
+        \draw[enl] (8.385,9.51) -- (10.095,9.51);
+        \draw[enl] (5.18,9.20) -- (7.05,7.34);
+        \draw[enl] (10.50,9.20) -- (8.19,7.34);
+        \draw[enl] (8.31,7.03) -- (9.46,7.03);
+        \draw[enl, stealth-stealth] (10.76,7.03) -- (pdn1);
+        % interfaces del EPS
+        \draw[enl] (2.86,3.39) -- (6.005,3.39);
+        \node[itf, anchor=south] at (4.41,3.50) {S1-MME};
+        \draw[enl] (2.86,3.11) -- (6.005,1.64);
+        \node[itf, anchor=north] at (4.17,2.28) {S1-U};
+        \draw[enl] (2.21,3.08) -- (2.21,1.88);
+        \node[itf, anchor=east] at (2.09,2.48) {X2};
+        \draw[enl] (6.68,2.94) -- (6.68,1.81);
+        \node[itf, anchor=east] at (6.56,2.37) {S11};
+        \draw[enl] (7.355,1.50) -- (9.435,1.50);
+        \node[itf, anchor=south] at (8.40,1.60) {S5};
+        \draw[enl, stealth-stealth] (10.785,1.50) -- (pdn2);
+        % conexión del EPC con el HSS y con el núcleo heredado
+        \draw[enl] (6.19,5.11) -- (6.19,3.56);
+        \node[itf, anchor=east] at (6.07,4.09) {S6a};
+        \draw[enl] (7.21,6.72) -- (7.21,3.56);
+        \node[itf, anchor=west] at (7.33,3.98) {S3};
+        \draw[enl] (7.91,6.72) -- (7.91,2.76) -- (7.30,1.81);
+        \node[itf, anchor=west] at (8.03,3.53) {S4};
+    \end{tikzpicture}
+    \caption{Elementos e interfaces del EPS y su interconexión con las redes de acceso 2G y 3G. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_lte}
 \end{figure}
 
@@ -230,12 +465,14 @@ Las mejoras de LTE continuaron a través de los \textit{releases} del 3GPP. El \
 
 En resumen, frente a UMTS, las mejoras de LTE fueron evidentes: velocidades de decenas a cientos de veces mayores, latencias de unos pocos milisegundos, una red completamente IP con menos nodos y menor costo, anchos de banda flexibles que facilitan el despliegue en distintos espectros, y una plataforma que convirtió al teléfono en una verdadera terminal de banda ancha móvil \cite{sesia2011lte, penttinen2015}.
 
-Sin embargo, hacia mediados de la década de 2010 empezó a quedar claro que ni siquiera LTE-Advanced bastaría para lo que venía. El tráfico de datos móviles crecía de forma explosiva, y al mismo tiempo emergían necesidades muy distintas entre sí: el Internet de las cosas (IoT), con miles de millones de dispositivos sencillos y de bajo consumo, las aplicaciones críticas como los vehículos autónomos y la industria, que exigen latencias de apenas un milisegundo y confiabilidad extrema, y la demanda de velocidades de varios gigabits que obligaba a explorar frecuencias mucho más altas, como las ondas milimétricas, junto con celdas más densas y antenas masivas. Atender estos escenarios tan diversos requería algo más que otra evolución de LTE: hacía falta una nueva interfaz de radio y una red repensada de principio a fin, y esa es precisamente la propuesta de la quinta generación con NR (\textit{New Radio}), tema que se desarrolla a continuación \cite{andrews2014}.
+Sin embargo, hacia mediados de la década de 2010 empezó a quedar claro que ni siquiera LTE-Advanced bastaría para las posteriores aplicaciones. El tráfico de datos móviles crecía de forma explosiva, y al mismo tiempo emergían necesidades muy distintas entre sí como el Internet de las cosas (IoT) con miles de millones de dispositivos sencillos y de bajo consumo, las aplicaciones críticas como los vehículos autónomos y la industria, que exigen latencias de apenas un milisegundo y confiabilidad extrema, y la demanda de velocidades de varios gigabits que obligaba a explorar frecuencias mucho más altas, como las ondas milimétricas, junto con celdas más densas y antenas masivas. 
+
+Para atender estos diversos escenarios, era necesaria una nueva red e interfaz de radio. Estos nuevos requerimientos fueron atendidos por la red m\'ovil de quinta generación con NR (\textit{New Radio}) \cite{andrews2014}.
 
 \subsection{Perspectivas hacia 5G: NR}
 \label{subsec:tec_5g}
 
-Las perspectivas hacia 5G apuntan a un notorio aumento en la capacidad total de las redes respecto a 4G, a conectar una cantidad enorme y diversa de dispositivos y a reducir la latencia de ida y vuelta hasta 1~ms, unas diez veces menos que en LTE, pensando en aplicaciones como el Internet táctil, los juegos interactivos y la realidad virtual y aumentada \cite{andrews2014}. Para lograrlo se identificaron tres caminos principales: la densificación extrema de la red mediante celdas pequeñas y comunicación directa entre dispositivos, el aprovechamiento de las ondas milimétricas (bandas de 30 a 300~GHz) que ofrecen grandes cantidades de espectro pero exigen haces estrechos y direccionales para vencer las pérdidas de propagación, y el \textit{massive MIMO}, que multiplica las antenas en las estaciones base para mejorar la eficiencia espectral. A esto se sumaba la idea de una red más flexible y basada en la nube, apoyada en la virtualización de funciones (NFV) y las redes definidas por software (SDN) \cite{andrews2014}.
+Las perspectivas hacia 5G apuntan a un notorio aumento en la capacidad total de las redes respecto a 4G, a conectar una cantidad enorme y diversa de dispositivos y a reducir la latencia de ida y vuelta hasta 1~ms, unas diez veces menos que en LTE, pensando en aplicaciones como el Internet táctil, los juegos interactivos y la realidad virtual y aumentada \cite{andrews2014}. Para lograrlo se identificaron tres caminos principales: la densificación extrema de la red mediante celdas pequeñas y comunicación directa entre dispositivos, el aprovechamiento de las ondas milimétricas (bandas de 30 a 300~GHz) que ofrecen grandes cantidades de espectro pero exigen haces estrechos y direccionales para vencer las pérdidas de propagación, y el \textit{massive MIMO}, que multiplica las antenas en las estaciones base para mejorar la eficiencia espectral. A esto se sumaba la idea de una red más flexible y basada en la nube, apoyada en la virtualización de funciones (NFV) y las redes definidas por \textit{software} (SDN) \cite{andrews2014}.
 
 Estas perspectivas se concretaron en el \textit{Release} 15 del 3GPP, donde se estandarizó la nueva interfaz de radio llamada NR (\textit{New Radio}). NR fue diseñada desde el inicio para ser flexible y atender tres escenarios de uso muy distintos entre sí: eMBB (banda ancha móvil mejorada), URLLC (comunicaciones ultra confiables y de baja latencia) y mMTC (comunicaciones masivas tipo máquina, orientadas a IoT). Para ello incorpora una numerología flexible, es decir, espaciamientos de subportadora y duraciones de trama ajustables según la banda y el servicio, y opera en dos rangos de frecuencia: FR1, en las bandas tradicionales, y FR2, en las ondas milimétricas (24.25 a 52.6~GHz), donde el \textit{beamforming} resulta indispensable para lograr cobertura y rendimiento \cite{3gpp2019r15}. Los \textit{releases} posteriores ampliaron el alcance de NR hacia los escenarios previstos en la visión de 5G: el \textit{Release} 16 añadió, entre otros, mejoras de confiabilidad para el URLLC industrial, comunicaciones vehiculares mediante \textit{sidelink}, operación en espectro no licenciado y posicionamiento \cite{etsi2020r16}, mientras que el \textit{Release} 17 incorporó los dispositivos de capacidad reducida (RedCap) para IoT, las redes no terrestres (NTN) para comunicación satelital y mejoras de cobertura y MIMO \cite{etsi2022r17}.
 
@@ -352,8 +589,59 @@ Esa infraestructura de las primeras generaciones sigue en servicio. Al cierre de
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.5\textwidth]{fig/rbs_tecnologia_2024.png}
-    \caption{Radiobases instaladas por tecnología y por operadora, a diciembre de 2024. Fuente: tomada de \cite{arcotel2024}.}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        muestra/.style={circle, fill=#1, inner sep=0pt, minimum size=5.5pt},
+        vseg/.style={font=\tiny\bfseries, text=white},
+        eje/.style={font=\tiny, black!60}]
+        \definecolor{colconecel}{RGB}{192,57,43}
+        \definecolor{colotecel}{RGB}{39,134,66}
+        \definecolor{colestatal}{RGB}{46,117,182}
+        % leyenda
+        \node[muestra=colconecel] at (2.0,6.1) {};
+        \node[anchor=west, font=\scriptsize] at (2.15,6.1) {CONECEL};
+        \node[muestra=colotecel] at (4.4,6.1) {};
+        \node[anchor=west, font=\scriptsize] at (4.55,6.1) {OTECEL};
+        \node[muestra=colestatal] at (6.6,6.1) {};
+        \node[anchor=west, font=\scriptsize] at (6.75,6.1) {CNT EP};
+        % rejilla horizontal y eje vertical
+        \foreach \v/\y in {{2\,000}/1, {4\,000}/2, {6\,000}/3, {8\,000}/4, {10\,000}/5}{
+            \draw[black!12, line width=0.4pt] (-0.1,\y) -- (9.7,\y);
+            \node[eje, anchor=east] at (-0.25,\y) {\v};
+        }
+        \node[eje, anchor=east] at (-0.25,0) {0};
+        \node[eje, rotate=90] at (-1.35,2.5) {Radiobases};
+        % barras apiladas: 2G
+        \draw[fill=colconecel, draw=white, line width=0.8pt] (0.45,0) rectangle (1.75,1.069);
+        \draw[fill=colotecel, draw=white, line width=0.8pt] (0.45,1.069) rectangle (1.75,1.605);
+        \node[vseg] at (1.1,0.53) {2\,137};
+        \node[vseg] at (1.1,1.34) {1\,072};
+        \node[font=\scriptsize\bfseries] at (1.1,1.87) {3\,209};
+        % 3G
+        \draw[fill=colconecel, draw=white, line width=0.8pt] (2.95,0) rectangle (4.25,1.543);
+        \draw[fill=colotecel, draw=white, line width=0.8pt] (2.95,1.543) rectangle (4.25,3.010);
+        \draw[fill=colestatal, draw=white, line width=0.8pt] (2.95,3.010) rectangle (4.25,4.001);
+        \node[vseg] at (3.6,0.77) {3\,086};
+        \node[vseg] at (3.6,2.28) {2\,933};
+        \node[vseg] at (3.6,3.51) {1\,983};
+        \node[font=\scriptsize\bfseries] at (3.6,4.27) {8\,002};
+        % 4G
+        \draw[fill=colconecel, draw=white, line width=0.8pt] (5.45,0) rectangle (6.75,2.822);
+        \draw[fill=colotecel, draw=white, line width=0.8pt] (5.45,2.822) rectangle (6.75,4.039);
+        \draw[fill=colestatal, draw=white, line width=0.8pt] (5.45,4.039) rectangle (6.75,5.308);
+        \node[vseg] at (6.1,1.41) {5\,644};
+        \node[vseg] at (6.1,3.43) {2\,433};
+        \node[vseg] at (6.1,4.67) {2\,538};
+        \node[font=\scriptsize\bfseries] at (6.1,5.58) {10\,615};
+        % 5G: una sola radiobase de CNT
+        \node[eje, align=center] at (8.6,0.35) {CNT EP: 1};
+        % eje horizontal y categorias
+        \draw[black!45, line width=0.5pt] (-0.1,0) -- (9.7,0);
+        \node[font=\scriptsize] at (1.1,-0.35) {2G};
+        \node[font=\scriptsize] at (3.6,-0.35) {3G};
+        \node[font=\scriptsize] at (6.1,-0.35) {4G};
+        \node[font=\scriptsize] at (8.6,-0.35) {5G};
+    \end{tikzpicture}
+    \caption{Radiobases instaladas por tecnología y por operadora, a diciembre de 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
     \label{fig:rbs_tecnologia}
 \end{figure}
 
@@ -361,8 +649,78 @@ El despliegue de \acrshort{4G} estuvo ligado a la entrega de espectro. La Figura
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.95\textwidth]{fig/rbs_4g_evolucion.png}
-    \caption{Evolución de las radiobases 4G por operadora, período 2013 a 2024. Fuente: tomada de \cite{arcotel2024}.}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        punto/.style={circle, fill=#1, draw=white, line width=0.5pt, inner sep=0pt, minimum size=4pt},
+        valor/.style={font=\tiny, black!70, inner sep=1.5pt},
+        eje/.style={font=\tiny, black!60}]
+        \definecolor{colconecel}{RGB}{192,57,43}
+        \definecolor{colotecel}{RGB}{39,134,66}
+        \definecolor{colestatal}{RGB}{46,117,182}
+        % rejilla horizontal y eje vertical
+        \foreach \v/\y in {{1\,000}/0.833, {2\,000}/1.667, {3\,000}/2.5, {4\,000}/3.333, {5\,000}/4.167, {6\,000}/5}{
+            \draw[black!12, line width=0.4pt] (0,\y) -- (11.7,\y);
+            \node[eje, anchor=east] at (-0.15,\y) {\v};
+        }
+        \node[eje, anchor=east] at (-0.15,0) {0};
+        \node[eje, rotate=90] at (-1.1,2.5) {Radiobases 4G};
+        % eje horizontal con los anios
+        \draw[black!45, line width=0.5pt] (-0.1,0) -- (11.7,0);
+        \foreach \a/\x in {2013/0, 2014/1.05, 2015/2.1, 2016/3.15, 2017/4.2, 2018/5.25, 2019/6.3, 2020/7.35, 2021/8.4, 2022/9.45, 2023/10.5, 2024/11.55}{
+            \draw[black!45, line width=0.5pt] (\x,0) -- (\x,-0.08);
+            \node[eje, anchor=north] at (\x,-0.12) {\a};
+        }
+        % hitos de asignacion de espectro
+        \draw[black!40, densely dotted, line width=0.7pt] (0,0) -- (0,4.35);
+        \node[eje, anchor=south west, align=left] at (0.06,4.42) {Asignación de\\espectro a CNT EP};
+        \draw[black!40, densely dotted, line width=0.7pt] (2.1,0) -- (2.1,3.55);
+        \node[eje, anchor=south west, align=left] at (2.16,3.62) {Asignación de espectro a\\CONECEL y OTECEL};
+        % series
+        \draw[colconecel, line width=1.2pt, line join=round] plot coordinates
+            {(0,0) (1.05,0.093) (2.1,0.388) (3.15,0.762) (4.2,1.048) (5.25,1.970) (6.3,2.677) (7.35,3.139) (8.4,3.751) (9.45,4.192) (10.5,4.482) (11.55,4.703)};
+        \draw[colotecel, line width=1.2pt, line join=round] plot coordinates
+            {(0,0) (1.05,0) (2.1,0.587) (3.15,0.561) (4.2,0.725) (5.25,0.891) (6.3,0.891) (7.35,1.067) (8.4,1.221) (9.45,1.483) (10.5,1.862) (11.55,2.028)};
+        \draw[colestatal, line width=1.2pt, line join=round] plot coordinates
+            {(0,0.055) (1.05,0.097) (2.1,0.393) (3.15,0.578) (4.2,0.603) (5.25,0.622) (6.3,0.923) (7.35,1.422) (8.4,1.957) (9.45,1.898) (10.5,1.957) (11.55,2.115)};
+        % marcadores
+        \foreach \x/\y in {0/0, 1.05/0.093, 2.1/0.388, 3.15/0.762, 4.2/1.048, 5.25/1.970, 6.3/2.677, 7.35/3.139, 8.4/3.751, 9.45/4.192, 10.5/4.482, 11.55/4.703}
+            \node[punto=colconecel] at (\x,\y) {};
+        \foreach \x/\y in {0/0, 1.05/0, 2.1/0.587, 3.15/0.561, 4.2/0.725, 5.25/0.891, 6.3/0.891, 7.35/1.067, 8.4/1.221, 9.45/1.483, 10.5/1.862, 11.55/2.028}
+            \node[punto=colotecel] at (\x,\y) {};
+        \foreach \x/\y in {0/0.055, 1.05/0.097, 2.1/0.393, 3.15/0.578, 4.2/0.603, 5.25/0.622, 6.3/0.923, 7.35/1.422, 8.4/1.957, 9.45/1.898, 10.5/1.957, 11.55/2.115}
+            \node[punto=colestatal] at (\x,\y) {};
+        % etiquetas de valores CONECEL
+        \node[valor, anchor=east] at (4.1,1.19) {1\,258};
+        \node[valor] at (5.25,2.16) {2\,364};
+        \node[valor] at (6.3,2.87) {3\,212};
+        \node[valor] at (7.35,3.33) {3\,767};
+        \node[valor] at (8.4,3.94) {4\,501};
+        \node[valor] at (9.45,4.38) {5\,031};
+        \node[valor] at (10.5,4.67) {5\,379};
+        \node[valor, anchor=east] at (11.45,4.93) {5\,644};
+        % etiquetas de valores OTECEL
+        \node[valor] at (4.2,0.92) {870};
+        \node[valor] at (5.13,1.08) {1\,069};
+        \node[valor, anchor=west] at (6.42,0.72) {1\,069};
+        \node[valor] at (7.35,0.88) {1\,280};
+        \node[valor] at (8.4,1.03) {1\,465};
+        \node[valor] at (9.45,1.29) {1\,780};
+        \node[valor] at (10.5,1.67) {2\,234};
+        \node[valor, anchor=east] at (11.45,1.78) {2\,433};
+        % etiquetas de valores CNT EP
+        \node[valor] at (4.2,0.42) {723};
+        \node[valor] at (5.25,0.43) {747};
+        \node[valor, anchor=east] at (6.24,1.16) {1\,108};
+        \node[valor] at (7.35,1.61) {1\,706};
+        \node[valor] at (8.4,2.15) {2\,348};
+        \node[valor] at (9.45,2.09) {2\,277};
+        \node[valor] at (10.5,2.15) {2\,348};
+        \node[valor, anchor=east] at (11.45,2.34) {2\,538};
+        % nombres de las series al final de cada linea
+        \node[anchor=west, font=\scriptsize\bfseries, colconecel] at (11.72,4.70) {CONECEL};
+        \node[anchor=west, font=\scriptsize\bfseries, colestatal] at (11.72,2.33) {CNT EP};
+        \node[anchor=west, font=\scriptsize\bfseries, colotecel] at (11.72,1.85) {OTECEL};
+    \end{tikzpicture}
+    \caption{Evolución de las radiobases 4G por operadora, período 2013 a 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
     \label{fig:rbs_4g}
 \end{figure}
 
@@ -418,9 +776,265 @@ La Figura~\ref{fig:bandas_sma} resume las principales bandas de frecuencia del \
 
 \subsection{Sistemas de informaci\'on geogr\'afica}
 
-\subsection{Herramientas de software para la simulaci\'on de cobertura}
+\subsection{Herramientas de \texorpdfstring{\textit{software}}{software} para la simulaci\'on de cobertura}
 
 \subsection{Limitaciones de la planificaci\'on tradicional}
 
 \section{Fundamentos de inteligencia artificial aplicados a la predicción geoespacial}
+\label{sec:fundamentos_ia}
 
+% Colores de la guia de estilo para las figuras propias de esta seccion
+\definecolor{mlRojo}{RGB}{192,57,43}
+\definecolor{mlVerde}{RGB}{39,134,66}
+\definecolor{mlAzul}{RGB}{46,117,182}
+\definecolor{mlGris}{RGB}{140,140,140}
+\definecolor{mlGrisTexto}{RGB}{102,102,102}
+
+El modelo desarrollado en este trabajo debe decidir qué zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa decisión se sustenta en técnicas de \gls{IA}, en particular en el algoritmo \gls{RF}. Esta sección presenta los fundamentos necesarios para comprender dicho algoritmo. La Sección~\ref{subsec:aprendizaje_supervisado} introduce el aprendizaje automático supervisado. La Sección~\ref{subsec:arboles_decision} describe los árboles de decisión, que constituyen la pieza básica del método. La Sección~\ref{subsec:ensamble_bagging} explica cómo la combinación de varios modelos mejora la predicción. La Sección~\ref{subsec:random_forest} presenta el funcionamiento de \gls{RF} y sus propiedades. La Sección~\ref{subsec:evaluacion_clasificacion} define las métricas empleadas para evaluar un clasificador. Finalmente, la Sección~\ref{subsec:ml_geoespacial} muestra cómo estas técnicas se aplican sobre datos geoespaciales.
+
+\subsection{Aprendizaje automático supervisado}
+\label{subsec:aprendizaje_supervisado}
+
+La \gls{IA} agrupa las técnicas que permiten a un computador resolver tareas asociadas a la inteligencia humana \cite{russell2010}. El \gls{ML} es la rama de la \gls{IA} en la que el computador aprende a partir de datos, en lugar de seguir reglas programadas de forma explícita \cite{russell2010}. Dentro de esta rama, el enfoque más utilizado es el aprendizaje supervisado.
+
+En el aprendizaje supervisado el algoritmo recibe ejemplos formados por variables de entrada y una respuesta correcta conocida, llamada etiqueta (\textit{label}) \cite{russell2010}. Las variables de entrada se conocen como características (\textit{features}). A partir de esos ejemplos, el algoritmo aprende una función que relaciona las entradas con la salida. Esa función se emplea luego para predecir la respuesta de casos nuevos \cite{russell2010}.
+
+Los problemas supervisados se dividen en dos tipos según su salida \cite{james2021}. En los problemas de clasificación la salida es una categoría. Un ejemplo en este trabajo es decidir si una celda del territorio es adecuada o no adecuada para una radiobase. En los problemas de regresión la salida es un valor numérico continuo, como una puntuación de aptitud. \gls{RF} resuelve ambos tipos de problema \cite{breiman2001}.
+
+El objetivo de un modelo supervisado es generalizar, es decir, predecir bien sobre datos que no participaron en su aprendizaje \cite{james2021}. Por esta razón, los ejemplos disponibles se dividen en un conjunto de entrenamiento y un conjunto de prueba. El primero se usa para ajustar el modelo y el segundo para estimar su error real \cite{james2021}. Un modelo demasiado simple no logra capturar la relación entre las variables y comete errores altos en ambos conjuntos. Este problema se conoce como subajuste (\textit{underfitting}) \cite{james2021}.
+
+El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo demasiado complejo memoriza los ejemplos de entrenamiento, incluido su ruido, y pierde capacidad de generalización \cite{russell2010, james2021}. La Figura~\ref{fig:sobreajuste} ilustra este comportamiento. El error de entrenamiento disminuye de forma continua al aumentar la complejidad del modelo. En cambio, el error de prueba baja hasta un punto óptimo y luego vuelve a crecer. El algoritmo estudiado en este trabajo incorpora mecanismos específicos para controlar el sobreajuste, como se explica en la Sección~\ref{subsec:random_forest}.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % ejes
+        \draw[->, >=stealth, mlGris, line width=0.5pt] (0,0) -- (11.2,0);
+        \draw[->, >=stealth, mlGris, line width=0.5pt] (0,0) -- (0,4.9);
+        \node[below, font=\small] at (5.4,-0.3) {Complejidad del modelo};
+        \node[rotate=90, font=\small] at (-0.5,2.4) {Error de predicción};
+        % zona de complejidad optima
+        \draw[mlGris, dashed, line width=0.5pt] (6.8,0) -- (6.8,4.15);
+        \node[font=\scriptsize, text=mlGrisTexto, align=center] at (6.8,4.55) {complejidad\\óptima};
+        \node[font=\scriptsize, text=mlGrisTexto] at (2.0,4.65) {subajuste};
+        \node[font=\scriptsize, text=mlGrisTexto] at (9.5,4.65) {sobreajuste};
+        % error de entrenamiento
+        \draw[mlVerde, line width=1.2pt] plot[domain=0.5:10.6, samples=120, smooth] (\x, {0.55 + 3.4*exp(-0.42*\x)});
+        % error de prueba
+        \draw[mlRojo, line width=1.2pt] plot[domain=0.5:10.6, samples=120, smooth] (\x, {1.05 + 3.4*exp(-0.42*\x) + 1.1*exp(0.55*(\x-10.6))});
+        % etiquetado directo
+        \node[font=\footnotesize\bfseries, text=mlRojo, anchor=south east] at (10.7,2.32) {error de prueba};
+        \node[font=\footnotesize\bfseries, text=mlVerde, anchor=south east] at (10.7,0.92) {error de entrenamiento};
+    \end{tikzpicture}
+    \caption{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo. Fuente: elaboración propia.}
+    \label{fig:sobreajuste}
+\end{figure}
+
+\subsection{Árboles de decisión}
+\label{subsec:arboles_decision}
+
+Un árbol de decisión es un modelo que predice mediante una secuencia de preguntas sobre las características del ejemplo \cite{russell2010}. Su estructura tiene tres elementos. Los nodos internos contienen una pregunta que compara una característica con un umbral. Las ramas representan las respuestas posibles a esa pregunta. Las hojas contienen la predicción final \cite{russell2010, james2021}.
+
+Los árboles empleados en este trabajo pertenecen a la familia de \gls{CART} \cite{duda2001}. Estos árboles son binarios, pues cada pregunta tiene solo dos respuestas posibles, y sirven tanto para clasificación como para regresión \cite{duda2001}. El árbol se construye por división recursiva del conjunto de entrenamiento. En cada nodo se evalúan las divisiones posibles y se elige la característica y el umbral que producen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro cuando sus ejemplos pertenecen en su mayoría a una misma clase.
+
+La pureza de un nodo $m$ se mide con el índice de Gini, que se calcula mediante la Ecuación~\eqref{eq:gini} \cite{james2021, duda2001}
+\begin{equation}
+    G_m = \sum_{k=1}^{K} \hat{p}_{mk}\,(1 - \hat{p}_{mk})
+    \label{eq:gini}
+\end{equation}
+donde $K$ es el número de clases y $\hat{p}_{mk}$ es la proporción de ejemplos de la clase $k$ en el nodo $m$. El índice toma valores cercanos a cero cuando el nodo es puro \cite{james2021}. En cada división se busca la mayor reducción de este índice. Otra medida habitual con el mismo propósito es la entropía \cite{russell2010, duda2001}. La división se repite hasta cumplir un criterio de parada, como un número mínimo de ejemplos por hoja \cite{duda2001}.
+
+La Figura~\ref{fig:arbol_particion} muestra un árbol de ejemplo construido con dos variables de este trabajo, la pendiente del terreno y la población de la celda. El panel (a) presenta las preguntas y las hojas del árbol. El panel (b) muestra el efecto geométrico del modelo. Cada pregunta divide el espacio de características en rectángulos y cada hoja asigna una predicción constante a su rectángulo \cite{james2021}. Esta estructura hace que el árbol sea fácil de interpretar, pues sus reglas se leen de forma directa \cite{james2021}.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        nodo/.style={draw=black!45, line width=0.8pt, rounded corners=2pt, fill=white, font=\scriptsize, align=center, inner sep=3pt},
+        hoja/.style={rounded corners=2pt, font=\scriptsize\bfseries, text=white, align=center, inner sep=3pt},
+        rama/.style={->, >=stealth, black!45, line width=0.8pt},
+        etiq/.style={font=\scriptsize, text=mlGrisTexto}]
+        % (a) arbol de decision
+        \node[nodo] (raiz) at (2.9,4.6) {pendiente $< 15^{\circ}$};
+        \node[nodo] (izq) at (1.4,3.0) {población $> 120$~hab};
+        \node[hoja, fill=mlRojo] (h3) at (4.4,3.0) {no adecuada};
+        \node[hoja, fill=mlVerde] (h1) at (0.4,1.4) {adecuada};
+        \node[hoja, fill=mlRojo] (h2) at (2.5,1.4) {no adecuada};
+        \draw[rama] (raiz) -- (izq) node[etiq, midway, above left, inner sep=1.5pt] {sí};
+        \draw[rama] (raiz) -- (h3) node[etiq, midway, above right, inner sep=1.5pt] {no};
+        \draw[rama] (izq) -- (h1) node[etiq, midway, above left, inner sep=1.5pt] {sí};
+        \draw[rama] (izq) -- (h2) node[etiq, midway, above right, inner sep=1.5pt] {no};
+        \node[font=\small] at (2.9,-0.35) {(a)};
+        % (b) particion del espacio de caracteristicas
+        \fill[mlVerde!12] (7.6,2.85) rectangle (9.8,4.85);
+        \fill[mlRojo!10] (7.6,0.9) rectangle (9.8,2.85);
+        \fill[mlRojo!10] (9.8,0.9) rectangle (12.45,4.85);
+        \draw[black!45, line width=0.8pt] (9.8,0.9) -- (9.8,4.85);
+        \draw[black!45, line width=0.8pt] (7.6,2.85) -- (9.8,2.85);
+        \node[font=\footnotesize\bfseries, text=mlVerde] at (8.7,3.85) {adecuada};
+        \node[font=\footnotesize\bfseries, text=mlRojo] at (8.7,1.85) {no adecuada};
+        \node[font=\footnotesize\bfseries, text=mlRojo] at (11.15,2.85) {no adecuada};
+        % ejes del panel (b)
+        \draw[->, >=stealth, mlGris, line width=0.5pt] (7.6,0.9) -- (12.9,0.9);
+        \draw[->, >=stealth, mlGris, line width=0.5pt] (7.6,0.9) -- (7.6,5.35);
+        \draw[mlGris, line width=0.5pt] (9.8,0.9) -- (9.8,0.78);
+        \node[font=\scriptsize, text=mlGrisTexto] at (9.8,0.58) {15};
+        \draw[mlGris, line width=0.5pt] (7.6,2.85) -- (7.48,2.85);
+        \node[font=\scriptsize, text=mlGrisTexto, anchor=east] at (7.44,2.85) {120};
+        \node[font=\small] at (10.25,0.25) {pendiente del terreno ($^{\circ}$)};
+        \node[font=\small, rotate=90] at (6.42,3.1) {población (hab)};
+        \node[font=\small] at (10.25,-0.35) {(b)};
+    \end{tikzpicture}
+    \caption{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b). Fuente: elaboración propia.}
+    \label{fig:arbol_particion}
+\end{figure}
+
+Un árbol individual presenta dos debilidades. La primera es su tendencia al sobreajuste. Si el árbol crece hasta separar todos los ejemplos, memoriza el conjunto de entrenamiento y generaliza mal \cite{james2021}. La segunda es su inestabilidad. Un cambio pequeño en los datos de entrenamiento puede producir un árbol muy distinto \cite{duda2001}. Los métodos de ensamble aprovechan esa inestabilidad para construir un modelo colectivo más preciso y estable.
+
+\subsection{Métodos de ensamble y \texorpdfstring{\textit{bagging}}{bagging}}
+\label{subsec:ensamble_bagging}
+
+Un método de ensamble (\textit{ensemble}) combina las predicciones de varios modelos individuales \cite{russell2010}. La idea central es que los errores de un modelo tienden a ser compensados por los aciertos de los demás. Por ello, la predicción colectiva suele ser más precisa que la de cualquier miembro individual \cite{russell2010, duda2001}. Para que esto funcione, los modelos combinados deben ser diferentes entre sí \cite{duda2001}.
+
+La técnica de \textit{bagging}, abreviatura de \textit{bootstrap aggregating}, construye esa diversidad a partir de los datos \cite{duda2001}. Primero se generan $B$ muestras \textit{bootstrap}, es decir, muestras aleatorias con reemplazo del mismo tamaño que el conjunto de entrenamiento \cite{james2021}. En cada muestra algunos ejemplos se repiten y otros quedan fuera. Luego se entrena un árbol con cada muestra. La predicción final se obtiene por promedio en regresión o por votación mayoritaria en clasificación \cite{james2021}. Esta agregación reduce la varianza del modelo y beneficia en especial a los árboles, por su carácter inestable \cite{duda2001, james2021}.
+
+El muestreo con reemplazo deja fuera de cada muestra alrededor de un tercio de los ejemplos \cite{james2021}. Esos ejemplos se denominan observaciones \gls{OOB} del árbol correspondiente. Como el árbol no los utilizó durante su entrenamiento, sirven para estimar el error de generalización sin reservar un conjunto de prueba adicional \cite{james2021, breiman2001}. Esta estimación se conoce como error \gls{OOB}.
+
+El \textit{bagging} tiene una limitación. Si una característica es muy dominante, casi todos los árboles la eligen en sus primeras divisiones y terminan siendo parecidos entre sí \cite{james2021}. Árboles parecidos producen errores correlacionados y la agregación pierde eficacia. El algoritmo \gls{RF} surge como respuesta a este problema.
+
+\subsection{El algoritmo \texorpdfstring{\textit{Random Forest}}{Random Forest}}
+\label{subsec:random_forest}
+
+\gls{RF} fue propuesto por Breiman como una extensión del \textit{bagging} \cite{breiman2001}. El algoritmo entrena $B$ árboles \gls{CART} sobre muestras \textit{bootstrap} y añade una segunda fuente de aleatoriedad. En cada nodo de cada árbol solo se evalúa un subconjunto aleatorio de $m$ características, en lugar de las $p$ disponibles \cite{breiman2001}. Los valores habituales son $m \approx \sqrt{p}$ en clasificación y $m \approx p/3$ en regresión \cite{james2021}.
+
+Esta restricción impide que una característica dominante controle las divisiones de todos los árboles. El resultado es un conjunto de árboles menos correlacionados entre sí, cuya agregación reduce la varianza con mayor eficacia que el \textit{bagging} \cite{james2021}. La diversidad del bosque es la fuente de su precisión \cite{breiman2001}.
+
+Para predecir un caso nuevo, cada árbol emite su respuesta y el bosque las combina. En regresión, la predicción final es el promedio de las respuestas y se calcula mediante la Ecuación~\eqref{eq:agregacion} \cite{james2021}
+\begin{equation}
+    \hat{y} = \frac{1}{B} \sum_{b=1}^{B} \hat{f}_b(x)
+    \label{eq:agregacion}
+\end{equation}
+donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En clasificación, cada árbol vota por una clase y gana la clase con más votos \cite{breiman2001}. La fracción de votos obtenida por cada clase funciona además como una medida de confianza de la predicción \cite{breiman2001}. En este trabajo, esa fracción permite convertir una clasificación binaria en una puntuación continua para ordenar las celdas candidatas. La Figura~\ref{fig:esquema_rf} resume el flujo completo del algoritmo.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        caja/.style={draw=black!45, line width=0.8pt, rounded corners=2pt, fill=white, font=\scriptsize, align=center, inner sep=3pt},
+        salida/.style={rounded corners=2pt, fill=mlAzul, font=\scriptsize\bfseries, text=white, align=center, inner sep=4pt},
+        flecha/.style={->, >=stealth, black!45, line width=0.9pt},
+        etiq/.style={font=\scriptsize, text=mlGrisTexto}]
+        % datos de entrada
+        \node[caja, fill=black!6] (D) at (0.8,2.15) {conjunto de\\entrenamiento};
+        % muestras bootstrap
+        \node[caja] (M1) at (3.6,4.0) {muestra\\\textit{bootstrap} 1};
+        \node[caja] (M2) at (3.6,2.3) {muestra\\\textit{bootstrap} 2};
+        \node[font=\small, text=black!60] at (3.6,1.25) {$\vdots$};
+        \node[caja] (MB) at (3.6,0.2) {muestra\\\textit{bootstrap} $B$};
+        % arboles (pictogramas)
+        \foreach \cy/\lab in {4.0/{1}, 2.3/{2}, 0.2/{$B$}}{
+            \draw[black!45, line width=0.7pt] ({6.4},{\cy+0.5}) -- ({6.0},{\cy+0.1});
+            \draw[black!45, line width=0.7pt] ({6.4},{\cy+0.5}) -- ({6.8},{\cy+0.1});
+            \draw[black!45, line width=0.7pt] ({6.0},{\cy+0.1}) -- ({5.8},{\cy-0.3});
+            \draw[black!45, line width=0.7pt] ({6.0},{\cy+0.1}) -- ({6.2},{\cy-0.3});
+            \draw[black!45, line width=0.7pt] ({6.8},{\cy+0.1}) -- ({6.6},{\cy-0.3});
+            \draw[black!45, line width=0.7pt] ({6.8},{\cy+0.1}) -- ({7.0},{\cy-0.3});
+            \fill[black!45] ({6.4},{\cy+0.5}) circle (0.085);
+            \fill[black!45] ({6.0},{\cy+0.1}) circle (0.085);
+            \fill[black!45] ({6.8},{\cy+0.1}) circle (0.085);
+            \fill[black!45] ({5.8},{\cy-0.3}) circle (0.085);
+            \fill[black!45] ({6.2},{\cy-0.3}) circle (0.085);
+            \fill[black!45] ({6.6},{\cy-0.3}) circle (0.085);
+            \fill[black!45] ({7.0},{\cy-0.3}) circle (0.085);
+            \node[etiq] at ({6.4},{\cy-0.62}) {árbol \lab};
+        }
+        \node[font=\small, text=black!60] at (6.4,1.25) {$\vdots$};
+        % agregacion y salida
+        \node[caja] (G) at (9.6,2.15) {votación mayoritaria\\o promedio};
+        \node[salida] (F) at (12.35,2.15) {predicción\\final $\hat{y}$};
+        % conexiones
+        \draw[flecha] (D.east) -- (M1.west);
+        \draw[flecha] (D.east) -- (M2.west);
+        \draw[flecha] (D.east) -- (MB.west);
+        \draw[flecha] (M1.east) -- (5.65,4.0);
+        \draw[flecha] (M2.east) -- (5.65,2.3);
+        \draw[flecha] (MB.east) -- (5.65,0.2);
+        \draw[flecha] (7.15,4.0) -- (G.150) node[etiq, pos=0.3, above] {$\hat{y}_1$};
+        \draw[flecha] (7.15,2.3) -- (G.west) node[etiq, pos=0.3, above] {$\hat{y}_2$};
+        \draw[flecha] (7.15,0.2) -- (G.210) node[etiq, pos=0.3, above] {$\hat{y}_B$};
+        \draw[->, >=stealth, mlAzul, line width=1.1pt] (G.east) -- (F.west);
+        % notas
+        \node[etiq, align=center] at (3.3,-0.85) {muestreo con\\reemplazo};
+        \node[etiq, align=center] at (6.5,-0.85) {subconjunto aleatorio de\\características en cada nodo};
+    \end{tikzpicture}
+    \caption{Esquema del algoritmo \textit{Random Forest}. Fuente: elaboración propia.}
+    \label{fig:esquema_rf}
+\end{figure}
+
+\gls{RF} posee propiedades valiosas para este trabajo. Su error de generalización converge a un límite cuando aumenta el número de árboles, de modo que agregar más árboles no produce sobreajuste \cite{breiman2001}. Cada pregunta del árbol compara una sola característica con un umbral propio. Por ello, el bosque admite variables en unidades y escalas distintas, como dBm, metros o habitantes, sin transformación previa. Además, la combinación de muchas divisiones permite capturar relaciones no lineales entre las variables y la respuesta \cite{james2021}.
+
+El algoritmo también reporta la importancia de cada característica (\textit{feature importance}) \cite{breiman2001}. Esta medida acumula la reducción de impureza que produce cada característica en todas sus divisiones, promediada sobre los árboles del bosque \cite{james2021}. Con ella es posible identificar qué variables pesan más en la decisión del modelo. Como contraparte, el bosque completo pierde la lectura directa de un árbol individual, pues la precisión del ensamble se obtiene a costa de interpretabilidad \cite{james2021}. Otra limitación es que el modelo no extrapola bien fuera del rango de valores con el que fue entrenado, pues sus predicciones provienen de promedios de los ejemplos de entrenamiento.
+
+\subsection{Evaluación de modelos de clasificación}
+\label{subsec:evaluacion_clasificacion}
+
+El desempeño de un clasificador se mide sobre datos que no participaron en su entrenamiento \cite{james2021}. La forma más simple es la partición fija en entrenamiento y prueba descrita en la Sección~\ref{subsec:aprendizaje_supervisado}. Una alternativa más robusta es la validación cruzada (\textit{cross-validation}) de $k$ particiones \cite{russell2010}. Los datos se dividen en $k$ partes iguales. El modelo se entrena $k$ veces, dejando fuera una parte distinta en cada ronda para medir el error, y los resultados se promedian \cite{russell2010, james2021}. En \gls{RF}, el error \gls{OOB} ofrece una estimación adicional sin costo extra, como se explicó en la Sección~\ref{subsec:ensamble_bagging}.
+
+En un problema binario, los resultados sobre el conjunto de prueba se organizan en una matriz de confusión \cite{james2021}. En este trabajo, la clase positiva representa una celda adecuada para una radiobase. La Figura~\ref{fig:matriz_confusion} muestra la estructura de esta matriz. Los verdaderos positivos (VP) y los verdaderos negativos (VN) son los aciertos del modelo. Los falsos positivos (FP) y los falsos negativos (FN) son los dos tipos de error posibles \cite{james2021}.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        % celdas
+        \draw[rounded corners=3pt, draw=black!30, fill=mlVerde!15] (0,1.75) rectangle (3.5,3.35);
+        \draw[rounded corners=3pt, draw=black!30, fill=mlRojo!12] (3.65,1.75) rectangle (7.15,3.35);
+        \draw[rounded corners=3pt, draw=black!30, fill=mlRojo!12] (0,0) rectangle (3.5,1.6);
+        \draw[rounded corners=3pt, draw=black!30, fill=mlVerde!15] (3.65,0) rectangle (7.15,1.6);
+        \node[font=\footnotesize\bfseries] at (1.75,2.85) {VP};
+        \node[font=\scriptsize] at (1.75,2.35) {verdadero positivo};
+        \node[font=\footnotesize\bfseries] at (5.4,2.85) {FN};
+        \node[font=\scriptsize] at (5.4,2.35) {falso negativo};
+        \node[font=\footnotesize\bfseries] at (1.75,1.1) {FP};
+        \node[font=\scriptsize] at (1.75,0.6) {falso positivo};
+        \node[font=\footnotesize\bfseries] at (5.4,1.1) {VN};
+        \node[font=\scriptsize] at (5.4,0.6) {verdadero negativo};
+        % encabezados
+        \node[font=\small\bfseries] at (3.575,4.35) {Clase predicha};
+        \node[font=\footnotesize\bfseries] at (1.75,3.75) {positiva};
+        \node[font=\footnotesize\bfseries] at (5.4,3.75) {negativa};
+        \node[font=\small\bfseries, rotate=90] at (-1.95,1.675) {Clase real};
+        \node[font=\footnotesize\bfseries, anchor=east] at (-0.2,2.55) {positiva};
+        \node[font=\footnotesize\bfseries, anchor=east] at (-0.2,0.8) {negativa};
+    \end{tikzpicture}
+    \caption{Matriz de confusión para un problema de clasificación binaria. Fuente: elaboración propia.}
+    \label{fig:matriz_confusion}
+\end{figure}
+
+De la matriz de confusión se derivan las métricas de desempeño \cite{russell2010, james2021}. La exactitud (\textit{accuracy}) es la fracción total de aciertos y se calcula mediante la Ecuación~\eqref{eq:exactitud}
+\begin{equation}
+    \text{exactitud} = \frac{\mathrm{VP} + \mathrm{VN}}{\mathrm{VP} + \mathrm{VN} + \mathrm{FP} + \mathrm{FN}}
+    \label{eq:exactitud}
+\end{equation}
+La precisión (\textit{precision}) indica qué fracción de las celdas declaradas adecuadas lo es en realidad, según la Ecuación~\eqref{eq:precision}
+\begin{equation}
+    \text{precisión} = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FP}}
+    \label{eq:precision}
+\end{equation}
+La exhaustividad (\textit{recall}) mide qué fracción de las celdas realmente adecuadas fue detectada por el modelo, conforme a la Ecuación~\eqref{eq:recall}
+\begin{equation}
+    \text{exhaustividad} = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FN}}
+    \label{eq:recall}
+\end{equation}
+La medida F1 combina las dos métricas anteriores mediante su media armónica, como expresa la Ecuación~\eqref{eq:f1} \cite{russell2010}
+\begin{equation}
+    \text{F1} = 2 \cdot \frac{\text{precisión} \cdot \text{exhaustividad}}{\text{precisión} + \text{exhaustividad}}
+    \label{eq:f1}
+\end{equation}
+La exactitud puede ser engañosa cuando una clase domina el conjunto de datos \cite{james2021}. En esos casos, la precisión, la exhaustividad y la medida F1 describen mejor el comportamiento del modelo.
+
+\subsection{Aprendizaje automático sobre datos geoespaciales}
+\label{subsec:ml_geoespacial}
+
+Aplicar \gls{ML} sobre un territorio requiere convertir el espacio geográfico en una tabla de ejemplos. Para ello, la zona de estudio se divide en una malla regular de celdas. Cada celda se convierte en una fila de la tabla y sus características se extraen de las capas de un \gls{GIS} \cite{vasdev2022}. En este trabajo esas características incluyen el nivel de señal, la altitud, la pendiente del terreno y la población de cada celda. Con esta representación, un problema geoespacial adopta la forma tabular que los algoritmos supervisados requieren.
+
+\gls{RF} ha mostrado buenos resultados en problemas geoespaciales de esta naturaleza. En la predicción de cobertura móvil, un estudio comparativo encontró que \gls{RF} obtuvo el menor error cuadrático medio frente a varios modelos de aprendizaje profundo (\textit{deep learning}) \cite{yuliana2024}. En la estimación espacial de población, un modelo basado en \gls{RF} superó a las bases de datos globales tradicionales con un coeficiente de determinación de 0.913 \cite{zhao2025}. Ambos casos involucran variables heterogéneas del territorio, similares a las de este trabajo.
+
+Estos fundamentos completan el marco teórico del presente trabajo. Los estudios que aplican estas técnicas a la planificación de redes móviles se revisan con detalle en el Capítulo 3. Sobre esa base, el Capítulo 4 describe la construcción del modelo predictivo propuesto.
