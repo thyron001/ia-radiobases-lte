@@ -7,7 +7,7 @@ Dentro de este capítulo se reúnen los fundamentos teóricos del presente Traba
 \section{Fundamentos de propagación de señal en redes móviles}
 \label{sec:fund_propagacion}
 
-La cobertura de una red móvil depende de la forma en que las ondas de radio viajan desde la estación base hasta el terminal del usuario. Comprender este proceso permite interpretar los mapas de cobertura utilizados en este trabajo y justificar las variables de entrada del modelo propuesto. Esta sección se organiza en cinco partes. La Sección~\ref{subsec:canal_mecanismos} describe el canal radioeléctrico móvil y los mecanismos básicos de propagación. La Sección~\ref{subsec:perdidas_desvanecimientos} explica cómo varía la potencia recibida con la distancia y con el entorno. La Sección~\ref{subsec:factores_entorno} analiza el efecto de la frecuencia, del terreno y de las características eléctricas del suelo. La Sección~\ref{subsec:balance_enlace} presenta el balance de enlace y los umbrales que definen la cobertura. Finalmente, la Sección~\ref{subsec:modelos_propagacion} revisa los modelos de propagación empleados para predecir la cobertura, junto con sus limitaciones.
+La cobertura de una red móvil depende de la forma en que las ondas de radio viajan desde la estación base hasta el terminal del usuario. Comprender este proceso permite interpretar los mapas de cobertura utilizados en este Trabajo de Integración Curricular y justificar las variables de entrada del modelo propuesto. Esta sección se organiza en cinco partes. La Sección~\ref{subsec:canal_mecanismos} describe el canal radioeléctrico móvil y los mecanismos básicos de propagación. La Sección~\ref{subsec:perdidas_desvanecimientos} explica cómo varía la potencia recibida con la distancia y con el entorno. La Sección~\ref{subsec:factores_entorno} analiza el efecto de la frecuencia, del terreno y de las características eléctricas del suelo. La Sección~\ref{subsec:balance_enlace} presenta el balance de enlace y los umbrales que definen la cobertura. Finalmente, la Sección~\ref{subsec:modelos_propagacion} revisa los modelos de propagación empleados para predecir la cobertura, junto con sus limitaciones.
 
 \subsection{El canal radioeléctrico móvil y los mecanismos de propagación}
 \label{subsec:canal_mecanismos}
@@ -771,42 +771,246 @@ La Figura~\ref{fig:bandas_sma} resume las principales bandas de frecuencia del \
 \end{figure}
 
 \section{Planificación de redes celulares y herramientas tradicionales}
+\label{sec:planificacion_tradicional}
 
-Esta sección aborda conceptos, procesos y herramientas que tradicionalmente se han utilizado para planificar la ubicación de estaciones base en una red celular. Primero, la Sección 2.4.1 describe el proceso clásico de planificación de una red celular, que incluye el dimensionamiento y la optimización de la red. Después, la Sección 2.4.2 explica el papel de los sistemas de información geográfica y de los modelos digitales de elevación en el análisis del terreno. La Sección 2.4.3 revisa las principales herramientas de software usadas para simular la cobertura de una red. Finalmente, la Sección 2.4.4 presenta las limitaciones que presenta este enfoque tradicional de planificación.
+El modelo propuesto en este Trabajo de Integración Curricular recomienda ubicaciones para nuevas estaciones base. Esa tarea pertenece al campo de la planificación de redes celulares, por lo que conviene conocer cómo se resuelve con los métodos tradicionales y qué limitaciones presentan. La Sección~\ref{subsec:proceso_planificacion} describe el proceso clásico de planificación, desde el dimensionamiento hasta la optimización. La Sección~\ref{subsec:dem_gis} explica el papel de los modelos digitales de elevación y de los sistemas de información geográfica en el análisis del territorio. La Sección~\ref{subsec:herramientas_simulacion} revisa las herramientas de \textit{software} empleadas para simular la cobertura. Finalmente, la Sección~\ref{subsec:limitaciones_tradicional} resume las limitaciones del enfoque tradicional, que motivan el modelo propuesto.
 
-\subsection{Proceso de planificaci\'on de una red celular}
+\subsection{Proceso de planificación de una red celular}
+\label{subsec:proceso_planificacion}
 
-La planificación de una red celular es el conjunto de decisiones técnicas que permiten definir cuántas estaciones base se necesitan, en qué lugares deben ubicarse y con qué parámetros deben configurarse, para cubrir un territorio determinado cumpliendo unos objetivos de cobertura, capacidad y calidad de servicio, al menor costo posible \cite{cosnita2017, mohammed2014}. Aunque cada operador y cada herramienta comercial organiza el trabajo de forma distinta, la literatura coincide en describir el proceso como una secuencia de etapas clásicas que van de lo general a lo particular, empezando por el análisis de los requisitos del servicio y terminando por el ajuste fino de la red una vez desplegada \cite{cosnita2017, mohammed2014, jha2017}.\\
-La primera etapa consiste en recoger y analizar los requisitos del proyecto, es decir, la zona geográfica que se desea cubrir, la banda de frecuencia disponible, el ancho de banda del sistema, la tasa de datos objetivo para el usuario de borde de celda y el nivel de servicio esperado, además de información propia del entorno como el tipo de terreno, la densidad de población y el crecimiento previsto del tráfico en los años siguientes \cite{mohammed2014, jha2017}. Estos datos de entrada condicionan directamente el resto del proceso, ya que de ellos dependen tanto el modelo de propagación que conviene usar como el nivel de exigencia que se le pide a la red.\\
-A partir de esos requisitos se realiza el dimensionamiento, que es la primera estimación cuantitativa del número de estaciones necesarias \cite{mohammed2014}. El dimensionamiento tiene dos componentes que se calculan por separado y luego se comparan entre sí, la planificación por cobertura y la planificación por capacidad \cite{mohammed2014, ghazzai2015}. La planificación por cobertura retoma el balance de enlace descrito anteriormente; a partir de la potencia isotrópica radiada equivalente, la sensibilidad del receptor y los márgenes de interferencia y de ensombrecimiento se obtiene la pérdida máxima admisible del enlace tanto de subida como de bajada, y ese valor se convierte en un radio de celda al combinarlo con un modelo de propagación como Okumura-Hata o COST 231 \cite{jha2017, hassan2014, ghazzai2015}. Con ese radio se calcula el área que cubre una celda, ya sea aproximándola como un círculo o, más habitualmente, como un hexágono regular, y dividiendo la superficie total del área de estudio entre el área de una celda se obtiene el número mínimo de sitios necesarios para garantizar la cobertura \cite{hassan2014, ghazzai2015, jha2017}.\\
-La planificación por capacidad, en cambio, parte de la cantidad de usuarios esperados, del porcentaje de ellos que realmente usará el servicio y de la tasa de datos que se les quiere ofrecer, para determinar cuántos usuarios puede atender simultáneamente una celda según su capacidad de canal, y cuántos sitios se necesitan para servir a toda la población proyectada, incluyendo su crecimiento a varios años \cite{jha2017, ghazzai2015}. El número final de sitios que se lleva a la siguiente etapa es el mayor de los dos valores obtenidos, el de cobertura o el de capacidad, según cuál de las dos condiciones sea más exigente en cada caso \cite{ghazzai2015}.\\
-Con ese número de sitios ya definido, se pasa a la planificación nominal, que consiste en distribuir esas estaciones de forma teórica sobre el mapa, normalmente siguiendo una rejilla regular de celdas hexagonales, cada una centrada en un sitio y separada de sus vecinas por una distancia relacionada con el radio calculado en el dimensionamiento \cite{ghazzai2015, mohammed2014}. Esta rejilla nominal asume, en un primer momento, que el terreno es homogéneo y que todas las celdas tienen el mismo radio, lo cual sirve como punto de partida razonable en zonas urbanas relativamente planas, pero se vuelve poco realista en entornos con relieve irregular \cite{tellez2013}. Por tanto, la rejilla nominal es solo un punto de partida y no una solución definitiva, ya que sirve principalmente para tener una primera aproximación del costo del despliegue y para guiar la búsqueda de sitios reales, más que como una ubicación exacta de estaciones base \cite{tellez2013, mohammed2014}.\\
-La siguiente etapa es la planificación detallada, en la que la rejilla teórica se ajusta a las condiciones reales del terreno con la ayuda de herramientas de planificación como Atoll o Radio Mobile, que permiten cargar información cartográfica digital, alturas del terreno y tipo de uso del suelo, para ajustar el modelo de propagación al entorno específico y calcular predicciones de cobertura, de intensidad de señal y de rendimiento en cada punto del mapa \cite{mohammed2014, cosnita2017}. En esta fase también se seleccionan las ubicaciones físicas reales de las estaciones, considerando restricciones prácticas como el acceso por carretera, la disponibilidad de energía eléctrica, los límites de propiedad y las zonas donde no puede instalarse una antena por razones de radiación electromagnética o de conservación ambiental \cite{tayal2019, ghazzai2015}. Además, se realiza la planificación de parámetros propios de la tecnología, como la asignación de secuencias de acceso aleatorio o el ajuste del ancho de banda del sistema, aspectos que ya no dependen únicamente de la geometría de la red sino de las capacidades específicas de la interfaz de radio de LTE \cite{salo2011}.\\
-Finalmente, la etapa de optimización tiene lugar tanto antes como después del lanzamiento comercial de la red, y busca corregir los problemas que surgen cuando el diseño teórico se enfrenta al comportamiento real del tráfico y de la interferencia \cite{mohammed2014, cosnita2017}. Dentro de esta etapa se ubica, por ejemplo, la asignación de identificadores físicos de celda, un parámetro que si se reparte mal entre celdas vecinas provoca colisiones y confusión que degradan el rendimiento de la red, y para lo cual se han propuesto algoritmos de optimización combinatoria capaces de reducir de forma importante ese tipo de interferencia frente a los esquemas tradicionales \cite{gui2019}. Generalmente, dado que encontrar la ubicación óptima de un conjunto de estaciones base es un problema matemáticamente muy difícil de resolver de forma exacta, buena parte de la investigación reciente sobre planificación y optimización de redes LTE recurre a los algoritmos genéticos o la optimización por enjambre de partículas, para buscar soluciones cercanas al óptimo en un tiempo de cómputo razonable, considerando de forma simultánea restricciones de cobertura, de capacidad y hasta de eficiencia energética \cite{tayal2019, ghazzai2015}. Este tipo de enfoques, que combinan el dimensionamiento clásico con métodos de búsqueda más sofisticados, constituye un antecedente directo de los modelos basados en datos que se explorarán más adelante, y que buscan superar las limitaciones de la rejilla nominal frente a entornos rurales y de relieve irregular como el de la parroquia El Valle.\\
-Sin embargo, todo lo descrito hasta aquí depende en gran parte de contar con información confiable sobre el terreno donde se va a desplegar la red, ya que un relieve irregular, como el de zonas rurales o montañosas, puede alterar de forma significativa la forma real de la cobertura calculada \cite{tellez2013}. Por esta razón, antes de decidir dónde ubicar en la práctica cada estación, se recurre a modelos digitales del terreno y a herramientas de análisis espacial que permiten trabajar con la topografía real del área de estudio, en lugar de asumir un terreno plano, y que además permiten cruzar esa información con otras capas relevantes del territorio, como el uso de suelo o las vías de acceso. Este apoyo, que corresponde a los sistemas de información geográfica, se describe a continuación.
+Planificar una red celular consiste en decidir cuántas estaciones base se necesitan, en qué lugares deben instalarse y con qué parámetros deben operar. El objetivo es cubrir un territorio con la calidad de servicio prevista y al menor costo posible \cite{mohammed2014}. La literatura describe este proceso como una secuencia de etapas que avanza de lo general a lo particular \cite{cosnita2017, mohammed2014}. La Figura~\ref{fig:proceso_planificacion} resume estas etapas.
 
-\subsection{Sistemas de informaci\'on geogr\'afica}
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        etapa/.style={draw=black!50, fill=planAzul!8, rounded corners=3pt, align=center, inner xsep=10pt, inner ysep=5pt, font=\footnotesize},
+        subetapa/.style={draw=planAzul!70, fill=white, rounded corners=2pt, align=center, inner xsep=7pt, inner ysep=4pt, font=\footnotesize},
+        nota/.style={font=\scriptsize, text=planGrisTexto, align=left},
+        flecha/.style={->, >=stealth, black!60, thick}]
+        \definecolor{planAzul}{RGB}{46,117,182}
+        \definecolor{planGrisTexto}{RGB}{102,102,102}
+        % etapa 1: requisitos
+        \node[etapa] (req) at (0,8.6) {\textbf{Requisitos del proyecto}\\ \scriptsize área a cubrir, banda de frecuencia, tráfico y terreno};
+        % contenedor del dimensionamiento
+        \draw[black!35, dashed, rounded corners=4pt] (-4.95,5.15) rectangle (4.95,7.45);
+        \node[anchor=north west, font=\footnotesize\bfseries, text=black!70] at (-4.85,7.38) {Dimensionamiento};
+        \node[subetapa] (cob) at (-2.4,6.1) {Planificación por cobertura\\ \scriptsize radio de celda a partir\\ \scriptsize del balance de enlace};
+        \node[subetapa] (cap) at (2.4,6.1) {Planificación por capacidad\\ \scriptsize celdas necesarias según\\ \scriptsize usuarios y tráfico};
+        % etapas siguientes
+        \node[etapa] (nom) at (0,3.4) {\textbf{Planificación nominal}\\ \scriptsize rejilla teórica de celdas hexagonales};
+        \node[etapa] (det) at (0,2.05) {\textbf{Planificación detallada}\\ \scriptsize sitios definitivos sobre la cartografía real};
+        \node[etapa] (opt) at (0,0.7) {\textbf{Optimización}\\ \scriptsize ajuste de parámetros antes y después del lanzamiento};
+        % flechas
+        \draw[flecha] (req.south) -- (0,7.45);
+        \draw[black!60, thick] (cob.south) -- (-2.4,4.75) -- (0,4.75);
+        \draw[black!60, thick] (cap.south) -- (2.4,4.75) -- (0,4.75);
+        \draw[flecha] (0,4.75) -- (nom.north);
+        \node[nota, anchor=west] at (0.4,4.28) {se toma el mayor número de sitios};
+        \draw[flecha] (nom.south) -- (det.north);
+        \draw[flecha] (det.south) -- (opt.north);
+    \end{tikzpicture}
+    \caption{Etapas del proceso tradicional de planificación de una red celular. Fuente: elaboración propia, con base en \cite{mohammed2014, cosnita2017}.}
+    \label{fig:proceso_planificacion}
+\end{figure}
 
-Para que la planificación detallada de una red celular tenga sentido en un territorio real, es necesario contar primero con una representación digital de su relieve, y ese es precisamente el papel de los modelos digitales de elevación (conocidos por su sigla en inglés, DEM). Un DEM es, de forma sencilla, una malla de puntos o celdas donde cada una guarda un valor de altura sobre el terreno, y a partir de esa malla es posible calcular pendientes, sombras, cuencas visuales y líneas de vista entre una posible antena y los puntos que se quieren cubrir \cite{wechsler2007}. Conviene distinguir el DEM de otro término cercano, el modelo digital de terreno (DTM), ya que mientras el primero suele incluir todo lo que hay sobre la superficie (edificios, vegetación, etc.), el segundo intenta representar únicamente el suelo desnudo, sin esos elementos, lo cual es relevante porque un DEM que confunde la copa de un árbol o el techo de un edificio con el terreno puede introducir errores importantes en los cálculos de cobertura \cite{farr2007, wechsler2007}.\\
-La calidad de un DEM depende sobre todo de dos cosas, su resolución (qué tan pequeña es cada celda de la malla) y su precisión vertical (qué tan cerca está el valor de altura registrado del valor real en el terreno) \cite{wechsler2007}. La resolución horizontal de los modelos globales suele expresarse en arco-segundos, una unidad angular que, al no ser una medida de distancia fija, representa una separación real distinta según la latitud (más corta cerca de los polos y más larga cerca del ecuador), y por eso conviene siempre tener en mente el equivalente aproximado en metros para cada zona de estudio. El caso más conocido, y también el más utilizado en estudios de planificación, es el de la misión SRTM (Shuttle Radar Topography Mission), que en el año 2000 recorrió buena parte del planeta con un radar interferométrico embarcado en el transbordador espacial y generó un modelo casi global del relieve terrestre con una resolución original de 1 arco-segundo, que sería aproximadamente 30 metros, y una versión reducida de 3 arco-segundos (aproximadamente 90 metros) \cite{farr2007}. En cuanto a la precisión vertical, la misión SRTM se diseñó con una meta de error absoluto de 16 metros, pero las validaciones posteriores con datos de GPS cinemático mostraron que el resultado fue todavía mejor, con errores absolutos de altura de alrededor de 5 a 9 metros según el continente, aunque estos errores tienden a crecer en zonas de relieve muy pronunciado, como cadenas montañosas \cite{farr2007, rodriguez2006}. Es importante tener en cuenta, además, que en zonas de vegetación densa el radar de SRTM no siempre alcanzó a medir el suelo desnudo, sino una altura influida por la copa de los árboles, lo cual puede sesgar el modelo en áreas boscosas si no se corrige de alguna manera \cite{farr2007}. Este tipo de imprecisiones, sean por la resolución de la malla o por el error vertical propio de cada fuente de datos, se propaga hacia cualquier análisis posterior que dependa del DEM, incluyendo el cálculo de pendientes, de cuencas visuales o de líneas de vista entre antenas \cite{wechsler2007}.\\
-A partir de un DEM confiable, los sistemas de información geográfica (SIG) permiten dar un paso más y evaluar de forma sistemática qué tan adecuado es cada punto del territorio para instalar una infraestructura, en este caso una estación base, mediante lo que se conoce como análisis de idoneidad de suelo \cite{malczewski2004}. Un SIG permite guardar distintas características del territorio en capas separadas, por ejemplo, una capa con la elevación y la pendiente derivada del DEM, otra con el tipo de uso de suelo, otra con la ubicación de carreteras y de la infraestructura eléctrica existente, otra con restricciones legales o ambientales, y luego superponer esas capas para obtener, en cada punto del mapa, un valor combinado que refleje qué tan favorable es ese lugar según todos los criterios considerados a la vez. Métodos más sofisticados de análisis multicriterio permiten asignar pesos distintos a cada capa según su importancia relativa para la decisión final \cite{vasdev2022, malczewski2004}.\\
-Uno de esos métodos multicriterio, llamado ELECTRE-TRI, se aplicó dentro de un SIG comercial para clasificar zonas de un territorio en Suiza como favorables, dudosas o desfavorables para el uso residencial, combinando ocho criterios distintos (impacto ambiental, ruido, accesibilidad, clima local, distancia a servicios, entre otros) y permitiendo que los responsables de la decisión ajustaran los pesos y los umbrales de cada criterio hasta obtener un mapa que reflejara sus prioridades \cite{joerin2001}. Este tipo de flujo de trabajo, en el que se combinan varias capas geográficas relevantes para producir un mapa final de idoneidad de un territorio, es exactamente el mismo principio que se sigue cuando se busca el sitio más adecuado para instalar una estación base de una red celular; las capas relevantes cambian, pero la lógica de superponer y ponderar criterios sigue siendo la misma \cite{malczewski2004, joerin2001}.\\
-Contar con un DEM confiable y con capas de información combinadas en un SIG resuelve solo una parte del problema, ya que esa información describe el territorio, pero todavía falta convertirla en una predicción concreta de cómo se propaga la señal de radio sobre ese relieve. Para dar ese paso es necesario apoyarse en programas de simulación de cobertura, que toman como entrada el modelo de elevación del terreno y aplican un modelo de propagación matemático para estimar, punto por punto, la intensidad de señal que llegaría a cada lugar del área de estudio.
+El punto de partida son los requisitos del proyecto. Estos incluyen la zona que se desea cubrir, la banda de frecuencia disponible, la tasa de datos objetivo y el nivel de servicio esperado. A ellos se suma la información del entorno, como el tipo de terreno, la densidad de población y el crecimiento previsto del tráfico \cite{mohammed2014, jha2017}. De estos datos dependen el modelo de propagación que conviene emplear y la exigencia del resto del diseño.
 
-\subsection{Herramientas de \texorpdfstring{\textit{software}}{software} para la simulaci\'on de cobertura}
+Con los requisitos definidos se realiza el dimensionamiento, que entrega una primera estimación del número de estaciones necesarias \cite{mohammed2014}. La estimación se obtiene por dos caminos independientes. La planificación por cobertura parte del balance de enlace descrito en la Sección~\ref{subsec:balance_enlace} y calcula la pérdida máxima que el enlace puede tolerar. Ese valor se convierte en un radio de celda mediante un modelo de propagación empírico, como Okumura-Hata \cite{jha2017, hassan2014}. Al dividir la superficie del área de estudio entre el área que cubre una celda se obtiene el número de sitios que garantiza la cobertura \cite{ghazzai2015}.
 
-Existen varias de estas herramientas, tanto comerciales como de acceso libre, y cada una implementa uno o varios modelos de propagación con distintas ventajas y limitaciones. Entre las comerciales, las más mencionadas en planificación LTE son Atoll, ICS Telecom y Mentum Planet, programas que permiten cargar mapas digitales del terreno, definir parámetros detallados de cada estación (potencia, altura de antena, diagrama de radiación, etc.) y calcular predicciones de cobertura, de interferencia y de capacidad usando distintos modelos de propagación configurables según el entorno \cite{mohammed2014, hassan2014}. Atoll, en particular, aparece como una de las herramientas más usadas en estudios de planificación LTE, tanto para dimensionar redes nuevas como para optimizar redes ya desplegadas, gracias a que integra el proceso completo (dimensionamiento, planificación nominal, planificación detallada y optimización) dentro de un mismo entorno de trabajo \cite{mohammed2014}. En el lado del software libre se encuentra Radio Mobile, un programa que, aunque más sencillo que las opciones comerciales, permite cargar datos de elevación del terreno SRTM, definir la ubicación y las características de las estaciones, y obtener predicciones de cobertura y de enlace punto a punto sin costo de licencia, lo cual lo vuelve especialmente útil en estudios académicos o en zonas rurales con presupuesto limitado, como se ha mostrado en trabajos que aplican Radio Mobile a la planificación de redes LTE rurales \cite{tellez2013, jha2017}.\\
-Lo que distingue en el fondo a estas herramientas entre sí, además de la interfaz y el costo de la licencia, es el modelo de propagación (o los modelos) que cada una implementa internamente para calcular la pérdida de señal en el trayecto entre la antena y cada punto del terreno. Entre los modelos más usados en este tipo de software está el modelo de Okumura-Hata, que como ya se mencionó, se basa en mediciones empíricas realizadas en Tokio y ajusta la atenuación según el tipo de entorno (urbano denso, urbano medio, suburbano o abierto), siendo uno de los modelos de referencia más establecidos, aunque limitado a los rangos de frecuencia y de la altura de la antena para los que fue calibrado originalmente \cite{hassan2014}. Otro modelo ampliamente incorporado, sobre todo en herramientas que trabajan directamente con datos de elevación del terreno como Radio Mobile, es el modelo de Longley-Rice, también conocido como \textit{Irregular Terrain Model} (ITM), que en lugar de depender de correcciones manuales por tipo de entorno, calcula la pérdida de trayecto a partir del perfil real del terreno entre transmisor y receptor, lo cual lo hace especialmente flexible para zonas de relieve irregular, aunque tiende a sobrestimar la atenuación en áreas sin línea de vista directa en la banda UHF \cite{mlinar2023}. Finalmente, otro modelo de referencia usado en la comparación de herramientas de predicción de cobertura es el ITU-R P.1546, una recomendación de la Unión Internacional de Telecomunicaciones pensada originalmente para radiodifusión y comunicaciones punto a área, que también se basa en curvas empíricas de propagación ajustadas según la distancia, la frecuencia y el porcentaje de tiempo y de ubicaciones en que se espera que se cumpla el nivel de señal previsto \cite{mlinar2023}.\\
-Una comparación reciente y bastante completa de varios de estos modelos, realizada con mediciones de campo en las bandas VHF y UHF sobre una ruta de 40 kilómetros con zonas rurales, suburbanas y urbanas, encontró que ningún modelo resultó ser el más preciso en todos los casos, cada uno tiene sus propias ventajas y debilidades. El modelo de Longley-Rice mostró la mejor precisión en la banda VHF, con una desviación promedio de apenas 4.1 dB frente a las mediciones reales, gracias a que no requiere ajustes manuales por tipo de terreno al usar directamente los datos topográficos digitales, aunque en la banda UHF tendió a sobrestimar la atenuación en zonas sombreadas sin línea de vista, llegando a desviaciones de hasta 10 dB. El modelo de Okumura, por su parte, ofreció resultados muy precisos en ambas bandas siempre que se eligiera con cuidado la corrección de entorno adecuada, pero exigió un tiempo de cálculo mucho mayor (más de doce horas para una malla de 20x20 km, frente a los cuarenta y cinco minutos que tomó el modelo derivado de Hata para la misma malla), lo cual puede ser un problema si se necesita repetir el cálculo muchas veces durante la planificación \cite{mlinar2023}. Otro estudio, centrado en la banda de 1800 MHz usada por LTE, comparó los modelos SUI, COST 231-Hata y Lee en un campus con terreno de colinas y encontró que el modelo SUI resultaba el más adecuado para ese tipo de entorno suburbano con vegetación moderada, y además usó específicamente Radio Mobile para calcular la pérdida por difracción de filo de cuchillo en los tramos donde el terreno irregular bloqueaba la línea de vista directa entre la estación base y el receptor, confirmando la utilidad de esta herramienta libre para el análisis de terrenos irregulares \cite{subba2021}.\\
-Estos resultados confirman que la elección de una herramienta y de un modelo de propagación es decisión que debe ajustarse al tipo de terreno, a la banda de frecuencia y a los recursos disponibles para el estudio. Con esta revisión se respalda el uso de Radio Mobile como herramienta de simulación, dado que integra de forma directa los datos de elevación de tipo SRTM descritos anteriormente, es de acceso libre y ofrece un modelo de propagación basado en el perfil real del terreno, adecuado para una zona rural de relieve variado como la parroquia El Valle.\\
-A pesar de la variedad de modelos de propagación y de programas de simulación disponibles, todos requieren que el planificador tome buena parte de las decisiones clave del proceso, como elegir qué modelo de propagación usar, qué corrección de entorno aplicar, dónde ubicar cada estación dentro de la rejilla nominal y cómo ajustar los parámetros durante la optimización. Esta dependencia trae consigo una serie de limitaciones que se describen a continuación.
+La planificación por capacidad sigue el camino opuesto. Parte de la cantidad de usuarios esperados y de la tasa de datos que se les quiere ofrecer, y determina cuántos usuarios puede atender una celda y cuántos sitios se necesitan para servir a toda la población \cite{jha2017}. El número definitivo de sitios es el mayor entre el valor de cobertura y el de capacidad, según cuál de las dos condiciones resulte más exigente \cite{ghazzai2015}.
 
-\subsection{Limitaciones de la planificaci\'on tradicional}
+La siguiente etapa es la planificación nominal. Las estaciones se distribuyen de forma teórica sobre el mapa siguiendo una rejilla regular de celdas hexagonales, cada una centrada en un sitio \cite{ghazzai2015}. El hexágono se usa porque es la figura que más se parece al círculo de cobertura de una antena y que, a la vez, permite dividir el territorio sin dejar huecos. La Figura~\ref{fig:rejilla_hexagonal} ilustra esta idea. La rejilla nominal asume que el terreno es homogéneo y que todas las celdas tienen el mismo radio. El supuesto funciona en zonas urbanas planas, pero pierde validez en territorios con relieve irregular \cite{tellez2013}. Por esta razón, la rejilla sirve como punto de partida para estimar costos y guiar la búsqueda de sitios, no como la ubicación final de las estaciones \cite{tellez2013}.
 
-Como se mencionó al inicio de este trabajo, en la primera secci\'on, todo el proceso de planificación descrito hasta ahora depende en un grado importante del criterio subjetivo del ingeniero encargado. Es la persona quien decide, muchas veces basándose en su experiencia previa más que en un análisis exhaustivo de datos, qué modelo de propagación conviene usar para un terreno determinado, qué corrección de entorno aplicar, cuántas capas del SIG considerar y con qué peso, y en definitiva, cuál de varios sitios candidatos es el más adecuado para instalar una nueva estación base. Esta forma de trabajar no es un error en sí misma, ya que ha permitido durante décadas planificar redes celulares funcionales, pero sí implica una limitación importante, dado que las decisiones tomadas de esta manera son difíciles de justificar de forma objetiva y pueden variar bastante de un ingeniero a otro incluso cuando se enfrentan al mismo problema.\\
-Otra limitación relevante, señalada en varios estudios recientes, es que los métodos tradicionales de planificación no logran capturar del todo las características reales del entorno de propagación en cada caso particular, lo que conduce a una planificación poco confiable y a una calidad de servicio deficiente para los usuarios finales \cite{isabona2023}. Esto ha llevado a que, en años recientes, distintos investigadores hayan probado métodos de optimización más automatizados, como los algoritmos genéticos, para resolver el problema de dónde ubicar las estaciones base en redes LTE de forma que se cumplan a la vez los objetivos de cobertura, capacidad y costo, en lugar de dejar esa decisión completamente en manos del criterio manual del planificador \cite{valavanis_lte_ga, isabona2023}. Sin embargo, incluso estos métodos de optimización siguen dependiendo de que alguien defina de antemano las reglas, las funciones objetivo y las restricciones del problema, lo cual sigue introduciendo un componente de diseño manual que limita qué tan bien se adapta la solución final a patrones complejos presentes en los datos reales del territorio.\\
-A esto se suma que los sistemas de información geográfica aplicados a la selección de emplazamientos, funcionan combinando capas del territorio mediante reglas y pesos definidos por una persona, lo cual introduce inevitablemente cierta subjetividad en la evaluación de qué tan adecuado es un sitio candidato, y dificulta justificar esas decisiones frente a inversiones de infraestructura de gran escala \cite{vasdev2022}. Además, la planificación tradicional, apoyada en modelos empíricos de propagación, no está diseñada para aprovechar la enorme cantidad de datos geoespaciales, demográficos y de infraestructura que hoy están disponibles, y que podrían mejorar de forma considerable la calidad de las decisiones de planificación si se procesaran de manera sistemática \cite{vasdev2022}.\\
-Es en este punto donde entra el aprendizaje automático, ya que a diferencia de los métodos tradicionales, un modelo entrenado con datos no necesita que una persona defina de antemano cómo se combinan los distintos factores del territorio, sino que aprende esas relaciones directamente a partir de ejemplos reales, lo que le permite encontrar patrones que serían difíciles de anticipar o de expresar como una regla fija. Diversos trabajos recientes han demostrado que los algoritmos de aprendizaje automático y de aprendizaje profundo (como \textit{Random Forest} o redes neuronales convolucionales) logran predicciones de cobertura considerablemente más precisas y eficientes que los métodos convencionales de predicción de propagación, incluso cuando se aplican a tecnologías de última generación como 5G, lo cual sugiere que ese mismo tipo de enfoque puede aportar beneficios similares en la planificación de redes LTE \cite{yuliana2024, zhao2025}. Estos fundamentos teóricos se detallan con mayor profundidad en la siguiente sección.
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \definecolor{planAzul}{RGB}{46,117,182}
+        \definecolor{planRojo}{RGB}{192,57,43}
+        % panel (a): coberturas circulares con huecos y traslapes
+        \foreach \cx/\cy in {0/1.27, 2.2/1.27, 1.1/-0.63} {
+            \fill[planAzul, opacity=0.12] (\cx,\cy) circle (1.15);
+            \draw[planAzul!75] (\cx,\cy) circle (1.15);
+        }
+        % panel (b): teselado hexagonal
+        \foreach \hx/\hy in {7.9/0.3, 9.4/1.166, 7.9/2.032, 6.4/1.166, 6.4/-0.566, 7.9/-1.432, 9.4/-0.566} {
+            \draw[planAzul!75, fill=planAzul, fill opacity=0.10]
+                (\hx,\hy) +(0:1) -- +(60:1) -- +(120:1) -- +(180:1) -- +(240:1) -- +(300:1) -- cycle;
+        }
+        % circulo circunscrito y radio de la celda central
+        \draw[planRojo!70, dashed, line width=0.6pt] (7.9,0.3) circle (1);
+        \draw[->, >=stealth, black!70, line width=0.7pt] (7.98,0.3) -- (8.87,0.3);
+        \node[font=\scriptsize, black!70] at (8.4,0.52) {$R$};
+        % antenas de ambos paneles
+        \foreach \ax/\ay in {0/1.27, 2.2/1.27, 1.1/-0.63, 7.9/0.3, 9.4/1.166, 7.9/2.032, 6.4/1.166, 6.4/-0.566, 7.9/-1.432, 9.4/-0.566} {
+            \draw[planRojo, line width=0.8pt] (\ax,\ay) -- ({\ax},{\ay+0.32});
+            \draw[planRojo, line width=0.8pt] ({\ax},{\ay+0.30}) -- ({\ax-0.10},{\ay+0.44});
+            \draw[planRojo, line width=0.8pt] ({\ax},{\ay+0.30}) -- ({\ax+0.10},{\ay+0.44});
+            \fill[planRojo] (\ax,\ay) circle (1.6pt);
+        }
+        % etiquetas de los paneles
+        \node[font=\footnotesize] at (1.1,-2.65) {(a)};
+        \node[font=\footnotesize] at (7.9,-2.65) {(b)};
+    \end{tikzpicture}
+    \caption{Modelo de celdas de la planificación nominal. (a) La cobertura circular de cada antena deja huecos entre celdas vecinas o exige traslapes. (b) Las celdas hexagonales dividen el territorio sin huecos, con un radio $R$ igual al alcance calculado en el dimensionamiento. Fuente: elaboración propia, con base en \cite{ghazzai2015}.}
+    \label{fig:rejilla_hexagonal}
+\end{figure}
+
+Durante la planificación detallada, la rejilla teórica se ajusta al territorio real. Con las herramientas que se describen en la Sección~\ref{subsec:herramientas_simulacion} se cargan la cartografía digital, las alturas del terreno y el uso del suelo, y se calculan predicciones de cobertura en cada punto del mapa \cite{mohammed2014, cosnita2017}. En esta fase se eligen los emplazamientos definitivos. La elección considera restricciones prácticas, como el acceso por carretera, la disponibilidad de energía eléctrica y las zonas donde no se permite instalar antenas \cite{tayal2019}.
+
+El proceso cierra con la optimización, que se realiza antes y después del lanzamiento comercial de la red. Su propósito es corregir los problemas que aparecen cuando el diseño teórico se enfrenta al tráfico y a la interferencia reales \cite{mohammed2014, cosnita2017}. Encontrar la ubicación óptima de un conjunto de estaciones es un problema matemático difícil de resolver de forma exacta. Por ello, la investigación reciente recurre a técnicas como los algoritmos genéticos, que buscan soluciones cercanas al óptimo en un tiempo de cómputo razonable \cite{ghazzai2015, tayal2019}.
+
+Todas estas etapas dependen de información confiable sobre el territorio. En zonas rurales o montañosas, el relieve modifica la forma real de la cobertura y aleja los sitios óptimos de la rejilla teórica \cite{tellez2013}. Los instrumentos que permiten trabajar con la topografía real se presentan en la Sección~\ref{subsec:dem_gis}.
+
+\subsection{Modelos digitales de elevación y sistemas de información geográfica}
+\label{subsec:dem_gis}
+
+La planificación detallada requiere una representación digital del relieve. Esa representación es el \gls{DEM}, una malla regular de celdas en la que cada celda almacena la altura del terreno en ese punto \cite{wechsler2007}. El panel (a) de la Figura~\ref{fig:dem_perfil} muestra esta estructura. A partir de la malla se derivan productos como la pendiente y el perfil de elevación entre dos puntos. El perfil determina si existe línea de vista entre una antena y el usuario, como ilustra el panel (b) de la misma figura. Por esta razón, el \gls{DEM} es el insumo central de los cálculos de cobertura sobre terreno real \cite{wechsler2007}.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm]
+        \definecolor{planAzul}{RGB}{46,117,182}
+        \definecolor{planRojo}{RGB}{192,57,43}
+        \definecolor{planGrisTexto}{RGB}{102,102,102}
+        % panel (a): malla de alturas, cada celda con su sombreado y su valor
+        \foreach \px/\py/\v/\s in {%
+            0/2.88/2560/8, 0.72/2.88/2585/11, 1.44/2.88/2620/15, 2.16/2.88/2665/20, 2.88/2.88/2710/25,
+            0/2.16/2585/11, 0.72/2.16/2615/14, 1.44/2.16/2660/20, 2.16/2.16/2715/26, 2.88/2.16/2760/31,
+            0/1.44/2620/15, 0.72/1.44/2665/20, 1.44/1.44/2720/26, 2.16/1.44/2770/32, 2.88/1.44/2810/37,
+            0/0.72/2650/18, 0.72/0.72/2700/24, 1.44/0.72/2760/31, 2.16/0.72/2820/38, 2.88/0.72/2855/42,
+            0/0/2680/22, 0.72/0/2735/28, 1.44/0/2795/35, 2.16/0/2850/41, 2.88/0/2890/46} {
+            \fill[planAzul!\s] (\px,\py) rectangle ({\px+0.72},{\py+0.72});
+            \node[font=\tiny] at ({\px+0.36},{\py+0.36}) {\v};
+        }
+        \draw[black!45] (0,0) grid[step=0.72] (3.6,3.6);
+        \node[font=\scriptsize, text=planGrisTexto] at (1.95,3.95) {altura del terreno en cada celda (m)};
+        % resolucion de la malla
+        \draw[planGrisTexto] (0,-0.18) -- (0.72,-0.18);
+        \draw[planGrisTexto] (0,-0.10) -- (0,-0.26);
+        \draw[planGrisTexto] (0.72,-0.10) -- (0.72,-0.26);
+        \node[font=\scriptsize, text=planGrisTexto, anchor=north] at (0.36,-0.30) {30 m};
+        % panel (b): perfil del terreno
+        \fill[black!12] (5.0,0) -- (5.0,1.15)
+            plot[smooth] coordinates {(5.0,1.15) (5.8,1.5) (6.5,1.05) (7.4,0.75) (8.4,1.9) (9.3,1.0) (10.2,0.62) (11.1,1.02) (12.2,0.85)}
+            -- (12.2,0) -- cycle;
+        \draw[black!45] plot[smooth] coordinates {(5.0,1.15) (5.8,1.5) (6.5,1.05) (7.4,0.75) (8.4,1.9) (9.3,1.0) (10.2,0.62) (11.1,1.02) (12.2,0.85)};
+        % ejes del perfil
+        \draw[->, >=stealth, black!60] (5.0,0) -- (12.3,0);
+        \draw[->, >=stealth, black!60] (5.0,0) -- (5.0,2.85);
+        \node[font=\scriptsize, text=planGrisTexto] at (8.7,-0.32) {distancia};
+        \node[font=\scriptsize, text=planGrisTexto, rotate=90] at (4.68,1.4) {altura};
+        % estacion base
+        \draw[planRojo, line width=1pt] (5.8,1.5) -- (5.8,2.2);
+        \draw[planRojo, line width=1pt] (5.8,2.16) -- (5.66,2.38);
+        \draw[planRojo, line width=1pt] (5.8,2.16) -- (5.94,2.38);
+        \node[font=\scriptsize, text=planGrisTexto, anchor=west] at (5.1,2.62) {estación base};
+        % usuario
+        \fill[planRojo] (11.1,1.1) circle (1.8pt);
+        \node[font=\scriptsize, text=planGrisTexto, anchor=west] at (11.15,1.42) {usuario};
+        % linea de vista obstruida
+        \draw[planRojo, dashed, line width=0.7pt] (5.8,2.2) -- (11.1,1.12);
+        \draw[->, >=stealth, planGrisTexto] (8.75,2.5) -- (8.47,2.0);
+        \node[font=\scriptsize, text=planGrisTexto, anchor=west] at (8.5,2.66) {línea de vista obstruida};
+        % etiquetas de los paneles
+        \node[font=\footnotesize] at (1.8,-1.15) {(a)};
+        \node[font=\footnotesize] at (8.75,-1.15) {(b)};
+    \end{tikzpicture}
+    \caption{Función del modelo digital de elevación en los estudios de cobertura. (a) Malla de alturas de un DEM con resolución de 30~m. (b) Perfil del terreno entre la estación base y un usuario, obtenido del DEM, en el que el relieve obstruye la línea de vista. Fuente: elaboración propia, con base en \cite{wechsler2007}.}
+    \label{fig:dem_perfil}
+\end{figure}
+
+La utilidad de un \gls{DEM} depende de su resolución y de su precisión vertical \cite{wechsler2007}. La resolución es el tamaño de cada celda de la malla. La precisión vertical mide qué tan cerca está la altura almacenada del valor real del terreno. Los modelos globales expresan su resolución en segundos de arco. Cerca de la línea ecuatorial, un segundo de arco equivale a unos 30~m.
+
+El ejemplo más conocido es el de la \gls{SRTM}. En el año 2000, esta misión recorrió gran parte del planeta con un radar montado en un transbordador espacial y produjo un \gls{DEM} casi global con resolución de un segundo de arco \cite{farr2007}. La misión se diseñó con una meta de error de altura de 16~m, pero las validaciones posteriores midieron errores de entre 5 y 9~m \cite{rodriguez2006}. El error crece en zonas de relieve pronunciado \cite{rodriguez2006}. Además, en áreas de vegetación densa el radar no midió el suelo desnudo, sino una altura cercana a la copa de los árboles \cite{farr2007}. Estas imprecisiones se propagan a todo cálculo que dependa del modelo, incluidas las predicciones de cobertura \cite{wechsler2007}.
+
+Un \gls{GIS} permite combinar el \gls{DEM} con el resto de la información del territorio. Cada característica se guarda en una capa separada. Una capa puede contener la elevación, otra el uso del suelo, otra las vías de acceso y otra las restricciones legales o ambientales. Al superponer las capas se obtiene, para cada punto del mapa, una valoración de qué tan favorable es ese lugar para instalar infraestructura \cite{malczewski2004}. Este procedimiento se conoce como análisis de idoneidad (\textit{suitability analysis}) y es la base de la selección de sitios en muchos dominios, incluida la ubicación de estaciones base \cite{malczewski2004, vasdev2022}. La Figura~\ref{fig:capas_gis} ilustra la superposición. Los métodos multicriterio refinan el análisis asignando a cada capa un peso según su importancia para la decisión \cite{malczewski2004}.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        capa/.style={draw=black!40, fill=white},
+        etiqueta/.style={font=\footnotesize, anchor=west}]
+        \definecolor{planAzul}{RGB}{46,117,182}
+        \definecolor{planRojo}{RGB}{192,57,43}
+        \definecolor{planVerde}{RGB}{39,134,66}
+        \definecolor{planCafe}{RGB}{150,110,70}
+        \definecolor{planGrisTexto}{RGB}{102,102,102}
+        % lineas de proyeccion entre esquinas
+        \draw[black!25, dotted] (0,-0.5) -- (0,5.7);
+        \draw[black!25, dotted] (4.6,-0.5) -- (4.6,5.7);
+        \draw[black!25, dotted] (1.8,0.65) -- (1.8,6.85);
+        \draw[black!25, dotted] (6.4,0.65) -- (6.4,6.85);
+        % mapa de idoneidad (resultado)
+        \fill[planRojo!22] (0,-0.5) -- (1.5,-0.5) -- (3.3,0.65) -- (1.8,0.65) -- cycle;
+        \fill[planVerde!45] (1.5,-0.5) -- (3.1,-0.5) -- (4.9,0.65) -- (3.3,0.65) -- cycle;
+        \fill[planVerde!15] (3.1,-0.5) -- (4.6,-0.5) -- (6.4,0.65) -- (4.9,0.65) -- cycle;
+        \draw[black!40] (0,-0.5) -- (4.6,-0.5) -- (6.4,0.65) -- (1.8,0.65) -- cycle;
+        \node[etiqueta] at (6.75,0.1) {\textbf{Mapa de idoneidad}};
+        % capa 4: elevacion (DEM)
+        \draw[capa] (0,1.65) -- (4.6,1.65) -- (6.4,2.8) -- (1.8,2.8) -- cycle;
+        \draw[planCafe!80] plot[smooth cycle] coordinates {(2.1,1.95) (3.0,1.85) (3.9,2.1) (3.6,2.45) (2.6,2.4)};
+        \draw[planCafe!80] plot[smooth cycle] coordinates {(2.7,2.07) (3.3,2.03) (3.5,2.23) (3.0,2.3)};
+        \draw[planCafe!80] plot[smooth cycle] coordinates {(1.1,2.0) (1.5,1.95) (1.6,2.15) (1.25,2.2)};
+        \node[etiqueta] at (6.75,2.2) {Elevación (DEM)};
+        % capa 3: uso del suelo
+        \draw[capa] (0,3.0) -- (4.6,3.0) -- (6.4,4.15) -- (1.8,4.15) -- cycle;
+        \fill[planVerde!45, draw=planVerde!70] (0.9,3.2) -- (2.0,3.15) -- (2.6,3.6) -- (1.5,3.66) -- cycle;
+        \fill[planVerde!18, draw=planVerde!60] (2.5,3.25) -- (3.6,3.3) -- (4.3,3.75) -- (3.2,3.7) -- cycle;
+        \fill[planCafe!35, draw=planCafe!70] (3.9,3.12) -- (4.7,3.16) -- (5.35,3.55) -- (4.55,3.5) -- cycle;
+        \node[etiqueta] at (6.75,3.55) {Uso del suelo};
+        % capa 2: vias de acceso
+        \draw[capa] (0,4.35) -- (4.6,4.35) -- (6.4,5.5) -- (1.8,5.5) -- cycle;
+        \draw[black!50, line width=1.3pt] (0.5,4.5) -- (2.2,4.85) -- (3.6,4.8) -- (5.6,5.35);
+        \draw[black!50, line width=1pt] (3.2,4.43) -- (3.55,4.85) -- (4.1,5.43);
+        \node[etiqueta] at (6.75,4.9) {Vías de acceso};
+        % capa 1: restricciones
+        \draw[capa] (0,5.7) -- (4.6,5.7) -- (6.4,6.85) -- (1.8,6.85) -- cycle;
+        \draw[planRojo!70] (1.2,5.95) -- (2.3,5.95) -- (2.75,6.32) -- (1.65,6.32) -- cycle;
+        \draw[planRojo!70] (1.55,5.95) -- (2.0,6.32);
+        \draw[planRojo!70] (1.9,5.95) -- (2.35,6.32);
+        \draw[planRojo!70] (2.25,5.95) -- (2.7,6.32);
+        \draw[planRojo!70] (3.6,6.25) -- (4.4,6.25) -- (4.75,6.55) -- (3.95,6.55) -- cycle;
+        \draw[planRojo!70] (3.9,6.25) -- (4.25,6.55);
+        \draw[planRojo!70] (4.2,6.25) -- (4.55,6.55);
+        \node[etiqueta] at (6.75,6.25) {Restricciones};
+        % flecha de superposicion
+        \draw[->, >=stealth, planAzul, line width=1.1pt] (1.0,1.5) -- (1.0,0.9);
+        % evaluacion de una misma ubicacion
+        \draw[planRojo!80, dashed, line width=0.6pt] (3.4,0.18) -- (3.4,6.25);
+        \foreach \py in {2.15, 3.5, 4.85, 6.2} {
+            \fill[planRojo!80] (3.4,\py) circle (1.3pt);
+        }
+        % marcador del sitio en el mapa de idoneidad
+        \fill[planRojo] (3.315,0.1) -- (3.485,0.1) -- (3.4,-0.08) -- cycle;
+        \fill[planRojo] (3.4,0.14) circle (0.09);
+    \end{tikzpicture}
+    \caption{Análisis de idoneidad mediante capas de un GIS. Cada capa describe una característica del territorio y su superposición produce un mapa que valora cada punto como candidato para instalar infraestructura. La línea discontinua marca la evaluación de una misma ubicación a través de las capas. Fuente: elaboración propia, con base en \cite{malczewski2004}.}
+    \label{fig:capas_gis}
+\end{figure}
+
+El presente Trabajo de Integración Curricular aprovecha el mismo principio. Las variables de entrada del modelo propuesto, como la altitud, la pendiente y la población de cada celda del territorio, se extraen de capas de un \gls{GIS}, según se detalla en la Sección~\ref{subsec:ml_geoespacial}. Ahora bien, un \gls{GIS} describe el territorio, pero no predice cómo se propaga la señal sobre él. Esa tarea corresponde a los programas de simulación de cobertura que se revisan en la Sección~\ref{subsec:herramientas_simulacion}.
+
+\subsection{Herramientas de \texorpdfstring{\textit{software}}{software} para la simulación de cobertura}
+\label{subsec:herramientas_simulacion}
+
+Un programa de simulación de cobertura combina tres insumos. Estos son el \gls{DEM} del área de estudio, los parámetros de cada estación (potencia, altura y tipo de antena) y un modelo de propagación de los descritos en la Sección~\ref{subsec:modelos_propagacion}. Con ellos estima el nivel de señal en cada punto del mapa. Entre las herramientas comerciales más citadas en la planificación de redes \acrshort{LTE} están Atoll, ICS Telecom y Mentum Planet \cite{mohammed2014, hassan2014}. Atoll, en particular, integra todas las etapas de la Figura~\ref{fig:proceso_planificacion} dentro de un mismo entorno de trabajo \cite{mohammed2014}.
+
+En el ámbito del \textit{software} libre destaca Radio Mobile. Este programa carga de forma directa los datos de elevación de la \gls{SRTM} y no tiene costo de licencia, por lo que se emplea con frecuencia en estudios académicos y en proyectos rurales \cite{tellez2013}. Su modelo de propagación es Longley-Rice, también conocido como \gls{ITM}. En lugar de aplicar correcciones por tipo de entorno, este modelo calcula la pérdida a partir del perfil real del terreno entre el transmisor y cada punto de destino, un perfil como el del panel (b) de la Figura~\ref{fig:dem_perfil} \cite{mlinar2023}.
+
+Ningún modelo de propagación resulta el más preciso en todos los escenarios. Una comparación con mediciones de campo en las bandas \gls{VHF} y \gls{UHF} encontró que Longley-Rice fue el modelo más exacto en \gls{VHF}, con una desviación promedio de 4.1~dB, aunque tendió a sobrestimar la atenuación en los tramos sin línea de vista en \gls{UHF} \cite{mlinar2023}. Otro estudio, realizado en un campus con terreno de colinas, empleó Radio Mobile para calcular la pérdida por difracción en los puntos donde el relieve bloqueaba la línea de vista \cite{subba2021}. La elección de la herramienta debe ajustarse, por tanto, al tipo de terreno, a la banda de frecuencia y a los recursos del estudio \cite{mlinar2023}.
+
+Esta revisión respalda la elección de Radio Mobile como herramienta de evaluación en este Trabajo de Integración Curricular. El programa es de acceso libre, integra los datos de elevación ya descritos y su modelo de propagación se apoya en el perfil real del terreno, una condición apropiada para una parroquia de relieve variado como El Valle. No obstante, incluso con estas herramientas, las decisiones centrales del proceso siguen en manos del planificador. Esta dependencia origina las limitaciones que se examinan en la Sección~\ref{subsec:limitaciones_tradicional}.
+
+\subsection{Limitaciones de la planificación tradicional}
+\label{subsec:limitaciones_tradicional}
+
+El proceso descrito en esta sección depende del criterio del ingeniero a cargo. Es la persona quien decide qué modelo de propagación emplear, qué corrección de entorno aplicar, qué capas del \gls{GIS} considerar y con qué peso, y cuál de los sitios candidatos es el más adecuado. Estas decisiones se apoyan sobre todo en la experiencia previa. Resultan difíciles de justificar de forma objetiva y pueden variar de un ingeniero a otro frente al mismo problema. Los programas de simulación no eliminan esta dependencia, pues se limitan a evaluar los escenarios que el planificador define de antemano.
+
+A la subjetividad se suma la precisión limitada de los modelos empíricos. Estos modelos representan el entorno mediante categorías y valores promedio, por lo que no capturan las características reales de cada zona de propagación. El resultado es una planificación poco confiable y una calidad de servicio deficiente para el usuario final \cite{isabona2023}. Los métodos de optimización automática, como los algoritmos genéticos aplicados a la ubicación de estaciones base, reducen el trabajo manual. Sin embargo, requieren que una persona defina las reglas, la función objetivo y las restricciones del problema \cite{valavanis_lte_ga}.
+
+El análisis de idoneidad con \gls{GIS} arrastra una limitación parecida, porque los pesos de las capas los fija una persona \cite{vasdev2022}. Además, la planificación tradicional no está preparada para aprovechar el volumen de datos geoespaciales, demográficos y de infraestructura disponible en la actualidad \cite{vasdev2022}.
+
+El aprendizaje automático ofrece una alternativa frente a estas limitaciones. Un modelo entrenado con datos no necesita que una persona defina cómo se combinan los factores del territorio, sino que aprende esas relaciones a partir de ejemplos reales. Con este enfoque se han obtenido predicciones de cobertura más precisas que las de los métodos convencionales \cite{yuliana2024}. Los fundamentos de estas técnicas se presentan en la Sección~\ref{sec:fundamentos_ia}.
 
 \section{Fundamentos de inteligencia artificial aplicados a la predicción geoespacial}
 \label{sec:fundamentos_ia}
@@ -818,7 +1022,7 @@ Es en este punto donde entra el aprendizaje automático, ya que a diferencia de 
 \definecolor{mlGris}{RGB}{140,140,140}
 \definecolor{mlGrisTexto}{RGB}{102,102,102}
 
-El modelo desarrollado en este trabajo debe decidir qué zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa decisión se sustenta en técnicas de \gls{IA}, en particular en el algoritmo \gls{RF}. Esta sección presenta los fundamentos necesarios para comprender dicho algoritmo. La Sección~\ref{subsec:aprendizaje_supervisado} introduce el aprendizaje automático supervisado. La Sección~\ref{subsec:arboles_decision} describe los árboles de decisión, que constituyen la pieza básica del método. La Sección~\ref{subsec:ensamble_bagging} explica cómo la combinación de varios modelos mejora la predicción. La Sección~\ref{subsec:random_forest} presenta el funcionamiento de \gls{RF} y sus propiedades. La Sección~\ref{subsec:evaluacion_clasificacion} define las métricas empleadas para evaluar un clasificador. Finalmente, la Sección~\ref{subsec:ml_geoespacial} muestra cómo estas técnicas se aplican sobre datos geoespaciales.
+El modelo desarrollado en este Trabajo de Integración Curricular debe decidir qué zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa decisión se sustenta en técnicas de \gls{IA}, en particular en el algoritmo \gls{RF}. Esta sección presenta los fundamentos necesarios para comprender dicho algoritmo. La Sección~\ref{subsec:aprendizaje_supervisado} introduce el aprendizaje automático supervisado. La Sección~\ref{subsec:arboles_decision} describe los árboles de decisión, que constituyen la pieza básica del método. La Sección~\ref{subsec:ensamble_bagging} explica cómo la combinación de varios modelos mejora la predicción. La Sección~\ref{subsec:random_forest} presenta el funcionamiento de \gls{RF} y sus propiedades. La Sección~\ref{subsec:evaluacion_clasificacion} define las métricas empleadas para evaluar un clasificador. Finalmente, la Sección~\ref{subsec:ml_geoespacial} muestra cómo estas técnicas se aplican sobre datos geoespaciales.
 
 \subsection{Aprendizaje automático supervisado}
 \label{subsec:aprendizaje_supervisado}
@@ -827,11 +1031,11 @@ La \gls{IA} agrupa las técnicas que permiten a un computador resolver tareas as
 
 En el aprendizaje supervisado el algoritmo recibe ejemplos formados por variables de entrada y una respuesta correcta conocida, llamada etiqueta (\textit{label}) \cite{russell2010}. Las variables de entrada se conocen como características (\textit{features}). A partir de esos ejemplos, el algoritmo aprende una función que relaciona las entradas con la salida. Esa función se emplea luego para predecir la respuesta de casos nuevos \cite{russell2010}.
 
-Los problemas supervisados se dividen en dos tipos según su salida \cite{james2021}. En los problemas de clasificación la salida es una categoría. Un ejemplo en este trabajo es decidir si una celda del territorio es adecuada o no adecuada para una radiobase. En los problemas de regresión la salida es un valor numérico continuo, como una puntuación de aptitud. \gls{RF} resuelve ambos tipos de problema \cite{breiman2001}.
+Los problemas supervisados se dividen en dos tipos según su salida \cite{james2021}. En los problemas de clasificación la salida es una categoría. Un ejemplo en el modelo propuesto es decidir si una celda del territorio es adecuada o no adecuada para una radiobase. En los problemas de regresión la salida es un valor numérico continuo, como una puntuación de aptitud. \gls{RF} resuelve ambos tipos de problema \cite{breiman2001}.
 
 El objetivo de un modelo supervisado es generalizar, es decir, predecir bien sobre datos que no participaron en su aprendizaje \cite{james2021}. Por esta razón, los ejemplos disponibles se dividen en un conjunto de entrenamiento y un conjunto de prueba. El primero se usa para ajustar el modelo y el segundo para estimar su error real \cite{james2021}. Un modelo demasiado simple no logra capturar la relación entre las variables y comete errores altos en ambos conjuntos. Este problema se conoce como subajuste (\textit{underfitting}) \cite{james2021}.
 
-El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo demasiado complejo memoriza los ejemplos de entrenamiento, incluido su ruido, y pierde capacidad de generalización \cite{russell2010, james2021}. La Figura~\ref{fig:sobreajuste} ilustra este comportamiento. El error de entrenamiento disminuye de forma continua al aumentar la complejidad del modelo. En cambio, el error de prueba baja hasta un punto óptimo y luego vuelve a crecer. El algoritmo estudiado en este trabajo incorpora mecanismos específicos para controlar el sobreajuste, como se explica en la Sección~\ref{subsec:random_forest}.
+El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo demasiado complejo memoriza los ejemplos de entrenamiento, incluido su ruido, y pierde capacidad de generalización \cite{russell2010, james2021}. La Figura~\ref{fig:sobreajuste} ilustra este comportamiento. El error de entrenamiento disminuye de forma continua al aumentar la complejidad del modelo. En cambio, el error de prueba baja hasta un punto óptimo y luego vuelve a crecer. El algoritmo \gls{RF} incorpora mecanismos específicos para controlar el sobreajuste, como se explica en la Sección~\ref{subsec:random_forest}.
 
 \begin{figure}[!htb]
     \centering
@@ -863,7 +1067,7 @@ El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo dema
 
 Un árbol de decisión es un modelo que predice mediante una secuencia de preguntas sobre las características del ejemplo \cite{russell2010}. Su estructura tiene tres elementos. Los nodos internos contienen una pregunta que compara una característica con un umbral. Las ramas representan las respuestas posibles a esa pregunta. Las hojas contienen la predicción final \cite{russell2010, james2021}.
 
-Los árboles empleados en este trabajo pertenecen a la familia de \gls{CART} \cite{duda2001}. Estos árboles son binarios, pues cada pregunta tiene solo dos respuestas posibles, y sirven tanto para clasificación como para regresión \cite{duda2001}. El árbol se construye por división recursiva del conjunto de entrenamiento. En cada nodo se evalúan las divisiones posibles y se elige la característica y el umbral que producen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro cuando sus ejemplos pertenecen en su mayoría a una misma clase.
+Los árboles empleados en este Trabajo de Integración Curricular pertenecen a la familia de \gls{CART} \cite{duda2001}. Estos árboles son binarios, pues cada pregunta tiene solo dos respuestas posibles, y sirven tanto para clasificación como para regresión \cite{duda2001}. El árbol se construye por división recursiva del conjunto de entrenamiento. En cada nodo se evalúan las divisiones posibles y se elige la característica y el umbral que producen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro cuando sus ejemplos pertenecen en su mayoría a una misma clase.
 
 La pureza de un nodo $m$ se mide con el índice de Gini, que se calcula mediante la Ecuación~\eqref{eq:gini} \cite{james2021, duda2001}
 \begin{equation}
@@ -872,7 +1076,7 @@ La pureza de un nodo $m$ se mide con el índice de Gini, que se calcula mediante
 \end{equation}
 donde $K$ es el número de clases y $\hat{p}_{mk}$ es la proporción de ejemplos de la clase $k$ en el nodo $m$. El índice toma valores cercanos a cero cuando el nodo es puro \cite{james2021}. En cada división se busca la mayor reducción de este índice. Otra medida habitual con el mismo propósito es la entropía \cite{russell2010, duda2001}. La división se repite hasta cumplir un criterio de parada, como un número mínimo de ejemplos por hoja \cite{duda2001}.
 
-La Figura~\ref{fig:arbol_particion} muestra un árbol de ejemplo construido con dos variables de este trabajo, la pendiente del terreno y la población de la celda. El panel (a) presenta las preguntas y las hojas del árbol. El panel (b) muestra el efecto geométrico del modelo. Cada pregunta divide el espacio de características en rectángulos y cada hoja asigna una predicción constante a su rectángulo \cite{james2021}. Esta estructura hace que el árbol sea fácil de interpretar, pues sus reglas se leen de forma directa \cite{james2021}.
+La Figura~\ref{fig:arbol_particion} muestra un árbol de ejemplo construido con dos variables del modelo propuesto, la pendiente del terreno y la población de la celda. El panel (a) presenta las preguntas y las hojas del árbol. El panel (b) muestra el efecto geométrico del modelo. Cada pregunta divide el espacio de características en rectángulos y cada hoja asigna una predicción constante a su rectángulo \cite{james2021}. Esta estructura hace que el árbol sea fácil de interpretar, pues sus reglas se leen de forma directa \cite{james2021}.
 
 \begin{figure}[!htb]
     \centering
@@ -941,7 +1145,7 @@ Para predecir un caso nuevo, cada árbol emite su respuesta y el bosque las comb
     \hat{y} = \frac{1}{B} \sum_{b=1}^{B} \hat{f}_b(x)
     \label{eq:agregacion}
 \end{equation}
-donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En clasificación, cada árbol vota por una clase y gana la clase con más votos \cite{breiman2001}. La fracción de votos obtenida por cada clase funciona además como una medida de confianza de la predicción \cite{breiman2001}. En este trabajo, esa fracción permite convertir una clasificación binaria en una puntuación continua para ordenar las celdas candidatas. La Figura~\ref{fig:esquema_rf} resume el flujo completo del algoritmo.
+donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En clasificación, cada árbol vota por una clase y gana la clase con más votos \cite{breiman2001}. La fracción de votos obtenida por cada clase funciona además como una medida de confianza de la predicción \cite{breiman2001}. En el modelo propuesto, esa fracción permite convertir una clasificación binaria en una puntuación continua para ordenar las celdas candidatas. La Figura~\ref{fig:esquema_rf} resume el flujo completo del algoritmo.
 
 \begin{figure}[!htb]
     \centering
@@ -954,11 +1158,11 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
         \node[caja, fill=black!6] (D) at (0.8,2.15) {conjunto de\\entrenamiento};
         % muestras bootstrap
         \node[caja] (M1) at (3.6,4.0) {muestra\\\textit{bootstrap} 1};
-        \node[caja] (M2) at (3.6,2.3) {muestra\\\textit{bootstrap} 2};
-        \node[font=\small, text=black!60] at (3.6,1.25) {$\vdots$};
+        \node[caja] (M2) at (3.6,2.15) {muestra\\\textit{bootstrap} 2};
+        \node[font=\small, text=black!60] at (3.6,1.18) {$\vdots$};
         \node[caja] (MB) at (3.6,0.2) {muestra\\\textit{bootstrap} $B$};
         % arboles (pictogramas)
-        \foreach \cy/\lab in {4.0/{1}, 2.3/{2}, 0.2/{$B$}}{
+        \foreach \cy/\lab in {4.0/{1}, 2.15/{2}, 0.2/{$B$}}{
             \draw[black!45, line width=0.7pt] ({6.4},{\cy+0.5}) -- ({6.0},{\cy+0.1});
             \draw[black!45, line width=0.7pt] ({6.4},{\cy+0.5}) -- ({6.8},{\cy+0.1});
             \draw[black!45, line width=0.7pt] ({6.0},{\cy+0.1}) -- ({5.8},{\cy-0.3});
@@ -974,7 +1178,7 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
             \fill[black!45] ({7.0},{\cy-0.3}) circle (0.085);
             \node[etiq] at ({6.4},{\cy-0.62}) {árbol \lab};
         }
-        \node[font=\small, text=black!60] at (6.4,1.25) {$\vdots$};
+        \node[font=\small, text=black!60] at (6.4,1.18) {$\vdots$};
         % agregacion y salida
         \node[caja] (G) at (9.6,2.15) {votación mayoritaria\\o promedio};
         \node[salida] (F) at (12.35,2.15) {predicción\\final $\hat{y}$};
@@ -983,10 +1187,10 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
         \draw[flecha] (D.east) -- (M2.west);
         \draw[flecha] (D.east) -- (MB.west);
         \draw[flecha] (M1.east) -- (5.65,4.0);
-        \draw[flecha] (M2.east) -- (5.65,2.3);
+        \draw[flecha] (M2.east) -- (5.65,2.15);
         \draw[flecha] (MB.east) -- (5.65,0.2);
         \draw[flecha] (7.15,4.0) -- (G.150) node[etiq, pos=0.3, above] {$\hat{y}_1$};
-        \draw[flecha] (7.15,2.3) -- (G.west) node[etiq, pos=0.3, above] {$\hat{y}_2$};
+        \draw[flecha] (7.15,2.15) -- (G.west) node[etiq, pos=0.3, above] {$\hat{y}_2$};
         \draw[flecha] (7.15,0.2) -- (G.210) node[etiq, pos=0.3, above] {$\hat{y}_B$};
         \draw[->, >=stealth, mlAzul, line width=1.1pt] (G.east) -- (F.west);
         % notas
@@ -997,7 +1201,7 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
     \label{fig:esquema_rf}
 \end{figure}
 
-\gls{RF} posee propiedades valiosas para este trabajo. Su error de generalización converge a un límite cuando aumenta el número de árboles, de modo que agregar más árboles no produce sobreajuste \cite{breiman2001}. Cada pregunta del árbol compara una sola característica con un umbral propio. Por ello, el bosque admite variables en unidades y escalas distintas, como dBm, metros o habitantes, sin transformación previa. Además, la combinación de muchas divisiones permite capturar relaciones no lineales entre las variables y la respuesta \cite{james2021}.
+\gls{RF} posee propiedades valiosas para este Trabajo de Integración Curricular. Su error de generalización converge a un límite cuando aumenta el número de árboles, de modo que agregar más árboles no produce sobreajuste \cite{breiman2001}. Cada pregunta del árbol compara una sola característica con un umbral propio. Por ello, el bosque admite variables en unidades y escalas distintas, como dBm, metros o habitantes, sin transformación previa. Además, la combinación de muchas divisiones permite capturar relaciones no lineales entre las variables y la respuesta \cite{james2021}.
 
 El algoritmo también reporta la importancia de cada característica (\textit{feature importance}) \cite{breiman2001}. Esta medida acumula la reducción de impureza que produce cada característica en todas sus divisiones, promediada sobre los árboles del bosque \cite{james2021}. Con ella es posible identificar qué variables pesan más en la decisión del modelo. Como contraparte, el bosque completo pierde la lectura directa de un árbol individual, pues la precisión del ensamble se obtiene a costa de interpretabilidad \cite{james2021}. Otra limitación es que el modelo no extrapola bien fuera del rango de valores con el que fue entrenado, pues sus predicciones provienen de promedios de los ejemplos de entrenamiento.
 
@@ -1006,7 +1210,7 @@ El algoritmo también reporta la importancia de cada característica (\textit{fe
 
 El desempeño de un clasificador se mide sobre datos que no participaron en su entrenamiento \cite{james2021}. La forma más simple es la partición fija en entrenamiento y prueba descrita en la Sección~\ref{subsec:aprendizaje_supervisado}. Una alternativa más robusta es la validación cruzada (\textit{cross-validation}) de $k$ particiones \cite{russell2010}. Los datos se dividen en $k$ partes iguales. El modelo se entrena $k$ veces, dejando fuera una parte distinta en cada ronda para medir el error, y los resultados se promedian \cite{russell2010, james2021}. En \gls{RF}, el error \gls{OOB} ofrece una estimación adicional sin costo extra, como se explicó en la Sección~\ref{subsec:ensamble_bagging}.
 
-En un problema binario, los resultados sobre el conjunto de prueba se organizan en una matriz de confusión \cite{james2021}. En este trabajo, la clase positiva representa una celda adecuada para una radiobase. La Figura~\ref{fig:matriz_confusion} muestra la estructura de esta matriz. Los verdaderos positivos (VP) y los verdaderos negativos (VN) son los aciertos del modelo. Los falsos positivos (FP) y los falsos negativos (FN) son los dos tipos de error posibles \cite{james2021}.
+En un problema binario, los resultados sobre el conjunto de prueba se organizan en una matriz de confusión \cite{james2021}. En el modelo propuesto, la clase positiva representa una celda adecuada para una radiobase. La Figura~\ref{fig:matriz_confusion} muestra la estructura de esta matriz. Los verdaderos positivos (VP) y los verdaderos negativos (VN) son los aciertos del modelo. Los falsos positivos (FP) y los falsos negativos (FN) son los dos tipos de error posibles \cite{james2021}.
 
 \begin{figure}[!htb]
     \centering
@@ -1028,9 +1232,9 @@ En un problema binario, los resultados sobre el conjunto de prueba se organizan 
         \node[font=\small\bfseries] at (3.575,4.35) {Clase predicha};
         \node[font=\footnotesize\bfseries] at (1.75,3.75) {positiva};
         \node[font=\footnotesize\bfseries] at (5.4,3.75) {negativa};
-        \node[font=\small\bfseries, rotate=90] at (-1.95,1.675) {Clase real};
-        \node[font=\footnotesize\bfseries, anchor=east] at (-0.2,2.55) {positiva};
-        \node[font=\footnotesize\bfseries, anchor=east] at (-0.2,0.8) {negativa};
+        \node[font=\small\bfseries, rotate=90] at (-2.45,1.675) {Clase real};
+        \node[font=\footnotesize\bfseries, anchor=east] at (-0.3,2.55) {positiva};
+        \node[font=\footnotesize\bfseries, anchor=east] at (-0.3,0.8) {negativa};
     \end{tikzpicture}
     \caption{Matriz de confusión para un problema de clasificación binaria. Fuente: elaboración propia.}
     \label{fig:matriz_confusion}
@@ -1061,8 +1265,7 @@ La exactitud puede ser engañosa cuando una clase domina el conjunto de datos \c
 \subsection{Aprendizaje automático sobre datos geoespaciales}
 \label{subsec:ml_geoespacial}
 
-Aplicar \gls{ML} sobre un territorio requiere convertir el espacio geográfico en una tabla de ejemplos. Para ello, la zona de estudio se divide en una malla regular de celdas. Cada celda se convierte en una fila de la tabla y sus características se extraen de las capas de un \gls{GIS} \cite{vasdev2022}. En este trabajo esas características incluyen el nivel de señal, la altitud, la pendiente del terreno y la población de cada celda. Con esta representación, un problema geoespacial adopta la forma tabular que los algoritmos supervisados requieren.
+Aplicar \gls{ML} sobre un territorio requiere convertir el espacio geográfico en una tabla de ejemplos. Para ello, la zona de estudio se divide en una malla regular de celdas. Cada celda se convierte en una fila de la tabla y sus características se extraen de las capas de un \gls{GIS} \cite{vasdev2022}. En este Trabajo de Integración Curricular esas características incluyen el nivel de señal, la altitud, la pendiente del terreno y la población de cada celda. Con esta representación, un problema geoespacial adopta la forma tabular que los algoritmos supervisados requieren.
 
-\gls{RF} ha mostrado buenos resultados en problemas geoespaciales de esta naturaleza. En la predicción de cobertura móvil, un estudio comparativo encontró que \gls{RF} obtuvo el menor error cuadrático medio frente a varios modelos de aprendizaje profundo (\textit{deep learning}) \cite{yuliana2024}. En la estimación espacial de población, un modelo basado en \gls{RF} superó a las bases de datos globales tradicionales con un coeficiente de determinación de 0.913 \cite{zhao2025}. Ambos casos involucran variables heterogéneas del territorio, similares a las de este trabajo.
+\gls{RF} ha mostrado buenos resultados en problemas geoespaciales de esta naturaleza. En la predicción de cobertura móvil, un estudio comparativo encontró que \gls{RF} obtuvo el menor error cuadrático medio frente a varios modelos de aprendizaje profundo (\textit{deep learning}) \cite{yuliana2024}. En la estimación espacial de población, un modelo basado en \gls{RF} superó a las bases de datos globales tradicionales con un coeficiente de determinación de 0.913 \cite{zhao2025}. Ambos casos involucran variables heterogéneas del territorio, similares a las del modelo propuesto.
 
-Estos fundamentos completan el marco teórico del presente trabajo. Los estudios que aplican estas técnicas a la planificación de redes móviles se revisan con detalle en el Capítulo 3. Sobre esa base, el Capítulo 4 describe la construcción del modelo predictivo propuesto.

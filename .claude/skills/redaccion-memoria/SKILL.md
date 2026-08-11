@@ -51,11 +51,14 @@ Estas reglas las definió el autor y no son negociables:
    "como se verá luego": conecta con una referencia cruzada concreta o no conectes.
 4. **Sin guiones ni rayas como acotación** (nada de "—texto explicativo—" ni
    "- texto -"). Usa paréntesis o comas.
-5. **Términos en inglés en cursiva** con `\textit{}`: \textit{path loss},
-   \textit{shadowing}, \textit{ray tracing}. En la primera aparición, da el término en
-   español y el inglés entre paréntesis: "la dispersión (\textit{scattering})".
+5. **Todo el inglés en cursiva, siempre.** Toda palabra o expresión en inglés va con
+   `\textit{}`, sin excepción y en todas sus apariciones, no solo la primera:
+   \textit{path loss}, \textit{shadowing}, \textit{ray tracing}, \textit{dataset},
+   \textit{Random Forest}, \textit{machine learning}. En la primera aparición, da el
+   término en español y el inglés entre paréntesis: "la dispersión
+   (\textit{scattering})". Las siglas (LTE, RSRP, las de glossaries) van sin cursiva.
 6. **Hilo conductor.** Cada párrafo debe conectar con el anterior y cada sección debe
-   justificar por qué existe en esta tesis (qué variable del modelo o decisión
+   justificar por qué existe en la memoria (qué variable del modelo o decisión
    metodológica sustenta). Cierra las secciones enlazando con lo que viene.
 7. **Toda figura y tabla se referencia y se explica.** Nunca insertes un flotante sin
    una frase que lo cite ("La Figura~\ref{fig:x} ilustra…") y explique brevemente qué
@@ -67,6 +70,25 @@ Estas reglas las definió el autor y no son negociables:
    aparición con `\gls{...}` de cada capítulo, donde el artículo acompaña a la expansión
    completa ("la Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL)",
    "la Corporación Nacional de Telecomunicaciones (CNT)").
+10. **Sin dos puntos (:) en la prosa.** No uses dos puntos en el texto de la memoria.
+    Reformula la oración. En vez de "se consideran tres factores: la distancia, la
+    frecuencia y el terreno", escribe "Se consideran tres factores. Estos son la
+    distancia, la frecuencia y el terreno" o "Los factores considerados son la
+    distancia, la frecuencia y el terreno". Lo mismo antes de listas con `itemize` o
+    `enumerate` y antes de ecuaciones (ver la convención de ecuaciones). La única
+    excepción es el "Fuente:" de los captions, que es formato fijo del documento.
+11. **Párrafos cortos.** Un párrafo desarrolla una sola idea en unas 3 a 5 oraciones.
+    Si en el PDF un párrafo supera las 6 líneas, divídelo en dos. Preferible que una
+    página tenga varios párrafos breves antes que un bloque denso.
+12. **El trabajo se llama "Trabajo de Integración Curricular".** Cuando la memoria se
+    refiera a sí misma o al proyecto, escribe "el presente Trabajo de Integración
+    Curricular" o "este Trabajo de Integración Curricular", con mayúsculas iniciales y
+    sin cursiva. No uses "tesis", "trabajo de titulación", "proyecto de grado", "este
+    trabajo" a secas ni la sigla "TIC" (no está en `acro.tex` y se confunde con
+    tecnologías de la información y la comunicación). Si al editar un pasaje encuentras
+    una de esas formas refiriéndose al trabajo, corrígela y avisa al autor. Excepción:
+    la portada y las cláusulas (`00_portada*`, `00_clausula*`), cuyo texto es formato
+    fijo de la universidad.
 
 ## Convenciones LaTeX del proyecto
 
@@ -107,9 +129,11 @@ label `tab:`. El documento renombra "Cuadro" a "Tabla"; en el texto se citan com
 "la Tabla~\ref{tab:x}".
 
 **Ecuaciones.** Entorno `equation` con `\label{eq:x}`, citadas como
-"la Ecuación~\eqref{eq:x}". Sin línea en blanco entre el texto introductorio (termina en
-dos puntos), la ecuación y la continuación "donde…": es la misma oración, y con parskip
-una línea en blanco crea un salto de párrafo feo en medio de la frase.
+"la Ecuación~\eqref{eq:x}". El texto introductorio termina sin dos puntos (regla 10) y
+conecta gramaticalmente con la ecuación, por ejemplo "se expresa como", "está dada por"
+o "se calcula mediante la Ecuación~\eqref{eq:x}". Sin línea en blanco entre ese texto,
+la ecuación y la continuación "donde…" (es la misma oración, y con parskip una línea en
+blanco crea un salto de párrafo feo en medio de la frase).
 
 **Espacios duros (~).** Número y unidad siempre ligados: `10~dB`, `850~MHz`, `20~km`,
 `60~\%`, `$-105$~dBm`. También `Figura~\ref{}`, `Tabla~\ref{}`, `Sección~\ref{}`,
