@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Los datos, explicados — Cobertura Azuay{% endblock %}
+
+{% block content %}
+<div class="doc">
+
+  <span class="badge badge-azul">Documentación de datos</span>
+  <h1>¿Cómo están hechos estos mapas?</h1>
+  <p class="lead">Detrás de cada mancha de color hay un archivo geográfico. Aquí te explicamos —sin
+    tecnicismos— qué son esos datos, cómo están organizados y cómo los transformamos para que el mapa
+    cargue rápido. Al final puedes <strong>explorar fila por fila</strong> toda la base de datos.</p>
+
+  <!-- Estadísticas -->
+  <div class="tarjetas-grid cols-4" style="margin-bottom:8px">
+    <div class="tarjeta stat"><div class="valor">2</div><div class="etq">Operadores</div></div>
+    <div class="tarjeta stat"><div class="valor">3</div><div class="etq">Tecnologías (2G·3G·4G)</div></div>
+    <div class="tarjeta stat"><div class="valor">{{ meta.capas|length }}</div><div class="etq">Capas de cobertura</div></div>
+    <div class="tarjeta stat"><div class="valor">{{ meta.n_parroquias }}</div><div class="etq">Parroquias del Azuay</div></div>
+  </div>
+
+  <!-- Qué tipo de datos -->
+  <h2>1. No son imágenes: son mapas “vectoriales”</h2>
+  <p>Los datos vienen en formato <strong>SIG</strong> (Sistemas de Información Geográfica), concretamente
+    como <strong>shapefiles</strong>. Un shapefile no es una foto: es un conjunto de <strong>polígonos</strong>
+    (formas con coordenadas reales) y una <strong>tabla</strong> que describe cada polígono. Por eso puedes
+    encender y apagar capas, medir áreas o preguntar “¿qué hay en este punto?”.</p>
+  <p>Cada shapefile son varios archivos que viajan juntos:</p>
+  <div class="tarjetas-grid cols-4">
+    <div class="tarjeta"><h3><code>.shp</code></h3><p style="margin:0">La <strong>geometría</strong>: los polígonos de cobertura.</p></div>
+    <div class="tarjeta"><h3><code>.dbf</code></h3><p style="margin:0">La <strong>tabla de atributos</strong>: una fila por polígono.</p></div>
+    <div class="tarjeta"><h3><code>.shx</code></h3><p style="margin:0">El <strong>índice</strong> que conecta tabla y geometría.</p></div>
+    <div class="tarjeta"><h3><code>.prj</code></h3><p style="margin:0">El <strong>sistema de coordenadas</strong> (aquí, UTM 17S).</p></div>
+  </div>
+
+  <!-- Organización -->
+  <h2>2. Cómo están organizados</h2>
+  <p>Los entrega cada operador con su nombre regulatorio: <strong>CONECEL = Claro</strong> y
+    <strong>OTECEL = Movistar</strong>. Dentro, se separan por tecnología y por ámbito (Azuay y Nacional).
+    Para esta app usamos solo el <strong>Azuay</strong>.</p>
+  <div class="arbol">
+<span class="dir">Cobertura/</span>
+├── <span class="dir">CONECEL/</span>          <span class="note"># = CLARO</span>
+│   ├── <span class="dir">GSM JULIO 2025/</span>   <span class="note"># 2G</span> → AZUAY · NACIONAL
+│   ├── <span class="dir">UMTS JULIO 2025/</span>  <span class="note"># 3G</span> → AZUAY · NACIONAL
+│   └── <span class="dir">LTE JULIO 2025/</span>   <span class="note"># 4G</span> → AZUAY · NACIONAL
+└── <span class="dir">OTECEL/</span>           <span class="note"># = MOVISTAR</span>
+    ├── <span class="dir">1. GSM_2G/</span>    → 1. Azuay · 25. Nacional
+    ├── <span class="dir">2. UMTS_3G/</span>   → 1. Azuay · 25. Nacional
+    └── <span class="dir">3. LTE_4G/</span>    → 1. Azuay · 25. Nacional
+  </div>
+  <p class="nota-mini">Nota: en los datos solo están Claro y Movistar. <strong>CNT no está incluido.</strong></p>
+
+  <!-- Niveles -->
+  <h2>3. Qué mide cada polígono: el nivel de señal</h2>
+  <p>Cada capa tiene <strong>3 polígonos</strong>, uno por <strong>nivel de señal</strong>. El nivel se mide
+    en <strong>dBm</strong> (más cercano a 0 = mejor señal). Los umbrales dependen de la tecnología:</p>
+  <div class="tarjeta" style="padding:0;overflow:hidden">
+    <div class="tabla-wrap" style="border:0">
+      <table class="datos">
+        <thead><tr><th>Tecnología</th><th>Métrica</th><th>🟢 Alta</th><th>🟡 Media</th><th>🔴 Baja</th></tr></thead>
+        <tbody>
+          <tr><td><b>2G</b> (GSM)</td><td>Best Signal Level</td><td>≥ −85 dBm</td><td>≥ −95 dBm</td><td>≥ −105 dBm</td></tr>
+          <tr><td><b>3G</b> (UMTS)</td><td>Best Signal Level</td><td>≥ −85 dBm</td><td>≥ −95 dBm</td><td>≥ −105 dBm</td></tr>
+          <tr><td><b>4G</b> (LTE)</td><td>RSRP</td><td>≥ −100 dBm</td><td>≥ −120 dBm</td><td>≥ −140 dBm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Nested vs disjoint -->
+  <h2>4. El detalle clave: Claro y Movistar guardan los polígonos distinto</h2>
+  <p>Este es el punto técnico más importante del proyecto. Aunque ambos operadores entregan “3 niveles”,
+    los <strong>codifican de forma diferente</strong>:</p>
+  <div class="tarjetas-grid cols-2">
+    <div class="tarjeta">
+      <h3 style="color:var(--movistar)">Movistar — polígonos anidados</h3>
+      <p>Cada polígono significa “señal <strong>≥ umbral</strong>”. El polígono de señal Baja
+        <strong>contiene</strong> a los de Media y Alta, como muñecas rusas. El total es el polígono más grande.</p>
+    </div>
+    <div class="tarjeta">
+      <h3 style="color:var(--claro)">Claro — bandas separadas</h3>
+      <p>Cada polígono es <strong>solo</strong> su franja de señal; no se solapan. El total es la
+        <strong>suma</strong> de las tres bandas.</p>
+    </div>
+  </div>
+  <p>Si comparáramos los operadores sin corregir esto, las áreas saldrían mal. Por eso el primer paso del
+    procesamiento <strong>normaliza ambos a “bandas separadas”</strong>: así una banda siempre representa
+    exactamente un rango de señal, sin importar el operador.</p>
+
+  <!-- Pipeline -->
+  <h2>5. Del dato crudo al mapa rápido</h2>
+  <div class="tarjeta">
+    <div class="pasos">
+      <div class="paso"><div class="txt"><b>Normalizar.</b> Convertir los polígonos de ambos operadores a bandas separadas comparables.</div></div>
+      <div class="paso"><div class="txt"><b>Simplificar.</b> Las predicciones traen millones de vértices; se simplifican a ~15 m (imperceptible en pantalla) para aligerar.</div></div>
+      <div class="paso"><div class="txt"><b>Reproyectar.</b> De UTM 17S (metros) a latitud/longitud, que es lo que entienden los mapas web.</div></div>
+      <div class="paso"><div class="txt"><b>Cruzar con parroquias.</b> Se descargan los límites parroquiales del Azuay y se calcula el % cubierto por cada red.</div></div>
+      <div class="paso"><div class="txt"><b>Teselar (PMTiles).</b> Todo se empaqueta en teselas vectoriales: el navegador solo descarga lo que ves → carga instantánea.</div></div>
+    </div>
+  </div>
+
+  <!-- Explorador -->
+  <h2>6. Explora la base de datos completa</h2>
+  <p>Elige una capa para ver <strong>todas sus filas y columnas</strong>: tanto la tabla de atributos
+    original que entregó el operador, como las bandas ya normalizadas que usa esta app.</p>
+
+  <div class="explorador-controles">
+    <select id="sel-capa"></select>
+    <select id="sel-vista">
+      <option value="cruda">Tabla original (.dbf)</option>
+      <option value="norma">Bandas normalizadas</option>
+    </select>
+    <span class="muted" id="explorador-meta" style="font-size:12.5px"></span>
+  </div>
+  <div class="tabla-wrap"><table class="datos" id="tabla-explorador"></table></div>
+  <p class="nota-mini" id="explorador-nota"></p>
+
+</div>
+
+<script>
+  window.META = {{ meta | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/archivos.js') }}"></script>
+{% endblock %}

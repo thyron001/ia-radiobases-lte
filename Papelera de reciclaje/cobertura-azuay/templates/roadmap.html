@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Roadmap del trabajo de titulación — Cobertura Azuay{% endblock %}
+
+{#
+  El diagrama es un SVG inline (templates/_diagrama.svg, generado por tools/generar_diagrama.py)
+  con la misma geometría que la versión LaTeX/TikZ. La página que lo rodea usa los estilos de la
+  app. Cada bloque del diagrama es <g class="bloque" id="..."> para poder engancharle interacciones.
+#}
+
+{% block content %}
+<div class="doc doc-ancho">
+
+  <span class="badge badge-azul">Planificación de la evaluación experimental</span>
+  <h1>Roadmap del trabajo de titulación</h1>
+  <p class="lead">Las cinco etapas para desarrollar y evaluar el modelo que recomienda ubicaciones de
+    nuevas radiobases 4G en la parroquia El Valle. Cada etapa corresponde a un objetivo específico e
+    incluye los puntos de decisión que hacen volver a un paso anterior cuando un resultado no es
+    satisfactorio.</p>
+
+  <div class="tarjetas-grid cols-4" style="margin-bottom:24px">
+    <div class="tarjeta stat"><div class="valor">5</div><div class="etq">Etapas</div></div>
+    <div class="tarjeta stat"><div class="valor">4</div><div class="etq">Objetivos específicos</div></div>
+    <div class="tarjeta stat"><div class="valor">6</div><div class="etq">Configuraciones del modelo</div></div>
+    <div class="tarjeta stat"><div class="valor">3</div><div class="etq">Escenarios simulados</div></div>
+  </div>
+
+  <div class="rm-barra">
+    <div class="rm-controles">
+      <button class="tool-btn" id="menos" title="Alejar">−</button>
+      <span class="rm-nivel" id="zoom-txt">100 %</span>
+      <button class="tool-btn" id="mas" title="Acercar">+</button>
+      <button class="tool-btn" id="ajustar">Ajustar al ancho</button>
+    </div>
+    <a class="boton boton-suave" href="{{ url_for('static', filename='docs/diagrama_metodologia.pdf') }}"
+       target="_blank" rel="noopener">Descargar PDF</a>
+  </div>
+
+  <div class="rm-lienzo" id="lienzo">
+    <div class="rm-hoja" id="hoja">
+      {% include "_diagrama.svg" %}
+    </div>
+  </div>
+
+  <p class="nota-mini">Con <strong>Ctrl</strong> y la rueda del ratón también se acerca y se aleja el diagrama.</p>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var lienzo = document.getElementById('lienzo');
+    var hoja = document.getElementById('hoja');
+    var txt = document.getElementById('zoom-txt');
+    var ANCHO_BASE = 0;      // ancho que equivale al 100 %: el del lienzo
+    var zoom = 1;
+    var MIN = 0.5, MAX = 8;
+
+    function anchoDisponible() {
+      var estilo = getComputedStyle(lienzo);
+      var w = lienzo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+      return Math.max(280, w);
+    }
+
+    function aplicar() {
+      hoja.style.width = Math.round(ANCHO_BASE * zoom) + 'px';
+      txt.textContent = Math.round(zoom * 100) + ' %';
+    }
+
+    function ajustar() {
+      ANCHO_BASE = anchoDisponible();
+      zoom = 1;
+      aplicar();
+    }
+
+    function cambiar(f) {
+      var antes = zoom;
+      zoom = Math.min(MAX, Math.max(MIN, zoom * f));
+      var centro = (lienzo.scrollLeft + lienzo.clientWidth / 2) / antes;   // mantiene el foco
+      aplicar();
+      lienzo.scrollLeft = centro * zoom - lienzo.clientWidth / 2;
+    }
+
+    document.getElementById('mas').onclick = function () { cambiar(1.25); };
+    document.getElementById('menos').onclick = function () { cambiar(1 / 1.25); };
+    document.getElementById('ajustar').onclick = ajustar;
+
+    lienzo.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      cambiar(e.deltaY < 0 ? 1.1 : 1 / 1.1);
+    }, { passive: false });
+
+    window.addEventListener('resize', function () {
+      if (Math.abs(zoom - 1) < 0.001) ajustar();
+    });
+
+    ajustar();
+    window.addEventListener('load', ajustar);
+    // Si la pestaña se abre oculta, el ancho puede leerse como 0: se reintenta un momento.
+    var intentos = 0;
+    var reintento = setInterval(function () {
+      if (++intentos > 20) { clearInterval(reintento); return; }
+      var w = anchoDisponible();
+      if (w > 280 && Math.abs(zoom - 1) < 0.001 && Math.abs(ANCHO_BASE - w) > 1) ajustar();
+    }, 300);
+  })();
+</script>
+{% endblock %}
