@@ -1,0 +1,354 @@
+% Diagrama metodológico detallado para la fase de evaluación experimental del TIC
+% Compilar con: pdflatex diagrama_metodologia.tex
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\frenchspacing
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,backgrounds}
+
+\definecolor{cDatos}{RGB}{46,117,182}
+\definecolor{cCapas}{RGB}{39,134,66}
+\definecolor{cModelo}{RGB}{112,48,160}
+\definecolor{cEval}{RGB}{204,102,0}
+\definecolor{cWeb}{RGB}{192,57,43}
+\definecolor{cGris}{RGB}{90,90,90}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+    proc/.style={draw=#1, line width=0.7pt, fill=white, rounded corners=2pt, align=center,
+                 font=\scriptsize, inner xsep=3pt, inner ysep=3pt, minimum height=0.6cm},
+    res/.style={proc=#1, fill=#1!20},
+    conf/.style={proc=#1, dashed, fill=#1!6},
+    dec/.style={diamond, draw=#1, line width=0.7pt, fill=#1!10, aspect=2.2, inner sep=0.5pt,
+                align=center, font=\scriptsize, text width=2.3cm},
+    term/.style={draw=black!60, line width=0.7pt, fill=black!10, rounded corners=9pt,
+                 font=\footnotesize\bfseries, minimum width=2.4cm, minimum height=0.7cm},
+    con/.style={circle, draw=black!70, line width=0.7pt, fill=white, font=\scriptsize\bfseries, inner sep=1.5pt},
+    flecha/.style={-{Stealth[length=2mm,width=1.6mm]}, line width=0.7pt, black!65},
+    linea/.style={line width=0.7pt, black!65},
+    lbl/.style={font=\scriptsize\bfseries, text=black!75, inner sep=1.5pt}]
+
+% =====================================================================
+% Macro de franja de etapa: color, y superior, y inferior, título, subtítulo
+% =====================================================================
+\newcommand{\etapa}[5]{%
+  \begin{scope}[on background layer]
+    \fill[#1!4, draw=#1!55, line width=0.8pt, rounded corners=5pt] (0,#2) rectangle (25.9,#3);
+    \fill[#1, rounded corners=5pt] (0,#2) rectangle (1.05,#3);
+  \end{scope}
+  \node[rotate=90, text=white, align=center, font=\footnotesize] at (0.52,{(#2+#3)/2})
+       {\textbf{#4}\\ #5};
+}
+
+% ---------------------------------------------------------------------
+\node[term] (inicio) at (13.5,0.95) {INICIO};
+
+% =====================================================================
+% ETAPA 1: ADQUISICIÓN Y ESTRUCTURACIÓN DE DATOS
+% =====================================================================
+\etapa{cDatos}{0}{-7.5}{Etapa 1 (OE1)}{Adquisición y estructuración de datos}
+
+\foreach \x/\nom/\txt in {
+  3.225/in1/{\textbf{Mapas de cobertura}\\ predictivos 2G, 3G y 4G\\ de Movistar y Claro (SHP)\\ entregados a la ARCOTEL},
+  7.335/in2/{\textbf{Radiobases existentes}\\ ubicación, tecnología\\ y altura de antena\\ (ARCOTEL)},
+  11.445/in3/{\textbf{Topografía}\\ DEM Copernicus GLO-30\\ (30 m) y curvas de nivel\\ de 10 y 25 m},
+  15.555/in4/{\textbf{Población}\\ Censo INEC 2022\\ por sector censal\\ (densidad, viviendas)},
+  19.665/in5/{\textbf{Infraestructura clave}\\ escuelas, centros de salud,\\ urbanizaciones, vías\\ y red eléctrica (OSM)},
+  23.775/in6/{\textbf{Suelo y límites}\\ conductividad (ITU-R P.527),\\ uso del suelo y límite\\ parroquial de El Valle}} {
+  \node[res=cDatos, text width=3.55cm, minimum height=1.75cm] (\nom) at (\x,-1.55) {\txt};
+}
+\draw[linea] (3.225,-0.3) -- (23.775,-0.3);
+\draw[linea] (inicio.south) -- (13.5,-0.3);
+\foreach \x in {3.225,7.335,11.445,15.555,19.665,23.775} {
+  \draw[flecha] (\x,-0.3) -- (\x,-0.675);
+  \draw[linea] (\x,-2.425) -- (\x,-2.85);
+}
+\draw[linea] (3.225,-2.85) -- (23.775,-2.85);
+
+\node[proc=cDatos, text width=5.2cm] (invent) at (4.2,-4.6)
+  {\textbf{Inventario de capas}\\ formato, sistema de referencia,\\ resolución y fecha de cada fuente};
+\draw[flecha] (4.2,-2.85) -- (invent.north);
+
+\node[proc=cDatos, text width=5.8cm] (manual) at (10.6,-3.85)
+  {\textbf{Componente manual (QGIS)}\\ verificación visual, corrección de geometrías\\ y recorte a El Valle con margen de 1.5 km};
+\node[proc=cDatos, text width=5.8cm] (auto) at (10.6,-5.45)
+  {\textbf{Componente automatizado (Python)}\\ GeoPandas y Rasterio: reproyección a\\ EPSG:32717, bandas de señal disjuntas,\\ conversión vector--ráster y remuestreo};
+\draw[linea] (invent.east) -- (7.15,-4.6);
+\draw[linea] (7.15,-3.85) -- (7.15,-5.45);
+\draw[flecha] (7.15,-3.85) -- (manual.west);
+\draw[flecha] (7.15,-5.45) -- (auto.west);
+
+\node[dec=cDatos] (d1) at (16.9,-4.65) {¿Capas\\ consistentes\\ y completas?};
+\draw[linea] (manual.east) -- (14.15,-3.85);
+\draw[linea] (auto.east) -- (14.15,-5.45);
+\draw[linea] (14.15,-3.85) -- (14.15,-5.45);
+\draw[flecha] (14.15,-4.65) -- (d1.west);
+
+\node[res=cDatos, text width=5.2cm] (bd) at (22.8,-4.65)
+  {\textbf{Base de datos geoespacial unificada}\\ GeoPackage en EPSG:32717};
+\draw[flecha] (d1.east) -- (bd.west) node[lbl, midway, above] {Sí};
+\draw[flecha] (d1.south) -- (16.9,-7.0) -| (invent.south);
+\node[lbl, anchor=west] at (16.95,-5.95) {No};
+\node[font=\scriptsize, text=cGris, anchor=south] at (10.6,-7.0) {corregir y volver a procesar las capas};
+
+% =====================================================================
+% ETAPA 2: DIAGNÓSTICO Y PROCESAMIENTO DE CAPAS
+% =====================================================================
+\etapa{cCapas}{-7.9}{-21.0}{Etapa 2 (OE1 y OE2)}{Diagnóstico de cobertura y procesamiento de capas}
+
+\node[proc=cCapas, text width=5.2cm] (diag) at (22.8,-9.2)
+  {\textbf{Diagnóstico de la cobertura actual}\\ área (km\textsuperscript{2}) y porcentaje por nivel\\ de señal, tecnología y operadora};
+\draw[flecha] (bd.south) -- (diag.north);
+
+\node[proc=cCapas, text width=5.2cm] (defic) at (16.6,-9.2)
+  {\textbf{Zonas con cobertura 4G deficiente}\\ RSRP < \textminus120~dBm o sin servicio;\\ población y sectores afectados};
+\draw[flecha] (diag.west) -- (defic.east);
+
+\node[proc=cCapas, text width=4.8cm] (malla) at (10.6,-9.2)
+  {\textbf{Discretización del territorio}\\ malla regular de celdas sobre\\ el área de estudio};
+\draw[flecha] (defic.west) -- (malla.east);
+
+\foreach \y/\nom/\txt in {-8.55/c100/{Celda de 100 m}, -9.2/c250/{Celda de 250 m}, -9.85/c500/{Celda de 500 m}} {
+  \node[conf=cCapas, text width=3.4cm, minimum height=0.5cm] (\nom) at (4.2,\y) {\txt};
+}
+\draw[linea] (malla.west) -- (7.3,-9.2);
+\draw[linea] (7.3,-8.55) -- (7.3,-9.85);
+\foreach \nom in {c100,c250,c500} { \draw[flecha] (7.3,0 |- \nom.east) -- (\nom.east); }
+\foreach \nom in {c100,c250,c500} { \draw[linea] (\nom.west) -- (1.75,0 |- \nom.west); }
+
+\node[proc=cCapas, text width=9.8cm] (extr) at (13.5,-11.2)
+  {\textbf{Extracción de características por celda} (estadística zonal sobre cada capa)};
+\draw[linea] (1.75,-8.55) -- (1.75,-11.2);
+\draw[flecha] (1.75,-11.2) -- (extr.west);
+
+\draw[linea] (extr.south) -- (13.5,-11.95);
+\draw[linea] (4.2,-11.95) -- (22.8,-11.95);
+\foreach \x/\nom/\txt in {
+  4.2/g1/{\textbf{Cobertura}\\ nivel de señal 4G, 3G y 2G\\ fracción del área con déficit 4G\\ distancia a la radiobase más cercana\\ número de radiobases en un radio \textit{r}},
+  10.4/g2/{\textbf{Topografía}\\ altitud media y máxima\\ pendiente media del terreno\\ índice de posición topográfica\\ visibilidad sobre el entorno},
+  16.6/g3/{\textbf{Beneficio social}\\ población y densidad poblacional\\ población sin cobertura 4G\\ escuelas y centros de salud\\ urbanizaciones},
+  22.8/g4/{\textbf{Viabilidad de instalación}\\ distancia a vías de acceso\\ distancia a la red eléctrica\\ uso y conductividad del suelo\\ zonas de exclusión}} {
+  \node[proc=cCapas, text width=5.5cm, minimum height=1.75cm] (\nom) at (\x,-13.2) {\txt};
+  \draw[flecha] (\x,-11.95) -- (\nom.north);
+  \draw[linea] (\nom.south) -- (\x,-14.55);
+}
+\draw[linea] (4.2,-14.55) -- (22.8,-14.55);
+
+\node[proc=cCapas, text width=5.2cm] (eda) at (4.2,-15.9)
+  {\textbf{Análisis exploratorio}\\ distribuciones, valores atípicos\\ y faltantes; correlación de Spearman};
+\draw[flecha] (4.2,-14.55) -- (eda.north);
+
+\node[dec=cCapas] (d2) at (10.4,-15.9) {¿Variables\\ redundantes?\\ ($|\rho|$ > 0.9)};
+\draw[flecha] (eda.east) -- (d2.west);
+
+\node[proc=cCapas, text width=4.2cm] (elim) at (10.4,-17.65)
+  {Eliminar o combinar las\\ variables redundantes};
+\draw[flecha] (d2.south) -- (elim.north) node[lbl, midway, right] {Sí};
+\draw[flecha] (elim.west) -| (eda.south);
+
+\node[proc=cCapas, text width=5.2cm] (etiq) at (16.6,-15.9)
+  {\textbf{Construcción de etiquetas}\\ 1 = celda adecuada\\ 0 = celda no adecuada};
+\draw[flecha] (d2.east) -- (etiq.west) node[lbl, midway, above] {No};
+
+\draw[linea] (etiq.south) -- (16.6,-16.85);
+\draw[linea] (16.6,-16.85) -- (22.8,-16.85);
+\node[conf=cCapas, text width=5.2cm] (estA) at (16.6,-17.9)
+  {\textbf{Estrategia A}\\ positivas: celdas con radiobases existentes;\\ negativas: muestreo de celdas sin radiobase};
+\node[conf=cCapas, text width=5.2cm] (estB) at (22.8,-17.9)
+  {\textbf{Estrategia B}\\ reglas multicriterio: déficit de cobertura,\\ viabilidad topográfica y beneficio social};
+\draw[flecha] (16.6,-16.85) -- (estA.north);
+\draw[flecha] (22.8,-16.85) -- (estB.north);
+\draw[linea] (estA.south) -- (16.6,-19.05);
+\draw[linea] (estB.south) -- (22.8,-19.05);
+\draw[linea] (16.6,-19.05) -- (22.8,-19.05);
+
+\node[res=cCapas, text width=6.0cm] (tabla) at (19.7,-20.1)
+  {\textbf{Tabla de entrenamiento}\\ una fila por celda: \textit{p} características y su etiqueta};
+\draw[flecha] (19.7,-19.05) -- (tabla.north);
+
+\node[proc=cCapas, text width=7.8cm] (balan) at (10.4,-20.1)
+  {\textbf{Balanceo de clases y partición de datos}\\ pesos por clase o submuestreo de la clase mayoritaria;\\ partición estratificada 70\,\% entrenamiento / 30\,\% prueba};
+\draw[flecha] (tabla.west) -- (balan.east);
+
+% =====================================================================
+% ETAPA 3: MODELO PREDICTIVO RANDOM FOREST
+% =====================================================================
+\etapa{cModelo}{-21.4}{-32.3}{Etapa 3 (OE2)}{Modelo predictivo Random Forest}
+
+\node[proc=cModelo, text width=5.2cm, minimum height=1.8cm] (confexp) at (4.2,-23.3)
+  {\textbf{Configuración experimental}\\ tamaño de celda $\times$ estrategia\\ de etiquetado\\ (6 combinaciones)};
+\draw[flecha] (balan.west) -| (confexp.north);
+
+\node[proc=cModelo, text width=5.2cm, minimum height=1.8cm] (base) at (10.4,-23.3)
+  {\textbf{Modelo base Random Forest}\\ scikit-learn: \textit{B} = 100 árboles,\\ \textit{m} = $\sqrt{p}$ características por nodo,\\ criterio de división de Gini};
+\draw[flecha] (confexp.east) -- (base.west);
+
+\node[proc=cModelo, text width=5.2cm, minimum height=1.8cm] (ajuste) at (16.6,-23.3)
+  {\textbf{Ajuste de hiperparámetros}\\ búsqueda en malla + validación cruzada\\ espacial por bloques (\textit{k} = 10)\\ \texttt{n\_estimators}: 100, 300, 500\\ \texttt{max\_depth}: 10, 20, sin límite\\ \texttt{max\_features}: $\sqrt{p}$, \textit{p}/3};
+\draw[flecha] (base.east) -- (ajuste.west);
+
+\node[proc=cModelo, text width=5.2cm, minimum height=1.8cm] (entren) at (22.8,-23.3)
+  {\textbf{Entrenamiento}\\ ajuste del bosque con el 70\,\%\\ de las celdas y cálculo del\\ error OOB};
+\draw[flecha] (ajuste.east) -- (entren.west);
+
+\node[con] (conA2) at (16.6,-21.85) {A};
+\draw[flecha] (conA2.south) -- (ajuste.north);
+
+\node[proc=cModelo, text width=5.2cm] (evalm) at (22.8,-26.0)
+  {\textbf{Evaluación con el 30\,\% de prueba}\\ matriz de confusión, exactitud,\\ precisión, exhaustividad, F1,\\ AUC-ROC y error OOB};
+\draw[flecha] (entren.south) -- (evalm.north);
+
+\node[dec=cModelo] (d3) at (16.6,-26.0) {¿Mejores resultados\\ que en la iteración\\ anterior?};
+\draw[flecha] (evalm.west) -- (d3.east);
+\draw[flecha] (d3.north) -- (ajuste.south) node[lbl, midway, right] {No};
+
+\node[proc=cModelo, text width=5.2cm] (import) at (10.4,-26.0)
+  {\textbf{Importancia de variables}\\ reducción media del índice de Gini\\ y permutación sobre muestras OOB};
+\draw[flecha] (d3.west) -- (import.east) node[lbl, midway, above] {Sí};
+
+\node[proc=cModelo, text width=5.2cm] (reduc) at (4.2,-26.0)
+  {\textbf{Reducción de variables}\\ reentrenamiento con las más\\ influyentes y comparación con un\\ árbol de decisión CART (línea base)};
+\draw[flecha] (import.west) -- (reduc.east);
+
+\node[proc=cModelo, text width=5.2cm] (regis) at (4.2,-28.7)
+  {\textbf{Registro de resultados}\\ métricas e importancia de variables\\ de la configuración evaluada};
+\draw[flecha] (reduc.south) -- (regis.north);
+
+\node[dec=cModelo] (d4) at (10.4,-28.7) {¿Se evaluaron\\ todas las\\ configuraciones?};
+\draw[flecha] (regis.east) -- (d4.west);
+\draw[flecha] (d4.south) -- (10.4,-30.1) -- (1.75,-30.1) |- (confexp.west);
+\node[lbl, anchor=west] at (10.45,-29.8) {No};
+\node[font=\scriptsize, text=cGris, anchor=south west] at (1.85,-30.1) {elegir la siguiente configuración};
+
+\node[proc=cModelo, text width=5.2cm] (mejor) at (16.6,-28.7)
+  {\textbf{Selección del mejor modelo}\\ mayor F1 y AUC en validación\\ cruzada espacial};
+\draw[flecha] (d4.east) -- (mejor.west) node[lbl, midway, above] {Sí};
+
+\node[res=cModelo, text width=5.2cm] (idon) at (22.8,-28.7)
+  {\textbf{Mapa de idoneidad}\\ fracción de votos de cada celda\\ como puntuación entre 0 y 1};
+\draw[flecha] (mejor.east) -- (idon.west);
+
+\node[proc=cModelo, text width=5.2cm] (filtro) at (22.8,-31.3)
+  {\textbf{Filtrado de candidatas}\\ celdas con déficit de cobertura 4G\\ y fuera de zonas de exclusión};
+\draw[flecha] (idon.south) -- (filtro.north);
+
+\node[proc=cModelo, text width=5.2cm] (rank) at (16.6,-31.3)
+  {\textbf{Ranking de ubicaciones}\\ \textit{N} celdas de mayor puntuación con\\ separación mínima entre sitios};
+\draw[flecha] (filtro.west) -- (rank.east);
+
+\node[res=cModelo, text width=5.2cm] (ubic) at (10.4,-31.3)
+  {\textbf{Ubicaciones recomendadas}\\ escenarios con \textit{N} = 1, 2 y 3\\ nuevas radiobases};
+\draw[flecha] (rank.west) -- (ubic.east);
+
+% =====================================================================
+% ETAPA 4: EVALUACIÓN CON RADIO MOBILE
+% =====================================================================
+\etapa{cEval}{-32.7}{-42.4}{Etapa 4 (OE3)}{Evaluación frente a planificación tradicional}
+
+\node[proc=cEval, text width=5.2cm] (rmconf) at (4.2,-34.3)
+  {\textbf{Configuración de Radio Mobile}\\ DEM SRTM de 30 m; modelo\\ Longley-Rice (ITM); frecuencia LTE,\\ PIRE, altura y ganancia de antena;\\ conductividad y permitividad del\\ suelo; umbral de \textminus120~dBm};
+\draw[flecha] (ubic.west) -| (rmconf.north);
+
+\node[proc=cEval, text width=5.2cm] (esc0) at (10.4,-34.3)
+  {\textbf{Escenario 0 (referencia)}\\ simulación de la cobertura de\\ las radiobases existentes};
+\draw[flecha] (rmconf.east) -- (esc0.west);
+
+\node[dec=cEval] (d5) at (16.6,-34.3) {¿Concuerda con\\ el mapa de la\\ operadora?};
+\draw[flecha] (esc0.east) -- (d5.west);
+\draw[flecha] (d5.south) -- (16.6,-36.0) -| (rmconf.south);
+\node[lbl, anchor=west] at (16.65,-35.55) {No};
+\node[font=\scriptsize, text=cGris, anchor=south] at (10.4,-36.0) {calibrar los parámetros de simulación};
+
+\node[res=cEval, text width=5.2cm] (calib) at (22.8,-34.3)
+  {\textbf{Simulación calibrada}\\ coincidencia de niveles de cobertura\\ con el mapa de la operadora};
+\draw[flecha] (d5.east) -- (calib.west) node[lbl, midway, above] {Sí};
+
+\draw[linea] (calib.south) -- (22.8,-36.6);
+\draw[linea] (5.2,-36.6) -- (22.8,-36.6);
+\foreach \x/\nom/\txt in {
+  5.2/esc1/{\textbf{Escenario 1: modelo propuesto}\\ radiobases existentes + ubicaciones\\ recomendadas por Random Forest},
+  13.5/esc2/{\textbf{Escenario 2: planificación tradicional}\\ radiobases existentes + sitios elegidos\\ por criterio del planificador (mayor altitud)},
+  21.8/esc3/{\textbf{Escenario 3: control}\\ radiobases existentes + ubicaciones\\ aleatorias en la zona deficiente}} {
+  \node[conf=cEval, text width=7.3cm] (\nom) at (\x,-37.8) {\txt};
+  \draw[flecha] (\x,-36.6) -- (\nom.north);
+  \draw[linea] (\nom.south) -- (\x,-38.95);
+}
+\draw[linea] (5.2,-38.95) -- (21.8,-38.95);
+
+\node[proc=cEval, text width=7.3cm] (metr) at (5.2,-40.85)
+  {\textbf{Métricas de cobertura por escenario}\\ área con señal $\geq$ \textminus120~dBm (km\textsuperscript{2} y \%) e incremento\\ frente al escenario 0; población, escuelas y centros\\ de salud cubiertos; señal media en zonas de interés;\\ solapamiento con la cobertura existente};
+\draw[flecha] (5.2,-38.95) -- (metr.north);
+
+\node[proc=cEval, text width=4.8cm] (compar) at (12.4,-40.85)
+  {\textbf{Análisis comparativo}\\ diferencias entre escenarios e\\ inspección visual de los mapas};
+\draw[flecha] (metr.east) -- (compar.west);
+
+\node[dec=cEval] (d6) at (18.2,-40.85) {¿El escenario 1\\ mejora la cobertura\\ satisfactoriamente?};
+\draw[flecha] (compar.east) -- (d6.west);
+
+\node[con] (conA1) at (23.3,-40.85) {A};
+\draw[flecha] (d6.east) -- (conA1.west) node[lbl, midway, above] {No};
+\node[font=\scriptsize, text=cGris, anchor=west, align=left] at (23.6,-40.85) {reajustar el\\ modelo};
+
+% =====================================================================
+% ETAPA 5: PLATAFORMA WEB INTERACTIVA
+% =====================================================================
+\etapa{cWeb}{-42.8}{-48.5}{Etapa 5 (OE4)}{Plataforma web interactiva}
+
+\node[proc=cWeb, text width=5.2cm] (expo) at (18.2,-44.5)
+  {\textbf{Exportación de resultados}\\ capas en GeoJSON y teselas\\ vectoriales PMTiles};
+\draw[flecha] (d6.south) -- (expo.north) node[lbl, pos=0.35, right] {Sí};
+
+\node[proc=cWeb, text width=6.8cm] (back) at (11.2,-43.75)
+  {\textbf{Servidor (Flask)}\\ API de capas, escenarios y métricas};
+\node[proc=cWeb, text width=6.8cm] (front) at (11.2,-45.35)
+  {\textbf{Interfaz (MapLibre GL JS)}\\ cobertura por operadora, mapa de idoneidad,\\ ubicaciones recomendadas y comparador\\ de la cobertura antes y después};
+\draw[linea] (expo.west) -- (15.1,-44.5);
+\draw[linea] (15.1,-43.75) -- (15.1,-45.35);
+\draw[flecha] (15.1,-43.75) -- (back.east);
+\draw[flecha] (15.1,-45.35) -- (front.east);
+
+\node[proc=cWeb, text width=4.8cm] (despl) at (4.2,-44.5)
+  {\textbf{Despliegue}\\ servidor privado virtual con\\ Dokploy (tesisucuenca.com)};
+\draw[linea] (back.west) -- (7.25,-43.75);
+\draw[linea] (front.west) -- (7.25,-45.35);
+\draw[linea] (7.25,-43.75) -- (7.25,-45.35);
+\draw[flecha] (7.25,-44.5) -- (despl.east);
+
+\node[dec=cWeb] (d7) at (4.2,-47.1) {¿Pruebas en\\ escritorio y móvil\\ correctas?};
+\draw[flecha] (despl.south) -- (d7.north);
+\draw[flecha] (d7.east) -| (front.south);
+\node[lbl, anchor=south] at (7.0,-47.1) {No};
+\node[font=\scriptsize, text=cGris, anchor=south] at (9.6,-47.1) {corregir errores};
+
+% ---------------------------------------------------------------------
+\node[proc=cGris, text width=4.8cm] (docu) at (4.2,-49.75)
+  {\textbf{Análisis y documentación}\\ de resultados (Capítulo 5)};
+\draw[flecha] (d7.south) -- (docu.north) node[lbl, pos=0.45, right] {Sí};
+\node[term] (fin) at (9.4,-49.75) {FIN};
+\draw[flecha] (docu.east) -- (fin.west);
+
+% =====================================================================
+% LEYENDA
+% =====================================================================
+\begin{scope}[shift={(12.4,-49.75)}]
+  \node[font=\scriptsize\bfseries, anchor=west] at (0,0) {Simbología:};
+  \node[proc=cGris, minimum width=0.9cm, minimum height=0.45cm] at (2.35,0) {};
+  \node[font=\scriptsize, anchor=west] at (2.9,0) {proceso};
+  \node[res=cGris, minimum width=0.9cm, minimum height=0.45cm] at (4.85,0) {};
+  \node[font=\scriptsize, anchor=west] at (5.4,0) {datos o resultado};
+  \node[conf=cGris, minimum width=0.9cm, minimum height=0.45cm] at (8.25,0) {};
+  \node[font=\scriptsize, anchor=west] at (8.8,0) {configuración experimental};
+  \node[diamond, draw=black!60, fill=black!10, line width=0.7pt, minimum width=0.7cm, minimum height=0.5cm, inner sep=0pt, aspect=1.6] at (0.75,-0.7) {};
+  \node[font=\scriptsize, anchor=west] at (1.25,-0.7) {decisión};
+  \node[con] at (3.2,-0.7) {A};
+  \node[font=\scriptsize, anchor=west] at (3.5,-0.7) {conector};
+  \node[font=\scriptsize, anchor=west] at (5.4,-0.7) {OE: objetivo específico};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
