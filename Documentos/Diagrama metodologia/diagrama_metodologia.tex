@@ -86,8 +86,8 @@
 \etapa{cDatos}{0}{-9.0}{Etapa 1 (OE1)}{Recopilación y estructuración de datos}{1}
 
 \foreach \x/\nom/\txt in {
-  3.225/in-mapas/{\textbf{Mapas de cobertura 4G (LTE)}\\[1pt] Shapefiles de Movistar y Claro con los niveles de RSRP (alta, media y baja) que las operadoras entregan a la ARCOTEL},
-  7.335/in-radiobases/{\textbf{Radiobases 4G existentes}\\[1pt] Formularios que las operadoras reportan a la ARCOTEL: RFE-1A (Claro) y SMA-RT-008 (Movistar)},
+  3.225/in-mapas/{\textbf{Mapas de cobertura 4G (LTE)}\\[1pt] Shapefiles de Movistar, Claro y CNT con los niveles de RSRP (alta, media y baja) que las operadoras entregan a la ARCOTEL},
+  7.335/in-radiobases/{\textbf{Radiobases 4G existentes}\\[1pt] Formularios que las operadoras reportan a la ARCOTEL: RFE-1A (Claro) y SMA-RT-008 (Movistar y CNT)},
   11.445/in-topografia/{\textbf{Topografía}\\[1pt] Modelo digital de elevación Copernicus GLO-30 (30~m) y curvas de nivel cada 10 y 25~m},
   15.555/in-poblacion/{\textbf{Población por comunidad}\\[1pt] PDOT de El Valle, Tablas 4-50 y 4-51: 49 comunidades y 24\,314 habitantes},
   19.665/in-infraestructura/{\textbf{Infraestructura clave}\\[1pt] Escuelas, centros de salud, urbanizaciones y vías (OpenStreetMap y PDOT)},
@@ -338,7 +338,7 @@
 % ==========================================================================================
 % ETAPA 5 · PLATAFORMA WEB INTERACTIVA (OE4)
 % ==========================================================================================
-\etapa{cWeb}{-47.7}{-53.4}{Etapa 5 (OE4)}{Plataforma web interactiva}{5}
+\etapa{cWeb}{-47.7}{-51.5}{Etapa 5 (OE4)}{Plataforma web interactiva}{5}
 
 \bloque{n-exportacion}{proc}{5}{\node[proc=cWeb, minimum height=1.55cm] (exp) at (18.3,-49.4)
   {\tit{5.1}{Exportar los resultados}Mapa de idoneidad, ubicaciones y cobertura de cada escenario en GeoJSON y PMTiles};}
@@ -360,23 +360,17 @@
 \draw[linea] (7.2,-48.65) -- (7.2,-50.25);
 \draw[flecha] (7.2,-49.4) -- (desp.east);
 
-\bloque{d-pruebas}{decision}{5}{\node[dec=cWeb] (d7) at (4.2,-52.1) {¿Funciona en\\ escritorio y móvil?};}
-\draw[flecha] (desp) -- (d7);
-\draw[flecha] (d7.east) -| (front.south);
-\node[lbl, anchor=south] at (7.0,-52.1) {No};
-\node[nota, anchor=south] at (9.3,-52.1) {corregir errores};
-
 % ---- Cierre -------------------------------------------------------------------------------
-\bloque{n-documentacion}{proc}{5}{\node[proc=cGris, text width=4.6cm, minimum height=1.2cm] (doc) at (4.2,-54.6)
+\bloque{n-documentacion}{proc}{5}{\node[proc=cGris, text width=4.6cm, minimum height=1.2cm] (doc) at (4.2,-52.7)
   {\textbf{Documentar los resultados}\\[1pt] Capítulo 5 de la memoria};}
-\draw[flecha] (d7) -- (doc) node[lbl, pos=0.4, right] {Sí};
-\node[term] (fin) at (9.4,-54.6) {FIN};
+\draw[flecha] (desp) -- (doc);
+\node[term] (fin) at (9.4,-52.7) {FIN};
 \draw[flecha] (doc) -- (fin);
 
 % ==========================================================================================
 % SIMBOLOGÍA
 % ==========================================================================================
-\begin{scope}[shift={(12.4,-54.6)}]
+\begin{scope}[shift={(12.4,-52.7)}]
   \node[font=\scriptsize\bfseries, anchor=west] at (0,0) {Simbología:};
   \node[proc=cGris, text width={}, minimum width=0.9cm, minimum height=0.45cm] at (2.35,0) {};
   \node[font=\scriptsize, anchor=west] at (2.9,0) {actividad};
