@@ -364,13 +364,13 @@
 \bloque{n-documentacion}{proc}{5}{\node[proc=cGris, text width=4.6cm, minimum height=1.2cm] (doc) at (4.2,-52.7)
   {\textbf{Documentar los resultados}\\[1pt] Capítulo 5 de la memoria};}
 \draw[flecha] (desp) -- (doc);
-\node[term] (fin) at (9.4,-52.7) {FIN};
+\node[term] (fin) at (8.1,-52.7) {FIN};
 \draw[flecha] (doc) -- (fin);
 
 % ==========================================================================================
 % SIMBOLOGÍA
 % ==========================================================================================
-\begin{scope}[shift={(12.4,-52.7)}]
+\begin{scope}[shift={(9.7,-52.7)}]
   \node[font=\scriptsize\bfseries, anchor=west] at (0,0) {Simbología:};
   \node[proc=cGris, text width={}, minimum width=0.9cm, minimum height=0.45cm] at (2.35,0) {};
   \node[font=\scriptsize, anchor=west] at (2.9,0) {actividad};
@@ -378,11 +378,8 @@
   \node[font=\scriptsize, anchor=west] at (5.4,0) {producto o fuente de datos};
   \node[conf=cGris, text width={}, minimum width=0.9cm, minimum height=0.45cm] at (9.55,0) {};
   \node[font=\scriptsize, anchor=west] at (10.1,0) {alternativa que se prueba};
-  \node[diamond, draw=black!60, fill=black!10, line width=0.7pt, minimum width=0.7cm, minimum height=0.5cm, inner sep=0pt, aspect=1.6] at (0.75,-0.7) {};
-  \node[font=\scriptsize, anchor=west] at (1.25,-0.7) {decisión};
-  \node[con] at (3.2,-0.7) {A};
-  \node[font=\scriptsize, anchor=west] at (3.5,-0.7) {conector};
-  \node[font=\scriptsize, anchor=west] at (5.4,-0.7) {OE: objetivo específico \quad 1.1, 1.2\ldots: actividades en orden};
+  \node[diamond, draw=black!60, fill=black!10, line width=0.7pt, minimum width=0.7cm, minimum height=0.5cm, inner sep=0pt, aspect=1.6] at (14.2,0) {};
+  \node[font=\scriptsize, anchor=west] at (14.7,0) {decisión};
 \end{scope}
 
 \end{tikzpicture}
