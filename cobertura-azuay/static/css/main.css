@@ -343,12 +343,214 @@ table.datos td.num { text-align: right; font-variant-numeric: tabular-nums; }
 #diagrama text { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; fill: #000; }
 #diagrama .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; }
 
-/* Enganche para las interacciones con los bloques */
-#diagrama .bloque .forma { transition: filter .12s ease; }
-#diagrama .bloque:hover .forma { filter: drop-shadow(0 0 0.05cm rgba(10,37,64,.45)); }
+/* Bloques con explicación: solo cambia el cursor, sin sombra ni efecto al pasar el ratón.
+   El contorno aparece únicamente al navegar con el teclado. */
+#diagrama .rm-clicable { cursor: pointer; outline: none; }
+#diagrama .rm-clicable:focus-visible .forma,
+#diagrama .barra.rm-clicable:focus-visible { stroke: #0B2540; stroke-width: 0.06; }
+
+.rm-ayuda { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: auto; }
+.rm-ayuda b { color: #7030A0; font-weight: 900; }
 
 @media (max-width: 620px) {
   .rm-lienzo { padding: 10px; border-radius: 12px; }
   .rm-barra { padding-top: 4px; }
   .rm-barra .boton { width: 100%; }
+}
+
+/* === POPUP DE EXPLICACIÓN (/roadmap) ===================================================
+   Reutiliza .modal / .modal-caja / .modal-header / .modal-body de la app. El color de la
+   etapa llega en las variables --etapa y --etapa-tinte (las pone roadmap.js).
+   ====================================================================================== */
+.modal[hidden] { display: none; }
+body.rm-sin-scroll { overflow: hidden; }
+
+.rm-modal { --etapa: #7030A0; --etapa-tinte: #F2EBF7; }
+.rm-caja { width: min(980px, 96vw); max-height: 90vh; border-top: 5px solid var(--etapa); }
+.rm-cabecera { align-items: flex-start; }
+.rm-cabecera-txt { min-width: 0; }
+.rm-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.rm-chip-etapa, .rm-chip-tipo {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.rm-chip-etapa { background: var(--etapa-tinte); color: var(--etapa); }
+.rm-chip-tipo { background: var(--line-soft); color: var(--muted); }
+.rm-cabecera h2 { font-size: 20px !important; line-height: 1.25; }
+.rm-cerrar {
+  flex: none; width: 36px; height: 36px; border: none; border-radius: 10px; cursor: pointer;
+  background: var(--line-soft); color: var(--ink-soft); font-size: 22px; line-height: 1;
+  font-family: inherit; font-weight: 700;
+}
+.rm-cerrar:hover { background: var(--line); }
+
+.rm-cuerpo { padding: 20px 24px 8px; }
+.rm-cuerpo h3 {
+  font-size: 15px; font-weight: 900; color: var(--ink); margin: 26px 0 10px;
+  padding-left: 10px; border-left: 4px solid var(--etapa);
+}
+.rm-cuerpo p, .rm-cuerpo li { font-size: 14.5px; font-weight: 600; line-height: 1.65; color: var(--ink-soft); }
+.rm-cuerpo p { margin: 0 0 10px; }
+.rm-cuerpo ul { margin: 0 0 10px; padding-left: 22px; }
+.rm-cuerpo strong, .rm-cuerpo b { color: var(--ink); font-weight: 800; }
+.rm-cuerpo code {
+  background: var(--line-soft); border-radius: 5px; padding: 1px 6px; font-size: 12.5px;
+  font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; color: var(--brand-dk);
+}
+
+/* Réplica del bloque del diagrama */
+.rm-simbolo {
+  position: relative; margin: 4px 0 18px; padding: 16px 18px 12px; text-align: center;
+  border: 1.5px solid var(--etapa); border-radius: 8px; background: #fff;
+  font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.45; color: #000;
+}
+.rm-simbolo-res { background: var(--etapa-tinte); }
+.rm-simbolo-conf { border-style: dashed; }
+.rm-simbolo-decision { background: var(--etapa-tinte); border-radius: 999px; }
+.rm-simbolo-conector {
+  width: 64px; height: 64px; margin-left: auto; margin-right: auto; border-radius: 50%;
+  display: grid; place-items: center; padding: 0; border-color: #4D4D4D; font-weight: 800;
+}
+.rm-simbolo-etq {
+  position: absolute; top: -9px; left: 12px; padding: 0 6px; background: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted);
+}
+.rm-simbolo-conector .rm-simbolo-etq { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.rm-simbolo code { background: none; padding: 0; color: #000; font-size: 12.5px; }
+
+.rm-lema {
+  font-size: 16px !important; font-weight: 700 !important; color: var(--ink) !important;
+  line-height: 1.55 !important; margin-bottom: 4px !important;
+}
+
+/* "En esta tesis" */
+.rm-tesis {
+  margin: 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--etapa-tinte);
+  border-left: 4px solid var(--etapa); font-size: 14.5px; font-weight: 600; line-height: 1.6;
+  color: var(--ink-soft);
+}
+.rm-tesis strong:first-child { color: var(--etapa); }
+
+/* Glosario de términos del bloque */
+.rm-terminos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 0; }
+.rm-terminos > div {
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface);
+}
+.rm-terminos dt { font-size: 14px; font-weight: 900; color: var(--etapa); margin-bottom: 4px; }
+.rm-terminos dd { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: var(--ink-soft); }
+
+/* Fórmulas (KaTeX) */
+.rm-cuerpo .katex-display {
+  margin: 8px 0 12px; padding: 12px 10px; background: #FAFBFD; border: 1px solid var(--line-soft);
+  border-radius: 12px; overflow-x: auto; overflow-y: hidden;
+}
+.rm-cuerpo .katex { font-size: 1.08em; }
+
+/* Ejemplos */
+.rm-ejemplo {
+  margin: 10px 0 12px; padding: 14px 16px; border-radius: 12px;
+  background: #FFF8E6; border: 1px solid #F3E2B3;
+}
+.rm-ejemplo p:last-child { margin-bottom: 0; }
+.rm-nota { font-size: 12.5px !important; color: var(--muted) !important; font-style: italic; }
+
+/* Código Python */
+.rm-cuerpo pre { margin: 8px 0 14px; border-radius: 12px; overflow: auto; background: #0B2540; }
+.rm-cuerpo pre code, .rm-cuerpo pre code.hljs {
+  display: block; padding: 14px 16px; background: #0B2540; color: #D7E3F4;
+  font-size: 12.5px; line-height: 1.6; border-radius: 12px;
+}
+
+/* Tablas */
+.rm-cuerpo .tabla-wrap { margin: 8px 0 10px; }
+.rm-cuerpo table.datos td, .rm-cuerpo table.datos th { white-space: nowrap; }
+.rm-fila-ganadora td { background: var(--etapa-tinte); }
+
+/* Pasos numerados */
+.rm-pasos { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 10px; }
+.rm-paso {
+  display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; font-weight: 600;
+  line-height: 1.6; color: var(--ink-soft);
+}
+.rm-paso > span {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--etapa); color: #fff;
+  display: grid; place-items: center; font-size: 13px; font-weight: 900; margin-top: 1px;
+}
+
+/* Entra / Sale */
+.rm-io { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 14px; }
+.rm-io > div {
+  border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.5;
+}
+.rm-io span {
+  display: block; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--etapa); margin-bottom: 3px;
+}
+
+/* Validación cruzada por bloques */
+.rm-bloques { display: flex; gap: 16px; align-items: center; margin: 6px 0 10px; flex-wrap: wrap; }
+.rm-bloques-malla { display: grid; grid-template-columns: repeat(5, 38px); gap: 4px; }
+.rm-bloques-malla span {
+  height: 38px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 900;
+  background: var(--etapa-tinte); color: var(--etapa); border: 1px solid rgba(112,48,160,.25);
+}
+.rm-bloques-malla span.prueba { background: #F4A340; color: #fff; border-color: #E08A1E; }
+.rm-bloques p { flex: 1; min-width: 220px; margin: 0; }
+
+/* Matriz de confusión */
+.rm-matriz { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin: 8px 0 10px; }
+.rm-matriz-tabla { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; min-width: 330px; }
+.rm-matriz-tabla > div { padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 800; text-align: center; }
+.rm-matriz-tabla .cab { background: none; color: var(--muted); font-size: 11.5px; display: grid; place-items: center; }
+.rm-matriz-tabla .ok { background: #E3F5EA; color: var(--green-dk); }
+.rm-matriz-tabla .mal { background: var(--warn-tint); color: var(--warn); }
+
+/* Barras de importancia */
+.rm-barras { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.rm-barras > div { display: grid; grid-template-columns: 150px 1fr 44px; gap: 10px; align-items: center; }
+.rm-barras span { font-family: 'Cascadia Code', ui-monospace, monospace; font-size: 12.5px; color: var(--ink-soft); }
+.rm-barras i { display: block; height: 14px; border-radius: 4px; background: var(--etapa); width: var(--v); }
+.rm-barras i.resto { background: var(--muted-2); }
+.rm-barras b { font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Escala de colores del mapa de idoneidad */
+.rm-escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 10px; }
+.rm-escala > div {
+  background: var(--c); border-radius: 8px; padding: 10px 6px; text-align: center;
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+}
+.rm-escala > div.osc { color: #fff; }
+.rm-escala b { display: block; font-size: 12.5px; font-weight: 900; }
+
+/* Camino del conector */
+.rm-camino { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+.rm-camino > span {
+  padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 13px; font-weight: 700;
+  color: var(--ink-soft); background: #fff;
+}
+.rm-camino > span.a {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  border-color: #4D4D4D; font-weight: 900; color: var(--ink);
+}
+.rm-camino > i { font-style: normal; font-size: 12px; font-weight: 900; color: var(--muted); }
+.rm-camino > i::after { content: " →"; }
+
+/* Pie del popup: navegación */
+.rm-pie {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 20px; border-top: 1px solid var(--line);
+}
+.rm-pie .boton:disabled { opacity: .4; cursor: default; }
+.rm-posicion { font-size: 12.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .rm-cuerpo { padding: 16px 14px 6px; }
+  .rm-io { grid-template-columns: 1fr; }
+  .rm-barras > div { grid-template-columns: 110px 1fr 40px; }
+  .rm-escala { grid-template-columns: repeat(3, 1fr); }
+  .rm-matriz-tabla { min-width: 0; width: 100%; }
+  .rm-ayuda { order: 3; width: 100%; }
+  .rm-pie .boton { padding: 10px 16px; font-size: 16px; }
+  .rm-txt-btn { display: none; }
 }

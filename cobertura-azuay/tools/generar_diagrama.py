@@ -266,7 +266,7 @@ def banda(color, arriba, abajo, titulo, subtitulo, etapa):
     fondo.append(
         '<g class="banda" data-etapa="%s">'
         '<rect x="0" y="%.4f" width="25.9" height="%.4f" rx="%.4f" fill="%s" stroke="%s" stroke-width="%.4f"/>'
-        '<rect x="0" y="%.4f" width="1.05" height="%.4f" rx="%.4f" fill="#%02X%02X%02X"/>'
+        '<rect class="barra" x="0" y="%.4f" width="1.05" height="%.4f" rx="%.4f" fill="#%02X%02X%02X"/>'
         "</g>"
         % (etapa, y1, y2 - y1, R_BANDA, mezcla(rgb, 4), mezcla(rgb, 55), GROSOR_BANDA,
            y1, y2 - y1, R_BANDA, rgb[0], rgb[1], rgb[2])
@@ -280,7 +280,7 @@ def banda(color, arriba, abajo, titulo, subtitulo, etapa):
         base = 0.52 - h / 2 + ASC * FS_FOOT
         origenes = [(cy + alto_texto(len(lineas), LS_FOOT, FS_FOOT) / 2, base + i * LS_FOOT)
                     for i in range(len(lineas))]
-    t = ['<g class="rotulo">']
+    t = ['<g class="rotulo" data-etapa="%s">' % etapa]
     for linea, (oy, ox) in zip(lineas, origenes):
         # Cada renglón se gira sobre su propio origen, como hace TeX.
         t.append('<text transform="translate(%.4f,%.4f) rotate(-90)" x="0" y="0" '

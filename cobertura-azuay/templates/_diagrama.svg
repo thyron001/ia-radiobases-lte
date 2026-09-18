@@ -6,28 +6,28 @@
   </marker>
 </defs>
 <g class="fondo">
-<g class="banda" data-etapa="1"><rect x="0" y="0.0000" width="25.9" height="7.5000" rx="0.1757" fill="#F7F9FC" stroke="#8CB3D7" stroke-width="0.0281"/><rect x="0" y="0.0000" width="1.05" height="7.5000" rx="0.1757" fill="#2E75B6"/></g>
-<g class="rotulo">
+<g class="banda" data-etapa="1"><rect x="0" y="0.0000" width="25.9" height="7.5000" rx="0.1757" fill="#F7F9FC" stroke="#8CB3D7" stroke-width="0.0281"/><rect class="barra" x="0" y="0.0000" width="1.05" height="7.5000" rx="0.1757" fill="#2E75B6"/></g>
+<g class="rotulo" data-etapa="1">
 <text transform="translate(0.4261,4.6641) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF"><tspan font-weight="bold">Etapa 1 (OE1)</tspan></text>
 <text transform="translate(0.7600,6.0792) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF">Adquisición y estructuración de datos</text>
 </g>
-<g class="banda" data-etapa="2"><rect x="0" y="7.9000" width="25.9" height="13.1000" rx="0.1757" fill="#F6FAF7" stroke="#88BC97" stroke-width="0.0281"/><rect x="0" y="7.9000" width="1.05" height="13.1000" rx="0.1757" fill="#278642"/></g>
-<g class="rotulo">
+<g class="banda" data-etapa="2"><rect x="0" y="7.9000" width="25.9" height="13.1000" rx="0.1757" fill="#F6FAF7" stroke="#88BC97" stroke-width="0.0281"/><rect class="barra" x="0" y="7.9000" width="1.05" height="13.1000" rx="0.1757" fill="#278642"/></g>
+<g class="rotulo" data-etapa="2">
 <text transform="translate(0.4244,15.8019) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF"><tspan font-weight="bold">Etapa 2 (OE1 y OE2)</tspan></text>
 <text transform="translate(0.7583,17.6971) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF">Diagnóstico de cobertura y procesamiento de capas</text>
 </g>
-<g class="banda" data-etapa="3"><rect x="0" y="21.4000" width="25.9" height="10.9000" rx="0.1757" fill="#F9F7FB" stroke="#B08DCB" stroke-width="0.0281"/><rect x="0" y="21.4000" width="1.05" height="10.9000" rx="0.1757" fill="#7030A0"/></g>
-<g class="rotulo">
+<g class="banda" data-etapa="3"><rect x="0" y="21.4000" width="25.9" height="10.9000" rx="0.1757" fill="#F9F7FB" stroke="#B08DCB" stroke-width="0.0281"/><rect class="barra" x="0" y="21.4000" width="1.05" height="10.9000" rx="0.1757" fill="#7030A0"/></g>
+<g class="rotulo" data-etapa="3">
 <text transform="translate(0.4261,27.7644) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF"><tspan font-weight="bold">Etapa 3 (OE2)</tspan></text>
 <text transform="translate(0.7600,28.9520) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF">Modelo predictivo Random Forest</text>
 </g>
-<g class="banda" data-etapa="4"><rect x="0" y="32.7000" width="25.9" height="9.7000" rx="0.1757" fill="#FDF9F5" stroke="#E3AB73" stroke-width="0.0281"/><rect x="0" y="32.7000" width="1.05" height="9.7000" rx="0.1757" fill="#CC6600"/></g>
-<g class="rotulo">
+<g class="banda" data-etapa="4"><rect x="0" y="32.7000" width="25.9" height="9.7000" rx="0.1757" fill="#FDF9F5" stroke="#E3AB73" stroke-width="0.0281"/><rect class="barra" x="0" y="32.7000" width="1.05" height="9.7000" rx="0.1757" fill="#CC6600"/></g>
+<g class="rotulo" data-etapa="4">
 <text transform="translate(0.4261,38.4644) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF"><tspan font-weight="bold">Etapa 4 (OE3)</tspan></text>
 <text transform="translate(0.7600,40.2411) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF">Evaluación frente a planificación tradicional</text>
 </g>
-<g class="banda" data-etapa="5"><rect x="0" y="42.8000" width="25.9" height="5.7000" rx="0.1757" fill="#FCF7F7" stroke="#DC928A" stroke-width="0.0281"/><rect x="0" y="42.8000" width="1.05" height="5.7000" rx="0.1757" fill="#C0392B"/></g>
-<g class="rotulo">
+<g class="banda" data-etapa="5"><rect x="0" y="42.8000" width="25.9" height="5.7000" rx="0.1757" fill="#FCF7F7" stroke="#DC928A" stroke-width="0.0281"/><rect class="barra" x="0" y="42.8000" width="1.05" height="5.7000" rx="0.1757" fill="#C0392B"/></g>
+<g class="rotulo" data-etapa="5">
 <text transform="translate(0.4540,46.5646) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF"><tspan font-weight="bold">Etapa 5 (OE4)</tspan></text>
 <text transform="translate(0.7879,47.2998) rotate(-90)" x="0" y="0" font-size="0.2812" text-anchor="start" fill="#FFFFFF">Plataforma web interactiva</text>
 </g>
