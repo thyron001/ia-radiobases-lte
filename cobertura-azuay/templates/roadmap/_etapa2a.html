@@ -1,0 +1,1579 @@
+{#
+  Contenido de los popups de la Etapa 2 (Diagnóstico 4G y construcción de variables), PRIMERA PARTE:
+  resumen de la etapa (etapa-2) y bloques 2.1 a 2.4 (diagnóstico, déficit, mallas y las 19 variables).
+  La segunda parte (bloques 2.5 a 2.8) está en _etapa2b.html.
+  Cada <template data-info="ID"> corresponde al bloque del diagrama con ese id; el orden de
+  los templates es el orden de navegación "anterior / siguiente" dentro del popup.
+  Fórmulas: KaTeX con \( ... \) en línea y $$ ... $$ en bloque. Código: <pre><code class="language-python">.
+  En el código Python, < > & van escapados (&lt; &gt; &amp;).
+#}
+{% raw %}
+
+<!-- ===================================================================================== -->
+<!-- RESUMEN DE LA ETAPA (clic en la franja verde)                                         -->
+<!-- ===================================================================================== -->
+<template data-info="etapa-2" data-titulo="Etapa 2 en pocas palabras" data-tipo="Etapa">
+  <p class="rm-lema">Aquí los mapas y tablas de la Etapa 1 se convierten en lo único que un modelo de
+    inteligencia artificial sabe leer: una <strong>tabla</strong>. Primero se mide dónde falta 4G en
+    El Valle y cuánta gente vive ahí. Después se corta la parroquia en cuadrados (celdas) y cada
+    cuadrado se describe con 19 números y una etiqueta: 1 si es un buen sitio para una radiobase,
+    0 si no lo es.</p>
+
+  <h3>La idea general</h3>
+  <p>Un algoritmo como Random Forest no "mira" un mapa: aprende de filas y columnas. Por eso el
+    territorio se trata como una hoja de cálculo gigante. Cada <strong>fila</strong> es un pedazo de
+    terreno y cada <strong>columna</strong> es algo que se puede medir en él: cuánta señal 4G le
+    llega, qué tan alto y empinado es, cuánta gente vive ahí, si tiene una vía cerca... Con esa tabla,
+    en la Etapa 3 el modelo aprende qué combinación de valores tiene un buen sitio.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Etapa 2</dt><dd>La segunda de las cinco etapas del plan de trabajo. Recibe el Producto 1
+      (la base de datos geoespacial limpia de El Valle) y entrega el Producto 2 (las seis tablas de
+      entrenamiento).</dd></div>
+    <div><dt>OE1 y OE2</dt><dd>OE significa objetivo específico. La etapa cierra el
+      <strong>OE1</strong> (obtener y estructurar los datos): el diagnóstico describe cómo está hoy la
+      cobertura 4G. Y abre el <strong>OE2</strong> (implementar el modelo de IA): las variables y las
+      etiquetas son su materia prima.</dd></div>
+    <div><dt>Diagnóstico 4G</dt><dd>Describir con números la cobertura 4G actual de El Valle: cuántos
+      km² tienen señal alta, media o baja, cuántos no tienen servicio y cuántas personas viven donde
+      la señal no alcanza (pasos 2.1 y 2.2).</dd></div>
+    <div><dt>Construcción de variables</dt><dd>Calcular, para cada celda, las columnas que la
+      describen (pasos 2.3 a 2.8). En aprendizaje automático se llama <em>ingeniería de
+      características</em> (<em>feature engineering</em>): es el paso que traduce el territorio al
+      idioma del modelo.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el territorio es la parroquia El Valle
+    (43.03 km², entre 2 482 y 3 103 m s. n. m.). Entran los mapas de cobertura 4G (LTE) de Movistar y
+    Claro, que son mapas predictivos que las operadoras entregan a la ARCOTEL; las radiobases 4G que
+    ya existen; el DEM Copernicus de 30 m; la población de las 49 comunidades del PDOT de El Valle
+    (24 314 habitantes); la infraestructura clave y el suelo. Todo en coordenadas UTM zona 17 Sur
+    (EPSG:32717), es decir, en metros.</div>
+
+  <h3>El recorrido de la etapa</h3>
+  <div class="rm-camino">
+    <span>Producto 1</span><i></i><span>2.1 Diagnóstico</span><i></i><span>2.2 Déficit</span><i></i>
+    <span>2.3 Mallas</span><i></i><span>2.4 Variables</span><i></i><span>2.5 y 2.6 Depurar</span><i></i>
+    <span>2.7 Etiquetar</span><i></i><span>Producto 2</span><i></i><span>2.8 Dividir</span>
+  </div>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Diagnosticar (2.1 y 2.2).</strong> Qué parte de
+      El Valle cae en cada nivel de señal 4G, por operadora, y dónde está el déficit: la zona con
+      RSRP menor que −120 dBm o sin servicio, con la población afectada de cada comunidad.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Cuadricular y medir (2.3 y 2.4).</strong> Tres
+      mallas de celdas cuadradas (100, 250 y 500 m) y 19 variables por celda en cuatro grupos:
+      cobertura 4G, topografía, beneficio social y viabilidad de instalación.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Depurar (2.5 y 2.6).</strong> Revisar
+      histogramas, valores atípicos y faltantes; si dos variables son casi iguales
+      (\(|\rho| \gt 0.9\) de Spearman), quedarse con una.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Etiquetar y preparar (2.7 y 2.8).</strong> Marcar
+      cada celda con 1 o 0 según dos estrategias (A: aprender de las radiobases existentes; B: reglas
+      multicriterio). Salen 3 mallas × 2 estrategias = 6 tablas, que se balancean y se dividen en
+      70 % para entrenar y 30 % para probar.</div></div>
+  </div>
+
+  <h3>Las 19 variables, de un vistazo</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Grupo</th><th>N.º</th><th>Columnas de la tabla</th></tr></thead>
+    <tbody>
+      <tr><td>Cobertura 4G</td><td class="num">4</td><td><code>deficit_4g</code>, <code>clase_4g</code>, <code>dist_rb4g_km</code>, <code>n_rb4g_2km</code></td></tr>
+      <tr><td>Topografía</td><td class="num">5</td><td><code>alt_media_m</code>, <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code>, <code>visibilidad_km2</code></td></tr>
+      <tr><td>Beneficio social</td><td class="num">6</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code>, <code>n_escuelas</code>, <code>n_salud</code>, <code>n_urbanizaciones</code></td></tr>
+      <tr><td>Viabilidad</td><td class="num">4</td><td><code>dist_via_m</code>, <code>uso_suelo</code>, <code>conductividad_S_m</code>, <code>exclusion</code></td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>19</b></td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Las cuentas de la etapa</h3>
+  $$n_{\text{celdas}} \approx \frac{43.03\ \text{km}^2}{\ell^{2}}
+    \;\Rightarrow\; \ell = 100\ \text{m}: 4\,303 \qquad \ell = 250\ \text{m}: 688 \qquad \ell = 500\ \text{m}: 172$$
+  $$p = \underbrace{4}_{\text{cobertura}} + \underbrace{5}_{\text{topografía}} + \underbrace{6}_{\text{social}} + \underbrace{4}_{\text{viabilidad}} = 19
+    \qquad \underbrace{3}_{\text{mallas}} \times \underbrace{2}_{\text{estrategias}} = 6 \text{ tablas}$$
+
+  <h3>Cómo se ve el resultado</h3>
+  <p>Cada una de las seis tablas del Producto 2 tiene esta forma (aquí, tres celdas de la malla de
+    250 m):</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>deficit_4g</th><th>alt_media_m</th><th>pendiente_deg</th><th>poblacion</th><th>dist_via_m</th><th>…</th><th>etiqueta</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">0.85</td><td class="num">2 635</td><td class="num">12.4</td><td class="num">145</td><td class="num">180</td><td>…</td><td class="num"><b>1</b></td></tr>
+      <tr><td>C0422</td><td class="num">727 625</td><td class="num">9 675 125</td><td class="num">0.10</td><td class="num">2 643</td><td class="num">4.1</td><td class="num">380</td><td class="num">60</td><td>…</td><td class="num"><b>0</b></td></tr>
+      <tr><td>C0517</td><td class="num">727 625</td><td class="num">9 670 375</td><td class="num">1.00</td><td class="num">3 010</td><td class="num">31.7</td><td class="num">0</td><td class="num">1 250</td><td>…</td><td class="num"><b>0</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota"><code>x_utm</code> e <code>y_utm</code> son el centro de la celda, en metros: son
+    centros de celdas de 250 m dentro de El Valle, y las altitudes medias salen del DEM Copernicus en
+    esas celdas. El resto de valores es ilustrativo: sirven para ver la forma de la tabla.</p>
+
+  <h3>El esqueleto en Python</h3>
+<pre><code class="language-python">for lado in (100, 250, 500):                                # 2.3: tres mallas
+    malla = crear_malla(limite, lado)                       # celdas de lado × lado metros
+    malla = calcular_variables(malla)                       # 2.4: 19 columnas por celda
+    malla = explorar_y_depurar(malla)                       # 2.5 y 2.6: fuera redundancias
+    for estrategia in ("A", "B"):                           # 2.7: dos formas de etiquetar
+        tabla = etiquetar(malla, estrategia)
+        tabla.to_parquet(f"tabla_{lado}m_{estrategia}.parquet")   # Producto 2: 6 archivos</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Producto 1: la base de datos geoespacial de El Valle en EPSG:32717 (cobertura
+      4G en bandas disjuntas, radiobases 4G, DEM, población del PDOT, infraestructura, suelo y
+      límite).</div>
+    <div><span>Sale</span>Producto 2: seis tablas de entrenamiento, balanceadas y divididas en el
+      paso 2.8, listas para la Etapa 3.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 2.1 DIAGNOSTICAR LA COBERTURA 4G                                                      -->
+<!-- ===================================================================================== -->
+<template data-info="n-diagnostico" data-titulo="2.1 Diagnosticar la cobertura 4G" data-tipo="Proceso">
+  <p class="rm-lema">Antes de proponer radiobases nuevas hay que saber cómo está El Valle hoy. Este paso
+    responde con números: de los 43.03 km² de la parroquia, ¿cuántos tienen señal 4G alta, media o
+    baja, y cuántos no tienen servicio? Se calcula por separado para Movistar y para Claro.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se toman las capas 4G de cada operadora, ya convertidas en
+      <strong>bandas disjuntas</strong> en el paso 1.5: tres polígonos que no se solapan (alta, media
+      y baja).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se <strong>recortan</strong> con el límite de El Valle
+      (una intersección): solo interesa lo que cae dentro de la parroquia.</div></div>
+    <div class="rm-paso"><span>3</span><div>Se mide el <strong>área</strong> de cada pedazo. Como
+      EPSG:32717 trabaja en metros, el área sale en m² y basta dividir para 1 000 000 para tenerla en
+      km².</div></div>
+    <div class="rm-paso"><span>4</span><div>Lo que no cae en ningún polígono es <strong>sin
+      servicio</strong>: el área de El Valle menos la suma de las tres bandas.</div></div>
+    <div class="rm-paso"><span>5</span><div>Cada área se divide para 43.03 km² para obtener su
+      <strong>porcentaje</strong>, y se dibuja un mapa por operadora.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Diagnosticar</dt><dd>Describir el estado actual antes de intervenir, como el chequeo que
+      hace un médico antes de recetar. En la memoria corresponde a la sección "Descripción de la
+      cobertura actual de la parroquia El Valle" del capítulo de Metodología.</dd></div>
+    <div><dt>Cobertura 4G (LTE)</dt><dd>LTE (<em>Long Term Evolution</em>) es el estándar de cuarta
+      generación de telefonía móvil. Un lugar "tiene cobertura" cuando la señal que le llega supera un
+      umbral. Las operadoras también entregan mapas de 2G y 3G, pero en esta tesis no se usan: solo
+      4G.</dd></div>
+    <div><dt>Mapa predictivo</dt><dd>No es una medición: la operadora lo calcula con un modelo de
+      propagación y lo entrega a la ARCOTEL, que lo verifica en campo con recorridos de medición
+      (<em>drive tests</em>). Dice dónde <em>debería</em> haber señal y de qué nivel.</dd></div>
+    <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>, potencia recibida de la señal de
+      referencia. El 3GPP (TS 36.214) la define como la potencia promedio que el celular recibe de las
+      señales de referencia de la celda LTE. Se mide sobre pocas subportadoras, por eso sus valores
+      son tan bajos (−100, −140 dBm).</dd></div>
+    <div><dt>dBm</dt><dd>Decibelios referidos a un milivatio. Es una escala logarítmica: cada 10 dB la
+      potencia cambia 10 veces. −100 dBm son \(10^{-10}\) mW; −120 dBm es 100 veces más débil que
+      −100 dBm. Cuanto más negativo, más débil.</dd></div>
+    <div><dt>Nivel de RSRP</dt><dd>Las operadoras clasifican su mapa 4G en tres niveles:
+      <strong>alta</strong> (≥ −100 dBm), <strong>media</strong> (de −120 a −100 dBm) y
+      <strong>baja</strong> (de −140 a −120 dBm). Fuera de los polígonos se predice menos de
+      −140 dBm: <strong>sin servicio</strong>.</dd></div>
+    <div><dt>Área (km²)</dt><dd>La superficie de cada pedazo. 1 km² = 100 hectáreas = un cuadrado de
+      1 km de lado. Se mide en UTM (metros); en grados de latitud y longitud no se podría medir de
+      forma directa.</dd></div>
+    <div><dt>Porcentaje de El Valle</dt><dd>El área del nivel dividida para los 43.03 km² de la
+      parroquia, por 100. Permite comparar operadoras (o parroquias) de distinto tamaño.</dd></div>
+    <div><dt>Por operadora</dt><dd>Movistar (OTECEL) y Claro (CONECEL) tienen redes propias y cada una
+      entrega su mapa. Se diagnostican por separado porque el celular se conecta a la red de su
+      operadora.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> las dos operadoras codifican distinto sus
+    shapefiles. Movistar entrega polígonos <strong>anidados</strong> (columna <code>THRESHOLD</code>:
+    −140, −120 y −100; el de −140 contiene a los otros dos) y Claro entrega <strong>bandas
+    disjuntas</strong> (columna <code>Float</code>). Si se midiera sin normalizar, el área de Movistar
+    se contaría dos o tres veces. Por eso este paso usa las bandas del paso 1.5. El mapa 4G de Movistar
+    ya sugiere (Introducción de la memoria) que la señal alta se concentra en el norte y el centro de
+    El Valle, y que el sur, el este y la periferia tienen señal baja o media y amplias zonas sin
+    servicio. Este paso le pone cifras a esa observación.</div>
+
+  <h3>Los cuatro niveles (con los colores del mapa de esta plataforma)</h3>
+  <div class="rm-escala">
+    <div style="--c:#18A34B" class="osc"><b>Alta</b>≥ −100 dBm</div>
+    <div style="--c:#E8B400"><b>Media</b>−120 a −100 dBm</div>
+    <div style="--c:#E0492F" class="osc"><b>Baja</b>−140 a −120 dBm</div>
+    <div style="--c:#E6E9EE"><b>Sin servicio</b>&lt; −140 dBm</div>
+  </div>
+
+  <h3>Las fórmulas</h3>
+  <p>Potencia en dBm a partir de la potencia \(P\) en milivatios:</p>
+  $$P_{\text{dBm}} = 10\,\log_{10}\!\left(\frac{P}{1\ \text{mW}}\right)
+    \qquad -120\ \text{dBm} = 10^{-12}\ \text{mW} = 10^{-15}\ \text{W}$$
+  <p>Área y porcentaje de cada nivel \(n\) de la operadora \(o\), donde \(B_{o,n}\) es el polígono de
+    la banda y \(V\) es El Valle:</p>
+  $$A_{o,n} = \frac{\text{área}\big(B_{o,n} \cap V\big)}{10^{6}}\ \text{km}^2
+    \qquad \%_{o,n} = 100 \cdot \frac{A_{o,n}}{43.03}$$
+  $$A_{o,\ \text{sin servicio}} = 43.03 - \big(A_{o,\text{alta}} + A_{o,\text{media}} + A_{o,\text{baja}}\big)$$
+  <p>Como las bandas no se solapan, las cuatro áreas de cada operadora suman exactamente 43.03 km² y
+    los porcentajes, 100 %. Si no suman eso, algo falla: bandas solapadas o geometrías
+    inválidas.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Nivel</th><th>Movistar (km²)</th><th>Movistar (%)</th><th>Claro (km²)</th><th>Claro (%)</th></tr></thead>
+    <tbody>
+      <tr><td>Alta</td><td class="num">6.45</td><td class="num">15.0</td><td class="num">2.15</td><td class="num">5.0</td></tr>
+      <tr><td>Media</td><td class="num">12.91</td><td class="num">30.0</td><td class="num">4.30</td><td class="num">10.0</td></tr>
+      <tr><td>Baja</td><td class="num">4.30</td><td class="num">10.0</td><td class="num">9.47</td><td class="num">22.0</td></tr>
+      <tr><td>Sin servicio</td><td class="num">19.37</td><td class="num">45.0</td><td class="num">27.11</td><td class="num">63.0</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-barras">
+    <div><span>Movistar · alta</span><i style="--v:15%"></i><b>15 %</b></div>
+    <div><span>Movistar · media</span><i style="--v:30%"></i><b>30 %</b></div>
+    <div><span>Movistar · baja</span><i style="--v:10%"></i><b>10 %</b></div>
+    <div><span>Movistar · sin</span><i style="--v:45%" class="resto"></i><b>45 %</b></div>
+    <div><span>Claro · alta</span><i style="--v:5%"></i><b>5 %</b></div>
+    <div><span>Claro · media</span><i style="--v:10%"></i><b>10 %</b></div>
+    <div><span>Claro · baja</span><i style="--v:22%"></i><b>22 %</b></div>
+    <div><span>Claro · sin</span><i style="--v:63%" class="resto"></i><b>63 %</b></div>
+  </div>
+  <p class="rm-nota">Valores ilustrativos: muestran la forma del resultado. Las cifras reales salen de
+    este paso. La barra gris es la parte sin servicio.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+import pandas as pd
+
+GPKG = "el_valle_etapa1.gpkg"                            # Producto 1 (EPSG:32717)
+valle = gpd.read_file(GPKG, layer="limite_el_valle")
+A_VALLE = valle.area.sum() / 1e6                         # 43.03 km²
+
+filas = []
+for op in ["movistar", "claro"]:
+    bandas = gpd.read_file(GPKG, layer=f"cobertura4g_{op}")   # 3 filas: nivel = alta, media, baja
+    dentro = gpd.overlay(bandas, valle[["geometry"]], how="intersection")
+    area = dentro.dissolve(by="nivel").area / 1e6        # km² por nivel
+    area["sin servicio"] = A_VALLE - area.sum()
+    for nivel, km2 in area.items():
+        filas.append({"operadora": op, "nivel": nivel,
+                      "area_km2": round(km2, 2), "pct": round(100 * km2 / A_VALLE, 1)})
+
+diagnostico = pd.DataFrame(filas)
+print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code></pre>
+
+  <h3>Cómo se ven los datos: el DataFrame <code>diagnostico</code></h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>operadora</th><th>nivel</th><th>area_km2</th><th>pct</th></tr></thead>
+    <tbody>
+      <tr><td>movistar</td><td>alta</td><td class="num">6.45</td><td class="num">15.0</td></tr>
+      <tr><td>movistar</td><td>media</td><td class="num">12.91</td><td class="num">30.0</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+      <tr><td>claro</td><td>sin servicio</td><td class="num">27.11</td><td class="num">63.0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">8 filas: 2 operadoras × 4 niveles. Valores ilustrativos.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las capas 4G de Movistar y Claro en bandas disjuntas y el límite de El Valle
+      (Producto 1).</div>
+    <div><span>Sale</span>La tabla de áreas y porcentajes por operadora y un mapa de cada una. Pasa a
+      2.2.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 2.2 DELIMITAR EL DÉFICIT 4G                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="n-deficit" data-titulo="2.2 Delimitar el déficit 4G" data-tipo="Proceso">
+  <p class="rm-lema">El déficit 4G es la parte de El Valle donde la señal no alcanza: RSRP menor que
+    −120 dBm (nivel bajo) o sin servicio. Aquí se dibuja esa zona en el mapa y se cuenta cuántas
+    personas de cada comunidad viven dentro de ella.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Zona con señal suficiente</strong> de cada
+      operadora: la unión de sus bandas alta y media (RSRP ≥ −120 dBm).</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Déficit de cada operadora:</strong> El Valle menos
+      su zona suficiente. Es lo mismo que su banda baja más la parte sin servicio.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Déficit 4G de la parroquia:</strong> la parte donde
+      <em>ninguna</em> de las dos operadoras llega con RSRP ≥ −120 dBm. Es la zona peor atendida y la
+      que usan las variables de 2.4 (criterio propuesto).</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Población afectada:</strong> cada comunidad del
+      PDOT se representa con su círculo de área equivalente (ver "Beneficio social") y se calcula qué
+      parte del círculo cae en el déficit.</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Resultado:</strong> una capa con la zona de déficit
+      y una tabla de 49 filas con la población afectada de cada comunidad.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Delimitar</dt><dd>Trazar el borde de una zona en el mapa. El resultado es un polígono
+      (una capa vectorial) que se guarda en el GeoPackage como <code>deficit_4g</code>.</dd></div>
+    <div><dt>Déficit 4G</dt><dd>Falta de cobertura 4G suficiente. No significa que el celular no
+      funcione en absoluto, sino que la señal está por debajo de lo aceptable para un buen
+      servicio.</dd></div>
+    <div><dt>RSRP &lt; −120 dBm</dt><dd>La banda <strong>baja</strong> del mapa (de −140 a −120 dBm):
+      el celular aún puede conectarse, pero con señal débil, sobre todo dentro de las viviendas.
+      −120 dBm es la frontera media/baja de los mapas de ambas operadoras.</dd></div>
+    <div><dt>Sin servicio</dt><dd>Todo lo que queda fuera de los polígonos del mapa predictivo: la
+      operadora predice menos de −140 dBm.</dd></div>
+    <div><dt>Población afectada</dt><dd>Las personas que viven dentro de la zona de déficit. Convierte
+      "km² sin buena señal" en algo que importa socialmente: gente sin buen servicio.</dd></div>
+    <div><dt>Por comunidad</dt><dd>Para cada una de las 49 comunidades, sectores o barrios del PDOT de
+      El Valle (Tablas 4-50 y 4-51), con su población y su área.</dd></div>
+    <div><dt>Unión, diferencia e intersección</dt><dd>Operaciones entre polígonos de un SIG.
+      \(A \cup B\): todo lo que está en A o en B. \(A \setminus B\): A sin lo que tiene B.
+      \(A \cap B\): solo lo común. Con ellas se "recortan" zonas como con tijeras.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el umbral de −120 dBm se usa en todo el plan,
+    para que las etapas sean coherentes: la variable <code>deficit_4g</code> (2.4) es la fracción de
+    cada celda dentro de esta zona; la estrategia B (2.7) y el filtro 3.10 piden déficit ≥ 50 %; y la
+    Etapa 4 mide con Radio Mobile cuánta área pasa a tener RSRP ≥ −120 dBm. Tomar como déficit la zona
+    donde <em>ninguna</em> operadora llega bien es una propuesta de partida: también podría trabajarse
+    con el déficit de una sola operadora.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Zona suficiente \(S_o\) y déficit \(D_o\) de la operadora \(o\), y déficit 4G de la parroquia
+    \(D\), con \(V\) = El Valle:</p>
+  $$S_o = B_{o,\text{alta}} \cup B_{o,\text{media}} \qquad (\text{RSRP} \geq -120\ \text{dBm})$$
+  $$D_o = V \setminus S_o \qquad D = V \setminus \big(S_{\text{Movistar}} \cup S_{\text{Claro}}\big) = D_{\text{Movistar}} \cap D_{\text{Claro}}$$
+  <p>Población afectada de la comunidad \(k\), con \(P_k\) su población (PDOT) y \(C_k\) su círculo de
+    área equivalente:</p>
+  $$P^{\,\text{déficit}}_k = P_k \cdot \frac{A(C_k \cap D)}{A(C_k \cap V)}$$
+
+  <h3>Un ejemplo: ¿hay déficit en este punto?</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Punto</th><th>Movistar</th><th>Claro</th><th>¿Déficit 4G?</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>media</td><td>baja</td><td>No: Movistar llega con ≥ −120 dBm</td></tr>
+      <tr><td>2</td><td>baja</td><td>sin servicio</td><td><b>Sí</b></td></tr>
+      <tr><td>3</td><td>sin servicio</td><td>alta</td><td>No: Claro llega con ≥ −100 dBm</td></tr>
+      <tr><td>4</td><td>sin servicio</td><td>sin servicio</td><td><b>Sí</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Un ejemplo con números: población afectada</h3>
+  <div class="rm-ejemplo">
+    <p><strong>La Gloria Baja</strong> tiene 131 habitantes y 20.35 ha según el PDOT. Su círculo de
+      área equivalente tiene radio \(r = \sqrt{203\,500 / \pi} \approx 254.5\) m. Si 8.14 ha de ese
+      círculo (el 40 %) cayeran en la zona de déficit:</p>
+    <p>\(P^{\,\text{déficit}} = 131 \times \dfrac{8.14}{20.35} = 131 \times 0.40 \approx 52\)
+      personas afectadas.</p>
+  </div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Comunidad</th><th>Habitantes (PDOT)</th><th>Círculo en déficit</th><th>Afectados</th></tr></thead>
+    <tbody>
+      <tr><td>Chilcapamba</td><td class="num">1 736</td><td class="num">10 %</td><td class="num">174</td></tr>
+      <tr><td>Cochapamba</td><td class="num">1 389</td><td class="num">35 %</td><td class="num">486</td></tr>
+      <tr><td>El Valle Centro</td><td class="num">1 362</td><td class="num">5 %</td><td class="num">68</td></tr>
+      <tr><td>Quillopungo</td><td class="num">1 192</td><td class="num">60 %</td><td class="num">715</td></tr>
+      <tr><td>La Gloria Baja</td><td class="num">131</td><td class="num">40 %</td><td class="num">52</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Habitantes, áreas y radio: datos reales del PDOT de El Valle. Los porcentajes en
+    déficit son ilustrativos.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+
+GPKG = "el_valle_etapa1.gpkg"                            # Producto 1
+V = gpd.read_file(GPKG, layer="limite_el_valle").union_all()
+
+# 1) Zona con señal suficiente de cada operadora (alta + media: RSRP ≥ −120 dBm)
+suficiente = []
+for op in ["movistar", "claro"]:
+    b = gpd.read_file(GPKG, layer=f"cobertura4g_{op}")
+    suficiente.append(b[b["nivel"].isin(["alta", "media"])].union_all())
+
+# 2) Déficit 4G de la parroquia: donde ninguna de las dos llega bien
+deficit = V.difference(suficiente[0].union(suficiente[1]))
+print(f"Déficit 4G: {deficit.area / 1e6:.2f} km² ({100 * deficit.area / V.area:.1f} %)")
+gpd.GeoDataFrame(geometry=[deficit], crs=32717).to_file(GPKG, layer="deficit_4g")
+
+# 3) Población afectada por comunidad (círculo de área equivalente)
+com = pd.read_csv("poblacion_pdot_el_valle.csv")         # 1.2: comunidad, x_utm, y_utm, habitantes, area_ha
+r = np.sqrt(com["area_ha"] * 10_000 / np.pi)
+circ = gpd.GeoSeries(gpd.points_from_xy(com["x_utm"], com["y_utm"]), crs=32717).buffer(r.to_numpy())
+com["hab_sin_4g"] = com["habitantes"] * circ.intersection(deficit).area / circ.intersection(V).area
+print(com.sort_values("hab_sin_4g", ascending=False).head(10))</code></pre>
+
+  <h3>Cómo se ven los datos: la tabla <code>com</code></h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>comunidad</th><th>x_utm</th><th>y_utm</th><th>habitantes</th><th>area_ha</th><th>hab_sin_4g</th></tr></thead>
+    <tbody>
+      <tr><td>Quillopungo</td><td class="num">724 806.19</td><td class="num">9 673 252.31</td><td class="num">1 192</td><td class="num">243.21</td><td class="num">715.2</td></tr>
+      <tr><td>Cochapamba</td><td class="num">726 860.13</td><td class="num">9 674 095.26</td><td class="num">1 389</td><td class="num">113.96</td><td class="num">486.2</td></tr>
+      <tr><td>La Gloria Baja</td><td class="num">726 678.56</td><td class="num">9 674 886.35</td><td class="num">131</td><td class="num">20.35</td><td class="num">52.4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Coordenadas, habitantes y áreas: datos reales del PDOT (Tablas 4-50 y 4-51). La
+    columna <code>hab_sin_4g</code> es ilustrativa.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las bandas 4G de las dos operadoras, el límite de El Valle y la tabla de 49
+      comunidades del paso 1.2.</div>
+    <div><span>Sale</span>La capa <code>deficit_4g</code> (zona con RSRP &lt; −120 dBm o sin servicio) y
+      la población afectada de cada comunidad. Pasa a 2.3.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 2.3 CREAR TRES MALLAS DE CELDAS                                                       -->
+<!-- ===================================================================================== -->
+<template data-info="n-mallas" data-titulo="2.3 Crear tres mallas de celdas" data-tipo="Proceso">
+  <p class="rm-lema">Para que el modelo pueda evaluar "cualquier lugar" de El Valle, la parroquia se
+    cubre con cuadrados iguales, como un tablero de ajedrez puesto sobre el mapa. Cada cuadrado es un
+    posible sitio para una radiobase. Se hacen tres tableros, con cuadrados de 100, 250 y 500 m, para
+    ver qué tamaño funciona mejor.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se toma el rectángulo que encierra a El Valle en UTM:
+      de 721 650 a 730 002 m en X (≈ 8.4 km) y de 9 669 492 a 9 678 844 m en Y (≈ 9.4 km).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se <strong>alinea el origen</strong> a un múltiplo del
+      lado \(\ell\) (se redondea hacia abajo). Así las mallas encajan: cada celda de 500 m contiene
+      exactamente 4 de 250 m y 25 de 100 m.</div></div>
+    <div class="rm-paso"><span>3</span><div>Se generan todos los cuadrados de \(\ell \times \ell\)
+      metros que caben en el rectángulo.</div></div>
+    <div class="rm-paso"><span>4</span><div>Se conservan las celdas cuyo <strong>centro</strong> cae
+      dentro de El Valle (regla propuesta). Las del borde se dejan completas, sin recortar: las capas
+      de la Etapa 1 llegan 1.5 km más allá del límite, así que hay datos para toda la celda.</div></div>
+    <div class="rm-paso"><span>5</span><div>Se numera cada celda (<code>id_celda</code>) y se guardan
+      las coordenadas de su centro (<code>x_utm</code>, <code>y_utm</code>).</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Malla</dt><dd>También cuadrícula o rejilla (<em>grid</em>): un conjunto de cuadrados
+      iguales, uno junto a otro, sin huecos ni solapes. Es la forma estándar de convertir un
+      territorio en una tabla para el aprendizaje automático.</dd></div>
+    <div><dt>Celda</dt><dd>Cada cuadrado de la malla. Es la unidad de análisis: una celda = una fila de
+      la tabla = un ejemplo que ve el modelo.</dd></div>
+    <div><dt>Cuadrados de tres tamaños</dt><dd>Tres valores del lado \(\ell\): 100, 250 y 500 m. Es la
+      "resolución" del análisis: con celdas pequeñas se ubica el sitio con más detalle; con celdas
+      grandes, cada fila resume más terreno.</dd></div>
+    <div><dt>Cubrir El Valle</dt><dd>Poner celdas sobre toda la parroquia según su límite oficial en
+      OpenStreetMap (relación 3693191): 43.03 km².</dd></div>
+    <div><dt>Posible sitio para una radiobase</dt><dd>Cada celda es una candidata. Si el modelo la
+      recomienda, la coordenada propuesta es su centro.</dd></div>
+    <div><dt>Radiobase</dt><dd>Estación base: una torre o estructura con antenas que da servicio a los
+      celulares de su alrededor. En 4G (LTE) se llama <em>eNodeB</em>.</dd></div>
+    <div><dt>Origen alineado</dt><dd>Que las esquinas de las celdas caigan en coordenadas redondas
+      (múltiplos de \(\ell\)). Sirve para que las tres mallas coincidan y para formar después los
+      bloques de 1 km del paso 2.8.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> no se adivina el tamaño ideal: se prueban los
+    tres. Los antecedentes usan escalas distintas: Niu et al. usaron celdas de 100 m para ubicar
+    estaciones de metro; Sakti et al., de 250 m para ubicar radiobases; y Zhang et al., de 500 m, una
+    escala que resulta demasiado grande para señalar un terreno concreto (la principal limitación de
+    ese trabajo). La Etapa 3 entrena un modelo con cada malla y el paso 3.9 elige la mejor.</div>
+
+  <h3>Las fórmulas</h3>
+  $$n \approx \frac{A_V}{\ell^{2}} = \frac{43.03\ \text{km}^2}{\ell^{2}}
+    \qquad d_{\max} = \frac{\sqrt{2}}{2}\,\ell$$
+  <p>\(n\) es el número aproximado de celdas y \(d_{\max}\) la distancia del centro a una esquina: el
+    error máximo de decir "el sitio está en el centro de la celda".</p>
+
+  <h3>Las tres mallas, lado a lado</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Malla</th><th>Área de una celda</th><th>Celdas (≈ 43.03 / ℓ²)</th><th>Píxeles del DEM por celda</th><th>Error máx. de ubicación</th><th>Antecedente</th></tr></thead>
+    <tbody>
+      <tr><td>100 m</td><td>1 ha</td><td class="num">4 303</td><td class="num">≈ 11</td><td class="num">71 m</td><td>Niu et al.</td></tr>
+      <tr><td>250 m</td><td>6.25 ha</td><td class="num">688</td><td class="num">≈ 69</td><td class="num">177 m</td><td>Sakti et al.</td></tr>
+      <tr><td>500 m</td><td>25 ha</td><td class="num">172</td><td class="num">≈ 278</td><td class="num">354 m</td><td>Zhang et al.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Píxeles del DEM, en promedio: \(\ell^2 / 30^2\). Por ejemplo, \(250^2 / 900 \approx 69\).
+    Una celda concreta solo puede tener ciertos valores, porque por cada eje caben 3 o 4 centros de
+    píxel en 100 m (8 o 9 en 250 m, 16 o 17 en 500 m): 9, 12 o 16 píxeles en la malla de 100 m;
+    64, 72 u 81 en la de 250 m; 256, 272 o 289 en la de 500 m.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import geopandas as gpd
+from shapely.geometry import box
+
+V = gpd.read_file("el_valle_etapa1.gpkg", layer="limite_el_valle").union_all()   # EPSG:32717
+
+def crear_malla(V, lado):
+    xmin, ymin, xmax, ymax = V.bounds
+    x0 = np.floor(xmin / lado) * lado            # origen alineado a múltiplos del lado
+    y0 = np.floor(ymin / lado) * lado
+    celdas = [box(x, y, x + lado, y + lado)
+              for x in np.arange(x0, xmax, lado)
+              for y in np.arange(y0, ymax, lado)]
+    malla = gpd.GeoDataFrame(geometry=celdas, crs=32717)
+    malla = malla[malla.centroid.within(V)].reset_index(drop=True)   # centro dentro de El Valle
+    malla["x_utm"] = malla.centroid.x
+    malla["y_utm"] = malla.centroid.y
+    malla.insert(0, "id_celda", [f"C{i:04d}" for i in range(len(malla))])
+    return malla
+
+for lado in (100, 250, 500):
+    malla = crear_malla(V, lado)
+    malla.to_file(f"malla_{lado}m.gpkg", driver="GPKG")
+    print(lado, len(malla))
+# 100 4294
+# 250 686
+# 500 170</code></pre>
+  <p class="rm-nota">La salida es un cálculo preliminar con el límite de OSM: 4 294, 686 y 170 celdas,
+    muy cerca de \(A_V/\ell^2\). Si se conservaran todas las celdas que <em>tocan</em> el límite
+    serían 4 519, 775 y 213: la diferencia son celdas del borde que casi no tienen parroquia.</p>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>geometry</th></tr></thead>
+    <tbody>
+      <tr><td>C2107</td><td class="num">725 150</td><td class="num">9 676 250</td><td>POLYGON ((725100 9676200, 725200 9676200, …))</td></tr>
+      <tr><td>C2108</td><td class="num">725 150</td><td class="num">9 676 350</td><td>POLYGON ((725100 9676300, 725200 9676300, …))</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Dos celdas ilustrativas de la malla de 100 m. Por ahora la tabla solo tiene la
+    identidad y la forma de cada celda; las 19 variables se agregan en 2.4.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El límite de El Valle en EPSG:32717.</div>
+    <div><span>Sale</span>Tres capas de celdas: <code>malla_100m</code>, <code>malla_250m</code> y
+      <code>malla_500m</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- MALLA DE 100 m                                                                        -->
+<!-- ===================================================================================== -->
+<template data-info="c-100" data-titulo="Malla de 100 m" data-tipo="Alternativa">
+  <p class="rm-lema">La malla más fina: cuadrados de 100 m de lado, es decir, de una hectárea (casi
+    una cancha y media de fútbol). Señala el sitio con mucha precisión, pero cada celda tiene poca
+    información dentro y son muchas filas.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Malla de 100 m</dt><dd>Una de las tres alternativas de tamaño de celda. El recuadro
+      punteado del diagrama indica una <strong>alternativa que se prueba</strong>: no se elige de
+      antemano, se compara con las otras dos en la Etapa 3.</dd></div>
+    <div><dt>Celdas de 100 × 100 m</dt><dd>Cada celda mide 10 000 m² = 1 ha = 0.01 km².</dd></div>
+    <div><dt>≈ 4 300 celdas</dt><dd>\(43.03 / 0.01 = 4\,303\): el área de El Valle dividida para el área
+      de una celda. Es aproximado porque las celdas del borde no encajan exacto con el límite.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> esta malla da la ubicación más precisa: el
+    centro de la celda está, como mucho, a 71 m de cualquiera de sus puntos. Es la escala que usaron
+    Niu et al. para ubicar estaciones de metro. Su punto débil es que cada celda es tan pequeña que
+    muchas variables quedan en 0 (sin escuelas, sin habitantes) y que, con la estrategia A, las celdas
+    con una radiobase 4G son una fracción mínima del total.</div>
+
+  <h3>Los números de esta malla</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Dato</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+      <tr><td>Área de una celda</td><td class="num">1 ha = 0.01 km²</td><td>\(100 \times 100\) m</td></tr>
+      <tr><td>Celdas</td><td class="num">≈ 4 303</td><td>\(43.03 / 0.01\)</td></tr>
+      <tr><td>Píxeles del DEM (30 m) por celda</td><td class="num">9 a 16 (≈ 11)</td><td>\(100^2 / 30^2 = 11.1\)</td></tr>
+      <tr><td>Error máximo de ubicación</td><td class="num">70.7 m</td><td>\(\tfrac{\sqrt{2}}{2} \times 100\)</td></tr>
+      <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">100</td><td>\((1000/100)^2\)</td></tr>
+      <tr><td>Habitantes promedio por celda</td><td class="num">≈ 5.7</td><td>\(24\,314 / 4\,303\)</td></tr>
+      <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">83</td><td>cálculo preliminar</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 3 012 / 1 291</td><td>70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Ventajas y desventajas</h3>
+  <ul>
+    <li><strong>A favor:</strong> precisión de ubicación; muchas filas para aprender (en la estrategia
+      B); distingue una loma de la quebrada de al lado.</li>
+    <li><strong>En contra:</strong> cada celda tiene solo 9 a 16 píxeles del DEM (unos 11 en
+      promedio), así que la altitud media y la pendiente son más "ruidosas"; la población repartida
+      queda muy diluida; hay que calcular 4 300 cuencas visuales (la variable más lenta); y, en la
+      estrategia A, las positivas son poquísimas. Si hubiera, por ejemplo, 10 radiobases 4G dentro de
+      El Valle, serían a lo sumo 10 de 4 303 celdas (0.2 %). Como los 0 se sortean (5 por cada
+      positiva, paso 2.7), la tabla A queda en 1:5, pero con solo unas 60 filas y miles de celdas sin
+      radiobase entre las que sortear: el resultado puede cambiar bastante según qué celdas salgan en
+      el sorteo.</li>
+  </ul>
+  <p class="rm-nota">El número de radiobases es ilustrativo. El conteo de Chilcapamba es un cálculo
+    preliminar con los datos reales del PDOT y una malla alineada a múltiplos de 100 m. Las filas de
+    entrenamiento y prueba siguen la regla de scikit-learn: el 30 % de prueba se redondea hacia
+    arriba.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import pandas as pd
+from rasterstats import zonal_stats
+
+malla_100 = crear_malla(V, 100)                          # función del paso 2.3
+px = zonal_stats(malla_100.geometry, "dem_el_valle_utm17s_30m.tif", stats=["count"])
+print(pd.Series([p["count"] for p in px]).describe())  # entre 9 y 16 píxeles por celda</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 100\) m.</div>
+    <div><span>Sale</span><code>malla_100m.gpkg</code>: unas 4 300 celdas, que dan las tablas C1
+      (estrategia A) y C2 (estrategia B).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- MALLA DE 250 m                                                                        -->
+<!-- ===================================================================================== -->
+<template data-info="c-250" data-titulo="Malla de 250 m" data-tipo="Alternativa">
+  <p class="rm-lema">La opción intermedia: cuadrados de 250 m de lado (6.25 ha). Cada celda resume
+    bastante terreno para que sus variables sean estables, y todavía señala una zona pequeña.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Malla de 250 m</dt><dd>La alternativa de tamaño intermedio. Como las otras dos, se prueba
+      y se compara en la Etapa 3.</dd></div>
+    <div><dt>Celdas de 250 × 250 m</dt><dd>Cada celda mide 62 500 m² = 6.25 ha = 0.0625 km².</dd></div>
+    <div><dt>≈ 690 celdas</dt><dd>\(43.03 / 0.0625 \approx 688\). El diagrama lo redondea a 690.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> es la escala más cercana al problema: Sakti et
+    al. trabajaron con celdas de 250 m justamente para priorizar la construcción de radiobases, y
+    obtuvieron un AUC de 0.7315 (área bajo la curva ROC: 0.5 equivale a clasificar al azar y 1 a una
+    clasificación perfecta). En El Valle, una celda de 250 m es del orden del tamaño de una
+    comunidad pequeña: el círculo de área equivalente de Chilcapamba (63.21 ha) toca 18 celdas, y 4 de
+    ellas quedan completamente dentro y reciben 171.7 habitantes cada una.</div>
+
+  <h3>Los números de esta malla</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Dato</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+      <tr><td>Área de una celda</td><td class="num">6.25 ha = 0.0625 km²</td><td>\(250 \times 250\) m</td></tr>
+      <tr><td>Celdas</td><td class="num">≈ 688</td><td>\(43.03 / 0.0625\)</td></tr>
+      <tr><td>Píxeles del DEM (30 m) por celda</td><td class="num">64 a 81 (≈ 69)</td><td>\(250^2 / 30^2 = 69.4\)</td></tr>
+      <tr><td>Error máximo de ubicación</td><td class="num">176.8 m</td><td>\(\tfrac{\sqrt{2}}{2} \times 250\)</td></tr>
+      <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">16</td><td>\((1000/250)^2\)</td></tr>
+      <tr><td>Habitantes promedio por celda</td><td class="num">≈ 35.3</td><td>\(24\,314 / 688\)</td></tr>
+      <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">18</td><td>cálculo preliminar</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 481 / 207</td><td>70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="rm-ejemplo">
+    <p><strong>¿Por qué 171.7 habitantes?</strong> Una celda de 250 m que cae entera dentro del
+      círculo de Chilcapamba recibe la fracción de la comunidad que corresponde a su área:
+      \(1\,736 \times \dfrac{6.25\ \text{ha}}{63.21\ \text{ha}} = 171.7\).</p>
+    <p class="rm-nota">Datos reales del PDOT; el conteo de celdas es un cálculo preliminar con una malla
+      alineada a múltiplos de 250 m.</p>
+  </div>
+
+  <h3>Ventajas y desventajas</h3>
+  <ul>
+    <li><strong>A favor:</strong> de 64 a 81 píxeles del DEM por celda dan una altitud y una
+      pendiente estables; la población queda menos diluida; el número de filas todavía permite
+      entrenar y validar por bloques; es la escala de un antecedente de radiobases.</li>
+    <li><strong>En contra:</strong> una celda puede mezclar una loma y una quebrada, y el sitio
+      propuesto puede quedar hasta 177 m del mejor punto real dentro de la celda.</li>
+  </ul>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">malla_250 = crear_malla(V, 250)                          # función del paso 2.3
+
+# Bloque de 1 km al que pertenece cada celda (se usará en la validación espacial, 2.8)
+bloque = ((malla_250["x_utm"] // 1000).astype(int).astype(str) + "_" +
+          (malla_250["y_utm"] // 1000).astype(int).astype(str))
+print(len(malla_250), bloque.nunique(), bloque.value_counts().max())   # como mucho 16 por bloque</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 250\) m.</div>
+    <div><span>Sale</span><code>malla_250m.gpkg</code>: unas 690 celdas, que dan las tablas C3
+      (estrategia A) y C4 (estrategia B).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- MALLA DE 500 m                                                                        -->
+<!-- ===================================================================================== -->
+<template data-info="c-500" data-titulo="Malla de 500 m" data-tipo="Alternativa">
+  <p class="rm-lema">La malla más gruesa: cuadrados de 500 m de lado (25 ha). Cada celda resume mucho
+    terreno, así que sus números son muy estables, pero apunta a una zona amplia y deja pocas filas
+    para aprender.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Malla de 500 m</dt><dd>La alternativa de celdas grandes. Se prueba y se compara con las
+      otras dos en la Etapa 3.</dd></div>
+    <div><dt>Celdas de 500 × 500 m</dt><dd>Cada celda mide 250 000 m² = 25 ha = 0.25 km².</dd></div>
+    <div><dt>≈ 170 celdas</dt><dd>\(43.03 / 0.25 \approx 172\). El diagrama lo redondea a 170.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> esta malla sirve de contraste. Zhang et al.
+    usaron celdas de 500 m para ubicar residencias para adultos mayores; la limitación de ese trabajo
+    es que esas celdas resultan demasiado grandes para señalar un terreno concreto. Aquí se comprueba
+    si, para una radiobase, que tiene un alcance de kilómetros, esa escala resulta suficiente o no. Gracias al origen alineado,
+    cada celda de 500 m contiene exactamente 4 de 250 m y 25 de 100 m en el interior de la
+    parroquia.</div>
+
+  <h3>Los números de esta malla</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Dato</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+      <tr><td>Área de una celda</td><td class="num">25 ha = 0.25 km²</td><td>\(500 \times 500\) m</td></tr>
+      <tr><td>Celdas</td><td class="num">≈ 172</td><td>\(43.03 / 0.25\)</td></tr>
+      <tr><td>Píxeles del DEM (30 m) por celda</td><td class="num">256 a 289 (≈ 278)</td><td>\(500^2 / 30^2 = 277.8\)</td></tr>
+      <tr><td>Error máximo de ubicación</td><td class="num">353.6 m</td><td>\(\tfrac{\sqrt{2}}{2} \times 500\)</td></tr>
+      <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">4</td><td>\((1000/500)^2\)</td></tr>
+      <tr><td>Habitantes promedio por celda</td><td class="num">≈ 141.4</td><td>\(24\,314 / 172\)</td></tr>
+      <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">8</td><td>cálculo preliminar</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 120 / 52</td><td>70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Ventajas y desventajas</h3>
+  <ul>
+    <li><strong>A favor:</strong> variables muy estables (de 256 a 289 píxeles del DEM por celda);
+      cálculo rápido; en la estrategia A hay pocas celdas sin radiobase entre las que sortear los 0,
+      así que el sorteo abarca buena parte de la parroquia y depende menos de la suerte.</li>
+    <li><strong>En contra:</strong> solo unas 120 filas para entrenar en la estrategia B; una celda
+      mezcla zonas con y sin señal, así que <code>deficit_4g</code> toma muchos valores intermedios
+      (0.3, 0.6...); y el sitio propuesto puede quedar hasta 354 m del mejor punto real de la
+      celda.</li>
+  </ul>
+
+  <h3>Así se ve en Python: comprobar que las mallas encajan</h3>
+<pre><code class="language-python">import geopandas as gpd
+
+malla_500 = crear_malla(V, 500)                          # función del paso 2.3
+malla_100 = crear_malla(V, 100)
+
+# ¿En qué celda de 500 m cae el centro de cada celda de 100 m?
+hijas = gpd.GeoDataFrame(malla_100[["id_celda"]], geometry=malla_100.centroid, crs=32717)
+madre = gpd.sjoin(hijas, malla_500[["id_celda", "geometry"]], predicate="within",
+                  lsuffix="100", rsuffix="500")
+print(madre.groupby("id_celda_500").size().value_counts())   # en el interior: 25 hijas por celda</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 500\) m.</div>
+    <div><span>Sale</span><code>malla_500m.gpkg</code>: unas 170 celdas, que dan las tablas C5
+      (estrategia A) y C6 (estrategia B).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 2.4 CALCULAR 19 VARIABLES POR CELDA                                                   -->
+<!-- ===================================================================================== -->
+<template data-info="n-variables" data-titulo="2.4 Calcular 19 variables por celda" data-tipo="Proceso">
+  <p class="rm-lema">Cada celda recibe 19 números que la describen: cómo le llega el 4G, cómo es su
+    relieve, cuánta gente y qué servicios hay, y si se puede construir ahí. Se hace con estadística
+    zonal y operaciones entre capas, y se repite en las tres mallas: salen tres tablas.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se "pasa" cada capa de la base de datos por encima de las celdas y se resume lo que cae dentro de
+    cada una. Según el tipo de capa, el resumen es distinto:</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Operación</th><th>Qué hace</th><th>Variables</th><th>Herramienta</th></tr></thead>
+    <tbody>
+      <tr><td>Estadística zonal<br>(ráster)</td><td>media, máximo o moda<br>de los píxeles de la celda<br>(la media de un ráster 0/1<br>da una fracción)</td><td><code>alt_media_m</code>, <code>alt_max_m</code>,<br><code>pendiente_deg</code>, <code>tpi_m</code>,<br><code>uso_suelo</code>, <code>conductividad_S_m</code>,<br><code>exclusion</code></td><td><code>rasterstats</code></td></tr>
+      <tr><td>Proporción de área<br>(vectorial)</td><td>qué fracción de la celda<br>cubre un polígono</td><td><code>deficit_4g</code>, <code>clase_4g</code>,<br><code>poblacion</code>, <code>pob_sin_4g</code></td><td><code>geopandas.overlay</code></td></tr>
+      <tr><td>Conteo de puntos</td><td>cuántos elementos caen<br>dentro de la celda</td><td><code>n_escuelas</code>, <code>n_salud</code>,<br><code>n_urbanizaciones</code></td><td><code>geopandas.sjoin</code></td></tr>
+      <tr><td>Distancia</td><td>del centro de la celda al<br>elemento más cercano, o cuántos<br>hay dentro de un radio</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>,<br><code>dist_via_m</code></td><td><code>distance</code>, <code>cKDTree</code></td></tr>
+      <tr><td>Cálculo desde el centro</td><td>cuenca visual desde<br>una antena en la celda</td><td><code>visibilidad_km2</code></td><td>GDAL (<em>viewshed</em>)</td></tr>
+      <tr><td>Cociente</td><td>una variable dividida<br>para el área</td><td><code>densidad_hab_km2</code></td><td>pandas</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Variable</dt><dd>Una columna de la tabla: una propiedad medible de la celda, como su
+      altitud media. En aprendizaje automático se llama <em>característica</em> (<em>feature</em>).</dd></div>
+    <div><dt>19 variables por celda</dt><dd>4 de cobertura 4G, 5 de topografía, 6 de beneficio social y
+      4 de viabilidad. Cada grupo tiene su propio bloque en el diagrama (abajo de este).</dd></div>
+    <div><dt>Estadística zonal</dt><dd>Resumir los píxeles de un ráster que caen dentro de una "zona"
+      (aquí, la celda) con un solo número: media, máximo, moda... Por defecto, un píxel cuenta si su
+      <strong>centro</strong> cae dentro de la celda.</dd></div>
+    <div><dt>Capa</dt><dd>Cada archivo de la base de datos. Puede ser <strong>ráster</strong> (una
+      rejilla de píxeles con un valor cada uno, como el DEM de 30 m) o <strong>vectorial</strong>
+      (puntos, líneas o polígonos, como las radiobases, las vías o las bandas 4G).</dd></div>
+    <div><dt>Píxel</dt><dd>Cada cuadradito de un ráster. En el DEM mide 30 × 30 m y guarda la altitud
+      del terreno en ese lugar.</dd></div>
+    <div><dt>Sobre las tres mallas</dt><dd>El mismo cálculo se repite con las celdas de 100, 250 y
+      500 m. Las capas no cambian; solo cambia el tamaño de la "zona" que las resume.</dd></div>
+    <div><dt>Una tabla por malla</dt><dd>El resultado: tres tablas de unas 4 303, 688 y 172 filas, cada
+      una con 19 columnas de variables más <code>id_celda</code>, <code>x_utm</code>,
+      <code>y_utm</code> y la geometría.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> los rásteres son el DEM Copernicus de 30 m
+    (<code>dem_el_valle_utm17s_30m.tif</code>), la pendiente y el TPI que se derivan de él, y el
+    <em>clutter</em> de la SUPERTEL (60 m). Las capas vectoriales son las bandas 4G, la zona de déficit
+    (2.2), las radiobases 4G, los círculos de las 49 comunidades del PDOT, las escuelas, los centros de
+    salud, las urbanizaciones, las vías y las zonas de exclusión. Niu et al. también describieron cada
+    celda de su malla de 100 m con 19 variables. Esta representación en celdas es la que describe el
+    marco teórico (análisis de idoneidad con capas de un SIG, Malczewski), con una diferencia: aquí
+    los pesos de cada capa no los fija una persona, los aprende el modelo.</div>
+
+  <h3>Las fórmulas: los cuatro tipos de resumen</h3>
+  <p>Con \(P_c\) el conjunto de píxeles cuyo centro cae en la celda \(c\) y \(z_p\) el valor del píxel
+    \(p\):</p>
+  $$\bar{z}(c) = \frac{1}{|P_c|}\sum_{p \in P_c} z_p \qquad z_{\max}(c) = \max_{p \in P_c} z_p$$
+  <p>Proporción de la celda cubierta por una zona \(Z\) (por ejemplo, el déficit 4G):</p>
+  $$f(c, Z) = \frac{A(c \cap Z)}{A(c)} \in [0, 1]$$
+  <p>Conteo de elementos \(Q\) en la celda y distancia desde el centro \(o_c\) al más cercano:</p>
+  $$n(c) = \#\{\, q \in Q : q \in c \,\} \qquad d(c) = \min_{q \in Q} \lVert o_c - q \rVert$$
+
+  <h3>Un ejemplo con números: estadística zonal en una celda de 100 m</h3>
+  <div class="rm-ejemplo">
+    <p>El centro de 12 píxeles del DEM cae dentro de la celda (en una celda de 100 m caben 3 o 4
+      centros de píxel por eje, así que siempre son 9, 12 o 16). Sus altitudes (m):
+      2 701, 2 704, 2 706, 2 709, 2 703, 2 707, 2 711, 2 714, 2 708, 2 712, 2 716 y 2 710.</p>
+    <p>Suma = 32 501 → <code>alt_media_m</code> = 32 501 / 12 = <b>2 708.4 m</b>;
+      <code>alt_max_m</code> = <b>2 716 m</b>.</p>
+    <p class="rm-nota">Altitudes ilustrativas, dentro del rango real de El Valle (2 482 a 3 103 m).</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+from rasterstats import zonal_stats
+
+# Estadística zonal en su forma mínima: un diccionario por celda
+malla = gpd.read_file("malla_100m.gpkg")                  # una malla del paso 2.3
+z = zonal_stats(malla.geometry, "dem_el_valle_utm17s_30m.tif", stats=["count", "mean", "max"])
+print(z[0])          # p. ej. {'count': 12, 'mean': 2708.42, 'max': 2716.0} (media redondeada)
+
+VARIABLES = [
+    "deficit_4g", "clase_4g", "dist_rb4g_km", "n_rb4g_2km",                     # cobertura 4G
+    "alt_media_m", "alt_max_m", "pendiente_deg", "tpi_m", "visibilidad_km2",    # topografía
+    "poblacion", "densidad_hab_km2", "pob_sin_4g",
+    "n_escuelas", "n_salud", "n_urbanizaciones",                                # beneficio social
+    "dist_via_m", "uso_suelo", "conductividad_S_m", "exclusion",                # viabilidad
+]
+
+for lado in (100, 250, 500):
+    malla = gpd.read_file(f"malla_{lado}m.gpkg")          # celdas del paso 2.3
+    malla = variables_cobertura(malla)                    # 4 columnas (ver "Cobertura 4G")
+    malla = variables_topografia(malla)                   # 5 columnas (ver "Topografía")
+    malla = variables_sociales(malla)                     # 6 columnas (ver "Beneficio social")
+    malla = variables_viabilidad(malla)                   # 4 columnas (ver "Viabilidad")
+    faltan = set(VARIABLES) - set(malla.columns)
+    assert not faltan, faltan                             # están las 19
+    malla.to_file(f"malla_{lado}m.gpkg", driver="GPKG")   # tabla de esta malla: va a 2.5
+    print(lado, "m:", malla.shape)</code></pre>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>deficit_4g</th><th>alt_media_m</th><th>pendiente_deg</th><th>poblacion</th><th>dist_via_m</th><th>exclusion</th><th>…</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">0.85</td><td class="num">2 635</td><td class="num">12.4</td><td class="num">145.2</td><td class="num">180</td><td class="num">0</td><td>…</td></tr>
+      <tr><td>C0422</td><td class="num">727 625</td><td class="num">9 675 125</td><td class="num">0.10</td><td class="num">2 643</td><td class="num">4.1</td><td class="num">380.6</td><td class="num">60</td><td class="num">0</td><td>…</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Dos filas de la malla de 250 m: coordenadas y altitud media reales (DEM Copernicus);
+    el resto, ilustrativo. Todavía no hay etiqueta: se agrega en 2.7.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las tres mallas de 2.3, la zona de déficit de 2.2 y todas las capas del
+      Producto 1.</div>
+    <div><span>Sale</span>Tres tablas (una por malla) con 19 variables por celda. Pasan a la
+      exploración (2.5).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- COBERTURA 4G (4 VARIABLES)                                                            -->
+<!-- ===================================================================================== -->
+<template data-info="g-cobertura" data-titulo="Cobertura 4G (4 variables)" data-tipo="Proceso">
+  <p class="rm-lema">Cuatro números que dicen cómo llega hoy el 4G a la celda: qué parte de ella tiene
+    señal insuficiente, qué nivel de señal domina, a qué distancia está la radiobase 4G más cercana y
+    cuántas hay en 2 km a la redonda.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se combinan los mapas de las dos operadoras en uno solo:
+      en cada punto se queda el <strong>mejor nivel</strong> de los dos (criterio propuesto, el mismo
+      del déficit de 2.2).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se cruza ese mapa con las celdas y se mide cuánta área de
+      cada celda cae en cada nivel: alta, media, baja o sin servicio.</div></div>
+    <div class="rm-paso"><span>3</span><div>Con esas áreas salen <code>deficit_4g</code> (fracción baja +
+      sin servicio) y <code>clase_4g</code> (el nivel con más área).</div></div>
+    <div class="rm-paso"><span>4</span><div>Desde el centro de cada celda se mide la distancia a las
+      radiobases 4G del paso 1.3 y se cuentan las que están a menos de 2 km.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>% del área con RSRP &lt; −120 dBm → <code>deficit_4g</code></dt><dd>Qué fracción de la
+      celda cae en la zona de déficit 4G: señal baja (−140 a −120 dBm) o sin servicio. Se guarda entre
+      0 y 1: 0.35 significa 35 %. Es 0 si toda la celda tiene buena señal y 1 si nada la tiene.</dd></div>
+    <div><dt>Nivel de RSRP predominante → <code>clase_4g</code></dt><dd>El nivel que ocupa más área
+      dentro de la celda, con un código: 0 sin servicio, 1 baja, 2 media, 3 alta. Es una variable
+      <em>ordinal</em>: el orden importa (3 es mejor que 2), pero no es una medida en dBm.</dd></div>
+    <div><dt>Radiobase 4G</dt><dd>Un sitio con antenas LTE (<em>eNodeB</em>) de Movistar o Claro. Un
+      mismo sitio suele tener varios sectores (antenas apuntando a distintos azimuts): se cuenta como
+      <strong>una</strong> radiobase, no como tres.</dd></div>
+    <div><dt>Distancia a la radiobase 4G más cercana → <code>dist_rb4g_km</code></dt><dd>La distancia
+      en línea recta, en km, desde el centro de la celda hasta la radiobase 4G más próxima, sea de la
+      operadora que sea. Como todo está en UTM, es la distancia de Pitágoras en metros dividida para
+      1 000.</dd></div>
+    <div><dt>Radiobases 4G a menos de 2 km → <code>n_rb4g_2km</code></dt><dd>Cuántas radiobases 4G
+      hay dentro de un círculo de 2 km de radio alrededor del centro de la celda. Mide qué tan
+      "servida" está la zona: 0 indica una zona aislada de la red. El radio de 2 km es un valor de
+      partida.</dd></div>
+    <div><dt>Mejor nivel entre operadoras</dt><dd>Si en un punto Movistar llega con señal baja y Claro
+      con media, el punto cuenta como "media". Así el déficit marca las zonas donde nadie da buen
+      servicio.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> las radiobases salen del paso 1.3: los
+    formularios que las operadoras reportan a la ARCOTEL (RFE-1A de Claro, con las coordenadas de cada
+    estructura en el RNE-1A, y SMA-RT-008 de Movistar), filtrados a tecnología LTE. Se conservan las de
+    El Valle y 5 km a la redonda porque una celda del borde puede tener su radiobase más cercana fuera
+    de la parroquia. La capa del paso 1.3 trae una fila por sector y banda (como el RFE-1A), por lo
+    que antes se deja una sola fila por código de estructura para contar sitios. Sakti et al. también
+    usaron la distancia a las radiobases actuales como variable, aunque sin mapas de cobertura; aquí
+    se usan las dos cosas.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Con \(D\) la zona de déficit (2.2), \(Z_n\) la zona donde el mejor nivel es \(n\), \(o_c\) el
+    centro de la celda y \(R\) el conjunto de radiobases 4G:</p>
+  $$\text{deficit\_4g}(c) = \frac{A(c \cap D)}{A(c)} = \frac{A(c \cap Z_0) + A(c \cap Z_1)}{A(c)}$$
+  $$\text{clase\_4g}(c) = \arg\max_{n\, \in\, \{0,1,2,3\}} A(c \cap Z_n)$$
+  $$\text{dist\_rb4g\_km}(c) = \frac{1}{1000}\,\min_{j \in R} \sqrt{(x_c - x_j)^2 + (y_c - y_j)^2}$$
+  $$\text{n\_rb4g\_2km}(c) = \#\{\, j \in R : d(o_c, j) \lt 2000\ \text{m} \,\}$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p>Una celda de 250 m (6.25 ha) queda así al cruzarla con el mapa combinado:</p>
+    <ul>
+      <li>Media: 2.50 ha · Baja: 2.75 ha · Sin servicio: 1.00 ha · Alta: 0 ha</li>
+      <li><code>deficit_4g</code> = (2.75 + 1.00) / 6.25 = <b>0.60</b></li>
+      <li><code>clase_4g</code> = <b>1</b> (baja: es el nivel con más área, 2.75 ha)</li>
+    </ul>
+    <p>Las radiobases 4G más cercanas a su centro están a 1.30, 1.90, 2.60 y 3.40 km:</p>
+    <ul>
+      <li><code>dist_rb4g_km</code> = <b>1.30</b></li>
+      <li><code>n_rb4g_2km</code> = <b>2</b> (las de 1.30 y 1.90 km)</li>
+    </ul>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import geopandas as gpd
+from scipy.spatial import cKDTree
+
+GPKG = "el_valle_etapa1.gpkg"                            # Producto 1
+NIVEL = {"alta": 3, "media": 2, "baja": 1}               # 0 = sin servicio
+
+mov = gpd.read_file(GPKG, layer="cobertura4g_movistar")
+cla = gpd.read_file(GPKG, layer="cobertura4g_claro")
+mov["n_mov"] = mov["nivel"].map(NIVEL)
+cla["n_cla"] = cla["nivel"].map(NIVEL)
+
+# 1) Mejor nivel de las dos operadoras en cada punto
+mejor = gpd.overlay(mov[["n_mov", "geometry"]], cla[["n_cla", "geometry"]], how="union")
+mejor["n"] = mejor[["n_mov", "n_cla"]].fillna(0).max(axis=1).astype(int)
+
+# 2) Área de cada nivel dentro de cada celda
+m = malla.set_index("id_celda")
+trozos = gpd.overlay(malla[["id_celda", "geometry"]], mejor[["n", "geometry"]], how="intersection")
+trozos["a"] = trozos.area
+area = (trozos.pivot_table(index="id_celda", columns="n", values="a", aggfunc="sum")
+              .reindex(index=m.index, columns=[1, 2, 3]).fillna(0))
+area[0] = (m.area - area.sum(axis=1)).clip(lower=0)     # lo que no cubre ningún polígono
+
+m["deficit_4g"] = (area[0] + area[1]) / m.area           # RSRP &lt; −120 dBm o sin servicio
+m["clase_4g"] = area[[0, 1, 2, 3]].idxmax(axis=1)        # nivel con más área
+
+# 3) Radiobases 4G: sectores LTE de El Valle + 5 km (paso 1.3) → sitios
+rb = gpd.read_file(GPKG, layer="radiobases_lte")         # una fila por sector y banda
+rb = rb.drop_duplicates(subset=["operadora", "cod_estructura"])   # una fila por sitio (estructura)
+arbol = cKDTree(np.column_stack([rb.geometry.x, rb.geometry.y]))
+centros = np.column_stack([m["x_utm"], m["y_utm"]])
+d, _ = arbol.query(centros)                               # distancia en metros
+m["dist_rb4g_km"] = d / 1000
+m["n_rb4g_2km"] = [len(v) for v in arbol.query_ball_point(centros, r=2000)]
+malla = m.reset_index()</code></pre>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>deficit_4g</th><th>clase_4g</th><th>dist_rb4g_km</th><th>n_rb4g_2km</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">0.85</td><td class="num">1</td><td class="num">3.20</td><td class="num">0</td></tr>
+      <tr><td>C0422</td><td class="num">0.10</td><td class="num">3</td><td class="num">3.00</td><td class="num">0</td></tr>
+      <tr><td>C0517</td><td class="num">1.00</td><td class="num">0</td><td class="num">5.80</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. C0421 y C0422 son vecinas (sus centros están a 250 m), así que
+    su distancia a la radiobase 4G más cercana no puede diferir en más de 0.25 km.
+    <code>deficit_4g</code> y <code>clase_4g</code> miden casi lo mismo desde ángulos distintos: si
+    resultan casi iguales, el paso 2.5 lo detectará.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las bandas 4G de Movistar y Claro, la zona de déficit (2.2), las radiobases 4G
+      del paso 1.3 y las celdas.</div>
+    <div><span>Sale</span>4 columnas nuevas en cada malla: <code>deficit_4g</code>,
+      <code>clase_4g</code>, <code>dist_rb4g_km</code> y <code>n_rb4g_2km</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- TOPOGRAFÍA (5 VARIABLES)                                                              -->
+<!-- ===================================================================================== -->
+<template data-info="g-topografia" data-titulo="Topografía (5 variables)" data-tipo="Proceso">
+  <p class="rm-lema">Cinco números que describen el relieve de la celda: qué tan alta es (en promedio
+    y en su punto más alto), qué tan empinada, si es una loma o una hondonada, y cuánto territorio de
+    El Valle se ve desde ahí.</p>
+
+  <h3>¿Por qué importa el relieve?</h3>
+  <p>En las frecuencias de 4G la señal viaja casi en línea recta: una loma entre la antena y el
+    celular crea una "sombra" sin señal. Por eso las radiobases suelen ir en puntos altos, desde donde
+    se domina la zona. A la vez, un terreno muy empinado encarece o impide la construcción. El marco
+    teórico lo resume así: el terreno define si hay línea de vista entre la estación base y el
+    usuario.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Altitud</dt><dd>Altura del terreno sobre el nivel del mar, en m s. n. m. Sale del DEM
+      Copernicus GLO-30: un ráster con un valor de altura cada 30 m. En El Valle va de 2 482 a
+      3 103 m (media 2 695 m).</dd></div>
+    <div><dt>Altitud media → <code>alt_media_m</code></dt><dd>El promedio de los píxeles del DEM que
+      caen en la celda: la altura "típica" del terreno.</dd></div>
+    <div><dt>Altitud máxima → <code>alt_max_m</code></dt><dd>El píxel más alto de la celda: el mejor
+      lugar para poner la torre dentro de ella.</dd></div>
+    <div><dt>Pendiente media → <code>pendiente_deg</code></dt><dd>El ángulo del terreno respecto de la
+      horizontal, en grados, promediado en la celda. 0° es plano; 45° sube 1 m por cada metro que se
+      avanza. En porcentaje: \(\tan\theta \times 100\), así que 15° equivalen a un 26.8 %.</dd></div>
+    <div><dt>Posición topográfica (TPI) → <code>tpi_m</code></dt><dd><em>Topographic Position
+      Index</em>: la altitud de un punto menos la altitud media de su vecindario. Positivo = loma o
+      cima (más alto que su entorno); negativo = hondonada o quebrada; cerca de 0 = llano o ladera
+      pareja.</dd></div>
+    <div><dt>Vecindario</dt><dd>El círculo alrededor de cada punto con el que se compara en el TPI.
+      Aquí, de 1 km de radio (valor de partida). Cabe dentro del margen de 1.5 km con el que se
+      recortó el DEM, así que las celdas del borde también tienen vecindario completo.</dd></div>
+    <div><dt>Área visible desde la celda → <code>visibilidad_km2</code></dt><dd>La <em>cuenca
+      visual</em> (<em>viewshed</em>): cuántos km² de El Valle se ven desde una antena puesta en el
+      centro de la celda, es decir, cuántos píxeles tienen línea de vista libre hacia ella.</dd></div>
+    <div><dt>Línea de vista</dt><dd>Que la recta entre la antena y un punto no choque con el terreno.
+      Si una loma se interpone, el punto queda "oculto".</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la cuenca visual se calcula con una antena
+    hipotética a 30 m sobre el terreno y un celular a 1.5 m (valores de partida; la altura de la
+    antena puede tomarse de la mediana de las alturas base-antena del RFE-1A). Sakti et al. usaron la
+    elevación y la pendiente para medir la aptitud física del terreno, y en Jeske et al. la elevación
+    media del terreno estuvo entre las variables más influyentes. En cambio, Jeske et al. vieron que
+    la línea de vista punto a punto aportó poco a su modelo de RSRP; aquí la visibilidad mide otra
+    cosa (cuánto territorio domina un sitio) y el paso 3.6 dirá cuánto pesa.</div>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>Pendiente</strong> de cada píxel \((i, j)\) con diferencias centrales, \(\Delta = 30\) m:</p>
+  $$\frac{\partial z}{\partial x} \approx \frac{z_{i,j+1} - z_{i,j-1}}{2\Delta}
+    \qquad \frac{\partial z}{\partial y} \approx \frac{z_{i-1,j} - z_{i+1,j}}{2\Delta}$$
+  $$\theta = \frac{180}{\pi}\,\arctan\sqrt{\left(\frac{\partial z}{\partial x}\right)^{2} + \left(\frac{\partial z}{\partial y}\right)^{2}}
+    \qquad \text{pendiente\_deg}(c) = \frac{1}{|P_c|}\sum_{p \in P_c} \theta_p$$
+  <p><strong>TPI</strong> de cada píxel, con \(N_R(p)\) los píxeles a menos de \(R = 1\) km, y su media
+    en la celda:</p>
+  $$\text{TPI}(p) = z_p - \frac{1}{|N_R(p)|}\sum_{q \in N_R(p)} z_q
+    \qquad \text{tpi\_m}(c) = \frac{1}{|P_c|}\sum_{p \in P_c} \text{TPI}(p)$$
+  <p><strong>Visibilidad.</strong> Un píxel \(q\) se ve desde la antena en \(o\) (altura
+    \(z_o + h\)) si ningún punto \(p\) intermedio del perfil queda por encima de la recta:</p>
+  $$\frac{z_p - (z_o + h)}{d(o, p)} \lt \frac{(z_q + h_m) - (z_o + h)}{d(o, q)} \quad \text{para todo } p \text{ entre } o \text{ y } q$$
+  $$\text{visibilidad\_km2}(c) = \frac{900\ \text{m}^2 \times \#\{\, q \in V : q \text{ visible desde } o_c \,\}}{10^{6}}$$
+  <p>\(h\) = 30 m (antena), \(h_m\) = 1.5 m (celular). La curvatura de la Tierra baja el terreno lejano
+    apenas unos 1.5 m a 5 km, casi nada, pero el cálculo la incluye.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>Pendiente.</strong> Un píxel tiene al este 2 712 m y al oeste 2 700 m; al norte 2 715 m y
+      al sur 2 706 m. Entonces \(\partial z/\partial x = 12/60 = 0.20\) y
+      \(\partial z/\partial y = 9/60 = 0.15\). \(\sqrt{0.20^2 + 0.15^2} = 0.25\) y
+      \(\arctan(0.25) = 14.0^\circ\): justo por debajo de los 15° de la estrategia B.</p>
+    <p><strong>TPI.</strong> Una celda con altitud media de 2 790 m, rodeada por un vecindario que
+      promedia 2 745 m: TPI = <b>+45 m</b> (loma). Otra con 2 610 m en un entorno de 2 650 m:
+      TPI = <b>−40 m</b> (hondonada).</p>
+    <p><strong>Visibilidad.</strong> Si desde la antena se ven 12 400 píxeles de El Valle:
+      \(12\,400 \times 900 = 11\,160\,000\ \text{m}^2 = 11.16\ \text{km}^2\), el 26 % de la
+      parroquia.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import geopandas as gpd
+import rasterio
+from rasterio.features import geometry_mask
+from rasterstats import zonal_stats
+from scipy.ndimage import convolve
+from osgeo import gdal
+
+DEM = "dem_el_valle_utm17s_30m.tif"        # Copernicus GLO-30, EPSG:32717, El Valle + 1.5 km
+
+# 1) Altitud media y máxima: estadística zonal directa
+z = zonal_stats(malla.geometry, DEM, stats=["mean", "max"])     # usa el nodata (-9999) del archivo
+malla["alt_media_m"] = [s["mean"] for s in z]
+malla["alt_max_m"] = [s["max"] for s in z]
+
+# 2) Rásteres derivados: pendiente (grados) y TPI (m)
+with rasterio.open(DEM) as src:
+    dem = src.read(1).astype("float64")
+    dem[dem == src.nodata] = np.nan
+    afin, paso = src.transform, src.res[0]                      # paso = 30 m
+
+dz_dy, dz_dx = np.gradient(dem, paso)                           # diferencias centrales
+pendiente = np.degrees(np.arctan(np.hypot(dz_dx, dz_dy)))
+
+R = 1000                                                        # radio del vecindario (valor de partida)
+n = int(R // paso)
+yy, xx = np.mgrid[-n:n + 1, -n:n + 1]
+disco = ((xx**2 + yy**2) * paso**2 &lt;= R**2).astype(float)
+suma = convolve(np.nan_to_num(dem), disco, mode="constant")
+cuenta = convolve((~np.isnan(dem)).astype(float), disco, mode="constant")
+tpi = dem - suma / cuenta                                       # positivo = loma
+
+for col, capa in [("pendiente_deg", pendiente), ("tpi_m", tpi)]:
+    z = zonal_stats(malla.geometry, capa, affine=afin, stats=["mean"], nodata=np.nan)
+    malla[col] = [s["mean"] for s in z]
+
+# 3) Área visible (cuenca visual) desde una antena a 30 m en el centro de la celda
+V = gpd.read_file("el_valle_etapa1.gpkg", layer="limite_el_valle").union_all()
+dentro = geometry_mask([V], out_shape=dem.shape, transform=afin, invert=True)
+gdal.UseExceptions()
+banda = gdal.Open(DEM).GetRasterBand(1)
+
+def area_visible(x, y, h_antena=30.0, h_movil=1.5):
+    vs = gdal.ViewshedGenerate(banda, "MEM", "", [], x, y, h_antena, h_movil,
+                               255, 0, 0, 0,          # visible, oculto, fuera de rango, sin dato
+                               0.75,                  # curvatura con Tierra de radio 4/3 (ondas de radio)
+                               gdal.GVM_Edge, 20000)  # 20 km: cubre todo el DEM
+    visible = vs.GetRasterBand(1).ReadAsArray() == 255
+    return (visible &amp; dentro).sum() * paso**2 / 1e6        # km² visibles dentro de El Valle
+
+malla["visibilidad_km2"] = [area_visible(x, y) for x, y in zip(malla["x_utm"], malla["y_utm"])]</code></pre>
+  <p class="rm-nota">La cuenca visual es la variable más lenta: hay que calcularla una vez por celda
+    (unas 4 300 veces en la malla de 100 m).</p>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>alt_media_m</th><th>alt_max_m</th><th>pendiente_deg</th><th>tpi_m</th><th>visibilidad_km2</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">2 635.6</td><td class="num">2 656</td><td class="num">12.4</td><td class="num">7.2</td><td class="num">11.16</td></tr>
+      <tr><td>C0422</td><td class="num">2 643.9</td><td class="num">2 665</td><td class="num">4.1</td><td class="num">8.4</td><td class="num">2.35</td></tr>
+      <tr><td>C0517</td><td class="num">3 009.6</td><td class="num">3 036</td><td class="num">31.7</td><td class="num">72.2</td><td class="num">19.02</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Altitudes y TPI: calculados con el DEM Copernicus en esas celdas de 250 m (TPI con
+    vecindario de 1 km). Pendiente y visibilidad: ilustrativas. C0517 es una loma alta y ve mucho, pero
+    su pendiente de 31.7° hace difícil construir: por eso importan todas las variables juntas y no una
+    sola.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El DEM Copernicus GLO-30 de El Valle (30 m, con margen de 1.5 km), el límite
+      parroquial y las celdas.</div>
+    <div><span>Sale</span>5 columnas nuevas: <code>alt_media_m</code>, <code>alt_max_m</code>,
+      <code>pendiente_deg</code>, <code>tpi_m</code> y <code>visibilidad_km2</code>. El ráster de
+      pendiente se reutiliza en "Viabilidad".</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- BENEFICIO SOCIAL (6 VARIABLES)                                                        -->
+<!-- ===================================================================================== -->
+<template data-info="g-social" data-titulo="Beneficio social (6 variables)" data-tipo="Proceso">
+  <p class="rm-lema">Seis números que miden a cuánta gente serviría una radiobase en la celda:
+    cuántas personas viven ahí y con qué densidad, cuántas de ellas no tienen buen 4G, y cuántas
+    escuelas, centros de salud y urbanizaciones hay.</p>
+
+  <h3>El problema: el PDOT cuenta personas por comunidad, no por celda</h3>
+  <p>El PDOT de El Valle da la población de 49 comunidades, pero no trae sus polígonos en formato SIG.
+    De cada comunidad se sabe solo <strong>dónde</strong> está (las coordenadas X, Y de la Tabla 4-50),
+    <strong>cuánta gente</strong> tiene y <strong>cuánto mide</strong> (el área de la Tabla 4-51). En
+    cambio, el modelo necesita la población de cada celda. La solución es dibujar cada comunidad como
+    un <strong>círculo de área equivalente</strong> y repartir su gente entre las celdas en
+    proporción al área (<strong>ponderación por área</strong>).</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se lee la tabla del paso 1.2: 49 filas con comunidad, X, Y,
+      habitantes y área (ha).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se calcula el <strong>radio</strong> de un círculo con la
+      misma área que la comunidad: \(r = \sqrt{A/\pi}\), con \(A\) en m² (ha × 10 000).</div></div>
+    <div class="rm-paso"><span>3</span><div>Se dibuja ese círculo con centro en las coordenadas X, Y
+      de la comunidad.</div></div>
+    <div class="rm-paso"><span>4</span><div>Se <strong>intersecan</strong> los círculos con las celdas:
+      cada círculo queda partido en pedazos, uno por cada celda que toca.</div></div>
+    <div class="rm-paso"><span>5</span><div>Cada pedazo recibe la población de su comunidad
+      multiplicada por <em>el área del pedazo dividida para el área del círculo que cae sobre la
+      malla</em>. En unas dos de cada tres comunidades es el círculo entero; en las del borde de la
+      parroquia, parte del círculo queda fuera de la malla y se divide solo para la parte que
+      queda.</div></div>
+    <div class="rm-paso"><span>6</span><div>Se <strong>suman</strong> los pedazos de cada celda: donde
+      dos círculos se solapan, la celda recibe gente de las dos comunidades.</div></div>
+    <div class="rm-paso"><span>7</span><div>Se <strong>comprueba</strong> que la suma de todas las
+      celdas da 24 314 habitantes: repartir no crea ni borra personas.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Beneficio social</dt><dd>Cuánto ganaría la gente si se instala una radiobase en la celda.
+      Es el tercer criterio del OE2, junto con la cobertura y la topografía: no basta con que falte
+      señal, importa a cuántas personas y servicios les falta.</dd></div>
+    <div><dt>PDOT</dt><dd>Plan de Desarrollo y Ordenamiento Territorial: el documento de planificación
+      de la parroquia. Aquí, la "Actualización del PDOT de la parroquia El Valle" (equipo consultor,
+      2020), cuyos datos de población vienen del PDOT de 2015.</dd></div>
+    <div><dt>Tabla 4-50 del PDOT</dt><dd>"Centro de gravedad, índice de concentración y dispersión": las
+      coordenadas X, Y (UTM) del centro de cada comunidad y su población. Con ellas el PDOT calcula
+      también el centro de gravedad de toda la parroquia.</dd></div>
+    <div><dt>Tabla 4-51 del PDOT</dt><dd>"Densidad y peso poblacional por comunidades": el área (ha), la
+      población y la densidad (hab/ha) de cada comunidad. En total, 4 404.43 ha, 24 314 habitantes y
+      5.52 hab/ha.</dd></div>
+    <div><dt>Población de la celda → <code>poblacion</code></dt><dd>Los habitantes estimados que viven
+      dentro de la celda, repartidos desde el PDOT. Es una estimación: puede tener decimales
+      (145.2 personas).</dd></div>
+    <div><dt>Densidad → <code>densidad_hab_km2</code></dt><dd>Habitantes por km²: la población de la
+      celda dividida para su área. Ojo con las unidades: el PDOT usa hab/ha y aquí se usa hab/km²
+      (1 hab/ha = 100 hab/km²).</dd></div>
+    <div><dt>Círculo de área equivalente</dt><dd>Un círculo con exactamente la misma área que la
+      comunidad según el PDOT, centrado en su X, Y. Es la forma más simple que respeta los dos datos
+      que se tienen: dónde está la comunidad y qué tan grande es.</dd></div>
+    <div><dt>Ponderación por área</dt><dd>Suponer que la gente de cada comunidad está repartida de
+      forma pareja en su círculo, así que cada m² del círculo "tiene" la misma cantidad de personas. Si
+      un 30 % del círculo cae en una celda, esa celda recibe el 30 % de la población. También se
+      llama interpolación areal.</dd></div>
+    <div><dt>Población sin cobertura 4G → <code>pob_sin_4g</code></dt><dd>Los habitantes de la celda
+      que viven dentro de la zona de déficit 4G de 2.2 (RSRP &lt; −120 dBm o sin servicio). Siempre
+      es menor o igual que <code>poblacion</code>.</dd></div>
+    <div><dt>Escuelas y centros de salud → <code>n_escuelas</code>, <code>n_salud</code></dt><dd>Cuántas
+      escuelas y cuántos centros de salud (hospitales, subcentros, dispensarios) caen dentro de la
+      celda. Vienen de OpenStreetMap (por ejemplo, <code>amenity=school</code>,
+      <code>amenity=clinic</code>) y del PDOT.</dd></div>
+    <div><dt>Urbanizaciones → <code>n_urbanizaciones</code></dt><dd>Cuántas urbanizaciones (conjuntos
+      de viviendas) hay en la celda. Si vienen como polígono, se cuentan por un punto interior para
+      no contarlas dos veces.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la población sale del PDOT de El Valle y no de
+    otra fuente, porque es el dato más detallado disponible por comunidad. El beneficio social también
+    aparece en los antecedentes: Alimpertis et al. dieron pesos a cada zona según la densidad de
+    población, y en Zhang et al. las dos variables decisivas fueron la población de la celda y la
+    distancia al centro de salud más cercano.</div>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>Radio del círculo de área equivalente</strong> de la comunidad \(k\), con \(A_k\) su área
+    en m²:</p>
+  $$\pi r_k^{2} = A_k \quad\Rightarrow\quad r_k = \sqrt{\frac{A_k}{\pi}}$$
+  <p><strong>Población de la celda</strong> \(c\), sumando lo que le aporta cada círculo \(C_k\). El
+    denominador es la parte del círculo que cae sobre la malla \(M\) (normalización propuesta):</p>
+  $$\text{poblacion}(c) = \sum_{k=1}^{49} P_k \cdot \frac{A(C_k \cap c)}{A(C_k \cap M)}$$
+  <p>Así, cada comunidad reparte el 100 % de su gente entre las celdas y se cumple:</p>
+  $$\sum_{c} \text{poblacion}(c) = \sum_{k=1}^{49} P_k = 24\,314$$
+  <p><strong>Densidad</strong>, <strong>población sin 4G</strong> (con \(D\) la zona de déficit) y
+    <strong>conteos</strong> (con \(E\) el conjunto de escuelas):</p>
+  $$\text{densidad\_hab\_km2}(c) = \frac{\text{poblacion}(c)}{A(c)\ [\text{km}^2]}
+    \qquad \text{pob\_sin\_4g}(c) = \sum_{k} P_k \cdot \frac{A(C_k \cap c \cap D)}{A(C_k \cap M)}$$
+  $$\text{n\_escuelas}(c) = \#\{\, e \in E : e \in c \,\}$$
+  <p>Si la gente se repartiera pareja dentro de la celda, \(\text{pob\_sin\_4g} \approx
+    \text{poblacion} \times \text{deficit\_4g}\). La fórmula de arriba es más exacta porque recorta cada
+    pedazo de círculo con la zona de déficit.</p>
+
+  <h3>Un ejemplo con números: el radio de cada comunidad</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Comunidad</th><th>Habitantes</th><th>Área (ha)</th><th>Radio (m)</th><th>Densidad (hab/ha)</th></tr></thead>
+    <tbody>
+      <tr><td>Chilcapamba</td><td class="num">1 736</td><td class="num">63.21</td><td class="num">448.6</td><td class="num">27.46</td></tr>
+      <tr><td>Cochapamba</td><td class="num">1 389</td><td class="num">113.96</td><td class="num">602.3</td><td class="num">12.19</td></tr>
+      <tr><td>Los Geranios</td><td class="num">1 020</td><td class="num">489.63</td><td class="num">1 248.4</td><td class="num">2.08</td></tr>
+      <tr><td>La Gloria Baja</td><td class="num">131</td><td class="num">20.35</td><td class="num">254.5</td><td class="num">6.44</td></tr>
+      <tr><td>Maluay</td><td class="num">115</td><td class="num">8.96</td><td class="num">168.9</td><td class="num">12.83</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Habitantes, área y densidad: datos reales del PDOT (Tablas 4-50 y 4-51). El radio
+    se calcula con \(r = \sqrt{A/\pi}\); por ejemplo, Chilcapamba: \(\sqrt{632\,100/\pi} = 448.6\) m.
+    Los radios van de 168.9 m (Maluay) a 1 248.4 m (Los Geranios). El círculo conserva la densidad
+    del PDOT: \(1\,736 / 63.21 = 27.46\) hab/ha.</p>
+
+  <h3>Un ejemplo paso a paso: La Gloria Baja en la malla de 500 m</h3>
+  <div class="rm-ejemplo">
+    <p>La Gloria Baja: X = 726 678.56, Y = 9 674 886.35, 131 habitantes, 20.35 ha → \(r = 254.5\) m.
+      Su círculo cae sobre 4 celdas de 500 m (se nombran por su esquina inferior izquierda):</p>
+  </div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Celda (esquina X, Y)</th><th>Pedazo del círculo (ha)</th><th>Fracción</th><th>Habitantes que recibe</th></tr></thead>
+    <tbody>
+      <tr class="rm-fila-ganadora"><td>726 500, 9 674 500</td><td class="num">14.05</td><td class="num">69.0 %</td><td class="num">90.4</td></tr>
+      <tr><td>726 500, 9 675 000</td><td class="num">4.40</td><td class="num">21.6 %</td><td class="num">28.3</td></tr>
+      <tr><td>726 000, 9 674 500</td><td class="num">1.71</td><td class="num">8.4 %</td><td class="num">11.0</td></tr>
+      <tr><td>726 000, 9 675 000</td><td class="num">0.19</td><td class="num">0.9 %</td><td class="num">1.2</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>20.35</b></td><td class="num"><b>100 %</b></td><td class="num"><b>131</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Cálculo preliminar con los datos reales del PDOT y una malla alineada a múltiplos
+    de 500 m. La celda resaltada contiene el centro de la comunidad y se lleva la mayor parte. Por
+    ejemplo: \(131 \times 14.05 / 20.35 = 90.4\).</p>
+
+  <h3>Una celda que recibe gente de varias comunidades</h3>
+  <div class="rm-ejemplo">
+    <p>La celda de 250 m con esquina en (725 000, 9 676 000) toca cuatro círculos que se solapan: queda
+      entera dentro de tres y en parte dentro del cuarto. Suma lo que le toca de cada uno:</p>
+    <ul>
+      <li>Chilcapamba (1 736 hab., 63.21 ha, celda completa dentro):
+        \(1\,736 \times 6.25 / 63.21 = 171.7\)</li>
+      <li>San Juan Loma (983 hab., 156.56 ha, celda completa dentro):
+        \(983 \times 6.25 / 156.56 = 39.2\)</li>
+      <li>Primero de Enero - Castilla Cruz (166 hab., 314.86 ha, celda completa dentro):
+        \(166 \times 6.25 / 314.86 = 3.3\)</li>
+      <li>Los Geranios (1 020 hab.): solo 2.69 ha de la celda caen en su círculo, y solo el 85 % de ese
+        círculo cae sobre la malla (415.7 de 489.63 ha), así que
+        \(1\,020 \times 2.69 / 415.7 = 6.6\)</li>
+    </ul>
+    <p><code>poblacion</code> = 171.7 + 39.2 + 3.3 + 6.6 = <b>220.8</b> habitantes, y
+      <code>densidad_hab_km2</code> = 220.8 / 0.0625 = <b>3 533</b> hab/km².</p>
+    <p>Si el 20 % de esos pedazos cayera en la zona de déficit, <code>pob_sin_4g</code> ≈ <b>44.2</b>.</p>
+    <p class="rm-nota">Población: cálculo preliminar con los 49 círculos reales. El 20 % en déficit es
+      ilustrativo.</p>
+  </div>
+
+  <h3>Qué tan bien funciona el círculo: comprobaciones</h3>
+  <ul>
+    <li><strong>Los 49 centros caen dentro de El Valle</strong>, pero algunos círculos se salen del
+      límite: el de Los Cipreses queda solo en un 51 % dentro. Sin la normalización, unas 1 090
+      personas (4.5 %) quedarían fuera de la parroquia. Con ella, cada comunidad conserva a toda su
+      gente.</li>
+    <li><strong>Los círculos se solapan:</strong> sus áreas suman 44.04 km², pero juntos cubren unos
+      28.8 km², de los cuales unos 26.3 km² caen dentro de El Valle. Por eso una celda puede recibir
+      gente de varias comunidades.</li>
+    <li><strong>Quedan huecos:</strong> los círculos cubren alrededor del 61 % de El Valle (26.3 de
+      43.03 km²). El resto queda con población 0, lo cual es razonable en zonas de cerro o de
+      cultivo, pero es una simplificación.</li>
+    <li><strong>Las comunidades no son redondas:</strong> es la principal limitación. Si más adelante se
+      consiguen los polígonos reales de las comunidades, basta con cambiar los círculos por ellos: la
+      fórmula de reparto es la misma.</li>
+  </ul>
+  <p class="rm-nota">Cifras de un cálculo preliminar con las 49 filas del PDOT y el límite de OSM.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+
+GPKG = "el_valle_etapa1.gpkg"                            # Producto 1
+
+# 1) Un círculo de área equivalente por comunidad (49 filas del PDOT, paso 1.2)
+com = pd.read_csv("poblacion_pdot_el_valle.csv")         # comunidad, x_utm, y_utm, habitantes, area_ha
+com["r_m"] = np.sqrt(com["area_ha"] * 10_000 / np.pi)
+centros = gpd.GeoSeries(gpd.points_from_xy(com["x_utm"], com["y_utm"]), crs=32717)
+circ = gpd.GeoDataFrame(com, geometry=centros.buffer(com["r_m"].to_numpy(), resolution=64))
+
+# 2) Parte útil de cada círculo: la que cae sobre la malla (normalización)
+M = malla.union_all()
+circ["a_util"] = circ.intersection(M).area
+
+# 3) Pedazos círculo ∩ celda y ponderación por área
+trozos = gpd.overlay(malla[["id_celda", "geometry"]],
+                     circ[["comunidad", "habitantes", "a_util", "geometry"]], how="intersection")
+trozos["pob"] = trozos["habitantes"] * trozos.area / trozos["a_util"]
+
+malla["poblacion"] = malla["id_celda"].map(trozos.groupby("id_celda")["pob"].sum()).fillna(0)
+print(round(malla["poblacion"].sum()))                   # 24314: nadie se pierde ni se duplica
+malla["densidad_hab_km2"] = malla["poblacion"] / (malla.area / 1e6)
+
+# 4) Población sin cobertura 4G: los mismos pedazos, recortados con la zona de déficit (2.2)
+deficit = gpd.read_file(GPKG, layer="deficit_4g")
+sin4g = gpd.overlay(trozos, deficit[["geometry"]], how="intersection")
+sin4g["pob"] = sin4g["habitantes"] * sin4g.area / sin4g["a_util"]
+malla["pob_sin_4g"] = malla["id_celda"].map(sin4g.groupby("id_celda")["pob"].sum()).fillna(0)
+
+# 5) Escuelas, centros de salud y urbanizaciones dentro de cada celda
+for capa, col in [("escuelas", "n_escuelas"), ("salud", "n_salud"),
+                  ("urbanizaciones", "n_urbanizaciones")]:
+    pts = gpd.read_file(GPKG, layer=capa)
+    pts["geometry"] = pts.representative_point()         # si es un polígono, un punto dentro
+    dentro = gpd.sjoin(pts[["geometry"]], malla[["id_celda", "geometry"]], predicate="within")
+    malla[col] = malla["id_celda"].map(dentro.groupby("id_celda").size()).fillna(0).astype(int)</code></pre>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>poblacion</th><th>densidad_hab_km2</th><th>pob_sin_4g</th><th>n_escuelas</th><th>n_salud</th><th>n_urbanizaciones</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">145.2</td><td class="num">2 323</td><td class="num">123.4</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+      <tr><td>C0422</td><td class="num">380.6</td><td class="num">6 090</td><td class="num">38.1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td></tr>
+      <tr><td>C0517</td><td class="num">0.0</td><td class="num">0</td><td class="num">0.0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos de la malla de 250 m (área de celda 0.0625 km²).</p>
+
+  <div class="rm-tesis"><strong>Ojo con densidad y población:</strong> todas las celdas de una malla
+    tienen la misma área, así que dentro de una malla la densidad es la población dividida para una
+    constante (\(\ell^2\)) y ambas ordenan las celdas igual (\(\rho \approx 1\)). El paso 2.5 lo
+    detectará y 2.6 conservará una de las dos. La densidad sí sirve para comparar entre mallas: una
+    celda de 500 m tiene 25 veces el área de una de 100 m.</div>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La tabla de 49 comunidades del PDOT (paso 1.2), la zona de déficit 4G (2.2),
+      las capas de escuelas, centros de salud y urbanizaciones, y las celdas.</div>
+    <div><span>Sale</span>6 columnas nuevas: <code>poblacion</code>, <code>densidad_hab_km2</code>,
+      <code>pob_sin_4g</code>, <code>n_escuelas</code>, <code>n_salud</code> y
+      <code>n_urbanizaciones</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- VIABILIDAD DE INSTALACIÓN (4 VARIABLES)                                               -->
+<!-- ===================================================================================== -->
+<template data-info="g-viabilidad" data-titulo="Viabilidad de instalación (4 variables)" data-tipo="Proceso">
+  <p class="rm-lema">Cuatro números que dicen si en la celda se puede construir de verdad una
+    radiobase: qué tan lejos está la vía más cercana, qué hay sobre el suelo, qué conductividad tiene
+    ese suelo y si la celda cae en una zona donde no se debe construir.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se mide la distancia desde el centro de cada celda hasta la
+      vía más cercana.</div></div>
+    <div class="rm-paso"><span>2</span><div>Se toma la clase de suelo que más se repite dentro de la
+      celda en la capa de <em>clutter</em> de la SUPERTEL.</div></div>
+    <div class="rm-paso"><span>3</span><div>A cada clase se le asigna una conductividad y se promedia
+      en la celda.</div></div>
+    <div class="rm-paso"><span>4</span><div>Se juntan las zonas donde no se debe construir (agua, áreas
+      protegidas si las hay, pendiente extrema) y se marca la celda con 1 si la mayor parte cae en
+      ellas.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Viabilidad de instalación</dt><dd>Que una radiobase se pueda construir y mantener en el
+      lugar: llegar con materiales y una grúa, tener un terreno firme y permitido, y que el entorno no
+      empeore la propagación.</dd></div>
+    <div><dt>Distancia a la vía más cercana → <code>dist_via_m</code></dt><dd>La distancia en metros
+      desde el centro de la celda hasta la vía más próxima (carreteras y caminos por los que entra un
+      vehículo, de OpenStreetMap y del PDOT). Es la distancia perpendicular al tramo de vía más
+      cercano, no a un punto.</dd></div>
+    <div><dt>Uso del suelo → <code>uso_suelo</code></dt><dd>Qué cubre el terreno: suelo abierto o
+      cultivos, zona urbana, vegetación o bosque, agua. Se guarda como un <em>código</em> de clase: el
+      número es una etiqueta, no una cantidad (la clase 5 no es "más" que la 2).</dd></div>
+    <div><dt><em>Clutter</em></dt><dd>Palabra inglesa (literalmente, "desorden") que en planificación
+      de radio designa la capa que clasifica lo que hay sobre el terreno. Los modelos de propagación
+      asignan a cada clase sus propios parámetros: altura, atenuación, difracción.</dd></div>
+    <div><dt>SUPERTEL</dt><dd>La antigua Superintendencia de Telecomunicaciones, organismo de control del
+      sector hasta 2015, cuando sus funciones pasaron a la ARCOTEL. Su cartografía digital "Ecuador
+      60 m" trae un modelo de terreno (<code>Ecuador_60m.geo</code>) y la capa de clutter
+      (<code>Ecuador_60m.sol</code>), con píxeles de 60 m.</dd></div>
+    <div><dt>Conductividad del suelo → <code>conductividad_S_m</code></dt><dd>Qué tan fácil conduce el
+      suelo la corriente eléctrica, en siemens por metro (S/m). Junto con la permitividad, decide qué
+      tanto refleja el suelo la onda de radio (ITU-R P.527). Un suelo húmedo conduce más que uno
+      seco.</dd></div>
+    <div><dt>Permitividad relativa (\(\varepsilon_r\))</dt><dd>Cuánto "almacena" el suelo el campo
+      eléctrico comparado con el vacío. No es una de las 19 variables, pero se asigna junto con la
+      conductividad y se usa en Radio Mobile (Etapa 4), que por defecto toma 0.005 S/m y
+      \(\varepsilon_r = 15\).</dd></div>
+    <div><dt>Zona de exclusión (sí o no) → <code>exclusion</code></dt><dd>1 si la celda cae
+      mayoritariamente en un lugar donde no se puede o no se debe construir: ríos y cuerpos de agua,
+      áreas protegidas (si las hay en la zona) o pendiente extrema. 0 en caso contrario. Es una
+      variable binaria: solo sí o no.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la capa de clutter de la SUPERTEL tiene píxeles
+    de 60 m: en una celda de 100 m caben menos de 3 (\(100^2/60^2 \approx 2.8\)). Por eso, en el paso
+    1.5, se remuestrea a la rejilla de 30 m del DEM con el método del vecino más cercano (el correcto
+    para capas de categorías, porque no inventa clases intermedias). Una primera lectura de la capa
+    (imágenes en <code>Metodologia/Conductividad del suelo/Imagenes/</code>) sugiere que en El Valle
+    predomina una sola clase, suelo abierto o cultivos. Si se confirma, <code>uso_suelo</code> y
+    <code>conductividad_S_m</code> casi no cambiarán de una celda a otra y el paso 2.5 lo mostrará.
+    Sakti et al. también incluyeron la cercanía a carreteras entre sus variables.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Con \(o_c\) el centro de la celda, \(s_p\) la clase del píxel \(p\), \(\sigma(s)\) la
+    conductividad de la clase \(s\) y \(X\) la unión de las zonas excluidas:</p>
+  $$\text{dist\_via\_m}(c) = \min_{v\, \in\, \text{vías}} d(o_c, v)$$
+  $$\text{uso\_suelo}(c) = \operatorname{moda}\{\, s_p : p \in P_c \,\}
+    \qquad \text{conductividad\_S\_m}(c) = \frac{1}{|P_c|}\sum_{p \in P_c} \sigma(s_p)$$
+  $$X = \text{agua} \cup \text{áreas protegidas} \cup \{\, p : \theta_p \gt 30^\circ \,\}$$
+  $$\text{exclusion}(c) = \begin{cases}
+      1 &amp; \text{si } \dfrac{A(c \cap X)}{A(c)} \geq 0.5 \\
+      0 &amp; \text{si no}
+    \end{cases}$$
+  <p>Los umbrales de 30° de pendiente y de la mitad de la celda (0.5) son valores de partida. En el
+    código, \(X\) se pasa a un ráster de 0 y 1 con la rejilla del DEM, y la fracción
+    \(A(c \cap X)/A(c)\) se calcula como la media de ese ráster en la celda.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>Uso del suelo y conductividad.</strong> En una celda de 100 m caen 12 píxeles de la capa
+      remuestreada a 30 m: 9 de clase 0 (suelo abierto) y 3 de clase 5 (vegetación). La moda es la
+      clase 0, así que <code>uso_suelo</code> = <b>0</b>. Si la clase 0 tuviera \(\sigma = 0.005\) S/m y
+      la clase 5, 0.010 S/m:
+      \(\text{conductividad} = \dfrac{9 \times 0.005 + 3 \times 0.010}{12} = \dfrac{0.075}{12} = 0.00625\)
+      S/m.</p>
+    <p><strong>Exclusión.</strong> En una celda de 250 m caen 72 píxeles del DEM y 40 tienen más de 30°
+      de pendiente: \(40/72 = 0.56 \geq 0.5\), así que <code>exclusion</code> = <b>1</b>.</p>
+    <p><strong>Vía.</strong> Si el tramo de camino más cercano pasa a 180 m del centro,
+      <code>dist_via_m</code> = <b>180</b>, aunque el extremo de ese tramo esté a 400 m.</p>
+    <p class="rm-nota">Valores ilustrativos. Los códigos de clase 0 y 5 son los que aparecen en la
+      lectura preliminar de la capa; la conductividad real de cada clase se asigna con la ITU-R P.527
+      (0.005 S/m es el valor por defecto de Radio Mobile).</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+import rasterio
+from rasterio.features import rasterize
+from rasterstats import zonal_stats
+
+GPKG = "el_valle_etapa1.gpkg"                            # Producto 1
+centros = gpd.GeoSeries(gpd.points_from_xy(malla["x_utm"], malla["y_utm"]),
+                        index=malla.index, crs=32717)
+
+# 1) Distancia a la vía más cercana
+vias = gpd.read_file(GPKG, layer="vias").union_all()     # todas las vías en una sola geometría
+malla["dist_via_m"] = centros.distance(vias)             # distancia punto-línea, en metros
+
+# 2) Uso del suelo: la clase que más se repite en la celda
+SUELO = "suelo_clutter_30m.tif"        # clutter SUPERTEL recortado y remuestreado en 1.5
+z = zonal_stats(malla.geometry, SUELO, stats=["majority"])
+malla["uso_suelo"] = [s["majority"] for s in z]
+
+# 3) Conductividad: cada píxel toma la sigma de su clase y se promedia en la celda
+tabla = pd.read_csv("conductividad_por_clase.csv")      # clase, sigma_S_m, eps_r (ITU-R P.527)
+with rasterio.open(SUELO) as src:
+    clase, afin = src.read(1), src.transform
+sigma = np.full(clase.shape, np.nan)
+for c, s in zip(tabla["clase"], tabla["sigma_S_m"]):
+    sigma[clase == c] = s
+z = zonal_stats(malla.geometry, sigma, affine=afin, stats=["mean"], nodata=np.nan)
+malla["conductividad_S_m"] = [s["mean"] for s in z]
+
+# 4) Zona de exclusión: agua, áreas protegidas y pendiente extrema
+with rasterio.open("dem_el_valle_utm17s_30m.tif") as src:
+    afin_dem, forma = src.transform, (src.height, src.width)
+zonas = pd.concat([gpd.read_file(GPKG, layer="hidrografia").geometry,
+                   gpd.read_file(GPKG, layer="areas_protegidas").geometry])
+excl = rasterize(zonas, out_shape=forma, transform=afin_dem).astype(bool)
+excl |= pendiente &gt; 30                                 # ráster de pendiente de "Topografía"
+f = zonal_stats(malla.geometry, excl.astype(float), affine=afin_dem, stats=["mean"], nodata=np.nan)
+malla["exclusion"] = [int((s["mean"] or 0) &gt;= 0.5) for s in f]</code></pre>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>dist_via_m</th><th>uso_suelo</th><th>conductividad_S_m</th><th>exclusion</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">180</td><td class="num">0</td><td class="num">0.0050</td><td class="num">0</td></tr>
+      <tr><td>C0422</td><td class="num">60</td><td class="num">0</td><td class="num">0.0063</td><td class="num">0</td></tr>
+      <tr><td>C0517</td><td class="num">1 250</td><td class="num">5</td><td class="num">0.0100</td><td class="num">1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. La columna <code>exclusion</code> se vuelve a usar en el
+    filtro de candidatas de la Etapa 3 (3.10): una celda excluida nunca se recomienda, aunque tenga
+    buena nota.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las vías, la capa de clutter de la SUPERTEL (remuestreada), la tabla de
+      conductividad por clase, la hidrografía, las áreas protegidas, el ráster de pendiente y las
+      celdas.</div>
+    <div><span>Sale</span>4 columnas nuevas: <code>dist_via_m</code>, <code>uso_suelo</code>,
+      <code>conductividad_S_m</code> y <code>exclusion</code>. Con ellas se completan las 19
+      variables, que pasan a la exploración (2.5).</div>
+  </div>
+</template>
+
+{% endraw %}

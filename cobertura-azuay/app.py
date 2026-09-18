@@ -206,6 +206,13 @@ def data(filename):
     )
 
 
+@app.route("/favicon.ico")
+def favicon():
+    # Los navegadores piden /favicon.ico aunque la página declare otro icono.
+    return send_from_directory(os.path.join(AQUI, "static"), "favicon.ico",
+                               mimetype="image/vnd.microsoft.icon")
+
+
 @app.route("/health")
 def health():
     return jsonify({"ok": True, "capas": len(META.get("capas", [])), "bandas": len(_BANDAS)})

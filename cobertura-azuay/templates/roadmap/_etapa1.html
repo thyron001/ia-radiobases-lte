@@ -1,0 +1,1626 @@
+{#
+  Contenido de los popups de la Etapa 1 (Recopilación y estructuración de datos, OE1).
+  Hay un bloque por cada bloque del diagrama, identificado por su atributo data-info; el orden
+  de los bloques es el orden de navegación "anterior / siguiente" dentro del popup.
+  Fórmulas: KaTeX con \( ... \) en línea y $$ ... $$ en bloque. Código: pre + code class="language-python".
+  En el código Python, los signos menor, mayor y ampersand van escapados como entidades HTML.
+  Reglas de contenido: solo 4G (LTE); población del PDOT de El Valle (Tablas 4-50 y 4-51).
+#}
+{% raw %}
+
+<!-- ===================================================================================== -->
+<!-- RESUMEN DE LA ETAPA (clic en la franja azul)                                          -->
+<!-- ===================================================================================== -->
+<template data-info="etapa-1" data-titulo="Etapa 1 en pocas palabras" data-tipo="Etapa">
+  <p class="rm-lema">Antes de entrenar cualquier modelo hay que reunir los datos de El Valle, revisarlos
+    y ponerlos a "hablar el mismo idioma": el mismo sistema de coordenadas, la misma zona y sin errores.
+    Esta etapa junta seis fuentes muy distintas y las convierte en una sola base de datos
+    geoespacial.</p>
+
+  <h3>La idea general</h3>
+  <p>Cada fuente llega en su propio formato: la cobertura 4G en polígonos (archivos <em>shapefile</em>, el
+    formato más común para mapas de puntos, líneas y polígonos), las radiobases en hojas de Excel, el
+    relieve en un ráster GeoTIFF (una imagen cuyos píxeles guardan alturas en lugar de colores), la
+    población en tablas de un PDF, la infraestructura en OpenStreetMap (un mapa libre y colaborativo) y el
+    suelo en archivos de una herramienta de planificación de radio. Tampoco usan las mismas coordenadas:
+    unas vienen en metros (UTM, una forma de "aplanar" la Tierra para medir en metros) y otras en grados
+    de latitud y longitud. Si se cruzaran tal como llegan, una radiobase podría "caer" lejos de su sitio
+    real o una comunidad quedar fuera de la parroquia.</p>
+  <p>Por eso la etapa sigue una receta fija: primero se hace la lista de todo lo que hay (1.1); luego se
+    pasan a tabla los datos que solo existen en PDF o en formularios (1.2 y 1.3); se revisan a ojo en un
+    programa de mapas (1.4); se procesan con código para que el resultado se pueda repetir (1.5); y, antes
+    de darlo por bueno, se comprueba que todo cuadre (rombo de decisión).</p>
+
+  <h3>Qué significa cada término de la franja</h3>
+  <dl class="rm-terminos">
+    <div><dt>OE1</dt><dd>El primer objetivo específico de la tesis: <em>"Obtener y estructurar los datos de
+      entrada del modelo —incluyendo mapas de cobertura móvil, priorizando la tecnología 4G (LTE) como capa
+      de análisis principal, ubicaciones georreferenciadas de radiobases existentes y topografía de la
+      parroquia El Valle— a partir de fuentes institucionales como ARCOTEL"</em>. En la práctica, el
+      diagrama usa solo la capa 4G, y los mapas y formularios los elaboran las operadoras y se los
+      entregan a la ARCOTEL.</dd></div>
+    <div><dt>Recopilación</dt><dd>Reunir los datos de cada fuente (operadoras, PDOT, Copernicus,
+      OpenStreetMap y SUPERTEL) y dejarlos en las carpetas del proyecto.</dd></div>
+    <div><dt>Estructuración de datos</dt><dd>Ponerlos todos en un mismo formato, un mismo sistema de
+      coordenadas y una misma zona, sin errores, para que se puedan cruzar entre sí.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> esta etapa cumple el primer objetivo específico
+    (OE1): obtener y estructurar los datos. La zona de estudio es la parroquia <strong>El Valle</strong>
+    (cantón Cuenca, Azuay): 43.03 km², entre 2 482 y 3 103 m s. n. m., con 49 comunidades y 24 314
+    habitantes según su PDOT (Plan de Desarrollo y Ordenamiento Territorial de la parroquia). Solo se
+    trabaja con la red <strong>4G (LTE)</strong> de Movistar y Claro.</div>
+
+  <h3>Las seis fuentes y para qué sirven</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Fuente</th><th>Llega como</th><th>Qué aporta</th><th>Variables que alimenta (Etapa 2)</th></tr></thead>
+    <tbody>
+      <tr><td>Mapas de cobertura 4G</td><td>Shapefile (polígonos)</td><td>Dónde hay señal 4G y con qué fuerza</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
+      <tr><td>Radiobases 4G existentes</td><td>Formularios en Excel</td><td>Dónde están las antenas 4G y cómo son</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code></td></tr>
+      <tr><td>Topografía</td><td>GeoTIFF y líneas</td><td>La altura del terreno cada 30 m</td><td><code>alt_media_m</code>, <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code>, <code>visibilidad_km2</code></td></tr>
+      <tr><td>Población por comunidad</td><td>Tablas en un PDF</td><td>Cuánta gente vive y dónde</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code></td></tr>
+      <tr><td>Infraestructura clave</td><td>OpenStreetMap y PDOT</td><td>Escuelas, salud, urbanizaciones y vías</td><td><code>n_escuelas</code>, <code>n_salud</code>, <code>n_urbanizaciones</code>, <code>dist_via_m</code></td></tr>
+      <tr><td>Suelo y límite</td><td>Archivos SUPERTEL y OSM</td><td>Tipo de suelo y borde de la parroquia</td><td><code>uso_suelo</code>, <code>conductividad_S_m</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Las 19 variables se calculan en la Etapa 2. Aquí solo se preparan las capas de las que
+    salen. La variable <code>exclusion</code> no sale de una sola fuente: combina la hidrografía de
+    OpenStreetMap (ríos, quebradas y lagunas), las áreas protegidas y la pendiente que se calcula con el
+    modelo digital de elevación (DEM, la malla de alturas del terreno).</p>
+
+  <h3>El recorrido de la etapa</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>1.1 Inventariar:</strong> una ficha por capa con su
+      formato, sistema de referencia, resolución y fecha.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>1.2 Digitalizar la población:</strong> las tablas del
+      PDOT pasan a una tabla de 49 filas.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>1.3 Extraer las radiobases 4G:</strong> solo LTE, en
+      El Valle y 5 km a la redonda.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>1.4 Revisar en QGIS</strong> (un programa de mapas libre):
+      mirar, reparar geometrías y recortar con 1.5 km de margen (las radiobases conservan sus 5 km).</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>1.5 Procesar en Python:</strong> todo a EPSG:32717
+      (coordenadas UTM en metros), mapas 4G en bandas disjuntas (franjas de señal que no se solapan) y
+      rásteres en una misma malla de píxeles. El resultado se guarda en un borrador.</div></div>
+    <div class="rm-paso"><span>6</span><div><strong>¿Capas consistentes y completas?</strong> Se revisa el
+      borrador. Si algo falla, se vuelve a QGIS (1.4) y se procesa otra vez.</div></div>
+    <div class="rm-paso"><span>7</span><div><strong>Producto 1:</strong> un GeoPackage de El Valle (un único
+      archivo que guarda todas las capas), ya limpias, que recibe la Etapa 2.</div></div>
+  </div>
+
+  <h3>El esqueleto en Python</h3>
+<pre><code class="language-python"># Esquema de la etapa (las funciones resumen lo que explica cada bloque)
+inventario  = inventariar(fuentes)                          # 1.1 una ficha por capa
+comunidades = leer_tabla("poblacion_pdot_el_valle.csv")     # 1.2 transcrita del PDOT (49 filas)
+radiobases  = extraer_lte(formularios, margen_m=5000)       # 1.3 solo LTE, El Valle + 5 km
+capas = revisar_en_qgis(capas_crudas, margen_m=1500)        # 1.4 revisión visual y recorte
+capas = procesar(capas, crs=32717)                          # 1.5 → "el_valle_etapa1_borrador.gpkg"
+
+while not consistentes_y_completas(capas):                  # rombo de decisión (revisa el borrador)
+    capas = procesar(revisar_en_qgis(capas), crs=32717)     # "No": corregir y volver a procesar
+
+guardar_geopackage(capas, "el_valle_etapa1.gpkg")            # "Sí": Producto 1 (el borrador aprobado)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Seis fuentes crudas: shapefiles de cobertura 4G, formularios de radiobases, el modelo digital de elevación (DEM) y las curvas de nivel, tablas del PDOT, OpenStreetMap y la cartografía de la SUPERTEL (la antigua Superintendencia de Telecomunicaciones).</div>
+    <div><span>Sale</span>Producto 1, la base de datos geoespacial de El Valle, que usa la Etapa 2 desde el paso 2.1 (diagnóstico de la cobertura 4G).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- MAPAS DE COBERTURA 4G (LTE)                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="in-mapas" data-titulo="Mapas de cobertura 4G (LTE)" data-tipo="Datos">
+  <p class="rm-lema">Son los mapas que indican dónde llega la señal 4G de cada operadora y con qué
+    fuerza. Son mapas predictivos: los elaboran las propias operadoras con sus herramientas de
+    planificación y se los entregan a la ARCOTEL.</p>
+
+  <h3>¿Qué contienen?</h3>
+  <p>Cada operadora entrega una capa con <strong>tres polígonos</strong>, uno por nivel de señal: alta,
+    media y baja. Lo que queda fuera de los tres polígonos se considera <strong>sin servicio</strong>. No
+    son mediciones hechas en la calle: son el resultado de simular la propagación de la señal desde cada
+    radiobase sobre el relieve.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Mapa de cobertura (predictivo)</dt><dd>Un mapa que clasifica el territorio según el nivel de
+      señal que se espera recibir. "Predictivo" quiere decir que no se midió punto por punto: la operadora
+      lo calcula con un modelo de propagación (un cálculo de cuánto se debilita la señal con la distancia
+      y los obstáculos), el relieve y los datos de sus radiobases.</dd></div>
+    <div><dt>4G (LTE)</dt><dd>La cuarta generación de telefonía móvil, definida en el estándar LTE
+      (<em>Long Term Evolution</em>) del 3GPP (el consorcio internacional que escribe las normas de la
+      telefonía móvil). Es una red pensada para datos: toda la información viaja en paquetes IP, como
+      en Internet. Es la única tecnología que usa esta tesis.</dd></div>
+    <div><dt>Shapefile</dt><dd>Formato de archivos SIG para datos vectoriales (puntos, líneas o
+      polígonos). No es un solo archivo, sino un grupo con el mismo nombre: <code>.shp</code> (las
+      geometrías), <code>.shx</code> (un índice), <code>.dbf</code> (la tabla de atributos) y
+      <code>.prj</code> (el sistema de coordenadas).</dd></div>
+    <div><dt>Movistar y Claro</dt><dd>Las marcas comerciales de dos operadoras. En los registros de la
+      ARCOTEL constan con su razón social: <strong>OTECEL S.A.</strong> (Movistar) y
+      <strong>CONECEL S.A.</strong> (Claro). Por eso las carpetas de datos llevan esos nombres.</dd></div>
+    <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>, potencia recibida de la señal de
+      referencia. Es la medida del nivel de señal en LTE, definida por el 3GPP en la norma TS 36.214:
+      la potencia con que llega al teléfono una señal "piloto" que la radiobase emite siempre, para que
+      el teléfono mida qué tan bien la recibe. LTE divide su canal en muchos canalitos de 15 kHz
+      (<strong>subportadoras</strong>); la RSRP es la potencia promedio de los que llevan esa señal
+      piloto. Se expresa en dBm.</dd></div>
+    <div><dt>dBm</dt><dd>Decibelios respecto de 1 milivatio (mW). Es una escala logarítmica: 10 dB menos
+      significa 10 veces menos potencia y 20 dB menos, 100 veces menos. 0 dBm es 1 mW; como la señal que
+      llega al teléfono es muchísimo menor que 1 mW, su valor en dBm es negativo
+      (−100 dBm = \(10^{-10}\) mW).</dd></div>
+    <div><dt>Niveles alta, media y baja</dt><dd>Tres rangos de RSRP: <strong>alta</strong> ≥ −100 dBm,
+      <strong>media</strong> de −120 a −100 dBm y <strong>baja</strong> de −140 a −120 dBm. Por debajo
+      de −140 dBm (fuera de los polígonos) no hay servicio.</dd></div>
+    <div><dt>Operadoras</dt><dd>Las empresas que tienen permiso del Estado (un "título habilitante") para
+      dar telefonía móvil en Ecuador, un servicio que la ley llama Servicio Móvil Avanzado (SMA).</dd></div>
+    <div><dt>ARCOTEL</dt><dd>Agencia de Regulación y Control de las Telecomunicaciones, creada por la Ley
+      Orgánica de Telecomunicaciones de 2015. Controla el espectro radioeléctrico y determina qué
+      información deben reportarle las operadoras. Las operadoras le entregan cada año sus mapas
+      predictivos de cobertura.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> se usan dos capas del Azuay, ambas en EPSG:32717:
+    <code>Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp</code>
+    (Movistar) y <code>Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp</code>
+    (Claro). Las carpetas también traen mapas de 2G y 3G y datos de CNT, pero <strong>no se usan</strong>:
+    el diagrama trabaja solo con la red 4G de Movistar y Claro. De estos mapas salen las variables
+    <code>deficit_4g</code> y <code>clase_4g</code> (0 sin servicio, 1 baja, 2 media, 3 alta). Además,
+    fijan el umbral de −120 dBm que define el déficit 4G y que, en la Etapa 4, marca la cobertura en
+    Radio Mobile.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Paso de milivatios (mW) a dBm, donde \(P\) es la potencia recibida:</p>
+  $$P_{\text{dBm}} = 10\,\log_{10}\!\left(\frac{P}{1\ \text{mW}}\right)$$
+  <p>RSRP: promedio de la potencia \(P_k\) de los \(N\) canalitos de 15 kHz que llevan la señal piloto
+    dentro del canal medido (la norma los llama "elementos de recurso"):</p>
+  $$\text{RSRP} = \frac{1}{N}\sum_{k=1}^{N} P_k$$
+  <p>\(P_k\) va en mW (escala lineal), no en dBm: primero se promedia y después el resultado se pasa a
+    dBm con la fórmula anterior.</p>
+  <p>Clasificación en niveles (valores en dBm):</p>
+  $$\text{nivel} = \begin{cases}
+      \text{alta} & \text{RSRP} \geq -100 \\
+      \text{media} & -120 \leq \text{RSRP} \lt -100 \\
+      \text{baja} & -140 \leq \text{RSRP} \lt -120 \\
+      \text{sin servicio} & \text{RSRP} \lt -140
+    \end{cases}$$
+
+  <div class="rm-escala">
+    <div style="--c:#D5DAE1"><b>&lt; −140 dBm</b>sin servicio · 0</div>
+    <div style="--c:#E0492F" class="osc"><b>−140 a −120</b>baja · 1</div>
+    <div style="--c:#E8B400"><b>−120 a −100</b>media · 2</div>
+    <div style="--c:#18A34B" class="osc"><b>≥ −100 dBm</b>alta · 3</div>
+  </div>
+  <p class="rm-nota">Colores de los niveles en la plataforma web; el número es el código de
+    <code>clase_4g</code>.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>¿Cuánta potencia es −100 dBm?</strong>
+      \(10^{-100/10} = 10^{-10}\) mW, es decir, una diezmilmillonésima de milivatio. En −120 dBm la potencia
+      es \(10^{-12}\) mW (100 veces menos) y en −140 dBm, \(10^{-14}\) mW. Entre el límite de la señal alta
+      y el de la baja hay 40 dB: <strong>10 000 veces menos potencia</strong>.</p>
+    <p><strong>¿Por qué números tan bajos?</strong> La RSRP mide la potencia de <em>una</em> subportadora
+      de 15 kHz. Un canal LTE completo de 20 MHz (la "portadora") tiene 1 200 subportadoras, así que la
+      potencia total que recibe el teléfono es de unos \(10\log_{10}(1\,200) \approx 30.8\) dB más. Una RSRP de −100 dBm
+      corresponde, aproximadamente, a −69 dBm de potencia total.</p>
+    <p class="rm-nota">Cálculo aproximado: supone que todas las subportadoras llegan con la misma potencia.</p>
+  </div>
+
+  <h3>Cómo se ven los datos</h3>
+  <p>Tabla de atributos (<code>.dbf</code>) de cada archivo, con el área de cada polígono calculada con
+    GeoPandas sobre todo el Azuay:</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th colspan="5">Movistar (OTECEL)</th></tr>
+      <tr><th>LEGEND</th><th>THRESHOLD</th><th>COLOR</th><th>Prediction</th><th>Área (km²)</th></tr></thead>
+    <tbody>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-140</td><td class="num">−140</td><td>255 0 0</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">556.6</td></tr>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-120</td><td class="num">−120</td><td>0 0 255</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">456.5</td></tr>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-100</td><td class="num">−100</td><td>0 255 0</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">97.7</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th colspan="3">Claro (CONECEL)</th></tr>
+      <tr><th>Float</th><th>String</th><th>Área (km²)</th></tr></thead>
+    <tbody>
+      <tr><td class="num">−140</td><td>(vacía)</td><td class="num">600.7</td></tr>
+      <tr><td class="num">−120</td><td>(vacía)</td><td class="num">217.7</td></tr>
+      <tr><td class="num">−100</td><td>(vacía)</td><td class="num">77.5</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-ejemplo">
+    <p><strong>El detalle clave.</strong> La leyenda de Movistar dice "&gt;=-140": ese polígono es toda la
+      zona con señal igual o mayor que −140 dBm, así que <em>contiene</em> a los de −120 y −100 (polígonos
+      <strong>anidados</strong>). Los polígonos de Claro, en cambio, no se solapan: cada uno es solo su
+      franja (<strong>bandas disjuntas</strong>). Si se sumaran las áreas de Movistar tal cual, la misma
+      zona se contaría dos o tres veces. Por eso en el paso 1.5 los dos mapas se convierten a bandas
+      disjuntas.</p>
+    <p class="rm-nota">Áreas reales de los archivos completos del Azuay (no solo de El Valle).</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+
+MV = "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp"
+CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
+
+movistar = gpd.read_file(MV)
+claro = gpd.read_file(CL)
+
+print(movistar.crs)                          # EPSG:32717 (UTM 17 Sur, en metros)
+print(movistar.drop(columns="geometry"))     # LEGEND, THRESHOLD, COLOR, Prediction
+print(claro.drop(columns="geometry"))        # Float (umbral en dBm) y String (vacía)
+
+movistar["area_km2"] = (movistar.area / 1e6).round(1)   # m² → km²
+print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los shapefiles 4G que Movistar y Claro entregaron a la ARCOTEL (Semestre I y junio de 2025).</div>
+    <div><span>Sale</span>Dos capas de polígonos 4G que pasan al inventario (1.1), se revisan en QGIS (1.4) y se convierten en bandas disjuntas (1.5).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- RADIOBASES 4G EXISTENTES                                                              -->
+<!-- ===================================================================================== -->
+<template data-info="in-radiobases" data-titulo="Radiobases 4G existentes" data-tipo="Datos">
+  <p class="rm-lema">Es la lista oficial de las radiobases que ya están funcionando (de todas las
+    tecnologías; aquí solo se usan las 4G): dónde está cada una y cómo está configurada. Las operadoras la
+    reportan a la ARCOTEL en formularios de Excel con un formato fijo.</p>
+
+  <h3>¿Qué contienen?</h3>
+  <p>Cada operadora usa dos formularios que se complementan: uno con los <strong>datos de radio</strong>
+    de cada sector (banda, tecnología y, en Claro, también potencia y antena) y otro con la
+    <strong>ubicación de las estructuras</strong> (torres, mástiles, monopolos) donde están montadas las
+    antenas. Se unen por el código de la estructura o del sitio.</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Operadora</th><th>Formulario</th><th>Una fila por…</th><th>Qué trae</th></tr></thead>
+    <tbody>
+      <tr><td>Claro</td><td>RFE-1A</td><td>sector y banda</td><td>tecnología, banda, azimut, ganancia, altura, potencia, PIRE</td></tr>
+      <tr><td>Claro</td><td>RNE-1A (estructuras)</td><td>estructura</td><td>parroquia, dirección, latitud y longitud, altura</td></tr>
+      <tr><td>Movistar</td><td>SMA-RT-008.1 (hoja "Estructuras")</td><td>sitio</td><td>parroquia, dirección, latitud y longitud, altura</td></tr>
+      <tr><td>Movistar</td><td>SMA-RT-008.2</td><td>sector y banda</td><td>banda, tecnología, sector, Cell ID y código de la estructura (sin azimut, ganancia ni potencia)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Radiobase</dt><dd>La estación base: equipos de radio y antenas instalados en una torre, un
+      mástil o un edificio, que dan señal a los teléfonos de su alrededor. En LTE se llama
+      <strong>eNodeB</strong>. Una misma estructura puede alojar varias radiobases, de distintas bandas y
+      operadoras.</dd></div>
+    <div><dt>4G existentes</dt><dd>Las radiobases LTE que están en operación según el último reporte
+      disponible (junio de 2026). Son la "foto" de la red actual.</dd></div>
+    <div><dt>Formulario</dt><dd>Una plantilla de Excel con columnas numeradas ("1) No.", "2) Nombre de la
+      radiobase"…) que las operadoras llenan periódicamente con el mismo formato.</dd></div>
+    <div><dt>Reportar a la ARCOTEL</dt><dd>La ley faculta a la ARCOTEL a fijar qué información deben
+      entregarle las operadoras. Estos formularios son parte de ese reporte.</dd></div>
+    <div><dt>RFE-1A (Claro)</dt><dd>"Formulario para estudio técnico de emisiones de RNI (radiobases)".
+      RNI son las radiaciones no ionizantes. Como sirve para comprobar que la potencia emitida respete los
+      límites, trae todo lo que define la emisión de cada sector: banda, potencia, ganancia, altura,
+      azimut y el cálculo de la PIRE.</dd></div>
+    <div><dt>SMA-RT-008 (Movistar)</dt><dd>Formulario de la infraestructura del SMA en operación. La parte
+      .1 describe los sitios (código, parroquia, coordenadas, altura de la estructura) y la parte .2 trae
+      una fila por sector con su banda, tecnología y Cell ID (el número que identifica a cada sector),
+      pero sin azimut, ganancia ni potencia.</dd></div>
+    <div><dt>SMA</dt><dd>Servicio Móvil Avanzado: el nombre legal del servicio de telefonía móvil en
+      Ecuador.</dd></div>
+    <div><dt>Sector y azimut</dt><dd>Una radiobase suele dividir su alrededor en sectores (por ejemplo,
+      tres de 120°), cada uno con su antena. El azimut es hacia dónde apunta la antena, en grados desde el
+      norte: 0° norte, 90° este, 180° sur.</dd></div>
+    <div><dt>Banda de operación</dt><dd>El rango de frecuencias en que transmite, en MHz. En las filas LTE
+      del formulario de Claro aparecen 700, 850, 1900 y AWS (1700/2100 MHz).</dd></div>
+    <div><dt>Ganancia (dBi)</dt><dd>Cuánto concentra la antena la energía hacia su dirección principal,
+      comparada con una antena ideal que radia igual hacia todos lados (isotrópica).</dd></div>
+    <div><dt>Altura base-antena (m)</dt><dd>A qué altura está la antena sobre la base de la estructura.
+      Cuanto más alta, más lejos "ve".</dd></div>
+    <div><dt>Potencia (dBm) y PIRE</dt><dd>La potencia es la que entrega el transmisor. La PIRE (potencia
+      isotrópica radiada equivalente) suma la ganancia de la antena y resta las pérdidas de cables y
+      conectores: es la potencia "efectiva" en la dirección principal.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> las radiobases 4G cumplen tres papeles: (1) dan las
+    variables <code>dist_rb4g_km</code> y <code>n_rb4g_2km</code>; (2) son los ejemplos positivos de la
+    Estrategia A (celdas con una radiobase 4G existente); y (3) en el caso de Claro (RFE-1A) aportan los
+    parámetros de cada antena (banda, PIRE, azimut, ganancia y altura) para simular en Radio Mobile en la
+    Etapa 4. Los formularios de Movistar solo dan la ubicación, la altura de la estructura, la banda y la
+    tecnología, así que en la Etapa 4 sus parámetros de antena se suponen (valores de partida) y se
+    declara que son supuestos. Un detalle práctico: en los formularios la parroquia figura como
+    <strong>"VALLE"</strong>, no como "EL VALLE", y en otras provincias hay parroquias como "VALLE
+    HERMOSO". Buscar por nombre falla: por eso en 1.3 se selecciona por distancia.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>PIRE en la dirección principal de la antena:</p>
+  $$\text{PIRE}_{\text{dBm}} = P_{TX,\ \text{dBm}} + G_{\text{dBi}} - L_{\text{dB}}$$
+  <p>Paso de dBm a vatios:</p>
+  $$P_{\text{W}} = \frac{10^{\,P_{\text{dBm}}/10}}{1000}$$
+
+  <div class="rm-ejemplo">
+    <p>Un sector con potencia de 43 dBm, antena de 17.5 dBi y 2 dB de pérdidas en cables:</p>
+    <ul>
+      <li>Potencia del transmisor: \(10^{4.3}/1000 \approx 20\) W.</li>
+      <li>PIRE: \(43 + 17.5 - 2 = 58.5\) dBm, es decir, \(10^{5.85}/1000 \approx 708\) W.</li>
+    </ul>
+    <p>En su dirección principal, la antena "suena" como si una antena isotrópica emitiera 708 W, aunque el
+      transmisor solo entregue 20 W: la diferencia la pone la ganancia de la antena.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Cómo se ven los datos</h3>
+  <p>RFE-1A de Claro: varias filas por radiobase, una por cada sector y banda.</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>2) Nombre</th><th>3) Banda</th><th>4) Tecnología</th><th>5) Sector</th><th>8) Código estructura</th><th>Azimut [°]</th><th>Ganancia [dBi]</th><th>Altura base-antena [m]</th><th>Potencia [dBm]</th></tr></thead>
+    <tbody>
+      <tr><td>SITIO_EJEMPLO</td><td>AWS-18312</td><td>LTE</td><td>X</td><td>S0001</td><td class="num">0</td><td class="num">17.5</td><td class="num">30</td><td class="num">43</td></tr>
+      <tr><td>SITIO_EJEMPLO</td><td>AWS-18312</td><td>LTE</td><td>Y</td><td>S0001</td><td class="num">120</td><td class="num">17.5</td><td class="num">30</td><td class="num">43</td></tr>
+      <tr><td>SITIO_EJEMPLO</td><td>850</td><td>LTE</td><td>Z</td><td>S0001</td><td class="num">240</td><td class="num">15.4</td><td class="num">28</td><td class="num">43</td></tr>
+    </tbody>
+  </table></div>
+  <p>RNE-1A de Claro (y de forma parecida la hoja "Estructuras" de Movistar): una fila por estructura.</p>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>1) Código</th><th>2) Sitio</th><th>5) Parroquia</th><th>Lat (°)</th><th>(′)</th><th>(″)</th><th></th><th>dec.</th><th>S/N</th><th>Lon (°)</th><th>(′)</th><th>(″)</th><th></th><th>dec.</th><th>W</th><th>S.N.M. [m]</th><th>Base-cima [m]</th></tr></thead>
+    <tbody>
+      <tr><td>S0001</td><td>SITIO_EJEMPLO</td><td>VALLE</td><td class="num">02</td><td class="num">55</td><td class="num">30</td><td>.</td><td class="num">000</td><td>S</td><td class="num">78</td><td class="num">58</td><td class="num">12</td><td>.</td><td class="num">000</td><td>W</td><td class="num">2 600</td><td class="num">30</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Filas ilustrativas con la misma estructura de columnas que los formularios reales.
+    Fíjate en que los segundos de las coordenadas vienen partidos en dos columnas (parte entera y parte
+    decimal), separadas por una columna que solo contiene un punto. La parte decimal viene como texto con
+    ceros a la izquierda: "020" = 0.020″ en el RNE-1A de Claro (3 cifras) y "01" = 0.01″ en el
+    SMA-RT-008.1 de Movistar (2 cifras). Hay que leerla como texto: si se convierte en número, "020" pasa
+    a ser 20 y la estructura se corre de sitio.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import pandas as pd
+
+RB = "Ubicaciones de Radiobase/CONECEL/"
+rfe = pd.read_excel(RB + "Formato_RFE-1A Radiobases_Junio_2026_v2.xlsx",
+                    header=None, skiprows=10, usecols=range(16))   # los datos empiezan en la fila 11
+rfe.columns = ["no", "nombre", "banda", "tecnologia", "sector", "cell_id", "portadoras",
+               "cod_estructura", "bsc", "medio_tx", "cod_antena", "azimut",
+               "ganancia_dbi", "altura_m", "cod_equipo", "potencia_dbm"]
+
+lte = rfe[rfe["tecnologia"] == "LTE"]        # el formulario trae varias tecnologías: solo LTE
+print(lte["banda"].value_counts())           # 700, 850, 1900 y AWS
+
+por_estructura = lte.groupby("cod_estructura").agg(
+    filas=("sector", "size"),                # sectores × bandas
+    bandas=("banda", "unique"),
+)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los formularios de junio de 2026: RFE-1A y RNE-1A (Claro), SMA-RT-008.1 y .2 (Movistar).</div>
+    <div><span>Sale</span>Tablas de radiobases con su ubicación y sus datos de radio (los parámetros de antena, solo de Claro), que se inventarían (1.1) y se filtran en 1.3.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- TOPOGRAFÍA                                                                            -->
+<!-- ===================================================================================== -->
+<template data-info="in-topografia" data-titulo="Topografía" data-tipo="Datos">
+  <p class="rm-lema">Describe la forma del terreno de El Valle: qué tan alto está cada punto y dónde hay
+    lomas y quebradas. Importa porque los cerros bloquean la señal de radio y porque una radiobase en una
+    loma "ve" más territorio.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Topografía</dt><dd>La descripción del relieve: la altura y la forma del terreno.</dd></div>
+    <div><dt>Modelo digital de elevación (DEM)</dt><dd>Una malla regular de celdas (píxeles) en la que
+      cada una guarda la altura del terreno en ese punto. Es un <strong>ráster</strong>: como una foto,
+      pero cada píxel guarda un número en metros en lugar de un color. En inglés, <em>Digital Elevation
+      Model</em>.</dd></div>
+    <div><dt>Copernicus GLO-30</dt><dd>El DEM global y gratuito del programa europeo de observación de la
+      Tierra Copernicus. "GLO" significa global y "30", píxeles de unos 30 m. Se descarga por teselas
+      (piezas cuadradas): para El Valle se unieron cuatro.</dd></div>
+    <div><dt>30 m (resolución)</dt><dd>El lado de cada píxel. Cerca de la línea ecuatorial un segundo de
+      arco equivale a unos 30 m, por eso los DEM globales de un segundo tienen esa resolución. Cada píxel
+      cubre 30 × 30 = 900 m².</dd></div>
+    <div><dt>Curvas de nivel</dt><dd>Líneas que unen los puntos de igual altura, como en un mapa
+      topográfico impreso. Donde están muy juntas el terreno es empinado; donde están separadas, es
+      plano.</dd></div>
+    <div><dt>Cada 10 y 25 m (equidistancia)</dt><dd>La diferencia de altura entre dos curvas
+      consecutivas. La de 10 m da más detalle; la de 25 m se lee mejor en un mapa general de la
+      parroquia.</dd></div>
+    <div><dt>Sin dato (<em>nodata</em>)</dt><dd>Un valor especial (aquí −9999) que marca los píxeles
+      vacíos, por ejemplo las esquinas que quedan fuera del recorte.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el archivo es
+    <code>Metodologia/Topografia El Valle/dem_el_valle_utm17s_30m.tif</code>: 379 × 413 píxeles de 30 m,
+    en EPSG:32717, recortado al límite de la parroquia más 1.5 km. Dentro de El Valle hay 47 814 píxeles,
+    con alturas de 2 482 a 3 103 m s. n. m. (media de 2 695 m). Las curvas de nivel están en la misma
+    carpeta: 616 líneas cada 10 m y 227 cada 25 m, con la altura en el atributo <code>elev</code>, y
+    coinciden con el DEM. De aquí salen las cinco variables de topografía: <code>alt_media_m</code>,
+    <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code> y <code>visibilidad_km2</code>.
+    En la Etapa 4, Radio Mobile usa su propio DEM (SRTM de 30 m).</div>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>Pendiente</strong> de un píxel, a partir de cuánto cambia la altura \(z\) hacia el este
+    (\(x\)) y hacia el norte (\(y\)):</p>
+  $$\theta = \arctan\sqrt{\left(\frac{\partial z}{\partial x}\right)^{2} + \left(\frac{\partial z}{\partial y}\right)^{2}}
+    \qquad \frac{\partial z}{\partial x} \approx \frac{z_{\text{este}} - z_{\text{oeste}}}{2 \cdot 30\ \text{m}}$$
+  <p><strong>Pendiente a partir de las curvas</strong>, con \(\Delta z\) la equidistancia y \(d\) la
+    distancia horizontal entre dos curvas:</p>
+  $$\theta = \arctan\frac{\Delta z}{d}$$
+  <p><strong>Comprobación del área</strong> con el número de píxeles dentro de la parroquia:</p>
+  $$A = 47\,814 \times 900\ \text{m}^2 = 43\,032\,600\ \text{m}^2 \approx 43.03\ \text{km}^2$$
+
+  <h3>Un ejemplo con números</h3>
+  <p>Una ventana de 3 × 3 píxeles del DEM (alturas en metros; el norte arriba):</p>
+  <div class="tabla-wrap"><table class="datos">
+    <tbody>
+      <tr><td class="num">2 700</td><td class="num">2 706</td><td class="num">2 712</td></tr>
+      <tr><td class="num">2 694</td><td class="num"><b>2 700</b></td><td class="num">2 706</td></tr>
+      <tr><td class="num">2 688</td><td class="num">2 694</td><td class="num">2 700</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-ejemplo">
+    <p>Para el píxel central: hacia el este \(\frac{2706 - 2694}{60} = 0.2\) y hacia el norte
+      \(\frac{2706 - 2694}{60} = 0.2\). Entonces \(\theta = \arctan\sqrt{0.2^2 + 0.2^2} = \arctan(0.283)
+      \approx 15.8^\circ\).</p>
+    <p>Con las curvas de 10 m: si en el mapa dos curvas están separadas 30 m, la pendiente es
+      \(\arctan(10/30) \approx 18.4^\circ\); si están a 100 m, apenas \(\arctan(0.1) \approx 5.7^\circ\).</p>
+    <p class="rm-nota">Números ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import geopandas as gpd
+import rasterio
+from rasterio.features import geometry_mask
+
+TOPO = "Metodologia/Topografia El Valle/"
+limite = gpd.read_file(TOPO + "limite_el_valle_osm_utm17s.shp")
+
+with rasterio.open(TOPO + "dem_el_valle_utm17s_30m.tif") as dem:
+    print(dem.crs, dem.res, dem.width, dem.height)      # EPSG:32717 (30.0, 30.0) 379 413
+    z = dem.read(1).astype(float)
+    z[z == dem.nodata] = np.nan                           # −9999 = sin dato
+    dentro = geometry_mask(limite.geometry, out_shape=z.shape,
+                           transform=dem.transform, invert=True)   # True = píxel en El Valle
+
+alturas = z[dentro]
+print(alturas.size, alturas.min(), alturas.max(), alturas.mean())
+# 47814  2481.96  3103.36  2695.28   (redondeado)
+
+dz_dy, dz_dx = np.gradient(z, 30)                         # cambio de altura por metro
+pendiente = np.degrees(np.arctan(np.hypot(dz_dx, dz_dy)))  # grados, píxel por píxel</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El DEM Copernicus GLO-30 (cuatro teselas unidas y recortadas) y las curvas de nivel de 10 y 25 m.</div>
+    <div><span>Sale</span>La capa de relieve en EPSG:32717, que pasa al inventario (1.1) y de la que salen las cinco variables de topografía.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- POBLACIÓN POR COMUNIDAD                                                               -->
+<!-- ===================================================================================== -->
+<template data-info="in-poblacion" data-titulo="Población por comunidad" data-tipo="Datos">
+  <p class="rm-lema">Dice cuánta gente vive en cada una de las 49 comunidades de El Valle y dónde está
+    cada una. Sirve para medir el beneficio social: una radiobase nueva vale más donde hay más personas
+    sin buena señal 4G.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Población por comunidad</dt><dd>El número de habitantes de cada comunidad, sector o barrio de
+      la parroquia.</dd></div>
+    <div><dt>PDOT</dt><dd>Plan de Desarrollo y Ordenamiento Territorial: el documento de planificación que
+      cada gobierno autónomo descentralizado (GAD) elabora para su territorio. Aquí se usa la
+      "Actualización del PDOT de la parroquia El Valle" (equipo consultor, 2020), cuyos datos de población
+      provienen del PDOT de 2015.</dd></div>
+    <div><dt>El Valle</dt><dd>Parroquia rural del cantón Cuenca (Azuay). Su centro parroquial está a unos
+      5 km de la ciudad de Cuenca.</dd></div>
+    <div><dt>Tabla 4-50 "Centro de gravedad"</dt><dd>Para cada comunidad: las coordenadas X e Y de su
+      punto representativo, su población y su peso en porcentaje. El PDOT la usa para calcular el centro
+      de gravedad de la parroquia.</dd></div>
+    <div><dt>Tabla 4-51 "Densidad y peso poblacional"</dt><dd>Para cada comunidad: su área en hectáreas,
+      su población y su densidad en habitantes por hectárea.</dd></div>
+    <div><dt>Coordenadas X, Y</dt><dd>Posición en metros en el sistema UTM: X crece hacia el este e Y hacia
+      el norte. En el hemisferio sur, Y se mide desde un origen situado 10 000 km al sur del ecuador; por
+      eso en El Valle vale alrededor de 9 675 000 m.</dd></div>
+    <div><dt>Hectárea (ha)</dt><dd>10 000 m², un cuadrado de 100 × 100 m. Un kilómetro cuadrado tiene
+      100 ha.</dd></div>
+    <div><dt>Densidad</dt><dd>Habitantes por unidad de área. El PDOT la da en hab/ha; la tesis la usa en
+      hab/km² (<code>densidad_hab_km2</code>).</dd></div>
+    <div><dt>49 comunidades y 24 314 habitantes</dt><dd>La delimitación de 49 comunidades que adopta el
+      PDOT y la población total que suman sus tablas.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la población sale del PDOT de El Valle
+    (<code>Metodologia/Poblacion El Valle/PDOT-EL-Valle_completo.pdf</code>). Las comunidades más pobladas
+    son Chilcapamba (1 736 hab., el 7.14 %), Cochapamba (1 389), El Valle Centro (1 362) y Quillopungo
+    (1 192). Según el PDOT, 3 comunidades son concentradas y reúnen el 18.45 % de la población, y las 46
+    restantes son dispersas (81.55 %). El PDOT no trae el contorno de cada comunidad en formato SIG: por
+    eso sus tablas se digitalizan (1.2) y, en la Etapa 2 (2.4), la población se reparte en las celdas con
+    un círculo de área equivalente. De aquí salen <code>poblacion</code>, <code>densidad_hab_km2</code> y
+    <code>pob_sin_4g</code>.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Densidad y peso de la comunidad \(i\), con \(P_i\) su población, \(A_i\) su área y \(P = 24\,314\):</p>
+  $$d_i = \frac{P_i}{A_i} \qquad w_i = 100 \cdot \frac{P_i}{P}\ \%$$
+  <p>Centro de gravedad ponderado de la parroquia, como lo calcula el PDOT:</p>
+  $$X_p = \sum_{i=1}^{49} \frac{X_i\,P_i}{P} \qquad Y_p = \sum_{i=1}^{49} \frac{Y_i\,P_i}{P}$$
+  <p>El PDOT obtiene \(X_p = 725\,717.14\) e \(Y_p = 9\,675\,125.97\). Sin ponderar por población, el
+    centro es \(X = 725\,805.07\), \(Y = 9\,674\,885.24\): el ponderado se corre hacia el norte, donde se
+    concentra la gente.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>Chilcapamba:</strong> \(d = 1\,736 / 63.21 = 27.46\) hab/ha, es decir, 2 746 hab/km², y
+      \(w = 1\,736 / 24\,314 = 7.14\,\%\).</p>
+    <p><strong>Los Geranios:</strong> tiene 1 020 habitantes, pero en 489.63 ha: \(d = 2.08\) hab/ha. Tiene
+      mucha gente, pero muy repartida. Por eso importan las dos variables: la población y la
+      densidad.</p>
+  </div>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Comunidad</th><th>X (m)</th><th>Y (m)</th><th>Habitantes</th><th>Área (ha)</th><th>Densidad (hab/ha)</th></tr></thead>
+    <tbody>
+      <tr><td>Baguanchi Cedillo</td><td class="num">728 247.99</td><td class="num">9 677 445.03</td><td class="num">381</td><td class="num">112.61</td><td class="num">3.38</td></tr>
+      <tr><td>Castilla Cruz</td><td class="num">724 873.77</td><td class="num">9 677 177.83</td><td class="num">856</td><td class="num">68.37</td><td class="num">12.52</td></tr>
+      <tr><td>Chilcapamba</td><td class="num">725 119.03</td><td class="num">9 676 271.21</td><td class="num">1 736</td><td class="num">63.21</td><td class="num">27.46</td></tr>
+      <tr><td>Cochapamba</td><td class="num">726 860.13</td><td class="num">9 674 095.26</td><td class="num">1 389</td><td class="num">113.96</td><td class="num">12.19</td></tr>
+      <tr><td>La Gloria Baja</td><td class="num">726 678.56</td><td class="num">9 674 886.35</td><td class="num">131</td><td class="num">20.35</td><td class="num">6.44</td></tr>
+      <tr><td>La Pradera</td><td class="num">725 841.69</td><td class="num">9 675 579.94</td><td class="num">264</td><td class="num">53.19</td><td class="num">4.96</td></tr>
+      <tr><td>Los Geranios</td><td class="num">725 773.04</td><td class="num">9 677 206.08</td><td class="num">1 020</td><td class="num">489.63</td><td class="num">2.08</td></tr>
+      <tr><td>Victorio Centro</td><td class="num">724 859.89</td><td class="num">9 674 288.28</td><td class="num">250</td><td class="num">51.96</td><td class="num">4.81</td></tr>
+      <tr><td>… 41 comunidades más</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Total (49)</b></td><td></td><td></td><td class="num"><b>24 314</b></td><td class="num"><b>4 404.43</b></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Datos reales de las Tablas 4-50 y 4-51 del PDOT. Ojo: las áreas de la Tabla 4-51
+    suman 4 404.43 ha (44.04 km²), algo más que los 43.03 km² del límite de OpenStreetMap, porque las dos
+    fuentes no trazan el borde exactamente igual.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import pandas as pd
+
+pob = pd.DataFrame({
+    "comunidad":  ["Chilcapamba", "Cochapamba", "Castilla Cruz", "Baguanchi Cedillo"],
+    "x_utm":      [725119.03, 726860.13, 724873.77, 728247.99],
+    "y_utm":      [9676271.21, 9674095.26, 9677177.83, 9677445.03],
+    "habitantes": [1736, 1389, 856, 381],
+    "area_ha":    [63.21, 113.96, 68.37, 112.61],
+})
+pob["densidad_hab_ha"] = (pob["habitantes"] / pob["area_ha"]).round(2)
+pob["peso_pct"] = (100 * pob["habitantes"] / 24314).round(2)
+print(pob[["comunidad", "habitantes", "densidad_hab_ha", "peso_pct"]])
+#            comunidad  habitantes  densidad_hab_ha  peso_pct
+# 0        Chilcapamba        1736            27.46      7.14
+# 1         Cochapamba        1389            12.19      5.71
+# 2      Castilla Cruz         856            12.52      3.52
+# 3  Baguanchi Cedillo         381             3.38      1.57</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El PDF del PDOT de El Valle, Tablas 4-50 (centro de gravedad) y 4-51 (densidad y peso poblacional).</div>
+    <div><span>Sale</span>Las cifras de población por comunidad, que se digitalizan en 1.2 como una tabla de 49 filas.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- INFRAESTRUCTURA CLAVE                                                                 -->
+<!-- ===================================================================================== -->
+<template data-info="in-infraestructura" data-titulo="Infraestructura clave" data-tipo="Datos">
+  <p class="rm-lema">Son los lugares que hacen más valiosa una nueva radiobase (escuelas, centros de salud
+    y urbanizaciones) y las vías que permiten llegar a construirla y mantenerla.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Infraestructura clave</dt><dd>Equipamientos y obras que importan para decidir dónde conviene
+      mejorar la cobertura 4G y dónde se puede construir una radiobase.</dd></div>
+    <div><dt>Escuelas</dt><dd>Planteles educativos: escuelas de educación básica y unidades educativas.
+      Donde hay estudiantes, la conexión de datos tiene un beneficio social directo.</dd></div>
+    <div><dt>Centros de salud</dt><dd>Establecimientos de atención médica del Ministerio de Salud Pública
+      (MSP) o del Instituto Ecuatoriano de Seguridad Social (IESS). Una buena señal ahí sirve, por
+      ejemplo, para coordinar emergencias.</dd></div>
+    <div><dt>Urbanizaciones</dt><dd>Conjuntos de viviendas planificados. Señalan dónde vive o va a vivir
+      más gente, es decir, dónde crece la demanda de datos móviles.</dd></div>
+    <div><dt>Vías</dt><dd>Carreteras, caminos de tierra y senderos. Una radiobase necesita acceso para la
+      obra civil, para subir los equipos y para el mantenimiento.</dd></div>
+    <div><dt>OpenStreetMap (OSM)</dt><dd>Un mapa del mundo libre y colaborativo, editado por voluntarios.
+      Cada objeto tiene etiquetas <code>clave=valor</code>: por ejemplo, <code>amenity=school</code> para
+      una escuela o <code>highway=track</code> para un camino de tierra.</dd></div>
+    <div><dt>PDOT</dt><dd>El Plan de Desarrollo y Ordenamiento Territorial de El Valle. Aquí aporta los
+      listados oficiales de unidades educativas (Tablas 4-74 y 4-75), de instituciones de salud (Tabla
+      4-76) y de la red vial (Tablas 4-84 a 4-93).</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el PDOT registra 3 establecimientos de salud: el
+    Centro de Salud del MSP en el centro parroquial, un Subcentro del MSP en Castilla Cruz y un dispensario
+    del Seguro Social Campesino (IESS) en Gualalcay. Las escuelas aparecen con su código AMIE (Archivo
+    Maestro de Instituciones Educativas, el registro oficial de planteles del Ministerio de Educación). La
+    red vial suma 428.52 km: 130.78 km de vías de segundo a cuarto orden, 137.01 km de caminos de tierra y
+    160.73 km de senderos. El "orden" es la jerarquía que el PDOT da a cada vía según su importancia:
+    cuanto menor el número, más importante; las de segundo a cuarto orden son la vialidad principal de
+    la parroquia. El PDOT da nombres y comunidades, pero no coordenadas: por eso los objetos se ubican
+    con OpenStreetMap y el PDOT sirve para comprobar que no falte ninguno. De esta capa salen <code>n_escuelas</code>, <code>n_salud</code> y
+    <code>n_urbanizaciones</code> (beneficio social) y <code>dist_via_m</code> (viabilidad).</div>
+
+  <h3>Qué se busca en OpenStreetMap</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Capa</th><th>Etiquetas de OSM</th><th>Geometría</th><th>Variable</th></tr></thead>
+    <tbody>
+      <tr><td>Escuelas</td><td><code>amenity=school</code>, <code>amenity=kindergarten</code></td><td>punto o polígono → punto</td><td><code>n_escuelas</code></td></tr>
+      <tr><td>Salud</td><td><code>amenity=hospital</code>, <code>clinic</code> o <code>doctors</code>; <code>healthcare=*</code></td><td>punto o polígono → punto</td><td><code>n_salud</code></td></tr>
+      <tr><td>Urbanizaciones</td><td><code>landuse=residential</code>, completado con el PDOT</td><td>polígono</td><td><code>n_urbanizaciones</code></td></tr>
+      <tr><td>Vías</td><td><code>highway=*</code> (primary, secondary, tertiary, track, path…)</td><td>línea</td><td><code>dist_via_m</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Las fórmulas</h3>
+  <p>Conteo de escuelas en una celda \(c\) (igual para salud y urbanizaciones), donde \(p_i\) es la ubicación
+    de la escuela \(i\):</p>
+  $$n_{\text{esc}}(c) = \sum_{i} \mathbf{1}\left[\,p_i \in c\,\right]$$
+  <p>donde \(\mathbf{1}[\cdot]\) vale 1 si lo que está entre corchetes se cumple y 0 si no, y
+    \(p_i \in c\) se lee "la escuela \(i\) está dentro de la celda \(c\)": la suma cuenta las escuelas de
+    la celda.</p>
+  <p>Distancia desde el centro de la celda a la vía más cercana:</p>
+  $$d_{\text{vía}}(c) = \min_{v\, \in\, \text{vías}}\ \operatorname{dist}\big(\text{centro}(c),\, v\big)$$
+
+  <div class="rm-ejemplo">
+    <p>Una celda de 250 m con una escuela dentro, ningún centro de salud y un camino de tierra a 85 m de su
+      centro: \(n_{\text{esc}} = 1\), \(n_{\text{salud}} = 0\) y \(d_{\text{vía}} = 85\) m.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+import osmnx as ox          # descarga datos de OpenStreetMap
+
+TOPO = "Metodologia/Topografia El Valle/"
+limite = gpd.read_file(TOPO + "limite_el_valle_osm_utm17s.shp")
+zona = limite.buffer(1500).to_crs(4326).union_all()      # OSM trabaja en latitud y longitud
+
+escuelas = ox.features_from_polygon(zona, tags={"amenity": ["school", "kindergarten"]})
+salud = ox.features_from_polygon(zona, tags={"amenity": ["hospital", "clinic", "doctors"],
+                                             "healthcare": True})
+vias = ox.features_from_polygon(zona, tags={"highway": True})
+
+escuelas = escuelas.to_crs(32717)
+escuelas["geometry"] = escuelas.representative_point()    # un polígono de escuela → un punto
+vias = vias[vias.geom_type == "LineString"].to_crs(32717)
+
+# Distancia de cada centro de celda a la vía más cercana (se usa en la Etapa 2)
+# centros = gpd.sjoin_nearest(centros, vias[["geometry"]], distance_col="dist_via_m")</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Objetos de OpenStreetMap y los listados de educación, salud y vialidad del PDOT.</div>
+    <div><span>Sale</span>Capas de escuelas, salud, urbanizaciones y vías, que pasan al inventario (1.1) y a la revisión en QGIS (1.4).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- SUELO Y LÍMITE                                                                        -->
+<!-- ===================================================================================== -->
+<template data-info="in-suelo" data-titulo="Suelo y límite" data-tipo="Datos">
+  <p class="rm-lema">Reúne dos capas de apoyo: las características eléctricas del suelo, que influyen en
+    cómo se refleja la señal en el terreno, y el borde oficial de la parroquia, que marca hasta dónde llega
+    el estudio.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Conductividad (\(\sigma\))</dt><dd>Qué tan fácil circula la corriente eléctrica por el suelo.
+      Se mide en siemens por metro (S/m). Un suelo húmedo conduce más que uno seco.</dd></div>
+    <div><dt>Permitividad relativa (\(\varepsilon_r\))</dt><dd>Mide cuánto "responde" el suelo a la parte
+      eléctrica de una onda de radio, comparado con el vacío (\(\varepsilon_r = 1\)). No tiene unidades.
+      Junto con la conductividad, define cuánta energía de la señal rebota en el suelo y cuánta se pierde
+      en él.</dd></div>
+    <div><dt><em>Clutter</em></dt><dd>Palabra inglesa ("desorden") que en planificación de radio designa
+      lo que hay sobre el terreno: edificios, árboles, cultivos, agua. Una capa de <em>clutter</em> asigna
+      a cada píxel una clase de cobertura o uso del suelo, y a cada clase se le asocian parámetros de
+      propagación como la conductividad y la permitividad.</dd></div>
+    <div><dt>SUPERTEL</dt><dd>La Superintendencia de Telecomunicaciones, organismo técnico de control
+      creado en 1992. En 2015 sus funciones pasaron a la ARCOTEL. De ella proviene la cartografía digital
+      "Ecuador 60 m".</dd></div>
+    <div><dt>60 m</dt><dd>La resolución de esa cartografía: cada píxel cubre 60 × 60 m = 3 600 m², lo
+      mismo que cuatro píxeles del DEM de 30 m.</dd></div>
+    <div><dt>Límite parroquial</dt><dd>La línea que encierra la parroquia. Sirve para recortar todas las
+      capas y define el área de estudio: 43.03 km².</dd></div>
+    <div><dt>OSM (relación 3693191)</dt><dd>OpenStreetMap guarda los límites administrativos como
+      "relaciones": un objeto que agrupa las líneas que forman el borde. La de El Valle es la número
+      3693191.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la cartografía de la SUPERTEL está en
+    <code>Metodologia/Conductividad del suelo/</code>: <code>Ecuador_60m.geo</code> es el modelo del terreno y
+    <code>Ecuador_60m.sol</code> la capa de <em>clutter</em> (más los archivos auxiliares <code>.pal</code>,
+    <code>.PRO</code> y <code>.rim</code>, fechados en 2013), con su manual "Módulo 1. Cartografía Digital
+    SUPERTEL". Radio Mobile usa por defecto una conductividad de 0.005 S/m y una permitividad relativa de
+    15 para todo el mapa; con esta capa, cada celda puede tener su propio valor. De aquí salen
+    <code>uso_suelo</code> y <code>conductividad_S_m</code>. La <code>exclusion</code>, en cambio, se arma
+    con la hidrografía de OpenStreetMap (29 tramos de ríos y quebradas y 2 lagunas, en
+    <code>Metodologia/Topografia El Valle/hidrografia_*_el_valle_utm17s.shp</code>), las áreas protegidas
+    (fuente aún por definir) y la pendiente. El límite está en <code>Metodologia/Topografia El Valle/</code>
+    como GeoJSON (en grados) y como shapefile (EPSG:32717). La parroquia mide 8.35 km de este a oeste y
+    9.35 km de norte a sur; con 1.5 km de margen la zona de trabajo sube a 95.04 km², y con 5 km, a
+    263.27 km².</div>
+
+  <h3>La fórmula</h3>
+  <p>El suelo se describe con una <strong>permitividad compleja</strong>: un solo número que junta los dos
+    parámetros, con \(f\) la frecuencia de la señal y \(c = 3 \times 10^{8}\) m/s la velocidad de la luz:</p>
+  $$\varepsilon_c = \varepsilon_r - j\,60\,\sigma\,\lambda \qquad \lambda = \frac{c}{f}$$
+  <p>\(\lambda\) (la longitud de onda) es la distancia que recorre la onda en un ciclo: unos 16 cm a
+    1 900 MHz. \(j\) es la unidad imaginaria (\(j^2 = -1\)); aquí solo sirve para guardar en un mismo
+    número dos efectos distintos: la parte sin \(j\) (\(\varepsilon_r\)) es el comportamiento de
+    "aislante" del suelo y la parte con \(j\) (\(60\,\sigma\,\lambda\)), el de "conductor".</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p>Con los valores por defecto de Radio Mobile (\(\sigma = 0.005\) S/m, \(\varepsilon_r = 15\)):</p>
+    <ul>
+      <li>A 1 900 MHz: \(\lambda = 0.158\) m → \(60 \cdot 0.005 \cdot 0.158 = 0.047\) → \(\varepsilon_c \approx 15 - j\,0.047\).</li>
+      <li>A 700 MHz: \(\lambda = 0.429\) m → \(60 \cdot 0.005 \cdot 0.429 = 0.129\) → \(\varepsilon_c \approx 15 - j\,0.13\).</li>
+    </ul>
+    <p>A las frecuencias de 4G el término de la conductividad es pequeño frente a \(\varepsilon_r\): el
+      suelo se comporta casi como un aislante, y la conductividad pesa algo más en las bandas bajas. Si
+      esta variable ayuda o no al modelo se verá en la importancia de variables (3.6).</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+
+TOPO = "Metodologia/Topografia El Valle/"
+limite = gpd.read_file(TOPO + "limite_el_valle_osm.geojson")    # en grados (EPSG:4326)
+limite_utm = limite.to_crs(32717)                               # a metros
+
+print(round(limite_utm.area.sum() / 1e6, 2))                    # 43.03 km²
+zona_15 = limite_utm.buffer(1500)                               # margen de trabajo
+print(round(zona_15.area.sum() / 1e6, 2))                       # 95.04 km²
+
+# Suelo: el .sol se exporta antes a GeoTIFF ("suelo_clutter_60m.tif", una clase por píxel
+# de 60 m), en 1.5 se remuestrea a 30 m ("suelo_clutter_30m.tif") y cada clase se traduce
+# a σ y εr con una tabla armada a partir del manual:
+# tabla = pd.read_csv("conductividad_por_clase.csv")    # clase, sigma_S_m, eps_r</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La cartografía "Ecuador 60 m" de la SUPERTEL y el límite de El Valle de OpenStreetMap.</div>
+    <div><span>Sale</span>La capa de suelo (clase, conductividad y permitividad), la tabla <code>conductividad_por_clase.csv</code> y el límite que recorta todas las demás capas.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 1.1 INVENTARIAR LAS FUENTES                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="n-inventario" data-titulo="1.1 Inventariar las fuentes" data-tipo="Proceso">
+  <p class="rm-lema">Antes de procesar nada se hace una ficha de cada capa: qué es, en qué formato viene,
+    en qué coordenadas, con cuánto detalle y de qué fecha. Es la lista de control que evita sorpresas
+    después.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Listar todos los archivos de las seis fuentes y de las capas de
+      apoyo (la hidrografía y las áreas protegidas, que se usan para la variable
+      <code>exclusion</code>).</div></div>
+    <div class="rm-paso"><span>2</span><div>Abrir cada uno y leer sus metadatos: tipo de geometría, sistema
+      de referencia, tamaño de píxel, número de elementos y fecha.</div></div>
+    <div class="rm-paso"><span>3</span><div>Anotarlo todo en una sola tabla, una fila por capa.</div></div>
+    <div class="rm-paso"><span>4</span><div>Marcar lo que hay que convertir: datos en PDF (1.2), formularios
+      (1.3), capas en otro sistema de coordenadas o con otra resolución (1.5).</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Inventariar</dt><dd>Hacer una lista ordenada y completa de lo que se tiene, con sus
+      características.</dd></div>
+    <div><dt>Fuente</dt><dd>El origen de cada dato: una operadora, el PDOT, el programa Copernicus,
+      OpenStreetMap o la SUPERTEL.</dd></div>
+    <div><dt>Capa</dt><dd>Un conjunto de datos geográficos de un solo tema (las vías, el relieve…). Las capas
+      se superponen como hojas transparentes sobre el mismo mapa.</dd></div>
+    <div><dt>Formato</dt><dd>La forma en que se guardan los datos: <strong>vectorial</strong> (puntos,
+      líneas y polígonos, como shapefile o GeoJSON), <strong>ráster</strong> (una malla de píxeles, como
+      GeoTIFF) o <strong>tabla</strong> (Excel o PDF).</dd></div>
+    <div><dt>Sistema de referencia</dt><dd>La regla que convierte unos números en una posición sobre la
+      Tierra (en inglés, CRS). Se identifica con un código EPSG, el número que un catálogo internacional
+      le da a cada sistema de coordenadas: 4326 son latitud y longitud en grados sobre WGS 84 (el modelo
+      de la forma de la Tierra que usa el GPS); 32717 es UTM zona 17 Sur, en metros (se explica en 1.5).
+      Dos capas en sistemas distintos no se pueden cruzar directamente.</dd></div>
+    <div><dt>Resolución</dt><dd>El nivel de detalle. En un ráster es el tamaño del píxel (30 m, 60 m); en
+      un vector, la precisión con que se trazaron las formas.</dd></div>
+    <div><dt>Fecha</dt><dd>Cuándo se produjo el dato. Si se mezclan datos de años distintos, hay que
+      saberlo y justificarlo.</dd></div>
+    <div><dt>Tabla</dt><dd>El propio inventario: una fila por capa y una columna por cada característica.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el inventario deja ver tres cosas. Hay
+    <strong>cuatro formas de dar coordenadas</strong>: UTM 17 Sur en metros (mapas 4G, DEM), grados,
+    minutos y segundos (formularios de radiobases), grados decimales (OpenStreetMap) y la proyección
+    propia de la cartografía de la SUPERTEL. Las <strong>fechas</strong> van de 2013 (suelo) a 2026
+    (radiobases). Y las <strong>resoluciones</strong> no coinciden: 30 m el relieve y 60 m el suelo.
+    Todo eso se resuelve en los pasos siguientes.</div>
+
+  <h3>Cómo se ve el inventario</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Capa</th><th>Fuente</th><th>Formato</th><th>Sistema de referencia</th><th>Resolución o detalle</th><th>Fecha</th></tr></thead>
+    <tbody>
+      <tr><td>Cobertura 4G Movistar</td><td>OTECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos anidados</td><td>EPSG:32717</td><td>predicción vectorial</td><td>Semestre I 2025</td></tr>
+      <tr><td>Cobertura 4G Claro</td><td>CONECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos disjuntos</td><td>EPSG:32717</td><td>predicción vectorial</td><td>Junio 2025</td></tr>
+      <tr><td>Radiobases Claro</td><td>RFE-1A y RNE-1A</td><td>Excel (.xlsx)</td><td>WGS 84, grados-minutos-segundos</td><td>un punto por estructura</td><td>Junio 2026</td></tr>
+      <tr><td>Radiobases Movistar</td><td>SMA-RT-008.1 y .2</td><td>Excel (.xlsx y .xlsb)</td><td>WGS 84, grados-minutos-segundos</td><td>un punto por sitio</td><td>Junio 2026</td></tr>
+      <tr><td>DEM</td><td>Copernicus GLO-30</td><td>GeoTIFF (float32)</td><td>EPSG:32717</td><td>30 m (379 × 413 píxeles)</td><td>Descarga: julio 2026</td></tr>
+      <tr><td>Curvas de nivel</td><td>Trazadas del DEM</td><td>Shapefile y GeoJSON (líneas)</td><td>EPSG:32717</td><td>cada 10 y 25 m</td><td>Julio 2026</td></tr>
+      <tr><td>Población</td><td>PDOT El Valle</td><td>PDF (Tablas 4-50 y 4-51)</td><td>UTM, X e Y en metros</td><td>un punto por comunidad (49)</td><td>Datos 2015, actualización 2020</td></tr>
+      <tr><td>Infraestructura</td><td>OpenStreetMap y PDOT</td><td>OSM y PDF</td><td>EPSG:4326</td><td>objetos individuales</td><td>Fecha de descarga</td></tr>
+      <tr><td>Hidrografía (para <code>exclusion</code>)</td><td>OpenStreetMap</td><td>GeoJSON y Shapefile (líneas y polígonos)</td><td>EPSG:4326 y EPSG:32717</td><td>29 tramos de ríos y quebradas, 2 lagunas</td><td>Julio 2026</td></tr>
+      <tr><td>Áreas protegidas (para <code>exclusion</code>)</td><td>pendiente de definir</td><td>—</td><td>—</td><td>polígonos</td><td>—</td></tr>
+      <tr><td>Suelo</td><td>SUPERTEL</td><td>.geo y .sol</td><td>proyección propia</td><td>60 m</td><td>Archivos de 2013</td></tr>
+      <tr><td>Límite parroquial</td><td>OSM, relación 3693191</td><td>GeoJSON y Shapefile</td><td>EPSG:4326 y EPSG:32717</td><td>polígono</td><td>Julio 2026</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Datos tomados de los archivos del proyecto. Para la población se asume WGS 84 / UTM 17 Sur;
+    en 1.4 se comprueba que los 49 puntos caigan dentro de la parroquia. La hidrografía está en
+    <code>Metodologia/Topografia El Valle/</code>; para las áreas protegidas el proyecto aún no tiene una
+    capa: si ninguna toca la zona de trabajo, la capa queda vacía.</p>
+
+  <h3>La fórmula: ¿cuánto detalle cabe en una celda?</h3>
+  <p>La resolución decide cuántos píxeles de una capa caen dentro de cada celda de las mallas de la Etapa 2,
+    con \(\ell\) el lado de la celda y \(r\) el tamaño del píxel:</p>
+  $$n_{\text{px}} = \left(\frac{\ell}{r}\right)^{2}$$
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Celda</th><th>Píxeles del DEM (30 m)</th><th>Píxeles del suelo (60 m)</th></tr></thead>
+    <tbody>
+      <tr><td>100 m</td><td class="num">11.1</td><td class="num">2.8</td></tr>
+      <tr><td>250 m</td><td class="num">69.4</td><td class="num">17.4</td></tr>
+      <tr><td>500 m</td><td class="num">277.8</td><td class="num">69.4</td></tr>
+    </tbody>
+  </table></div>
+  <p>En una celda de 100 m el suelo tiene menos de 3 píxeles: su valor es casi el de un solo píxel. Ese
+    tipo de límite queda anotado desde el inventario.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+import pandas as pd
+import rasterio
+
+TOPO = "Metodologia/Topografia El Valle/"
+vectores = {
+    "Cobertura 4G Movistar": "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp",
+    "Cobertura 4G Claro": "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp",
+    "Curvas de nivel 10 m": TOPO + "curvas_nivel_10m_el_valle.shp",
+    "Hidrografía (líneas)": TOPO + "hidrografia_lineas_el_valle_utm17s.shp",
+    "Límite El Valle": TOPO + "limite_el_valle_osm.geojson",
+}
+
+filas = []
+for capa, ruta in vectores.items():
+    g = gpd.read_file(ruta)
+    filas.append({"capa": capa, "formato": ruta.rsplit(".", 1)[-1], "crs": g.crs.to_string(),
+                  "geometria": g.geom_type.iloc[0], "elementos": len(g)})
+
+with rasterio.open(TOPO + "dem_el_valle_utm17s_30m.tif") as dem:
+    filas.append({"capa": "DEM Copernicus GLO-30", "formato": "tif", "crs": dem.crs.to_string(),
+                  "geometria": "ráster", "resolucion_m": dem.res[0],
+                  "elementos": dem.width * dem.height})           # 379 × 413 = 156 527 píxeles
+
+inventario = pd.DataFrame(filas)
+inventario.to_csv("inventario_fuentes.csv", index=False)
+# Movistar y Claro: shp, EPSG:32717, MultiPolygon, 3 · Curvas: LineString, 616
+# Hidrografía: shp, EPSG:32717, LineString, 29 · Límite: geojson, EPSG:4326, 1
+# DEM: tif, EPSG:32717, 30.0 m</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los archivos crudos de las seis fuentes y de las capas de apoyo (hidrografía).</div>
+    <div><span>Sale</span>La tabla de inventario y la lista de lo que hay que convertir en los pasos 1.2 a 1.5.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 1.2 DIGITALIZAR LA POBLACIÓN                                                          -->
+<!-- ===================================================================================== -->
+<template data-info="n-poblacion" data-titulo="1.2 Digitalizar la población" data-tipo="Proceso">
+  <p class="rm-lema">El PDOT trae la población en tablas dentro de un PDF, que un programa no puede usar tal
+    cual. Aquí se copian a una tabla ordenada de 49 filas, una por comunidad, y se comprueba que no haya
+    errores de copia.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Ubicar las tablas: la 4-50 está en las páginas 141 y 142 del
+      PDOT y la 4-51, en las páginas 145 y 146.</div></div>
+    <div class="rm-paso"><span>2</span><div>Transcribir de la 4-50 la comunidad, X, Y y los habitantes; y de
+      la 4-51, el área, los habitantes y la densidad.</div></div>
+    <div class="rm-paso"><span>3</span><div>Unir las dos tablas por el nombre de la comunidad, escribiendo
+      los nombres de una sola manera.</div></div>
+    <div class="rm-paso"><span>4</span><div>Controlar: 49 filas, 24 314 habitantes en total, los mismos
+      habitantes en las dos tablas y la densidad recalculada igual a la del PDOT.</div></div>
+    <div class="rm-paso"><span>5</span><div>Convertir cada fila en un punto en EPSG:32717 y guardar la tabla
+      (CSV) y la capa de puntos. En 1.4 se comprueba en el mapa que los 49 puntos caigan dentro de El
+      Valle.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Digitalizar</dt><dd>Pasar información de un documento (papel o PDF) a datos que una
+      computadora puede procesar: una tabla con columnas y tipos definidos (texto o número).</dd></div>
+    <div><dt>Tablas 4-50 y 4-51 del PDOT</dt><dd>La 4-50 ("Centro de gravedad") da la ubicación y la
+      población de cada comunidad; la 4-51 ("Densidad y peso poblacional"), su área y su densidad.</dd></div>
+    <div><dt>Comunidad</dt><dd>Cada uno de los 49 asentamientos (comunidades, sectores o barrios) en que el
+      PDOT divide la parroquia.</dd></div>
+    <div><dt>X, Y</dt><dd>Las coordenadas UTM, en metros, del punto que representa a la comunidad.</dd></div>
+    <div><dt>Habitantes</dt><dd>La población de la comunidad según el PDOT.</dd></div>
+    <div><dt>Área</dt><dd>La superficie de la comunidad, en hectáreas.</dd></div>
+    <div><dt>49 filas</dt><dd>Una por comunidad. Contarlas es el primer control de que no falta
+      ninguna.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la transcripción se hace a mano y con controles,
+    porque al extraer el texto del PDF de forma automática las columnas se mezclan: la X de una comunidad
+    queda junto a la Y de otra. Los nombres tampoco coinciden siempre entre tablas; por ejemplo, el centro
+    parroquial aparece como "Urbano Parroquial - Valle Centro". Esta tabla alimenta 2.2 (población
+    afectada por comunidad) y 2.4 (población de cada celda).</div>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>Controles</strong> de la transcripción, con \(P_i\) los habitantes, \(A_i\) el área y
+    \(d_i^{\,\text{PDOT}}\) la densidad que publica el PDOT:</p>
+  $$\sum_{i=1}^{49} P_i = 24\,314 \qquad \left|\,\frac{P_i}{A_i} - d_i^{\,\text{PDOT}}\right| \leq 0.01$$
+  <p><strong>Círculo de área equivalente</strong> (se usa en 2.4): como no hay contorno de cada comunidad,
+    se dibuja un círculo con su misma área, centrado en su punto X, Y:</p>
+  $$r_i = \sqrt{\frac{A_i}{\pi}}$$
+  <p>Cada celda recibe la parte de la población proporcional al área del círculo que cae dentro de ella,
+    contando solo la parte del círculo que está dentro de El Valle (reparto propuesto):</p>
+  $$P_{\text{celda}} = \sum_{i} P_i \cdot \frac{A\left(\text{círculo}_i \cap \text{celda}\right)}{A\left(\text{círculo}_i \cap \text{El Valle}\right)}$$
+  <p>Con ese denominador, cada comunidad reparte el 100 % de su gente entre las celdas y la suma de todas
+    las celdas da exactamente 24 314 habitantes. En 2.4, "El Valle" es la unión de las celdas de la malla,
+    que prácticamente coincide con la parroquia.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>Chilcapamba:</strong> \(A = 63.21\) ha \(= 632\,100\) m², así que
+      \(r = \sqrt{632\,100 / \pi} \approx 448.6\) m. Otros radios: La Gloria Baja, 254.5 m; Los Geranios,
+      1 248.4 m.</p>
+    <p>Si el círculo de Chilcapamba (entero dentro de la parroquia) cae en cuatro celdas de 500 m con el
+      40 %, 30 %, 20 % y 10 % de su área, esas celdas reciben 694, 521, 347 y 174 habitantes (suman
+      1 736).</p>
+    <p><strong>¿Por qué ese denominador?</strong> Baguanchi Cedillo tiene su punto a unos 60 m del límite:
+      solo el 63.4 % de su círculo cae dentro de El Valle. Si se dividiera entre el círculo entero, sus
+      celdas recibirían apenas el 63.4 % de sus 381 habitantes y se perderían unos 139. El caso extremo es
+      Los Cipreses, con casi la mitad de su círculo fuera (solo el 50.8 % dentro). En total, 13 de las 49
+      comunidades tienen parte del círculo fuera, y dividir entre el círculo entero perdería unos 1 087
+      habitantes (el 4.5 %).</p>
+    <p class="rm-nota">Radios, fracciones dentro de El Valle y habitantes perdidos: cálculo con las 49 filas
+      del PDOT y el límite de OSM. Los porcentajes del reparto de Chilcapamba son ilustrativos.</p>
+  </div>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>comunidad</th><th>x_utm</th><th>y_utm</th><th>habitantes</th><th>area_ha</th><th>densidad_pdot</th><th>radio_m</th></tr></thead>
+    <tbody>
+      <tr><td>Chilcapamba</td><td class="num">725119.03</td><td class="num">9676271.21</td><td class="num">1736</td><td class="num">63.21</td><td class="num">27.46</td><td class="num">448.6</td></tr>
+      <tr><td>La Gloria Baja</td><td class="num">726678.56</td><td class="num">9674886.35</td><td class="num">131</td><td class="num">20.35</td><td class="num">6.44</td><td class="num">254.5</td></tr>
+      <tr><td>Los Geranios</td><td class="num">725773.04</td><td class="num">9677206.08</td><td class="num">1020</td><td class="num">489.63</td><td class="num">2.08</td><td class="num">1248.4</td></tr>
+      <tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Estructura de <code>poblacion_pdot_el_valle.csv</code> (49 filas) con datos reales del
+    PDOT; <code>radio_m</code> se calcula.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+
+pob = pd.read_csv("poblacion_pdot_el_valle.csv")          # transcrita de las Tablas 4-50 y 4-51
+
+# Controles de la transcripción
+assert len(pob) == 49
+assert pob["habitantes"].sum() == 24314
+densidad = pob["habitantes"] / pob["area_ha"]
+print(pob[(densidad - pob["densidad_pdot"]).abs() &gt; 0.01])   # filas con posible error de copia
+
+# Un punto por comunidad, en UTM 17 Sur
+comunidades = gpd.GeoDataFrame(pob, crs=32717,
+                               geometry=gpd.points_from_xy(pob["x_utm"], pob["y_utm"]))
+comunidades["radio_m"] = np.sqrt(comunidades["area_ha"] * 10_000 / np.pi).round(1)
+comunidades.to_file("comunidades_pdot.gpkg", driver="GPKG")</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las Tablas 4-50 y 4-51 del PDOT (en PDF) y la ficha del inventario (1.1).</div>
+    <div><span>Sale</span>Una tabla y una capa de puntos con 49 comunidades: comunidad, X, Y, habitantes y área.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 1.3 EXTRAER LAS RADIOBASES 4G                                                         -->
+<!-- ===================================================================================== -->
+<template data-info="n-radiobases" data-titulo="1.3 Extraer las radiobases 4G" data-tipo="Proceso">
+  <p class="rm-lema">De las miles de filas de los formularios de todo el país se quedan solo las radiobases
+    4G que pueden dar señal en El Valle: las que están dentro de la parroquia y las que están hasta 5 km
+    alrededor.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Filtrar la tecnología:</strong> conservar las filas cuya
+      tecnología es LTE.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Unir con las coordenadas:</strong> en Claro, el RFE-1A
+      con el RNE-1A por el código de la estructura; en Movistar, el SMA-RT-008.2 con el SMA-RT-008.1 por el
+      código del sitio.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Convertir las coordenadas</strong> de grados, minutos y
+      segundos a grados decimales.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Pasar a UTM</strong> (EPSG:32717), para medir en
+      metros.</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Seleccionar por distancia:</strong> conservar las que
+      caen en El Valle o a 5 km o menos de su límite, y marcar cuáles están dentro de la
+      parroquia.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Extraer</dt><dd>Sacar de una tabla grande solo las filas y columnas que interesan.</dd></div>
+    <div><dt>Radiobases 4G</dt><dd>Las radiobases cuya tecnología es LTE. Cada una puede tener varios
+      sectores y bandas, y por eso ocupa varias filas.</dd></div>
+    <div><dt>Filtrar</dt><dd>Conservar solo las filas que cumplen una condición, por ejemplo
+      <code>tecnologia == "LTE"</code>.</dd></div>
+    <div><dt>Tecnología LTE</dt><dd>La columna "4) TECNOLOGÍA" del RFE-1A de Claro, o la de cada
+      sector en el SMA-RT-008.2 de Movistar. Las filas de otras tecnologías se descartan.</dd></div>
+    <div><dt>Formularios</dt><dd>RFE-1A y RNE-1A (Claro); SMA-RT-008.1 y .2 (Movistar). Se describen en
+      la fuente "Radiobases 4G existentes".</dd></div>
+    <div><dt>5 km a la redonda</dt><dd>Una <strong>zona de influencia</strong> (<em>buffer</em>): todos los
+      puntos que están a 5 km o menos del límite de El Valle. Es un valor de partida: una radiobase 4G
+      situada fuera de la parroquia puede dar señal dentro de ella.</dd></div>
+    <div><dt>Grados, minutos y segundos (GMS)</dt><dd>La forma tradicional de escribir latitud y longitud:
+      1° = 60′ y 1′ = 60″. En el sur (S) y el oeste (W) los valores decimales son negativos.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong>, la zona de El Valle más 5 km mide 263.27 km² y
+    abarca buena parte de la ciudad de Cuenca y zonas de Turi, Ricaurte, Santa Ana y Quingeo. En el
+    formulario de Claro solo 3 estructuras con LTE caen dentro de la parroquia. En toda la zona, un conteo
+    preliminar da 72 estructuras con LTE, 60 de ellas registradas en la parroquia "CUENCA", es decir, en
+    la ciudad. Por eso importan las de fuera: de ellas dependen <code>dist_rb4g_km</code> y
+    <code>n_rb4g_2km</code> en las celdas del borde, y también dan señal en El Valle cuando se simula en
+    Radio Mobile.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>De grados, minutos y segundos a grados decimales (negativo en el sur y en el oeste):</p>
+  $$\varphi = -\left(g + \frac{m}{60} + \frac{s}{3600}\right)$$
+  <p>Zona de selección, con \(d\) la distancia al límite de la parroquia:</p>
+  $$Z_{5} = \left\{\, p \;:\; d\left(p,\ \text{El Valle}\right) \leq 5\ \text{km} \,\right\}$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p>Una estructura en 2°55′30.0″ S y 78°58′12.0″ W:</p>
+    <ul>
+      <li>Latitud: \(-(2 + 55/60 + 30/3600) = -(2 + 0.916667 + 0.008333) = -2.925000\).</li>
+      <li>Longitud: \(-(78 + 58/60 + 12/3600) = -78.970000\).</li>
+      <li>En UTM 17 Sur: X = 725 643.1 m, Y = 9 676 492.8 m.</li>
+    </ul>
+    <p>Un segundo de arco equivale a unos 31 m sobre el terreno. Si se lee mal la parte decimal de los
+      segundos, o se olvida el signo del oeste, la radiobase aparece en otro sitio (o en otro continente).
+      Ejemplo real: en el RNE-1A de Claro la parte decimal viene como texto ("020" = 0.020″); si se deja
+      que pandas la convierta en el número 20, unos segundos de 16 y "020" se leen como 16.20″ en lugar de
+      16.020″. Así, 267 de las 3 375 estructuras se corren hasta 29 m.</p>
+    <p class="rm-nota">Coordenadas del ejemplo ilustrativas; la conversión a UTM se hizo con pyproj. El
+      conteo de 267 estructuras sale del formulario real.</p>
+  </div>
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>operadora</th><th>cod_estructura</th><th>banda</th><th>sector</th><th>azimut</th><th>ganancia_dbi</th><th>altura_m</th><th>potencia_dbm</th><th>x_utm</th><th>y_utm</th><th>dentro_el_valle</th></tr></thead>
+    <tbody>
+      <tr><td>Claro</td><td>S0001</td><td>AWS-18312</td><td>X</td><td class="num">0</td><td class="num">17.5</td><td class="num">30</td><td class="num">43</td><td class="num">725643.1</td><td class="num">9676492.8</td><td>True</td></tr>
+      <tr><td>Claro</td><td>S0001</td><td>850</td><td>Z</td><td class="num">240</td><td class="num">15.4</td><td class="num">28</td><td class="num">43</td><td class="num">725643.1</td><td class="num">9676492.8</td><td>True</td></tr>
+      <tr><td>Movistar</td><td>S0002</td><td>1900</td><td>A</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">722410.0</td><td class="num">9679950.0</td><td>False</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Filas ilustrativas: una fila por sector y banda, con la ubicación de su estructura.
+    Movistar no reporta azimut, ganancia, altura de la antena ni potencia en el SMA-RT-008: esas columnas
+    quedan vacías (de la altura solo se conoce la de la estructura, en el SMA-RT-008.1).</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import pandas as pd
+import geopandas as gpd
+
+RB = "Ubicaciones de Radiobase/CONECEL/"
+rfe = pd.read_excel(RB + "Formato_RFE-1A Radiobases_Junio_2026_v2.xlsx",
+                    header=None, skiprows=10, usecols=range(16))
+rfe.columns = ["no", "nombre", "banda", "tecnologia", "sector", "cell_id", "portadoras",
+               "cod_estructura", "bsc", "medio_tx", "cod_antena", "azimut",
+               "ganancia_dbi", "altura_m", "cod_equipo", "potencia_dbm"]
+lte = rfe[rfe["tecnologia"] == "LTE"]                                   # 1) solo 4G
+
+est = pd.read_excel(RB + "Formulario_RNE-1A_ESTRUCTURAS_Junio_2026.xlsx",
+                    header=None, skiprows=7, usecols=range(1, 23),
+                    dtype={12: str, 18: str})   # decimales de los segundos como texto: "020" = 0.020″
+est.columns = ["cod_estructura", "nombre_sitio", "provincia", "canton", "parroquia",
+               "localidad", "direccion", "lat_g", "lat_m", "lat_s", "lat_punto", "lat_sdec",
+               "lat_hem", "lon_g", "lon_m", "lon_s", "lon_punto", "lon_sdec", "lon_hem",
+               "tipo", "altura_snm_m", "altura_estructura_m"]
+est = est.dropna(subset=["lat_g", "lon_g"])
+
+def gms_a_decimal(g, m, s, s_dec, hem):
+    """Grados, minutos y segundos (la parte decimal de los segundos viene aparte, como texto)."""
+    dec = "0" if pd.isna(s_dec) else str(s_dec).strip()     # "020" → 16.020, no 16.20
+    segundos = float(f"{int(float(s))}.{dec}")
+    valor = float(g) + float(m) / 60 + segundos / 3600
+    return -valor if str(hem).strip().upper() in ("S", "W") else valor
+
+est["lat"] = [gms_a_decimal(*f) for f in est[["lat_g", "lat_m", "lat_s", "lat_sdec", "lat_hem"]].values]
+est["lon"] = [gms_a_decimal(*f) for f in est[["lon_g", "lon_m", "lon_s", "lon_sdec", "lon_hem"]].values]
+
+con_lte = est[est["cod_estructura"].isin(lte["cod_estructura"])]        # 2) estructuras con LTE
+sitios = gpd.GeoDataFrame(con_lte, crs=4326,
+                          geometry=gpd.points_from_xy(con_lte["lon"], con_lte["lat"]))
+sitios = sitios.to_crs(32717)                                           # 3) y 4) a UTM 17 Sur
+
+limite = gpd.read_file("Metodologia/Topografia El Valle/limite_el_valle_osm_utm17s.shp")
+zona_5km = limite.buffer(5000).union_all()
+sitios = sitios[sitios.within(zona_5km)].copy()                         # 5) El Valle + 5 km
+sitios["dentro_el_valle"] = sitios.within(limite.union_all())
+
+rb_claro = sitios.merge(lte, on="cod_estructura")      # una fila por sector y banda, con su punto
+# Movistar: coordenadas en "SMA-RT-008 1 Junio 2026.xlsx" (hoja "Estructuras"; decimales de los
+# segundos con 2 cifras, también como texto) y tecnología en "SMA-RT-008 2 Junio 2026.xlsb"
+# (se lee con engine="pyxlsb"); se unen por el código del sitio.</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los formularios de radiobases (Claro y Movistar) y el límite de El Valle.</div>
+    <div><span>Sale</span>Una capa de puntos con las radiobases 4G de El Valle y 5 km a la redonda, con sus parámetros de antena (solo Claro, del RFE-1A).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 1.4 REVISAR EN QGIS                                                                   -->
+<!-- ===================================================================================== -->
+<template data-info="n-qgis" data-titulo="1.4 Revisar en QGIS" data-tipo="Proceso">
+  <p class="rm-lema">Con todas las capas abiertas a la vez en un programa de mapas, se revisa a ojo que cada
+    cosa esté donde debe, se reparan los polígonos defectuosos y se recorta todo a El Valle con un margen
+    de 1.5 km (salvo las radiobases 4G, que conservan la zona de 5 km del paso 1.3).</p>
+
+  <h3>¿Qué se mira en cada capa?</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Capa</th><th>Qué se revisa</th><th>Problema típico</th></tr></thead>
+    <tbody>
+      <tr><td>Mapas 4G</td><td>que las franjas cubran El Valle y sigan el relieve</td><td>polígonos inválidos, fragmentos diminutos</td></tr>
+      <tr><td>Radiobases</td><td>que caigan sobre una estructura en la imagen satelital</td><td>signo de la longitud o segundos mal leídos</td></tr>
+      <tr><td>Comunidades del PDOT</td><td>que los 49 puntos caigan dentro del límite, en su barrio</td><td>un dígito cambiado al transcribir</td></tr>
+      <tr><td>DEM y curvas</td><td>que las curvas coincidan con el sombreado del relieve</td><td>píxeles sin dato</td></tr>
+      <tr><td>Vías y equipamientos</td><td>que las vías sigan las calles de la imagen</td><td>objetos repetidos (punto y polígono)</td></tr>
+      <tr><td>Límite</td><td>que el borde se parezca al del PDOT</td><td>diferencias de trazado</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>QGIS</dt><dd>Un sistema de información geográfica (SIG) libre y gratuito. Permite ver,
+      superponer, editar y analizar capas, y tiene una caja de herramientas de geoprocesamiento.</dd></div>
+    <div><dt>Verificación visual</dt><dd>Mirar las capas superpuestas, idealmente sobre una imagen
+      satelital de fondo, para detectar errores que una tabla de números no revela.</dd></div>
+    <div><dt>Geometría</dt><dd>La forma de cada objeto (punto, línea o polígono), guardada como una lista de
+      coordenadas.</dd></div>
+    <div><dt>Corrección de geometrías</dt><dd>Reparar polígonos inválidos: bordes que se cruzan a sí mismos
+      (un "lazo"), anillos mal cerrados o partes repetidas. En QGIS se detectan con "Comprobar validez" y
+      se reparan con "Corregir geometrías" (<code>native:fixgeometries</code>).</dd></div>
+    <div><dt>Recorte</dt><dd>Quedarse solo con la parte de cada capa que cae dentro de un polígono. En QGIS
+      es la herramienta "Cortar" (<code>native:clip</code>).</dd></div>
+    <div><dt>Margen de 1.5 km</dt><dd>El límite de El Valle ampliado 1.5 km hacia afuera con la
+      herramienta "Buffer" (<code>native:buffer</code>). Es la zona de trabajo de todas las capas salvo las
+      radiobases 4G, que se quedan con su zona de 5 km (1.3) porque las de fuera también dan señal en El
+      Valle.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el margen existe porque varias variables de las
+    celdas del borde necesitan mirar más allá del límite: el TPI compara la celda con su vecindario, la
+    cuenca visual (<code>visibilidad_km2</code>) se extiende hacia afuera y la vía o la radiobase más
+    cercana pueden estar fuera de la parroquia. El DEM ya viene recortado a esa misma zona. Con el margen,
+    los 43.03 km² de El Valle pasan a 95.04 km² de zona de trabajo. Los mapas 4G necesitan esta revisión:
+    el polígono de −140 dBm de Claro tiene 15 251 partes y los de Movistar unas 3 000 cada uno, casi todas
+    diminutas. Además, a este paso vuelve la flecha "No" del rombo de decisión.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Zona de trabajo y recorte de una capa \(C\):</p>
+  $$Z_{1.5} = \left\{\, p \;:\; d\left(p,\ \text{El Valle}\right) \leq 1.5\ \text{km} \,\right\}
+    \qquad C_{\text{recortada}} = C \cap Z_{1.5}$$
+  <p>Área de un polígono con vértices \((x_i, y_i)\) (fórmula del "cordón de zapato"):</p>
+  $$A = \frac{1}{2}\left|\sum_{i=1}^{n} \left(x_i\,y_{i+1} - x_{i+1}\,y_i\right)\right|$$
+
+  <h3>Un ejemplo con números: por qué hay que reparar</h3>
+  <div class="rm-ejemplo">
+    <p>Un polígono con vértices (0, 0), (2, 2), (2, 0) y (0, 2), en metros, tiene sus bordes cruzados: forma
+      un "lazo" de dos triángulos de 1 m² cada uno. La fórmula suma
+      \(0 - 4 + 4 + 0 = 0\): su área calculada es <strong>0 m²</strong>, aunque cubre 2 m².</p>
+    <p>Al repararlo, se convierte en dos triángulos separados (un multipolígono) y su área pasa a ser
+      <strong>2 m²</strong>. Con polígonos de cobertura inválidos, las áreas por nivel de señal de la Etapa 2
+      saldrían mal.</p>
+    <p class="rm-nota">Ejemplo ilustrativo.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+  <p>Las mismas herramientas se pueden lanzar desde la consola de Python de QGIS:</p>
+<pre><code class="language-python">import processing          # consola de Python de QGIS
+
+TOPO = "Metodologia/Topografia El Valle/"
+CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
+
+zona = processing.run("native:buffer", {
+    "INPUT": TOPO + "limite_el_valle_osm_utm17s.shp",
+    "DISTANCE": 1500, "SEGMENTS": 16, "DISSOLVE": True,
+    "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
+
+reparada = processing.run("native:fixgeometries", {
+    "INPUT": CL, "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
+
+processing.run("native:clip", {
+    "INPUT": reparada, "OVERLAY": zona, "OUTPUT": "claro_lte_el_valle.gpkg"})</code></pre>
+  <p>Y el ejemplo del lazo, con Shapely:</p>
+<pre><code class="language-python">from shapely.geometry import Polygon
+from shapely.validation import explain_validity, make_valid
+
+lazo = Polygon([(0, 0), (2, 2), (2, 0), (0, 2)])
+print(lazo.is_valid, explain_validity(lazo))   # False  Self-intersection[1 1]
+print(lazo.area)                               # 0.0   (mal)
+print(make_valid(lazo).area)                   # 2.0   (dos triángulos de 1 m²)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las capas de las seis fuentes, la tabla de población (1.2) y las radiobases 4G (1.3). También llega aquí la flecha "No" del rombo.</div>
+    <div><span>Sale</span>Capas revisadas, con geometrías válidas y recortadas a El Valle más 1.5 km (las radiobases, a El Valle más 5 km), y la lista de correcciones que se aplican en 1.5.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 1.5 PROCESAR EN PYTHON                                                                -->
+<!-- ===================================================================================== -->
+<template data-info="n-python" data-titulo="1.5 Procesar en Python" data-tipo="Proceso">
+  <p class="rm-lema">Lo que en QGIS se revisó a mano, aquí se hace con código, para que se pueda repetir
+    exactamente igual: todo pasa al mismo sistema de coordenadas, los mapas 4G quedan como franjas que no
+    se solapan y los rásteres se alinean en una misma malla de píxeles.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Reproyectar</strong> a EPSG:32717 las capas que vienen en
+      otro sistema: radiobases, OpenStreetMap, límite en GeoJSON y suelo de la SUPERTEL. Los mapas 4G y el
+      DEM ya vienen en EPSG:32717.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Convertir los niveles 4G en bandas disjuntas</strong>,
+      para Movistar y para Claro, con un mismo algoritmo.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Remuestrear</strong> el suelo (60 m) a la malla de 30 m
+      del DEM, para que píxel a píxel coincidan.</div></div>
+    <div class="rm-paso"><span>4</span><div>Recortar todo a la zona de trabajo (El Valle más 1.5 km), salvo
+      las radiobases 4G, que conservan la zona de 5 km del paso 1.3.</div></div>
+    <div class="rm-paso"><span>5</span><div>Guardar las capas en un <strong>borrador</strong>,
+      <code>el_valle_etapa1_borrador.gpkg</code>, que revisa el rombo de control.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Python</dt><dd>El lenguaje de programación de toda la tesis: aquí para los datos y en la Etapa 3
+      para el modelo Random Forest.</dd></div>
+    <div><dt>GeoPandas</dt><dd>Una biblioteca de Python para datos vectoriales. Su objeto principal, el
+      GeoDataFrame, es una tabla de pandas con una columna <code>geometry</code>: cada fila es un objeto con
+      su forma y sus atributos.</dd></div>
+    <div><dt>Rasterio</dt><dd>Una biblioteca de Python para leer, escribir y transformar rásteres (por
+      ejemplo, GeoTIFF). Se apoya en GDAL, el motor de la mayoría de programas SIG.</dd></div>
+    <div><dt>Reproyectar</dt><dd>Recalcular las coordenadas de una capa en otro sistema de referencia. Los
+      lugares no se mueven: solo cambian los números que los describen.</dd></div>
+    <div><dt>EPSG:32717</dt><dd>EPSG es un catálogo internacional que da un número a cada sistema de
+      coordenadas; el 32717 es WGS 84 (el modelo de la forma de la Tierra que usa el GPS) proyectado en UTM
+      (Universal Transversal de Mercator), que divide la Tierra en 60 franjas o "zonas" de 6° de longitud.
+      El Valle cae en la zona 17 Sur, que va de 84° O a 78° O. La proyección "aplana" esa franja
+      (centrada en el meridiano 81° O) y mide en metros: X hacia el este, con 500 000 m en el meridiano
+      central, e Y hacia el norte, desde un origen situado 10 000 000 m al sur del ecuador. Así, las
+      distancias y las áreas se calculan directamente en m y m².</dd></div>
+    <div><dt>Niveles 4G</dt><dd>Los tres polígonos de cada mapa: alta (≥ −100 dBm), media (≥ −120 dBm) y
+      baja (≥ −140 dBm).</dd></div>
+    <div><dt>Bandas disjuntas</dt><dd>Franjas que no se solapan: cada punto del mapa pertenece a un solo
+      nivel. Es la forma correcta de medir áreas y de decidir el nivel de una celda.</dd></div>
+    <div><dt>Remuestrear</dt><dd>Pasar un ráster a otra malla de píxeles (otro tamaño u otra alineación).
+      Para categorías, como el tipo de suelo, se usa el <strong>vecino más cercano</strong>; para valores
+      continuos, como la altura, se puede interpolar (<strong>bilineal</strong>).</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> las dos operadoras codifican sus mapas de forma
+    distinta. Movistar entrega polígonos <strong>anidados</strong> (el de −140 dBm contiene a los demás) y
+    Claro, <strong>bandas disjuntas</strong>. Un mismo algoritmo sirve para las dos: ordenar los polígonos
+    del más fuerte al más débil y a cada uno restarle la unión de los anteriores. Con Claro no cambia
+    nada; con Movistar, sí, y mucho, como muestran las barras de abajo.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>Con \(P_{-100}\), \(P_{-120}\) y \(P_{-140}\) los polígonos originales y \(Z\) la zona de trabajo:</p>
+  $$B_{\text{alta}} = P_{-100} \qquad B_{\text{media}} = P_{-120} \setminus P_{-100} \qquad
+    B_{\text{baja}} = P_{-140} \setminus \left(P_{-100} \cup P_{-120}\right)$$
+  $$S_{\text{sin servicio}} = Z \setminus \left(P_{-100} \cup P_{-120} \cup P_{-140}\right)$$
+  <p>Comprobación rápida de UTM: El Valle tiene \(Y \approx 9\,675\,000\) m, así que está a
+    \(10\,000\,000 - 9\,675\,000 = 325\) km al sur del ecuador, que equivalen a unos
+    \(325 / 111 \approx 2.93^\circ\) de latitud sur.</p>
+
+  <h3>Un ejemplo con números: Movistar antes y después</h3>
+  <div class="rm-barras">
+    <div><span>polígono ≥ −140</span><i style="--v:100%" class="resto"></i><b>556.6</b></div>
+    <div><span>polígono ≥ −120</span><i style="--v:82%" class="resto"></i><b>456.5</b></div>
+    <div><span>polígono ≥ −100</span><i style="--v:18%" class="resto"></i><b>97.7</b></div>
+    <div><span>banda baja</span><i style="--v:18%"></i><b>100.2</b></div>
+    <div><span>banda media</span><i style="--v:64%"></i><b>358.7</b></div>
+    <div><span>banda alta</span><i style="--v:18%"></i><b>97.7</b></div>
+  </div>
+  <p class="rm-nota">En gris, los polígonos originales de Movistar; en color, las bandas disjuntas que
+    resultan (km²).</p>
+  <div class="rm-ejemplo">
+    <p>Áreas en km² de todo el archivo del Azuay. Sumar los polígonos originales de Movistar daría
+      \(556.6 + 456.5 + 97.7 = 1\,110.8\) km², pero la huella real es de solo 556.6 km²: la mitad se
+      contaría dos veces. Las bandas disjuntas suman \(97.7 + 358.7 + 100.2 = 556.6\) km², justo la huella.</p>
+    <p>En Claro, las bandas quedan igual que los polígonos (77.5, 217.7 y 600.7 km²), porque ya eran
+      disjuntos. Su huella es de 895.9 km².</p>
+    <p class="rm-nota">Datos reales, calculados con el código de abajo.</p>
+  </div>
+  <div class="rm-ejemplo">
+    <p><strong>¿Por qué el suelo se remuestrea con el vecino más cercano?</strong> Si un píxel de 60 m es
+      "urbano" (código 2) y su vecino es "vegetación" (código 5), una interpolación bilineal daría 3.5 en el
+      medio: una clase que no existe. El vecino más cercano asigna 2 o 5. En cambio, entre dos alturas de
+      2 700 y 2 760 m, interpolar 2 730 m sí tiene sentido.</p>
+    <p class="rm-nota">Códigos ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+  <p>El código parte a propósito de los archivos originales: así todo el proceso se puede repetir desde
+    cero. Las correcciones que se detectaron en la revisión de QGIS (1.4) se aplican aquí (por ejemplo,
+    <code>buffer(0)</code> repara los polígonos inválidos) y el recorte a la zona de trabajo se repite al
+    final.</p>
+<pre><code class="language-python">import geopandas as gpd
+from shapely.ops import unary_union
+
+MV = "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp"
+CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
+NIVEL = {-100: "alta", -120: "media", -140: "baja"}
+
+def a_bandas(capa, col_umbral):
+    """Polígonos anidados o disjuntos → bandas disjuntas (alta, media, baja)."""
+    capa = capa.to_crs(32717).sort_values(col_umbral, ascending=False)   # del más fuerte al más débil
+    filas, mas_fuertes = [], None
+    for _, fila in capa.iterrows():
+        poligono = fila.geometry.buffer(0)                                  # repara si hace falta
+        banda = poligono if mas_fuertes is None else poligono.difference(mas_fuertes)
+        mas_fuertes = poligono if mas_fuertes is None else unary_union([mas_fuertes, poligono])
+        umbral = int(fila[col_umbral])
+        filas.append({"nivel": NIVEL[umbral], "umbral_dbm": umbral, "geometry": banda})
+    return gpd.GeoDataFrame(filas, geometry="geometry", crs=32717)
+
+bandas_mv = a_bandas(gpd.read_file(MV), "THRESHOLD")    # Movistar: columna THRESHOLD
+bandas_cl = a_bandas(gpd.read_file(CL), "Float")        # Claro: columna Float
+print((bandas_mv.area / 1e6).round(1).tolist())         # [97.7, 358.7, 100.2]
+print((bandas_cl.area / 1e6).round(1).tolist())         # [77.5, 217.7, 600.7]
+
+limite = gpd.read_file("Metodologia/Topografia El Valle/limite_el_valle_osm_utm17s.shp")
+zona = limite.buffer(1500)
+bandas_mv = gpd.clip(bandas_mv, zona)                   # solo la zona de trabajo
+bandas_cl = gpd.clip(bandas_cl, zona)
+
+# Borrador que revisa el rombo (el resto de capas se escribe igual; ver Producto 1)
+BORRADOR = "el_valle_etapa1_borrador.gpkg"
+bandas_mv.to_file(BORRADOR, layer="cobertura4g_movistar", driver="GPKG")
+bandas_cl.to_file(BORRADOR, layer="cobertura4g_claro", driver="GPKG")</code></pre>
+  <p>Remuestreo del suelo a la malla del DEM:</p>
+<pre><code class="language-python">import numpy as np
+import rasterio
+from rasterio.warp import reproject, Resampling
+
+with rasterio.open("Metodologia/Topografia El Valle/dem_el_valle_utm17s_30m.tif") as dem:
+    malla = dem.profile                                  # 30 m, EPSG:32717: la malla de referencia
+
+SIN_DATO = 255                                           # la clase 0 existe: "sin dato" usa otro código
+with rasterio.open("suelo_clutter_60m.tif") as src:      # el .sol exportado a GeoTIFF
+    suelo_30m = np.full((malla["height"], malla["width"]), SIN_DATO, dtype="uint8")
+    reproject(source=rasterio.band(src, 1), destination=suelo_30m,
+              dst_transform=malla["transform"], dst_crs=malla["crs"], dst_nodata=SIN_DATO,
+              resampling=Resampling.nearest)             # categorías: vecino más cercano
+
+malla.update(count=1, dtype="uint8", nodata=SIN_DATO)
+with rasterio.open("suelo_clutter_30m.tif", "w", **malla) as dst:   # lo lee la Etapa 2 (2.4)
+    dst.write(suelo_30m, 1)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los archivos originales de las fuentes y la lista de correcciones de la revisión en QGIS (1.4).</div>
+    <div><span>Sale</span>Todas las capas en EPSG:32717, los mapas 4G en bandas disjuntas y los rásteres alineados a 30 m (el suelo, en <code>suelo_clutter_30m.tif</code>), guardados en el borrador <code>el_valle_etapa1_borrador.gpkg</code> y listos para el control de calidad.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- DECISIÓN: ¿CAPAS CONSISTENTES Y COMPLETAS?                                            -->
+<!-- ===================================================================================== -->
+<template data-info="d-capas" data-titulo="¿Capas consistentes y completas?" data-tipo="Decisión">
+  <p class="rm-lema">Es el control de calidad de la etapa: si todas las capas están en el mismo sistema,
+    completas y sin errores, se guardan como Producto 1. Si algo falla, se vuelve a QGIS a corregirlo y se
+    procesa de nuevo.</p>
+
+  <h3>Cómo se lee el rombo</h3>
+  <p>Los rombos del diagrama son <strong>decisiones</strong>: de ellos salen dos caminos. En este:</p>
+  <ul>
+    <li><strong>Sí</strong> → la flecha va a la izquierda, al <em>Producto 1: base de datos
+      geoespacial</em>.</li>
+    <li><strong>No</strong> → la flecha baja, recorre el borde derecho de la etapa y entra en <em>1.4 Revisar
+      en QGIS</em> ("corregir en QGIS y volver a procesar"). Después se pasa otra vez por 1.5 y se vuelve a
+      este rombo.</li>
+  </ul>
+  <div class="rm-camino">
+    <span>¿Capas consistentes y completas?</span><i>No</i><span>1.4 Revisar en QGIS</span><i></i>
+    <span>1.5 Procesar en Python</span><i></i><span>¿Capas consistentes y completas?</span>
+  </div>
+  <div class="rm-camino">
+    <span>¿Capas consistentes y completas?</span><i>Sí</i><span>Producto 1: base de datos geoespacial</span>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Consistentes</dt><dd>Que las capas "hablen el mismo idioma" y no se contradigan: mismo sistema
+      de referencia (EPSG:32717), mismas unidades (metros, dBm, habitantes), misma zona y geometrías
+      válidas. Por ejemplo, que dos bandas 4G no se solapen.</dd></div>
+    <div><dt>Completas</dt><dd>Que no falte nada: todas las capas presentes, sin huecos (píxeles sin dato)
+      dentro de la zona, las 49 comunidades y todas las radiobases 4G de la zona.</dd></div>
+    <div><dt>Corregir en QGIS</dt><dd>Arreglar el error donde se ve: una coordenada, un polígono, un
+      recorte.</dd></div>
+    <div><dt>Volver a procesar</dt><dd>Correr otra vez el código de 1.5 con la capa corregida. Como el
+      proceso está escrito en código, repetirlo cuesta poco.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> este control evita que un error pequeño se arrastre
+    a todo lo demás. Una comunidad mal ubicada movería habitantes a otras celdas; una radiobase con la
+    longitud mal leída cambiaría <code>dist_rb4g_km</code>; dos bandas solapadas inflarían el área con
+    señal 4G. Todo eso afectaría a las variables, a las etiquetas y, al final, a las ubicaciones que
+    recomiende el modelo.</div>
+
+  <h3>Las reglas</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>#</th><th>Comprobación</th><th>Cómo se mide</th><th>Debe dar</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Mismo sistema</td><td>el CRS de cada capa</td><td>EPSG:32717 en todas</td></tr>
+      <tr><td class="num">2</td><td>Geometrías válidas</td><td><code>is_valid</code> de cada objeto</td><td>100 %</td></tr>
+      <tr><td class="num">3</td><td>Bandas 4G disjuntas</td><td>área de la intersección de cada par de bandas</td><td>0 m²</td></tr>
+      <tr><td class="num">4</td><td>Bandas completas</td><td>unión de las bandas frente a la huella original</td><td>misma área</td></tr>
+      <tr><td class="num">5</td><td>Relieve sin huecos</td><td>píxeles sin dato dentro de la zona</td><td>0</td></tr>
+      <tr><td class="num">6</td><td>Población completa</td><td>filas y suma de habitantes</td><td>49 y 24 314</td></tr>
+      <tr><td class="num">7</td><td>Radiobases correctas</td><td>tecnología y ubicación</td><td>solo LTE, todas en El Valle + 5 km</td></tr>
+      <tr><td class="num">8</td><td>Zona cubierta</td><td>extensión de cada capa frente a El Valle + 1.5 km</td><td>la cubre entera</td></tr>
+    </tbody>
+  </table></div>
+  $$\text{Sí} \iff c_1 \wedge c_2 \wedge \dots \wedge c_8
+    \qquad A\left(B_i \cap B_j\right) = 0 \quad \text{para todo } i \neq j$$
+  <p>Basta con que falle una comprobación para que la respuesta sea "No".</p>
+
+  <h3>Un ejemplo</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Ronda</th><th>Qué falló</th><th>Corrección en QGIS</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Regla 2: 4 polígonos inválidos en la banda baja de Claro tras el recorte</td><td>"Corregir geometrías" y recortar otra vez</td><td>No</td></tr>
+      <tr><td class="num">2</td><td>Regla 6: la suma da 24 134 (se copió 1 556 en lugar de 1 736)</td><td>corregir el valor en la tabla de atributos</td><td>No</td></tr>
+      <tr class="rm-fila-ganadora"><td class="num">3</td><td>Nada: las 8 comprobaciones pasan</td><td>—</td><td><b>Sí</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Rondas ilustrativas.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import geopandas as gpd
+
+GPKG = "el_valle_etapa1_borrador.gpkg"                   # salida de 1.5, aún sin aprobar
+capas = {nombre: gpd.read_file(GPKG, layer=nombre) for nombre in gpd.list_layers(GPKG)["name"]}
+
+# 1) y 2) Mismo sistema y geometrías válidas
+assert all(c.crs.to_epsg() == 32717 for c in capas.values())
+assert all(c.is_valid.all() for c in capas.values())
+
+# 3) Bandas 4G disjuntas: el solape entre cada par debe ser nulo
+for operadora in ["movistar", "claro"]:
+    g = capas[f"cobertura4g_{operadora}"].geometry.tolist()
+    solape = sum(g[i].intersection(g[j]).area for i in range(len(g)) for j in range(i + 1, len(g)))
+    assert solape &lt; 1.0, f"{operadora}: {solape:.1f} m² de solape"
+
+# 6) Población completa
+com = capas["comunidades_pdot"]
+assert len(com) == 49 and com["habitantes"].sum() == 24314
+
+print("Sí: capas consistentes y completas")   # si algún assert falla, la respuesta es "No"</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las capas procesadas en 1.5, guardadas en el borrador <code>el_valle_etapa1_borrador.gpkg</code>.</div>
+    <div><span>Sale</span>"Sí": el borrador aprobado pasa a ser el Producto 1. "No": la lista de errores vuelve a 1.4.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- PRODUCTO 1: BASE DE DATOS GEOESPACIAL                                                 -->
+<!-- ===================================================================================== -->
+<template data-info="n-basedatos" data-titulo="Producto 1: base de datos geoespacial" data-tipo="Producto">
+  <p class="rm-lema">Es el resultado de la etapa: un solo archivo, el GeoPackage de El Valle, con todas las
+    capas limpias, recortadas y en EPSG:32717. De aquí toman los datos la Etapa 2 y la plataforma web.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Producto 1</dt><dd>El primero de los cuatro productos del diagrama: 1, la base de datos; 2, las
+      seis tablas de entrenamiento; 3, el mapa de idoneidad; y 4, las ubicaciones recomendadas.</dd></div>
+    <div><dt>Base de datos geoespacial</dt><dd>Un conjunto organizado de capas con geometría y atributos, que
+      se puede consultar por ubicación: qué hay dentro de una celda, qué está más cerca de un punto.</dd></div>
+    <div><dt>GeoPackage (<code>.gpkg</code>)</dt><dd>Un formato abierto del OGC (Open Geospatial
+      Consortium) basado en SQLite: un único archivo que guarda muchas capas vectoriales y rásteres, cada
+      una con su sistema de referencia. Lo abren QGIS, GeoPandas y Rasterio. A diferencia del shapefile, no
+      se reparte en varios archivos ni limita los nombres de columna a 10 caracteres.</dd></div>
+    <div><dt>De El Valle</dt><dd>Todas las capas cubren la parroquia más el margen de 1.5 km (las radiobases,
+      El Valle más 5 km).</dd></div>
+    <div><dt>EPSG:32717</dt><dd>El código del sistema WGS 84 / UTM zona 17 Sur (WGS 84 es el modelo de la
+      Tierra que usa el GPS; UTM, la proyección que la "aplana" para medir en metros; se explica en 1.5).
+      Es el único sistema de coordenadas de la base.</dd></div>
+    <div><dt>Capas limpias</dt><dd>Revisadas en QGIS (1.4), procesadas en Python (1.5) y aprobadas por el
+      rombo de control. Si el rombo responde "Sí", el borrador de 1.5
+      (<code>el_valle_etapa1_borrador.gpkg</code>) se guarda como <code>el_valle_etapa1.gpkg</code>: ese
+      archivo es el Producto 1.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> tener un solo archivo hace que el trabajo se pueda
+    repetir y compartir: la Etapa 2 calcula las 19 variables de las tres mallas a partir de estas capas, y
+    la Etapa 5 exporta de aquí lo que muestra la plataforma web. Con este producto queda cumplida la parte
+    de "estructurar los datos" del OE1.</div>
+
+  <h3>Cómo se ven los datos: las capas del GeoPackage</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Capa</th><th>Tipo</th><th>Contenido</th><th>Alimenta</th></tr></thead>
+    <tbody>
+      <tr><td><code>limite_el_valle</code></td><td>polígono</td><td>borde de OSM (43.03 km²)</td><td>el recorte de todo</td></tr>
+      <tr><td><code>zona_1500m</code></td><td>polígono</td><td>límite + 1.5 km (95.04 km²)</td><td>variables del borde</td></tr>
+      <tr><td><code>cobertura4g_movistar</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
+      <tr><td><code>cobertura4g_claro</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
+      <tr><td><code>radiobases_lte</code></td><td>puntos</td><td>sectores LTE de Claro y Movistar, El Valle + 5 km</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>, Estrategia A</td></tr>
+      <tr><td><code>comunidades_pdot</code></td><td>puntos</td><td>49 comunidades con habitantes y área</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code></td></tr>
+      <tr><td><code>escuelas</code>, <code>salud</code></td><td>puntos</td><td>equipamientos de OSM y el PDOT</td><td><code>n_escuelas</code>, <code>n_salud</code></td></tr>
+      <tr><td><code>urbanizaciones</code></td><td>polígonos</td><td>conjuntos de viviendas</td><td><code>n_urbanizaciones</code></td></tr>
+      <tr><td><code>vias</code></td><td>líneas</td><td>red vial de OSM</td><td><code>dist_via_m</code></td></tr>
+      <tr><td><code>hidrografia</code></td><td>líneas y polígonos</td><td>ríos, quebradas y lagunas de OSM (<code>Metodologia/Topografia El Valle/hidrografia_*_el_valle_utm17s.shp</code>)</td><td><code>exclusion</code></td></tr>
+      <tr><td><code>areas_protegidas</code></td><td>polígonos</td><td>fuente pendiente de definir; si ninguna toca la zona, capa vacía</td><td><code>exclusion</code></td></tr>
+      <tr><td><code>curvas_nivel_10m</code>, <code>curvas_nivel_25m</code></td><td>líneas</td><td>curvas de nivel</td><td>mapas y revisión</td></tr>
+      <tr><td><code>DEM_30M</code></td><td>ráster</td><td>alturas cada 30 m (copia de <code>dem_el_valle_utm17s_30m.tif</code>)</td><td><code>alt_media_m</code>, <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code>, <code>visibilidad_km2</code> y la pendiente de <code>exclusion</code></td></tr>
+      <tr><td><code>SUELO_30M</code></td><td>ráster</td><td>clase de suelo remuestreada a 30 m (copia de <code>suelo_clutter_30m.tif</code>, de 1.5)</td><td><code>uso_suelo</code>, <code>conductividad_S_m</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Nombres de capa propuestos. Las áreas, el número de comunidades y los tramos de
+    hidrografía son datos reales. Los rásteres se guardan dentro del GeoPackage como copia; la Etapa 2
+    puede leerlos igual desde sus GeoTIFF (<code>dem_el_valle_utm17s_30m.tif</code> y
+    <code>suelo_clutter_30m.tif</code>), que tienen los mismos píxeles. La tabla
+    <code>conductividad_por_clase.csv</code> (clase, <code>sigma_S_m</code>, <code>eps_r</code>) acompaña al
+    ráster de suelo.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import shutil
+import pandas as pd
+import geopandas as gpd
+import rasterio
+import rasterio.shutil
+
+TOPO = "Metodologia/Topografia El Valle/"
+BORRADOR = "el_valle_etapa1_borrador.gpkg"   # lo escribe 1.5 y lo revisa el rombo
+GPKG = "el_valle_etapa1.gpkg"                # Producto 1
+
+# Al final de 1.5, cada capa se escribe en el borrador: una llamada por capa, todas en el
+# mismo archivo. bandas_mv y bandas_cl vienen del código de 1.5 y comunidades, de 1.2.
+limite = gpd.read_file(TOPO + "limite_el_valle_osm_utm17s.shp")         # EPSG:32717
+limite.to_file(BORRADOR, layer="limite_el_valle", driver="GPKG")
+bandas_mv.to_file(BORRADOR, layer="cobertura4g_movistar", driver="GPKG")
+bandas_cl.to_file(BORRADOR, layer="cobertura4g_claro", driver="GPKG")
+comunidades.to_file(BORRADOR, layer="comunidades_pdot", driver="GPKG")
+hidro = pd.concat([gpd.read_file(TOPO + "hidrografia_lineas_el_valle_utm17s.shp"),
+                   gpd.read_file(TOPO + "hidrografia_poligonos_el_valle_utm17s.shp")],
+                  ignore_index=True)                                  # 29 líneas y 2 lagunas
+hidro.to_file(BORRADOR, layer="hidrografia", driver="GPKG")
+# ... radiobases_lte, escuelas, salud, urbanizaciones, vias, areas_protegidas, curvas de nivel
+
+# Rásteres dentro del mismo GeoPackage (copias de los GeoTIFF)
+rasterio.shutil.copy(TOPO + "dem_el_valle_utm17s_30m.tif", BORRADOR,
+                     driver="GPKG", RASTER_TABLE="DEM_30M", APPEND_SUBDATASET="YES")
+rasterio.shutil.copy("suelo_clutter_30m.tif", BORRADOR,
+                     driver="GPKG", RASTER_TABLE="SUELO_30M", APPEND_SUBDATASET="YES")
+
+# Si el rombo responde "Sí", el borrador aprobado pasa a ser el Producto 1
+shutil.copy(BORRADOR, GPKG)
+print(gpd.list_layers(GPKG))                             # las capas vectoriales y su geometría
+with rasterio.open(GPKG, table="DEM_30M") as dem:
+    print(dem.crs, dem.res)                              # EPSG:32717 (30.0, 30.0)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El borrador de 1.5 (<code>el_valle_etapa1_borrador.gpkg</code>), una vez aprobado por el rombo "¿Capas consistentes y completas?".</div>
+    <div><span>Sale</span>El archivo <code>el_valle_etapa1.gpkg</code>, que inicia la Etapa 2 en 2.1 (diagnóstico de la cobertura 4G).</div>
+  </div>
+</template>
+
+{% endraw %}

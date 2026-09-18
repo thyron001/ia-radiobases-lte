@@ -24,7 +24,7 @@
       <button class="tool-btn" id="mas" title="Acercar">+</button>
       <button class="tool-btn" id="ajustar">Ajustar al ancho</button>
     </div>
-    <span class="rm-ayuda">Haz clic en un bloque de la <b>Etapa 3</b> para ver qué significa.</span>
+    <span class="rm-ayuda">Haz clic en <b>cualquier bloque</b> o en la franja de una etapa para ver qué significa.</span>
     <a class="boton boton-suave" href="{{ url_for('static', filename='docs/diagrama_metodologia.pdf') }}"
        target="_blank" rel="noopener">Descargar PDF</a>
   </div>
@@ -41,7 +41,12 @@
 
 {# Contenido de los popups (uno por bloque) #}
 <div id="rm-contenidos" hidden>
-  {% include "roadmap/_etapa3.html" %}
+  {% include "roadmap/_etapa1.html" ignore missing %}
+  {% include "roadmap/_etapa2a.html" ignore missing %}
+  {% include "roadmap/_etapa2b.html" ignore missing %}
+  {% include "roadmap/_etapa3.html" ignore missing %}
+  {% include "roadmap/_etapa4.html" ignore missing %}
+  {% include "roadmap/_etapa5.html" ignore missing %}
 </div>
 
 {# Popup #}

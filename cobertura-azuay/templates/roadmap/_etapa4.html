@@ -1,0 +1,1659 @@
+{#
+  Contenido de los popups de la Etapa 4 (Evaluación frente a la planificación tradicional, OE3).
+  Cada <template data-info="ID"> corresponde al bloque del diagrama con ese id; el orden de
+  los templates es el orden de navegación "anterior / siguiente" dentro del popup.
+  Fórmulas: KaTeX con \( ... \) en línea y $$ ... $$ en bloque. Código: <pre><code class="language-python">.
+  En el código Python, < > & van escapados (&lt; &gt; &amp;).
+#}
+{% raw %}
+
+<!-- ===================================================================================== -->
+<!-- RESUMEN DE LA ETAPA (clic en la franja naranja)                                       -->
+<!-- ===================================================================================== -->
+<template data-info="etapa-4" data-titulo="Etapa 4 en pocas palabras" data-tipo="Etapa">
+  <p class="rm-lema">Aquí se comprueba si las ubicaciones que recomienda el modelo de IA mejoran de
+    verdad la cobertura 4G de El Valle. Para eso se usa Radio Mobile, un simulador que calcula la
+    señal a partir del relieve real, y se comparan tres formas de elegir los sitios: el modelo, el
+    criterio tradicional y el azar.</p>
+
+  <h3>La idea general</h3>
+  <p>El Random Forest de la Etapa 3 aprendió a reconocer celdas "parecidas a un buen sitio", pero
+    nunca calculó cuánta señal saldría desde ahí. Una celda puede tener muy buena nota y, aun así,
+    quedar tapada por un cerro. Hace falta un árbitro independiente que use la física de las ondas
+    de radio: <strong>Radio Mobile</strong>.</p>
+  <p>Al árbitro también hay que ponerlo a prueba. Antes de simular radiobases nuevas, se simulan las
+    que <strong>ya existen</strong> y se comprueba que el resultado se parezca al mapa 4G de la
+    operadora. Solo cuando la simulación reproduce lo que ya se conoce se confía en ella para
+    predecir lo que todavía no existe.</p>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la Etapa 4 responde al tercer objetivo
+    específico (OE3): evaluar el modelo comparándolo con las simulaciones de una herramienta
+    tradicional. Todo es <strong>solo 4G (LTE)</strong>: las radiobases 4G que Claro (RFE-1A) y
+    Movistar (SMA-RT-008) reportan a la ARCOTEL, y los mapas predictivos 4G que las operadoras
+    entregan a la ARCOTEL. El Valle es un buen caso de prueba porque su relieve va de 2 482 a
+    3 103 m s. n. m.: aquí el terreno decide hasta dónde llega la señal.</div>
+
+  <h3>Las tres partes de la etapa</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Calibrar el simulador</strong> (4.1 → 4.2 → rombo
+      → 4.3). Se configura Radio Mobile, se simula el Escenario 0 (solo las radiobases que ya
+      existen) y se ajusta hasta que coincida con el mapa 4G de la operadora en al menos el 80 % de
+      las celdas (meta propuesta, valor de partida).</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Simular las alternativas</strong> (4.4). Con la
+      simulación calibrada se agregan \(N = 1, 2\) y \(3\) radiobases nuevas de tres maneras: donde
+      dice el modelo, en los puntos más altos y al azar.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Medir y decidir</strong> (4.5 → 4.6 → rombo). Se
+      mide cuánta área, población, escuelas y centros de salud gana cada escenario. Si el modelo
+      gana, se pasa a la Etapa 5; si no, se vuelve a la Etapa 3 por el conector A.</div></div>
+  </div>
+
+  <h3>Las simulaciones que se hacen</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Simulación</th><th>Radiobases que incluye</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td>Escenario 0</td><td>Solo las 4G existentes: Claro, Movistar y las dos juntas</td><td>Calibrar y servir de "antes"</td></tr>
+      <tr><td>Escenario 1 (N = 1, 2, 3)</td><td>Existentes + sitios del Random Forest</td><td>Probar el modelo</td></tr>
+      <tr><td>Escenario 2 (N = 1, 2, 3)</td><td>Existentes + los puntos más altos con déficit</td><td>Compararlo con el criterio tradicional</td></tr>
+      <tr><td>Escenario 3 (N = 1, 2, 3)</td><td>Existentes + sitios al azar con déficit (5 sorteos)</td><td>Control: lo que se logra sin criterio</td></tr>
+    </tbody>
+  </table></div>
+  $$\underbrace{3}_{\text{Escenario 0}} + \underbrace{2 \times 3}_{\text{Esc. 1 y 2},\ N = 1,\,2,\,3} + \underbrace{5 \times 3}_{\text{Esc. 3: 5 sorteos}} = 24 \text{ simulaciones}$$
+  <p class="rm-nota">Son 3 escenarios × 3 valores de \(N\) = 9 combinaciones; como el Escenario 3 se
+    sortea 5 veces, dan 21 simulaciones. El Escenario 0 son 3 (una por operadora y una con las dos
+    juntas). A estas 24 se suman las vueltas de calibración.</p>
+
+  <h3>El esqueleto en Python</h3>
+  <p>Radio Mobile se maneja desde su propia ventana. Python prepara lo que entra y analiza lo que
+    sale:</p>
+<pre><code class="language-python"># Funciones esquemáticas: cada una se detalla en el paso que se indica
+
+# 4.1  Entradas para Radio Mobile
+unidades = preparar_radiobases("el_valle_etapa1.gpkg")   # parámetros del RFE-1A y del SMA-RT-008
+unidades.to_csv("unidades_radio_mobile.csv", index=False)
+
+# 4.2 – 4.3  Lazo de calibración, por operadora (cada simulación se corre en Radio Mobile)
+for op in ("claro", "movistar"):
+    for vuelta in range(1, 6):                            # máximo 5 vueltas (valor de partida)
+        rsrp0, t = leer_simulacion(f"rsrp_esc0_{op}.tif")            # ráster de RSRP exportado
+        C, sesgo, matriz, _ = concordancia(rsrp0, t, malla_op[op])   # rombo "¿coincide?"
+        if C &gt;= 0.80:
+            break                                         # "Sí": simulación calibrada
+        ajustar_parametros(op, sesgo)                     # "No": 4.3, y se vuelve a simular
+
+# 4.4 – 4.6  Escenarios, métricas y comparación
+sitios = elegir_por_escenario(candidatas)                 # modelo, más altos y azar
+metricas = medir_todos(sitios, base="rsrp_esc0.tif")      # base: las dos operadoras juntas
+tabla = comparar(metricas)                                # ¿gana el Escenario 1?</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Producto 4 (ubicaciones para \(N = 1, 2, 3\)) y la base de datos de la
+      Etapa 1: radiobases 4G, mapas 4G, población del PDOT, escuelas y centros de salud.</div>
+    <div><span>Sale</span>Una tabla y unos mapas que comparan los escenarios. Si gana el modelo, pasan
+      a la plataforma web (Etapa 5).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.1 CONFIGURAR RADIO MOBILE                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="n-radiomobile" data-titulo="4.1 Configurar Radio Mobile" data-tipo="Proceso">
+  <p class="rm-lema">Radio Mobile es un programa gratuito que calcula, punto por punto, cuánta señal
+    llega desde cada antena teniendo en cuenta el relieve. En este paso se le cargan el terreno, el
+    modelo de propagación, los datos de cada radiobase 4G y el umbral que separa "hay cobertura" de
+    "no hay".</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Crear el mapa:</strong> el área de El Valle más
+      5 km alrededor, con las alturas del SRTM de 30 m.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Crear las unidades:</strong> en Radio Mobile cada
+      antena es una "unidad" con su latitud y longitud (WGS 84). Cada sector de cada radiobase 4G es
+      una unidad.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Definir la red:</strong> frecuencia de la banda
+      LTE, modelo Longley-Rice, refractividad del aire, conductividad y permitividad del
+      suelo.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Definir los sistemas:</strong> potencia, pérdidas,
+      ganancia y diagrama de radiación de la antena. Radio Mobile calcula con la potencia de todo el
+      canal que se le da; por eso, como potencia del transmisor se carga la de <strong>un solo
+      elemento de recurso</strong> (ver RSRP): con 43 dBm y un canal de 10 MHz (supuesto),
+      \(43 - 27.8 = 15.2\) dBm. Así, el nivel que muestra Radio Mobile ya es el RSRP. El receptor es un teléfono a 1.5 m del suelo, con 0 dBi
+      y un umbral de −120 dBm.</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Orientar y pedir la cobertura:</strong> a cada
+      sector se le da su azimut y su altura, y se pide el mapa de cobertura combinado, que guarda en
+      cada punto la señal del sector que llega más fuerte.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Radio Mobile</dt><dd>Programa gratuito de simulación de radioenlaces y de cobertura. Carga
+      directamente las alturas del SRTM y usa el modelo Longley-Rice. Se usa mucho en estudios
+      académicos y proyectos rurales (Téllez, 2013). Organiza todo en <em>unidades</em> (antenas o
+      receptores), <em>redes</em> (unidades que comparten frecuencia y parámetros) y
+      <em>sistemas</em> (el equipo: potencia, antena y pérdidas).</dd></div>
+    <div><dt>DEM</dt><dd>Modelo digital de elevación: una malla en la que cada casilla guarda la
+      altura del terreno. Con él, el programa dibuja el perfil del terreno entre la antena y cada
+      punto del mapa.</dd></div>
+    <div><dt>SRTM de 30 m</dt><dd>La misión SRTM midió con un radar, desde un transbordador espacial
+      (año 2000), la altura de casi todo el planeta. Su versión de 1 segundo de arco tiene casillas
+      de unos 30 m cerca del ecuador. Sus errores de altura medidos son de 5 a 9 m (Rodriguez et
+      al., 2006) y, en zonas de bosque, midió cerca de la copa de los árboles y no el suelo (Farr et
+      al., 2007). Radio Mobile lo usa directamente; el DEM Copernicus de la Etapa 1 se usa en Python
+      para las variables.</dd></div>
+    <div><dt>Modelo Longley-Rice (ITM)</dt><dd>Modelo de propagación que lleva el nombre de sus
+      autores; también se llama <em>Irregular Terrain Model</em> (modelo de terreno irregular). En
+      vez de aplicar una corrección fija por tipo de entorno, calcula la pérdida a partir del
+      <strong>perfil real del terreno</strong> entre la antena y cada punto. Vale de 20 MHz a
+      20 GHz y para distancias de 1 a 2 000 km.</dd></div>
+    <div><dt>Banda LTE</dt><dd>El rango de frecuencias en que trabaja cada sector. En el RFE-1A de
+      Claro los sectores LTE operan en 700, 850 y 1900 MHz y en la banda AWS (<em>Advanced Wireless
+      Services</em>: bajada en 2110–2155 MHz y subida en 1710–1755 MHz). Las bandas bajas
+      llegan más lejos y rodean mejor los obstáculos. Se simula la frecuencia de bajada (de la
+      radiobase al teléfono), que es la que mide el RSRP.</dd></div>
+    <div><dt>PIRE</dt><dd>Potencia isotrópica radiada equivalente: la potencia que tendría que emitir
+      una antena ideal, que radia igual hacia todos lados, para producir la misma señal que la
+      antena real en su dirección principal. Se calcula sumando, en dB, la potencia del transmisor y
+      la ganancia de la antena, y restando las pérdidas de cables y conectores.</dd></div>
+    <div><dt>Altura</dt><dd>Altura de la antena sobre el suelo: la "altura base-antena" del RFE-1A
+      (Claro) o la altura de la estructura del SMA-RT-008.1 (Movistar). Radio Mobile le suma la cota
+      del terreno del DEM. Unos metros más pueden bastar para asomarse sobre un cerro
+      cercano.</dd></div>
+    <div><dt>Ganancia (dBi)</dt><dd>Cuánto concentra la antena la potencia en su dirección principal,
+      comparada con una antena isotrópica (la "i" de dBi). 17 dBi equivale a 50 veces. El código de
+      antena del RFE-1A remite al formulario RNE-2A (marca y modelo), con el que se obtiene el
+      diagrama de radiación del fabricante: el dibujo de cuánto radia la antena en cada dirección.
+      Con él, Radio Mobile sabe cuánta señal sale hacia cada punto según hacia dónde apunta el
+      sector.</dd></div>
+    <div><dt>De cada radiobase</dt><dd>Una radiobase suele tener 2 o 3 <strong>sectores</strong>, cada
+      uno con una antena que apunta a un <strong>azimut</strong> (grados desde el norte, en sentido
+      horario). Cada sector se simula por separado con su propia banda, PIRE, altura y
+      ganancia.</dd></div>
+    <div><dt>Conductividad del suelo</dt><dd>Qué tan bien conduce la corriente el terreno, en
+      siemens por metro (S/m). Junto con la permitividad, decide cuánta energía se refleja en el
+      suelo; la recomendación UIT-R P.527 da sus valores por tipo de suelo y frecuencia. Radio
+      Mobile usa 0.005 S/m por defecto.</dd></div>
+    <div><dt>Permitividad (relativa)</dt><dd>Cuánto campo eléctrico "almacena" el suelo comparado con
+      el vacío; es un número sin unidades. Radio Mobile usa 15 por defecto (suelo promedio). El
+      programa acepta un solo valor para toda la red: se usa el valor por defecto o el de la clase
+      de suelo predominante en El Valle según la cartografía de la SUPERTEL.</dd></div>
+    <div><dt>Refractividad del aire</dt><dd>Cuánto se curva la onda al atravesar la atmósfera: como el
+      aire se vuelve menos denso con la altura, la onda se dobla un poco hacia el suelo y llega algo
+      más lejos que en línea recta. Se mide en unidades N, \(N = (n - 1)\times10^{6}\), con \(n\) el
+      índice de refracción del aire (apenas mayor que 1). 301 unidades N es el valor por defecto de
+      Radio Mobile y representa una atmósfera promedio.</dd></div>
+    <div><dt>Umbral de −120 dBm</dt><dd>El nivel mínimo de RSRP que se considera cobertura útil. Es el
+      límite entre los niveles "media" y "baja" de los mapas 4G de las operadoras, y el mismo con el
+      que se definió el déficit 4G en la Etapa 2.</dd></div>
+    <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>: la potencia media que recibe el
+      teléfono de las señales de referencia LTE, medida sobre un solo elemento de recurso (una
+      subportadora de 15 kHz durante un símbolo) (3GPP TS 36.214). Los teléfonos la reportan entre
+      −140 y −44 dBm.</dd></div>
+    <div><dt>Elemento y bloque de recursos</dt><dd>LTE divide el canal en muchos canales estrechos de
+      15 kHz (<em>subportadoras</em>) y el tiempo en instantes de unos 71 µs (<em>símbolos</em>). Una
+      casilla subportadora × símbolo es un <strong>elemento de recurso</strong>, y 12 subportadoras
+      forman un <strong>bloque de recursos</strong> (180 kHz): 50 bloques en 10 MHz y 100 en 20 MHz.
+      Las <em>señales de referencia</em> son casillas con un patrón conocido que el teléfono usa para
+      medir. El RSRP mide la potencia de <strong>una</strong> de esas casillas; por eso, con 600
+      subportadoras (10 MHz), es unos 28 dB menor que la potencia total
+      (\(10\log_{10}600 = 27.8\) dB).</dd></div>
+    <div><dt>dBm y dBW</dt><dd>Escalas logarítmicas de potencia: 0 dBm = 1 mW y 0 dBW = 1 W = 30 dBm.
+      Sumar 10 dB es multiplicar la potencia por 10; sumar 3 dB, duplicarla.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> los datos de cada radiobase salen de los
+    formularios reales. En el RFE-1A de Claro (junio de 2026), casi todos los sectores LTE declaran
+    43 dBm de potencia y la ganancia más frecuente es 17 dBi. Como el RFE-1A es el formulario para el
+    estudio de emisiones de radiaciones no ionizantes, trae calculada la PIRE: potencia (en W) por
+    ganancia (en veces). El SMA-RT-008.1 de Movistar solo trae la estructura: código del sitio,
+    coordenadas, altitud, tipo y altura. No trae sectores, azimut, banda, potencia ni ganancia. Por
+    eso cada sitio de Movistar se modela con 3 sectores a 0°, 120° y 240°, una banda LTE de partida
+    (1900 MHz, salvo que el SMA-RT-008.2 indique otra), 43 dBm y 17 dBi (los valores más frecuentes
+    del RFE-1A). Son valores de partida que se afinan en la calibración (4.3).</div>
+
+  <h3>Cómo "piensa" Longley-Rice</h3>
+  <p>Para cada punto del mapa, el modelo repite los mismos pasos:</p>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Traza el perfil del terreno:</strong> lee en el
+      DEM las alturas a lo largo de la línea recta entre la antena y el punto, como si cortara el
+      cerro con un cuchillo.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Busca los horizontes:</strong> desde cada extremo,
+      el punto del perfil que tapa la vista. Así sabe si hay línea de vista y cuánto sobresalen los
+      obstáculos.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Mide lo irregular del terreno</strong> con el
+      parámetro \(\Delta h\): la diferencia entre la altura que supera el 10 % del perfil y la que
+      supera el 90 %. Un llano tiene \(\Delta h\) pequeño; un terreno como el de El Valle, grande.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Decide en qué región está el punto:</strong>
+      <em>línea de vista</em> (la onda llega directa y reflejada en el suelo), <em>difracción</em>
+      (hay obstáculos y la onda se "dobla" sobre sus cimas) o <em>dispersión troposférica</em> (más
+      allá del horizonte, a decenas de kilómetros; no aparece en distancias de pocos
+      kilómetros).</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Suma una atenuación extra</strong> a la del
+      espacio libre, propia de esa región. En difracción combina dos idealizaciones del obstáculo, un
+      filo de cuchillo y una tierra redondeada, y las pondera según \(\Delta h\).</div></div>
+    <div class="rm-paso"><span>6</span><div><strong>Ajusta por variabilidad:</strong> el cálculo da un
+      valor mediano, que se corrige según el porcentaje de tiempo y de ubicaciones que se
+      pida.</div></div>
+  </div>
+  <p>Un detalle físico: la <strong>difracción</strong> es la capacidad de la onda de curvarse en el
+    borde de un obstáculo y llegar detrás de él. Alrededor de la línea recta entre antenas hay una
+    zona en forma de huso, la primera zona de Fresnel, que lleva casi toda la energía; si un cerro la
+    invade, aparecen pérdidas aunque desde la antena "se vea" el punto. Por eso, en El Valle, el
+    perfil del terreno pesa más que la distancia. Mlinar et al. (2023) encontraron que Longley-Rice
+    fue el modelo más exacto en VHF (de 30 a 300 MHz; desviación promedio de 4.1 dB), pero que en
+    UHF (de 300 MHz a 3 GHz), donde están las bandas LTE, tiende a <strong>sobrestimar</strong> la
+    atenuación sin línea de vista.</p>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>PIRE</strong>, en las tres unidades habituales:</p>
+  $$\text{PIRE}\,[\text{dBm}] = P_{TX}\,[\text{dBm}] - L_{\text{cables}}\,[\text{dB}] + G_{TX}\,[\text{dBi}]$$
+  $$\text{PIRE}\,[\text{dBW}] = \text{PIRE}\,[\text{dBm}] - 30 \qquad
+    \text{PIRE}\,[\text{W}] = P_{TX}\,[\text{W}] \cdot 10^{\,(G_{TX} - L_{\text{cables}})/10} = \frac{10^{\,\text{PIRE}[\text{dBm}]/10}}{1000}$$
+  <p><strong>Pasar a RSRP.</strong> El RSRP mide la potencia de <em>un</em> elemento de recurso, no
+    la del canal completo. Si la potencia se reparte por igual entre las \(12\,N_{RB}\)
+    subportadoras del canal (\(N_{RB}\) = número de bloques de recursos: 50 en 10 MHz, 100 en
+    20 MHz):</p>
+  $$P_{TX,RE} = P_{TX} - 10\log_{10}\!\left(12\,N_{RB}\right) \qquad
+    \text{PIRE}_{RE} = P_{TX,RE} - L_{\text{cables}} + G_{TX} = \text{PIRE} - 10\log_{10}\!\left(12\,N_{RB}\right)$$
+  $$\text{RSRP} \approx \text{PIRE}_{RE} - L_b + G_{RX}$$
+  <p>\(G_{RX}\) es la ganancia de la antena del teléfono (0 dBi) y \(L_b\) la pérdida del trayecto.
+    Radio Mobile calcula la potencia de todo lo que emite el transmisor; por eso, como potencia del
+    transmisor se le carga \(P_{TX,RE}\): con 43 dBm y 10 MHz, \(43 - 27.8 = 15.2\) dBm. Así, el
+    nivel que muestra Radio Mobile ya es el RSRP y se compara directamente con −120 dBm. La otra
+    opción sería cargar 43 dBm y usar un umbral equivalente de \(-120 + 27.8 = -92.2\) dBm.</p>
+  <p><strong>La pérdida \(L_b\) según Longley-Rice</strong>: espacio libre (fórmula de Friis, con
+    \(f\) en MHz y \(d\) en km) más una atenuación que depende del terreno:</p>
+  $$L_b = \underbrace{32.45 + 20\log_{10} f + 20\log_{10} d}_{L_{bf}\ \text{(espacio libre)}}
+    + \underbrace{A_{\text{ref}}\big(d,\, h_{e1},\, h_{e2},\, \Delta h,\, f,\, N_s,\, \sigma,\, \varepsilon_r\big)}_{\text{atenuación por el terreno}}$$
+  <p>donde \(h_{e1}, h_{e2}\) son las alturas efectivas de las antenas (la altura de cada antena
+    sobre el terreno medio que la rodea), \(N_s\) la refractividad del aire, \(\sigma\) la
+    conductividad y \(\varepsilon_r\) la permitividad relativa del suelo.</p>
+  <p><strong>Un obstáculo como filo de cuchillo</strong> (la versión más simple de la difracción):
+    \(h\) es cuánto sobresale el obstáculo de la línea recta, y \(d_1\), \(d_2\) sus distancias a
+    cada extremo:</p>
+  $$\nu = h\sqrt{\frac{2\,(d_1 + d_2)}{\lambda\, d_1\, d_2}} \qquad
+    J(\nu) \approx 6.9 + 20\log_{10}\!\left(\sqrt{(\nu - 0.1)^2 + 1} + \nu - 0.1\right)\ \text{dB}$$
+  <p>\(\lambda = c/f\) es la longitud de onda (a 1900 MHz, \(3\times10^{8}/1.9\times10^{9} = 0.158\)
+    m); \(\nu\) es el parámetro de difracción, un número sin unidades que dice cuánto invade el
+    obstáculo la primera zona de Fresnel; y \(J(\nu)\) es la pérdida extra por difracción, en dB. La
+    aproximación vale para \(\nu \gt -0.78\); por debajo, el obstáculo casi no estorba y la pérdida es
+    prácticamente 0.</p>
+
+  <h3>Un ejemplo con números: de la antena al teléfono</h3>
+  <div class="rm-ejemplo">
+    <p><strong>1. PIRE.</strong> Un sector con los valores más frecuentes del RFE-1A: 43 dBm y 17 dBi,
+      sin pérdidas de cable declaradas: \(\text{PIRE} = 43 + 17 = 60\) dBm \(= 30\) dBW. En vatios:
+      \(20\ \text{W} \times 50 = 1\,000\ \text{W}\).</p>
+    <p><strong>2. Por elemento de recurso.</strong> Con un canal de 10 MHz (50 bloques, 600
+      subportadoras): \(\text{PIRE}_{RE} = 60 - 10\log_{10}600 = 60 - 27.8 = 32.2\) dBm. Es lo mismo
+      que cargar en Radio Mobile \(P_{TX,RE} = 43 - 27.8 = 15.2\) dBm: \(15.2 + 17 = 32.2\) dBm.</p>
+    <p><strong>3. Espacio libre.</strong> Teléfono a 2 km, a 1900 MHz:
+      \(L_{bf} = 32.45 + 65.58 + 6.02 = 104.1\) dB.</p>
+    <p><strong>4. Un cerro en medio.</strong> A 1.2 km de la antena (y 0.8 km del teléfono) un cerro
+      sobresale 20 m de la línea recta. Con \(\lambda = 0.158\) m: \(\nu = 3.25\) y
+      \(J \approx 23.1\) dB.</p>
+    <p><strong>5. Resultado.</strong> \(\text{RSRP} \approx 32.2 - 104.1 - 23.1 + 0 = -95.0\) dBm:
+      nivel "alta" (≥ −100 dBm). Si se olvidara el paso 2 (es decir, si se cargaran 43 dBm en Radio
+      Mobile), saldría \(60 - 104.1 - 23.1 = -67.2\) dBm: 27.8 dB (≈ 28 dB) demasiado
+      optimista.</p>
+    <p class="rm-nota">Potencia y ganancia son los valores más frecuentes del RFE-1A; el ancho de banda,
+      la distancia y el cerro son ilustrativos. La fórmula del filo de cuchillo sirve para entender
+      la idea: Longley-Rice hace un cálculo más completo sobre todo el perfil.</p>
+  </div>
+
+  <h3>Los niveles y el umbral</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Nivel (mapas 4G)</th><th>RSRP</th><th>¿Cuenta como cobertura?</th></tr></thead>
+    <tbody>
+      <tr><td>Alta</td><td>≥ −100 dBm</td><td>Sí</td></tr>
+      <tr><td>Media</td><td>−120 a −100 dBm</td><td>Sí</td></tr>
+      <tr><td>Baja</td><td>−140 a −120 dBm</td><td>No: déficit 4G</td></tr>
+      <tr><td>Sin servicio</td><td>&lt; −140 dBm</td><td>No: déficit 4G</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Los parámetros que se cargan</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Parámetro</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+      <tr><td>Relieve</td><td>SRTM de 1 segundo de arco (≈ 30 m)</td><td>Radio Mobile</td></tr>
+      <tr><td>Modelo de propagación</td><td>Longley-Rice (ITM)</td><td>Radio Mobile</td></tr>
+      <tr><td>Frecuencia</td><td>La de bajada de la banda LTE de cada sector</td><td>RFE-1A (banda de operación) · Movistar: valor de partida</td></tr>
+      <tr><td>Potencia del transmisor</td><td>La de un elemento de recurso: \(P_{TX} - 10\log_{10}(12\,N_{RB})\) = 43 − 27.8 = 15.2 dBm (43 dBm por sector en casi todos los sectores LTE de Claro; canal de 10 MHz, supuesto). Así el mapa sale directamente en RSRP</td><td>RFE-1A · Movistar: valor de partida</td></tr>
+      <tr><td>Ganancia y diagrama</td><td>Por sector (17 dBi la más común)</td><td>RFE-1A y RNE-2A · Movistar: valor de partida</td></tr>
+      <tr><td>Azimut</td><td>Por sector (Movistar: 0°, 120° y 240°, supuesto)</td><td>RFE-1A · Movistar: valor de partida</td></tr>
+      <tr><td>Altura de la antena</td><td>Base-antena (Claro) o de la estructura (Movistar)</td><td>RFE-1A · SMA-RT-008.1</td></tr>
+      <tr><td>Conductividad · permitividad</td><td>0.005 S/m · 15, o el valor de la clase de suelo predominante</td><td>Radio Mobile · SUPERTEL "Ecuador 60 m"</td></tr>
+      <tr><td>Refractividad del aire</td><td>301 unidades N (valor por defecto)</td><td>Radio Mobile</td></tr>
+      <tr><td>Variabilidad</td><td>50 % del tiempo y de las ubicaciones (la mediana)</td><td>Valor de partida</td></tr>
+      <tr><td>Receptor</td><td>Teléfono a 1.5 m, 0 dBi</td><td>Valor típico</td></tr>
+      <tr><td>Umbral</td><td>−120 dBm</td><td>Mapas 4G (límite media/baja)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Los valores marcados como "de partida" o "típicos" se pueden ajustar en la
+    calibración (4.3).</p>
+
+  <h3>Así se ve en Python</h3>
+  <p>Python prepara la lista de sectores con su PIRE ya calculada, la potencia por elemento de
+    recurso que se carga en Radio Mobile y sus coordenadas en latitud y longitud, lista para crear
+    las unidades:</p>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+
+rb = gpd.read_file("el_valle_etapa1.gpkg", layer="radiobases_lte")   # 1.3 (EPSG:32717)
+rb = rb.rename(columns={"cod_estructura": "sitio", "azimut": "azimut_deg",
+                        "potencia_dbm": "potencia_dBm", "ganancia_dbi": "ganancia_dBi"})
+
+# Movistar: el SMA-RT-008.1 no trae sectores, azimut, banda, potencia ni ganancia
+mv = rb["operadora"] == "Movistar"
+tres = [rb[mv].assign(sector=s, azimut_deg=a) for s, a in ((1, 0), (2, 120), (3, 240))]
+rb = pd.concat([rb[~mv]] + tres, ignore_index=True)    # 3 sectores por sitio (supuesto)
+rb["banda"] = rb["banda"].fillna("1900")                 # valores de partida para Movistar,
+rb["potencia_dBm"] = rb["potencia_dBm"].fillna(43.0)    # los más frecuentes del RFE-1A;
+rb["ganancia_dBi"] = rb["ganancia_dBi"].fillna(17.0)    # se afinan en la calibración (4.3)
+
+PERDIDAS_DB = 0.0      # el RFE-1A no declara pérdidas de cables (valor de partida)
+N_RB = 50              # 10 MHz de canal: supuesto, se confirma por banda
+POR_RE = 10 * np.log10(12 * N_RB)                        # 27.8 dB
+
+rb["pire_dBm"] = rb["potencia_dBm"] - PERDIDAS_DB + rb["ganancia_dBi"]
+rb["pire_dBW"] = rb["pire_dBm"] - 30
+rb["pire_W"] = 10 ** (rb["pire_dBm"] / 10) / 1000
+rb["potencia_re_dBm"] = rb["potencia_dBm"] - POR_RE     # la que se carga en Radio Mobile
+rb["pire_re_dBm"] = rb["pire_dBm"] - POR_RE             # PIRE por elemento de recurso
+
+geo = rb.to_crs(4326)                        # Radio Mobile trabaja en latitud y longitud
+rb["lat"], rb["lon"] = geo.geometry.y, geo.geometry.x
+
+columnas = ["operadora", "sitio", "sector", "banda", "lat", "lon", "altura_m", "azimut_deg",
+            "ganancia_dBi", "potencia_re_dBm", "pire_dBm", "pire_re_dBm"]
+rb[columnas].to_csv("unidades_radio_mobile.csv", index=False)
+print(rb.groupby("operadora")["sitio"].nunique())         # radiobases por operadora</code></pre>
+
+  <h3>Cómo se ven los datos: <code>unidades_radio_mobile.csv</code></h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>operadora</th><th>sitio</th><th>sector</th><th>banda</th><th>lat</th><th>lon</th><th>altura_m</th><th>azimut_deg</th><th>ganancia_dBi</th><th>potencia_re_dBm</th><th>pire_dBm</th><th>pire_re_dBm</th></tr></thead>
+    <tbody>
+      <tr><td>Claro</td><td>RB-01</td><td>X</td><td>1900</td><td class="num">−2.9266</td><td class="num">−78.9625</td><td class="num">30</td><td class="num">55</td><td class="num">17</td><td class="num">15.2</td><td class="num">60.0</td><td class="num">32.2</td></tr>
+      <tr><td>Claro</td><td>RB-01</td><td>Y</td><td>1900</td><td class="num">−2.9266</td><td class="num">−78.9625</td><td class="num">30</td><td class="num">160</td><td class="num">17</td><td class="num">15.2</td><td class="num">60.0</td><td class="num">32.2</td></tr>
+      <tr><td>Movistar</td><td>RB-12</td><td>1*</td><td>1900*</td><td class="num">−2.9492</td><td class="num">−78.9834</td><td class="num">24</td><td class="num">0*</td><td class="num">17*</td><td class="num">15.2*</td><td class="num">60.0*</td><td class="num">32.2*</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Filas ilustrativas. * Valores de partida para Movistar, que su formulario no
+    reporta (3 sectores a 0°, 120° y 240°; banda, potencia y ganancia típicas); se afinan en la
+    calibración. <code>potencia_re_dBm</code> es la potencia que se escribe en Radio Mobile.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las radiobases 4G de El Valle y 5 km a la redonda (Producto 1), con sus
+      parámetros de los formularios, y la cartografía de suelo de la SUPERTEL.</div>
+    <div><span>Sale</span>Un proyecto de Radio Mobile listo para simular: mapa, unidades, red y
+      sistemas.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.2 SIMULAR EL ESCENARIO 0                                                            -->
+<!-- ===================================================================================== -->
+<template data-info="n-escenario0" data-titulo="4.2 Simular el Escenario 0" data-tipo="Proceso">
+  <p class="rm-lema">Antes de agregar radiobases imaginarias se simula lo que ya existe: la cobertura
+    4G que dan hoy las radiobases de Claro y Movistar. Es el "antes" de toda la comparación y, a la
+    vez, la prueba de que el simulador está bien configurado.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Con el proyecto de 4.1, Radio Mobile calcula la señal que llega a cada punto desde cada sector y
+    se queda con la más fuerte. Se hace una simulación por operadora, para compararla con su propio
+    mapa 4G, y una con las dos juntas, que es la línea base de los escenarios. Cada resultado se
+    exporta como imagen y Python lo convierte en un ráster de RSRP.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Escenario</dt><dd>Una situación hipotética que se simula para compararla con otras:
+      "¿qué cobertura habría si…?".</dd></div>
+    <div><dt>Escenario 0</dt><dd>El escenario de referencia o línea base: la red 4G tal como está.
+      Lleva el número 0 porque no agrega nada.</dd></div>
+    <div><dt>Cobertura 4G</dt><dd>Aquí, el mapa de RSRP que calcula Radio Mobile: un valor de señal en
+      dBm para cada píxel del territorio.</dd></div>
+    <div><dt>Radiobases que ya existen</dt><dd>Las radiobases 4G extraídas en 1.3: las de El Valle y
+      las de hasta 5 km a la redonda, porque las vecinas también cubren parte de la
+      parroquia.</dd></div>
+    <div><dt>Sin agregar ninguna</dt><dd>No se toca la red: solo se reproducen las antenas que las
+      operadoras reportaron.</dd></div>
+    <div><dt>Mejor servidor</dt><dd>En cada punto, el teléfono se engancha al sector que le llega con
+      más fuerza. Ese RSRP es el que cuenta. Radio Mobile lo calcula con su mapa de cobertura
+      combinado.</dd></div>
+    <div><dt>Ráster</dt><dd>Imagen georreferenciada en la que cada píxel guarda un número; aquí, el
+      RSRP en dBm. Se guarda como GeoTIFF en EPSG:32717, igual que el resto de capas.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el Escenario 0 cumple dos papeles. Primero, es
+    la prueba de calibración: se compara con los mapas predictivos que Movistar y Claro entregan a la
+    ARCOTEL (rombo siguiente). Segundo, es el "antes" de las métricas de 4.5: cada escenario se mide
+    por lo que <strong>gana</strong> frente a él. En esta etapa se toma que un punto de El Valle tiene
+    cobertura 4G si al menos una de las dos operadoras le llega con RSRP ≥ −120 dBm.</div>
+
+  <h3>Las fórmulas</h3>
+  <p>El RSRP de un punto \(p\) es el del mejor sector \(k\) entre todos los existentes:</p>
+  $$\text{RSRP}_0(p) = \max_{k\,\in\,\text{sectores existentes}} \text{RSRP}_k(p)$$
+  <p>Y el nivel se asigna con los mismos cortes de los mapas 4G:</p>
+  $$\text{nivel}(p) = \begin{cases}
+      3\ \text{(alta)} & \text{si } \text{RSRP}(p) \geq -100 \\
+      2\ \text{(media)} & \text{si } -120 \leq \text{RSRP}(p) \lt -100 \\
+      1\ \text{(baja)} & \text{si } -140 \leq \text{RSRP}(p) \lt -120 \\
+      0\ \text{(sin servicio)} & \text{si } \text{RSRP}(p) \lt -140
+    \end{cases}$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p>A un punto de El Valle le llegan tres sectores: −112 dBm (sector X de RB-01), −104 dBm
+      (sector A de RB-03) y −127 dBm (sector 2 de RB-05). Su RSRP es el mayor:
+      \(\max(-112, -104, -127) = -104\) dBm → nivel <strong>media</strong> → tiene cobertura
+      4G.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Cómo sale de Radio Mobile</h3>
+  <p>Radio Mobile pinta la cobertura con una escala de colores que se configura de antemano: cada
+    color es un rango de señal. Se puede exportar para Google Earth: una imagen PNG y un archivo KML
+    con las coordenadas de sus cuatro bordes. Con una escala así, cada color se traduce a su
+    nivel:</p>
+  <div class="rm-escala">
+    <div style="--c:#E0492F" class="osc"><b>−140 a −130</b>baja</div>
+    <div style="--c:#F08A4B"><b>−130 a −120</b>baja</div>
+    <div style="--c:#E8B400"><b>−120 a −110</b>media</div>
+    <div style="--c:#9CCB5A"><b>−110 a −100</b>media</div>
+    <div style="--c:#18A34B" class="osc"><b>≥ −100</b>alta</div>
+  </div>
+  <p class="rm-nota">Escala ilustrativa en pasos de 10 dB. En la práctica conviene usar pasos más finos
+    (de 1 a 2 dB, hasta unos −60 dBm): cada píxel guarda el valor central de su color, así que cuanto
+    más fino el paso, más cerca queda del RSRP calculado (y así funciona la prueba rápida de 4.3). Lo
+    que queda sin color está por debajo de −140 dBm: sin servicio.</p>
+  <p>Aunque el umbral de cobertura es −120 dBm, la escala baja hasta −140 dBm: así se distingue el
+    nivel "baja" del "sin servicio", algo necesario para comparar la simulación nivel por nivel con
+    el mapa de la operadora.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import rasterio
+from rasterio.transform import from_bounds
+from rasterio.warp import calculate_default_transform, reproject, Resampling
+
+# 1) Imagen que exporta Radio Mobile y bordes de su KML (grados, WGS 84)
+#    Se repite con las tres imágenes: Claro, Movistar y las dos juntas
+oeste, sur, este, norte = -79.06, -3.04, -78.88, -2.85       # del LatLonBox del KML
+with rasterio.open("esc0_movistar.png") as src:                # la imagen no trae georreferencia
+    rgba = src.read()                                          # bandas: rojo, verde, azul, alfa
+_, alto, ancho = rgba.shape
+t_geo = from_bounds(oeste, sur, este, norte, ancho, alto)
+
+# 2) Cada color de la escala configurada = un rango de RSRP (valor central, en dBm)
+PALETA = {
+    (224, 73, 47): -135.0,      # −140 a −130
+    (240, 138, 75): -125.0,     # −130 a −120
+    (232, 180, 0): -115.0,      # −120 a −110
+    (156, 203, 90): -105.0,     # −110 a −100
+    (24, 163, 75): -95.0,       # ≥ −100
+}
+rsrp = np.full((alto, ancho), -9999, dtype="float32")         # sin color = sin servicio
+for (r, g, b), dbm in PALETA.items():
+    pinta = (rgba[0] == r) &amp; (rgba[1] == g) &amp; (rgba[2] == b) &amp; (rgba[3] &gt; 0)
+    rsrp[pinta] = dbm
+
+# 3) Pasar a UTM 17S (EPSG:32717) con píxeles de 30 m y guardar como GeoTIFF
+t_utm, w, h = calculate_default_transform("EPSG:4326", "EPSG:32717", ancho, alto,
+                                          oeste, sur, este, norte, resolution=30)
+utm = np.full((h, w), -9999, dtype="float32")
+reproject(rsrp, utm, src_transform=t_geo, src_crs="EPSG:4326", src_nodata=-9999,
+          dst_transform=t_utm, dst_crs="EPSG:32717", dst_nodata=-9999,
+          resampling=Resampling.nearest)
+with rasterio.open("rsrp_esc0_movistar.tif", "w", driver="GTiff", height=h, width=w, count=1,
+                   dtype="float32", crs="EPSG:32717", transform=t_utm, nodata=-9999) as dst:
+    dst.write(utm, 1)          # igual: rsrp_esc0_claro.tif y rsrp_esc0.tif (las dos juntas)</code></pre>
+
+  <h3>Cómo se ven los datos: el ráster como tabla</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>fila</th><th>columna</th><th>x_utm</th><th>y_utm</th><th>rsrp_dBm</th><th>nivel</th></tr></thead>
+    <tbody>
+      <tr><td class="num">212</td><td class="num">340</td><td class="num">726 495</td><td class="num">9 676 305</td><td class="num">−95.0</td><td>3 · alta</td></tr>
+      <tr><td class="num">212</td><td class="num">341</td><td class="num">726 525</td><td class="num">9 676 305</td><td class="num">−105.0</td><td>2 · media</td></tr>
+      <tr><td class="num">418</td><td class="num">297</td><td class="num">725 205</td><td class="num">9 670 125</td><td class="num">−125.0</td><td>1 · baja</td></tr>
+      <tr><td class="num">430</td><td class="num">305</td><td class="num">725 445</td><td class="num">9 669 765</td><td class="num">−9999</td><td>0 · sin servicio</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. Cada píxel mide 30 × 30 m; −9999 es el código de "sin
+    dato", que aquí significa por debajo de −140 dBm.</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El proyecto de Radio Mobile configurado en 4.1 (o corregido en 4.3).</div>
+    <div><span>Sale</span>Tres rásters con el RSRP por píxel de las radiobases existentes:
+      <code>rsrp_esc0_claro.tif</code> y <code>rsrp_esc0_movistar.tif</code> (uno por operadora, para
+      el rombo) y <code>rsrp_esc0.tif</code> (las dos juntas: la línea base de los escenarios).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- DECISIÓN: ¿COINCIDE CON EL MAPA 4G DE LA OPERADORA?                                   -->
+<!-- ===================================================================================== -->
+<template data-info="d-concuerda" data-titulo="¿Coincide con el mapa 4G de la operadora?" data-tipo="Decisión">
+  <p class="rm-lema">Es la prueba de confianza del simulador: si al simular las radiobases que ya
+    existen no se obtiene algo parecido al mapa 4G de la operadora, tampoco se puede confiar en lo
+    que diga sobre radiobases nuevas.</p>
+
+  <h3>Cómo se lee el rombo</h3>
+  <ul>
+    <li><strong>Sí</strong> → la flecha va a la derecha, a <em>Simulación calibrada</em>, y de ahí a
+      los escenarios.</li>
+    <li><strong>No</strong> → la flecha baja a <em>4.3 Calibrar la simulación</em>, que vuelve a subir
+      a 4.2: se corrige y se simula otra vez.</li>
+  </ul>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Coincidir</dt><dd>Que la simulación y el mapa asignen el mismo nivel de RSRP a la misma
+      celda. Se mide con un porcentaje, no a ojo.</dd></div>
+    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que Movistar o Claro entregan a la
+      ARCOTEL, ya convertido en bandas disjuntas en la Etapa 1. También es una predicción, hecha con
+      las herramientas de cada operadora, pero es la mejor referencia disponible sin mediciones de
+      campo.</dd></div>
+    <div><dt>Celda</dt><dd>Cada cuadrado de la malla de 100 m de la Etapa 2 (≈ 4 303 en El Valle). A
+      cada celda se le asigna su <strong>nivel predominante</strong>: el que ocupa más área dentro de
+      ella, tanto en el mapa como en la simulación.</dd></div>
+    <div><dt>Nivel</dt><dd>0 sin servicio, 1 baja, 2 media y 3 alta: los mismos códigos de la variable
+      <code>clase_4g</code>.</dd></div>
+    <div><dt>Matriz de confusión entre niveles</dt><dd>Una tabla de 4 × 4: las filas son el nivel del
+      mapa y las columnas el nivel simulado. La diagonal son las coincidencias; fuera de ella se ve
+      con qué nivel se "confunde" cada uno.</dd></div>
+    <div><dt>Porcentaje de concordancia</dt><dd>La fracción de celdas que caen en la diagonal.</dd></div>
+    <div><dt>Sesgo</dt><dd>Hacia dónde se equivoca la simulación: si da niveles más altos que el mapa
+      es <em>optimista</em>; si da niveles más bajos, <em>pesimista</em>. Dice en qué dirección
+      calibrar.</dd></div>
+    <div><dt>Kappa de Cohen</dt><dd>Un complemento: la concordancia descontando la que se daría por
+      pura casualidad. Evita que las muchas celdas "sin servicio" en ambos mapas inflen el
+      acuerdo.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la comparación se hace por separado para cada
+    operadora: la simulación de las radiobases de Claro contra el mapa 4G de Claro, y la de Movistar
+    contra el de Movistar. Solo se comparan las celdas dentro de El Valle (43.03 km²). La meta
+    propuesta, un <strong>valor de partida</strong>, es que al menos el 80 % de las celdas tengan el
+    mismo nivel.</div>
+
+  <h3>La regla</h3>
+  <p>Con \(M\) la matriz de confusión y \(n\) el número de celdas:</p>
+  $$C = \frac{1}{n}\sum_{c=1}^{n} \mathbb{1}\left[\text{nivel}_{\text{sim}}(c) = \text{nivel}_{\text{op}}(c)\right]
+    = \frac{\sum_{k} M_{kk}}{n} \qquad \text{¿} C \geq 0.80 \text{?}$$
+  $$\text{sesgo} = \frac{1}{n}\sum_{c=1}^{n}\big(\text{nivel}_{\text{sim}}(c) - \text{nivel}_{\text{op}}(c)\big)
+    \qquad \kappa = \frac{C - C_e}{1 - C_e}, \quad C_e = \sum_{k}\frac{f_k\, s_k}{n^2}$$
+  <p>donde \(\mathbb{1}[\cdot]\) vale 1 si lo que está entre corchetes se cumple y 0 si no (así se
+    cuentan las celdas que coinciden); \(M_{kk}\) son las casillas de la diagonal; \(C_e\) es la
+    concordancia que se esperaría por puro azar; y \(f_k\) y \(s_k\) son los totales de la fila y de
+    la columna del nivel \(k\).</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Mapa \ Simulación</th><th>Sin servicio</th><th>Baja</th><th>Media</th><th>Alta</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>Sin servicio</td><td class="num"><b>1 750</b></td><td class="num">190</td><td class="num">20</td><td class="num">0</td><td class="num">1 960</td></tr>
+      <tr><td>Baja</td><td class="num">150</td><td class="num"><b>230</b></td><td class="num">45</td><td class="num">0</td><td class="num">425</td></tr>
+      <tr><td>Media</td><td class="num">113</td><td class="num">330</td><td class="num"><b>900</b></td><td class="num">40</td><td class="num">1 383</td></tr>
+      <tr><td>Alta</td><td class="num">10</td><td class="num">25</td><td class="num">120</td><td class="num"><b>380</b></td><td class="num">535</td></tr>
+      <tr><td>Total</td><td class="num">2 023</td><td class="num">775</td><td class="num">1 085</td><td class="num">420</td><td class="num">4 303</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-ejemplo">
+    <p>Diagonal: \(1\,750 + 230 + 900 + 380 = 3\,260\) celdas →
+      \(C = 3\,260 / 4\,303 = 75.8\ \%\). <strong>No llega al 80 %: respuesta "No".</strong></p>
+    <p>Hay 748 celdas a la izquierda de la diagonal (la simulación da <em>menos</em> señal) y solo 295
+      a la derecha. El sesgo es −0.14 niveles: la simulación es <strong>pesimista</strong>. Encaja con
+      lo que se espera de Longley-Rice detrás de los cerros, y dice que en 4.3 hay que sumar señal,
+      no quitarla. El kappa es 0.64.</p>
+    <p>Si solo se mirara "cubierto / no cubierto" (corte en −120 dBm), coincidirían 3 760 celdas
+      (87.4 %). La regla de los cuatro niveles es más exigente.</p>
+    <p class="rm-nota">Matriz ilustrativa sobre las ≈ 4 303 celdas de 100 m de El Valle.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+import rasterio
+from rasterstats import zonal_stats
+from sklearn.metrics import cohen_kappa_score
+
+malla = gpd.read_file("malla_100m.gpkg")                                   # 2.3: ≈ 4 303 celdas
+bandas = gpd.read_file("el_valle_etapa1.gpkg", layer="cobertura4g_movistar")   # Producto 1
+bandas["nivel"] = bandas["nivel"].map({"alta": 3, "media": 2, "baja": 1})  # texto (Etapa 1) → 3, 2, 1
+
+# Nivel predominante del mapa de la operadora en cada celda
+trozos = gpd.overlay(malla[["id_celda", "geometry"]], bandas[["nivel", "geometry"]],
+                     how="intersection")
+area = (trozos.assign(a=trozos.area)
+              .pivot_table(index="id_celda", columns="nivel", values="a", aggfunc="sum")
+              .reindex(malla["id_celda"]).fillna(0))
+area[0] = malla.set_index("id_celda").area - area.sum(axis=1)             # parte sin servicio
+malla["clase_op"] = area.idxmax(axis=1).values
+
+def nivel(rsrp):
+    """RSRP (dBm) → 0 sin servicio, 1 baja, 2 media, 3 alta."""
+    return np.select([rsrp &gt;= -100, rsrp &gt;= -120, rsrp &gt;= -140], [3, 2, 1], default=0)
+
+def concordancia(rsrp, transform, malla):
+    """Nivel predominante simulado por celda y su comparación con el del mapa."""
+    conteos = zonal_stats(malla.geometry, nivel(rsrp).astype("uint8"),
+                          affine=transform, categorical=True, nodata=255)
+    sim = pd.Series([max(c, key=c.get) if c else 0 for c in conteos], index=malla.index)
+    matriz = pd.crosstab(malla["clase_op"], sim, rownames=["mapa"], colnames=["simulación"])
+    C = (sim == malla["clase_op"]).mean()
+    sesgo = (sim - malla["clase_op"]).mean()
+    return C, sesgo, matriz, sim
+
+with rasterio.open("rsrp_esc0_movistar.tif") as src:
+    rsrp, t = src.read(1), src.transform
+
+C, sesgo, matriz, sim = concordancia(rsrp, t, malla)
+print(matriz)
+print(f"Concordancia {C:.1%} · sesgo {sesgo:+.2f} · kappa {cohen_kappa_score(malla['clase_op'], sim):.2f}")
+coincide = C &gt;= 0.80                  # "Sí" → simulación calibrada · "No" → 4.3</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>El ráster del Escenario 0 de una operadora y su mapa 4G en bandas
+      disjuntas.</div>
+    <div><span>Sale</span>"Sí": la simulación queda calibrada. "No": la matriz y el sesgo pasan a 4.3
+      para saber qué corregir.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.3 CALIBRAR LA SIMULACIÓN                                                            -->
+<!-- ===================================================================================== -->
+<template data-info="n-calibrar" data-titulo="4.3 Calibrar la simulación" data-tipo="Proceso">
+  <p class="rm-lema">Calibrar es afinar, con criterio físico, los datos de entrada de la simulación
+    hasta que el Escenario 0 se parezca al mapa de la operadora. No se retoca el resultado: se
+    corrigen las entradas y se vuelve a simular.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Leer el diagnóstico del rombo:</strong> ¿la
+      simulación es pesimista (sesgo negativo) u optimista (positivo)? ¿En qué zonas falla?</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Buscar errores concretos antes de mover
+      perillas:</strong> coordenadas o alturas mal copiadas, un sector sin azimut, o un sitio cuya
+      cota en el SRTM no coincide con la altitud que reporta el formulario.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Ajustar un solo parámetro a la vez</strong>, de
+      forma global (igual para todas las radiobases de la operadora) y dentro de un rango físico
+      razonable.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Volver a simular</strong> (4.2) y medir otra vez la
+      concordancia. Cada vuelta se anota.</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Parar</strong> al llegar al 80 % o al agotar un
+      máximo de vueltas (valor de partida: 5). En ese caso se usa la mejor vuelta y se reporta la
+      limitación.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Calibrar</dt><dd>Ajustar un modelo para que reproduzca una referencia conocida. Aquí la
+      referencia es el mapa 4G de la operadora.</dd></div>
+    <div><dt>Ajustar la PIRE</dt><dd>Subir o bajar la potencia radiada de los sectores. Como la pérdida
+      del trayecto no depende de la potencia, sumar 3 dB a la PIRE sube 3 dB el RSRP en todos los
+      puntos que ese sector cubre.</dd></div>
+    <div><dt>Ajustar las alturas</dt><dd>Corregir la altura de las antenas. Con Movistar se conoce la
+      altura de la estructura, que no siempre es la de la antena. Y si la cota del SRTM en el sitio
+      difiere mucho de la altitud reportada, la antena queda "enterrada" o "flotando".</dd></div>
+    <div><dt>Pérdidas adicionales</dt><dd>Lo que el modelo de terreno no ve: cables y conectores, y el
+      efecto de edificaciones y vegetación. Radio Mobile permite añadirlas como pérdidas de línea del
+      sistema y como porcentajes de zona urbana y de bosque.</dd></div>
+    <div><dt>Volver a simular</dt><dd>El lazo 4.2 → rombo → 4.3 → 4.2 se repite hasta que la
+      simulación coincida.</dd></div>
+    <div><dt>Sobreajuste de la calibración</dt><dd>Si se ajustara cada radiobase por separado, se
+      podría copiar el mapa "a la fuerza" sin mejorar la física. Por eso se prefieren pocos ajustes
+      y globales.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> se esperan diferencias por cuatro razones
+    conocidas: (1) Longley-Rice tiende a sobrestimar la atenuación sin línea de vista en UHF, que es
+    donde están las bandas LTE (Mlinar et al., 2023), y en El Valle hay muchos puntos detrás de
+    cerros; (2) el SRTM tiene errores de altura de 5 a 9 m (Rodriguez et al., 2006) y en zonas con
+    árboles mide cerca de la copa (Farr et al., 2007); (3) Movistar no reporta sectores, azimut,
+    banda, potencia ni ganancia, que se simulan con valores de partida;
+    (4) el mapa de la operadora es también una predicción, con sus propias herramientas y
+    márgenes.</div>
+
+  <h3>Las reglas</h3>
+  <p>Un cambio de PIRE o de pérdidas adicionales desplaza el RSRP de todos los puntos que cubre el
+    sector:</p>
+  $$\text{RSRP}'(p) = \text{RSRP}(p) + \Delta\text{PIRE} - \Delta L_{\text{adic}}$$
+  $$\text{sesgo} \lt 0 \;\Rightarrow\; \text{pesimista} \;\Rightarrow\; \Delta\text{PIRE} \gt 0 \ \text{o quitar pérdidas}
+    \qquad
+    \text{sesgo} \gt 0 \;\Rightarrow\; \text{optimista} \;\Rightarrow\; \Delta L_{\text{adic}} \gt 0 \ \text{o}\ \Delta\text{PIRE} \lt 0$$
+  <p>Rango propuesto (valor de partida): \(-6 \leq \Delta\text{PIRE} \leq +6\) dB, en pasos de 1 a
+    3 dB.</p>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Vuelta</th><th>Qué se cambió</th><th>Concordancia</th><th>Sesgo</th><th>¿≥ 80 %?</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Valores de los formularios, sin pérdidas adicionales</td><td class="num">75.8 %</td><td class="num">−0.14</td><td>No</td></tr>
+      <tr><td class="num">2</td><td>Se corrigen 2 sitios cuya cota en el SRTM difería más de 20 m de la reportada</td><td class="num">78.1 %</td><td class="num">−0.10</td><td>No</td></tr>
+      <tr class="rm-fila-ganadora"><td class="num">3</td><td>+3 dB de PIRE en todos los sectores</td><td class="num"><b>81.9 %</b></td><td class="num">−0.05</td><td><b>Sí</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. En la vuelta 3, sumar 3 dB compensa la sobrestimación de
+    la pérdida detrás de los cerros; el sesgo se acerca a 0.</p>
+
+  <h3>Así se ve en Python</h3>
+  <p>Las alturas exigen volver a Radio Mobile, pero un cambio de PIRE se puede <em>probar</em> antes
+    en Python, desplazando el ráster (usa las funciones del rombo anterior). Ojo: la prueba solo sirve
+    si el ráster se exportó con pasos finos (1 a 2 dB). Con la escala de 10 dB del ejemplo de 4.2,
+    todos los píxeles de un color tienen el mismo valor central, y un desplazamiento menor que medio
+    paso (5 dB) no cambia ningún nivel: −3, 0 y +3 dB darían la misma concordancia.</p>
+<pre><code class="language-python">import numpy as np
+import rasterio
+
+registro_cal = []                    # una fila por vuelta (las vueltas 1 y 2 se anotan igual)
+
+with rasterio.open("rsrp_esc0_movistar.tif") as src:     # vuelta actual (pasos finos de 1–2 dB)
+    rsrp, t = src.read(1), src.transform
+
+res = {}
+for delta in (-3, 0, 3, 6):                              # dB de PIRE a probar
+    prueba = np.where(rsrp == -9999, -9999, rsrp + delta)
+    res[delta] = concordancia(prueba, t, malla)[:2]      # (C, sesgo)
+    print(f"ΔPIRE {delta:+d} dB → concordancia {res[delta][0]:.1%}, sesgo {res[delta][1]:+.2f}")
+# Es una aproximación: lo que estaba bajo −140 dBm no aparece al subir la PIRE.
+
+# El valor elegido (+3 dB) se carga en Radio Mobile y se confirma con una simulación nueva
+with rasterio.open("rsrp_esc0_movistar_v3.tif") as src:  # Radio Mobile con +3 dB
+    rsrp3, t3 = src.read(1), src.transform
+C, sesgo, _, _ = concordancia(rsrp3, t3, malla)
+registro_cal.append({"vuelta": 3, "cambio": "+3 dB PIRE", "concordancia": C, "sesgo": sesgo})</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La respuesta "No" del rombo, con su matriz de confusión y su sesgo.</div>
+    <div><span>Sale</span>Parámetros corregidos en Radio Mobile y una nueva simulación del Escenario 0
+      (vuelve a 4.2).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- SIMULACIÓN CALIBRADA                                                                  -->
+<!-- ===================================================================================== -->
+<template data-info="n-calibrada" data-titulo="Simulación calibrada" data-tipo="Producto">
+  <p class="rm-lema">Es el punto de llegada del lazo de calibración: una configuración de Radio Mobile
+    que, con las radiobases que ya existen, reproduce el mapa 4G de la operadora en al menos el 80 %
+    de las celdas. Desde aquí esa configuración queda congelada.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Simulación calibrada</dt><dd>El proyecto de Radio Mobile con sus parámetros finales
+      (PIRE, alturas y pérdidas) y el ráster del Escenario 0 que produce.</dd></div>
+    <div><dt>Escenario 0</dt><dd>La red 4G actual, sin radiobases nuevas: la línea base.</dd></div>
+    <div><dt>Reproduce</dt><dd>Asigna a las celdas el mismo nivel de RSRP (alta, media, baja o sin
+      servicio) que el mapa de la operadora.</dd></div>
+    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que cada operadora entrega a la
+      ARCOTEL; se compara Claro con Claro y Movistar con Movistar.</dd></div>
+    <div><dt>Al menos el 80 % de las celdas</dt><dd>La meta propuesta (valor de partida):
+      \(C \geq 0.80\) en las celdas de 100 m de El Valle, para cada operadora.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la simulación calibrada es la "regla de medir"
+    de toda la comparación. Si el modelo y el criterio tradicional se simularan con configuraciones
+    distintas, una diferencia de cobertura podría deberse a la configuración y no a la ubicación.
+    Además, su Escenario 0 fija los valores de referencia \(A_0\) (área cubierta) y \(P_0\)
+    (población cubierta) contra los que se miden todos los escenarios.</div>
+
+  <h3>Lo que queda fijo desde aquí</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>El relieve (SRTM), el modelo Longley-Rice y los parámetros
+      de la red: refractividad, conductividad, permitividad y variabilidad.</div></div>
+    <div class="rm-paso"><span>2</span><div>Los ajustes de la calibración: \(\Delta\text{PIRE}\),
+      pérdidas adicionales y alturas corregidas.</div></div>
+    <div class="rm-paso"><span>3</span><div>El receptor (teléfono a 1.5 m, 0 dBi) y el umbral de
+      −120 dBm.</div></div>
+    <div class="rm-paso"><span>4</span><div>La escala de colores de exportación, para que todos los
+      rásters se lean igual.</div></div>
+  </div>
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Mapa \ Simulación</th><th>Sin servicio</th><th>Baja</th><th>Media</th><th>Alta</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td>Sin servicio</td><td class="num"><b>1 790</b></td><td class="num">140</td><td class="num">30</td><td class="num">0</td><td class="num">1 960</td></tr>
+      <tr><td>Baja</td><td class="num">85</td><td class="num"><b>265</b></td><td class="num">70</td><td class="num">5</td><td class="num">425</td></tr>
+      <tr><td>Media</td><td class="num">63</td><td class="num">200</td><td class="num"><b>1 050</b></td><td class="num">70</td><td class="num">1 383</td></tr>
+      <tr><td>Alta</td><td class="num">5</td><td class="num">15</td><td class="num">95</td><td class="num"><b>420</b></td><td class="num">535</td></tr>
+      <tr><td>Total</td><td class="num">1 943</td><td class="num">620</td><td class="num">1 245</td><td class="num">495</td><td class="num">4 303</td></tr>
+    </tbody>
+  </table></div>
+  <p>Diagonal: \(3\,525\) de \(4\,303\) celdas → \(C = 81.9\ \%\) (kappa 0.73). Cuánto coincide cada
+    nivel del mapa:</p>
+  <div class="rm-barras">
+    <div><span>sin servicio</span><i style="--v:91.3%"></i><b>91 %</b></div>
+    <div><span>alta</span><i style="--v:78.5%"></i><b>79 %</b></div>
+    <div><span>media</span><i style="--v:75.9%"></i><b>76 %</b></div>
+    <div><span>baja</span><i style="--v:62.4%"></i><b>62 %</b></div>
+  </div>
+  <p class="rm-nota">Valores ilustrativos. El nivel "baja" es el más difícil: es una franja estrecha
+    (20 dB) entre "media" y "sin servicio".</p>
+
+  <h3>Así se ve en Python</h3>
+  <p>Los parámetros finales se guardan en un archivo, para usar exactamente los mismos en las 21
+    simulaciones de los escenarios y poder repetir el trabajo:</p>
+<pre><code class="language-python">import json
+
+calibracion = {
+    "operadora": "Movistar",
+    "vueltas": 3,
+    "delta_pire_dB": 3.0,
+    "perdidas_adicionales_dB": 0.0,
+    "sitios_con_altura_corregida": 2,
+    "conductividad_S_m": 0.005,
+    "permitividad_relativa": 15,
+    "umbral_dBm": -120,
+    "concordancia": 0.819,
+    "kappa": 0.73,
+}
+with open("calibracion_movistar.json", "w", encoding="utf-8") as f:
+    json.dump(calibracion, f, ensure_ascii=False, indent=2)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La vuelta de simulación que respondió "Sí" en el rombo.</div>
+    <div><span>Sale</span>La configuración congelada y el ráster del Escenario 0, que es la línea base
+      \(A_0\), \(P_0\) de 4.4 y 4.5.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.4 SIMULAR TRES ESCENARIOS                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="n-escenarios" data-titulo="4.4 Simular tres escenarios" data-tipo="Proceso">
+  <p class="rm-lema">Con el simulador ya calibrado se prueban tres maneras de elegir dónde poner las
+    radiobases nuevas. Las tres agregan el mismo número de radiobases, con el mismo equipo, a la misma
+    red existente: lo único que cambia es el lugar.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Para cada escenario y para \(N = 1, 2\) y \(3\) se cargan en Radio Mobile las radiobases 4G
+    existentes más las \(N\) nuevas, se simula y se exporta el ráster de RSRP. Son 3 escenarios × 3
+    valores de \(N\) = 9 combinaciones; como el Escenario 3 se sortea 5 veces, dan
+    \(2 \times 3 + 5 \times 3 = 21\) simulaciones, todas con la configuración calibrada.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Escenario</dt><dd>Aquí, una forma de elegir los sitios nuevos: con el modelo (1), con el
+      criterio tradicional (2) o al azar (3).</dd></div>
+    <div><dt>Las mismas N</dt><dd>Los tres escenarios agregan el mismo número de radiobases. Comparar
+      tres radiobases de un escenario con una de otro sería injusto.</dd></div>
+    <div><dt>\(N = 1, 2\) y \(3\)</dt><dd>Se prueba con una, dos y tres radiobases nuevas para ver
+      cuánto aporta cada una adicional y si alguna deja de compensar.</dd></div>
+    <div><dt>Radiobases nuevas</dt><dd>Sitios hipotéticos que hoy no existen. Todos se simulan con la
+      misma <strong>radiobase tipo</strong>: misma altura, sectores, potencia y ganancia.</dd></div>
+    <div><dt>A las existentes</dt><dd>Se suman a las radiobases 4G del Escenario 0, no las reemplazan.
+      En cada punto manda el mejor servidor, sea nuevo o existente.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> los tres escenarios eligen dentro del
+    <strong>mismo conjunto de candidatas</strong>: las celdas con déficit 4G ≥ 50 % y fuera de zonas
+    de exclusión (el filtro de 3.10), en la malla del modelo ganador, y con la misma separación mínima
+    de 1.5 km (3.11). Solo cambia cómo se ordenan las candidatas. Así, si un escenario cubre más, es
+    por su criterio de ubicación y no por otra ventaja.</div>
+
+  <h3>Las reglas del juego</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Aspecto</th><th>Escenario 1</th><th>Escenario 2</th><th>Escenario 3</th></tr></thead>
+    <tbody>
+      <tr><td>Cómo ordena las candidatas</td><td>Nota de idoneidad del Random Forest</td><td>Altitud máxima de la celda</td><td>Orden al azar (5 sorteos)</td></tr>
+      <tr><td>Dónde va la antena</td><td>Centro de la celda</td><td>Píxel más alto del DEM dentro de la celda</td><td>Centro de la celda</td></tr>
+      <tr><td>Candidatas</td><td colspan="3">Celdas con déficit 4G ≥ 50 % y fuera de zonas de exclusión</td></tr>
+      <tr><td>Separación mínima</td><td colspan="3">1.5 km entre sitios nuevos</td></tr>
+      <tr><td>Radiobase tipo</td><td colspan="3">La misma (tabla de abajo)</td></tr>
+      <tr><td>Red existente y configuración</td><td colspan="3">Escenario 0 calibrado</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>La radiobase tipo</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Parámetro</th><th>Valor de partida</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>Altura de la antena</td><td>30 m</td><td>Algo más que la mediana de los sectores LTE del RFE-1A (24 m)</td></tr>
+      <tr><td>Sectores</td><td>3, con azimut de 0°, 120° y 240°</td><td>Cubren los 360°</td></tr>
+      <tr><td>Potencia</td><td>43 dBm por sector; en Radio Mobile se carga la de un elemento de recurso: 43 − 27.8 = 15.2 dBm (10 MHz)</td><td>La que declaran casi todos los sectores LTE del RFE-1A; se carga igual que en 4.1 para que el mapa salga en RSRP</td></tr>
+      <tr><td>Ganancia</td><td>17 dBi</td><td>La más frecuente en el RFE-1A</td></tr>
+      <tr><td>Banda</td><td>Una sola banda LTE, igual para todas (p. ej., 1900 MHz)</td><td>Que la banda no favorezca a ningún escenario</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Las fórmulas</h3>
+  $$\underbrace{2 \times 3}_{\text{Esc. 1 y 2},\ N = 1,\,2,\,3} + \underbrace{5 \times 3}_{\text{Esc. 3: 5 sorteos}} = 21 \text{ simulaciones}
+    \qquad S_e(1) \subset S_e(2) \subset S_e(3)$$
+  <p>La segunda expresión dice que los sitios están <strong>anidados</strong>: el escenario con
+    \(N = 2\) repite el sitio de \(N = 1\) y le agrega uno. En cada punto, la señal es la del mejor
+    servidor entre los existentes y los nuevos:</p>
+  $$\text{RSRP}_{e,N}(p) = \max\Big(\text{RSRP}_0(p),\ \max_{s\,\in\,S_e(N)} \text{RSRP}_s(p)\Big)$$
+  <p class="rm-nota">Por eso, en la simulación, agregar radiobases nunca reduce el área cubierta: el
+    RSRP no modela la interferencia entre celdas.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+import rasterio
+
+CELDA_M = 250                                               # lado de la malla ganadora (3.9)
+malla = gpd.read_file(f"idoneidad_{CELDA_M}m.geojson").to_crs(32717)   # 3.9: malla con su nota
+malla["x_utm"], malla["y_utm"] = malla.centroid.x, malla.centroid.y      # centro de cada celda (m)
+cand = malla[(malla["deficit_4g"] &gt;= 0.5) &amp; (malla["exclusion"] == 0)]   # filtro de 3.10
+
+def elegir_separados(tabla, N=3, d_min=1500):
+    """Misma lógica que elegir_sitios de 3.11, pero el orden llega como parámetro:
+    recorre la tabla en su orden y toma N celdas separadas al menos d_min metros."""
+    elegidos = []
+    for _, c in tabla.iterrows():
+        if all(np.hypot(c.x_utm - e.x_utm, c.y_utm - e.y_utm) &gt;= d_min for e in elegidos):
+            elegidos.append(c)
+        if len(elegidos) == N:
+            break
+    return pd.DataFrame(elegidos)
+
+# Escenario 2: la antena va al píxel más alto de cada celda (punto_mas_alto: ver Escenario 2)
+with rasterio.open("Metodologia/Topografia El Valle/dem_el_valle_utm17s_30m.tif") as dem:
+    xy = [punto_mas_alto(g, dem) for g in cand.geometry]
+altos = cand.assign(x_utm=[p[0] for p in xy], y_utm=[p[1] for p in xy])
+
+sitios = {
+    "esc1": elegir_separados(cand.sort_values("idoneidad", ascending=False)),   # = Producto 4
+    "esc2": elegir_separados(altos.sort_values("alt_max_m", ascending=False)),  # los más altos
+}
+for s in range(5):                                                            # control: 5 sorteos
+    sitios[f"esc3_s{s}"] = elegir_separados(cand.sample(frac=1, random_state=s))
+
+filas = []
+for nombre, tabla in sitios.items():
+    for N in (1, 2, 3):                                     # anidados: head(N)
+        for orden, (_, c) in enumerate(tabla.head(N).iterrows(), start=1):
+            filas.append({"escenario": nombre, "N": N, "sitio": orden,
+                          "id_celda": c.id_celda, "x_utm": c.x_utm, "y_utm": c.y_utm})
+nuevas = pd.DataFrame(filas)
+geo = gpd.GeoSeries(gpd.points_from_xy(nuevas.x_utm, nuevas.y_utm), crs=32717).to_crs(4326)
+nuevas["lat"], nuevas["lon"] = geo.y, geo.x
+nuevas.to_csv("radiobases_nuevas.csv", index=False)         # se cargan en Radio Mobile</code></pre>
+
+  <h3>Cómo se ven los datos: <code>radiobases_nuevas.csv</code></h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>escenario</th><th>N</th><th>sitio</th><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>lat</th><th>lon</th></tr></thead>
+    <tbody>
+      <tr><td>esc1</td><td class="num">3</td><td class="num">1</td><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">−2.9373</td><td class="num">−78.9544</td></tr>
+      <tr><td>esc1</td><td class="num">3</td><td class="num">2</td><td>C0630</td><td class="num">728 625</td><td class="num">9 676 875</td><td class="num">−2.9215</td><td class="num">−78.9432</td></tr>
+      <tr><td>esc1</td><td class="num">3</td><td class="num">3</td><td>C0709</td><td class="num">726 625</td><td class="num">9 673 375</td><td class="num">−2.9532</td><td class="num">−78.9611</td></tr>
+      <tr><td>esc2</td><td class="num">1</td><td class="num">1</td><td>C0532</td><td class="num">727 749</td><td class="num">9 669 511</td><td class="num">−2.9881</td><td class="num">−78.9509</td></tr>
+      <tr><td>esc3_s0</td><td class="num">1</td><td class="num">1</td><td>C0118</td><td class="num">723 875</td><td class="num">9 676 375</td><td class="num">−2.9261</td><td class="num">−78.9859</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Filas ilustrativas. Las de <code>esc1</code> son el Producto 4 de la Etapa 3; la de
+    <code>esc2</code> es el píxel más alto de la celda C0532 (ver Escenario 2), y la de
+    <code>esc3_s0</code>, el centro de una celda de la malla de 250 m. El archivo completo tiene una
+    fila por sitio, escenario (y sorteo) y valor de \(N\).</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La simulación calibrada, las candidatas de 3.10, el Producto 4 y el DEM
+      (para el Escenario 2).</div>
+    <div><span>Sale</span>21 rásters de RSRP (3 del Escenario 1, 3 del Escenario 2 y 15 de los
+      sorteos del control): <code>rsrp_esc1_N1.tif</code> … <code>rsrp_esc3_s4_N3.tif</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- ESCENARIO 1: MODELO PROPUESTO                                                         -->
+<!-- ===================================================================================== -->
+<template data-info="n-escenario1" data-titulo="Escenario 1: modelo propuesto" data-tipo="Alternativa">
+  <p class="rm-lema">El Escenario 1 pone a prueba la propuesta de la tesis: las radiobases nuevas se
+    colocan exactamente donde las recomienda el Random Forest, es decir, en las ubicaciones del
+    Producto 4.</p>
+
+  <h3>¿Qué se hace en este escenario?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Leer <code>ubicaciones_recomendadas.csv</code> (Producto 4),
+      ya ordenado por nota de idoneidad.</div></div>
+    <div class="rm-paso"><span>2</span><div>Crear en Radio Mobile una unidad por sitio, con la
+      radiobase tipo.</div></div>
+    <div class="rm-paso"><span>3</span><div>Simular, siempre junto a las radiobases existentes:
+      \(N = 1\) (sitio 1), \(N = 2\) (sitios 1 y 2) y \(N = 3\) (sitios 1, 2 y 3).</div></div>
+    <div class="rm-paso"><span>4</span><div>Exportar los tres rásters de RSRP para medirlos en
+      4.5.</div></div>
+  </div>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Modelo propuesto</dt><dd>La cadena completa de la Etapa 3: el Random Forest elegido en
+      3.9, el filtro de candidatas de 3.10 y la selección de sitios separados de 3.11.</dd></div>
+    <div><dt>Radiobases</dt><dd>Aquí, radiobases 4G nuevas con la configuración tipo de 4.4, sumadas a
+      las existentes.</dd></div>
+    <div><dt>Ubicaciones del Producto 4</dt><dd>Las coordenadas (centro de cada celda elegida) de
+      \(N = 1, 2\) y \(3\) nuevas radiobases 4G que entrega la Etapa 3.</dd></div>
+    <div><dt>Random Forest</dt><dd>El conjunto de árboles de decisión que votan si una celda es
+      adecuada; la fracción de votos es la nota de idoneidad con la que se ordenan las
+      candidatas.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> este escenario es la respuesta práctica a la
+    pregunta del trabajo. El modelo nunca "vio" Radio Mobile: aprendió de variables de cobertura,
+    relieve, población y viabilidad. Por eso la simulación es una evaluación independiente. Si el
+    modelo aprendió algo útil, sus sitios deberían llevar señal 4G a más superficie y a más
+    habitantes de El Valle que los otros dos criterios.</div>
+
+  <h3>La fórmula</h3>
+  $$S_1(N) = \{\text{las } N \text{ primeras ubicaciones del Producto 4}\}
+    \qquad \text{RSRP}_{1,N}(p) = \max\Big(\text{RSRP}_0(p),\ \max_{s\,\in\,S_1(N)} \text{RSRP}_s(p)\Big)$$
+
+  <h3>Cómo se ven los datos</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>sitio</th><th>id_celda</th><th>idoneidad</th><th>lat</th><th>lon</th><th>Entra en</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>C0421</td><td class="num">0.73</td><td class="num">−2.9373</td><td class="num">−78.9544</td><td>N = 1, 2 y 3</td></tr>
+      <tr><td class="num">2</td><td>C0630</td><td class="num">0.64</td><td class="num">−2.9215</td><td class="num">−78.9432</td><td>N = 2 y 3</td></tr>
+      <tr><td class="num">3</td><td>C0709</td><td class="num">0.58</td><td class="num">−2.9532</td><td class="num">−78.9611</td><td>N = 3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos: los mismos del Producto 4 de la Etapa 3.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import pandas as pd
+
+ubic = pd.read_csv("ubicaciones_recomendadas.csv")      # Producto 4, ordenado por idoneidad
+for N in (1, 2, 3):
+    sitios_N = ubic.head(N)                               # anidados: N = 2 repite el sitio de N = 1
+    sitios_N[["sitio", "lat", "lon"]].to_csv(f"esc1_N{N}.csv", index=False)
+# En Radio Mobile: existentes + esc1_N{N}.csv → rsrp_esc1_N{N}.tif</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Producto 4 y la simulación calibrada.</div>
+    <div><span>Sale</span><code>rsrp_esc1_N1.tif</code>, <code>rsrp_esc1_N2.tif</code> y
+      <code>rsrp_esc1_N3.tif</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- ESCENARIO 2: PLANIFICACIÓN TRADICIONAL                                                -->
+<!-- ===================================================================================== -->
+<template data-info="n-escenario2" data-titulo="Escenario 2: planificación tradicional" data-tipo="Alternativa">
+  <p class="rm-lema">El Escenario 2 imita cómo elegiría los sitios un planificador con el criterio
+    clásico: ir a los puntos más altos, desde donde la antena "ve" más terreno, dentro de la zona que
+    necesita cobertura.</p>
+
+  <h3>¿Qué se hace en este escenario?</h3>
+  <p>Las celdas candidatas se ordenan de la más alta a la más baja según su altitud máxima y se toman
+    las \(N\) primeras que estén separadas al menos 1.5 km entre sí. La radiobase se coloca en el
+    <strong>píxel más alto del DEM dentro de la celda elegida</strong>, no en su centro: si no, el
+    escenario de "los puntos más altos" perdería justo la ventaja que lo define. Luego se simulan igual
+    que en el Escenario 1.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Planificación tradicional</dt><dd>El proceso en el que el ingeniero decide los sitios con
+      su experiencia y con simulaciones. Sus decisiones son difíciles de justificar de forma objetiva
+      y pueden cambiar de un ingeniero a otro frente al mismo problema.</dd></div>
+    <div><dt>Sitios elegidos a criterio</dt><dd>Con una regla sencilla y humana, que no se aprende de
+      los datos.</dd></div>
+    <div><dt>Los puntos más altos</dt><dd>Las candidatas con mayor <code>alt_max_m</code> (altitud
+      máxima de la celda, del DEM Copernicus de 30 m). La antena se pone en el píxel de 30 m donde se
+      alcanza esa altitud. Desde lo alto hay más línea de vista y es más fácil despejar la primera zona
+      de Fresnel.</dd></div>
+    <div><dt>Zona con déficit 4G</dt><dd>Las celdas con al menos la mitad del área con RSRP
+      &lt; −120 dBm o sin servicio (<code>deficit_4g</code> ≥ 0.5) y fuera de zonas de exclusión:
+      las mismas candidatas de los otros escenarios.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> este escenario representa una regla simple y
+    reproducible, no a un ingeniero en particular. En El Valle el relieve va de 2 482 a 3 103 m
+    s. n. m., y el punto más alto de la parroquia está en su borde sur. Un cerro alto puede cubrir
+    mucha área, pero no necesariamente donde vive la gente: por eso 4.5 mide área
+    <strong>y</strong> población.</div>
+
+  <h3>La regla</h3>
+  $$s_1 = \arg\max_{c\,\in\,\mathcal{C}} \text{alt\_max\_m}(c) \qquad
+    s_j = \arg\max_{\substack{c\,\in\,\mathcal{C} \\ d(c,\, s_i)\, \geq\, 1.5\ \text{km},\ i \lt j}} \text{alt\_max\_m}(c)$$
+  <p>donde \(\mathcal{C}\) es el conjunto de candidatas y \(d\) la distancia en metros (UTM) entre
+    los puntos donde irían las antenas. Ese punto es el píxel más alto de la celda, con \(z\) la
+    altura del DEM:</p>
+  $$q^{*}(c) = \arg\max_{q\,\in\,c} z(q)$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Orden</th><th>Celda</th><th>Píxel más alto (x, y)</th><th>alt_max_m</th><th>Altura en el centro</th><th>Distancia al sitio ya elegido más cercano</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>C0532</td><td>727 749, 9 669 511</td><td class="num">3 097</td><td class="num">3 039</td><td>—</td><td><b>Sitio 1</b></td></tr>
+      <tr><td class="num">2</td><td>C0534</td><td>727 659, 9 670 081</td><td class="num">3 056</td><td class="num">3 046</td><td class="num">0.58 km</td><td>Se salta</td></tr>
+      <tr><td class="num">3</td><td>C0567</td><td>727 959, 9 670 891</td><td class="num">3 052</td><td class="num">3 045</td><td class="num">1.40 km</td><td>Se salta</td></tr>
+      <tr><td class="num">4</td><td>C0536</td><td>727 659, 9 670 651</td><td class="num">3 051</td><td class="num">3 043</td><td class="num">1.14 km</td><td>Se salta</td></tr>
+      <tr><td class="num">5</td><td>C0009</td><td>722 259, 9 673 381</td><td class="num">3 049</td><td class="num">3 001</td><td class="num">6.72 km</td><td><b>Sitio 2</b></td></tr>
+      <tr><td class="num">6</td><td>C0568</td><td>727 959, 9 671 011</td><td class="num">3 045</td><td class="num">3 030</td><td class="num">1.51 km</td><td><b>Sitio 3</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Ejemplo calculado con el DEM Copernicus de El Valle sobre la malla de 250 m de 2.3,
+    todavía sin el filtro de déficit 4G ni de exclusión: sirve para ver la mecánica, no es el
+    resultado final. Los tres sitios quedan en el sur y el oeste de la parroquia. Si la antena se
+    pusiera en el centro de la celda, quedaría 58 m más abajo en C0532, 48 m en C0009 y 16 m en
+    C0568.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import rasterio
+from rasterio.mask import mask
+
+def punto_mas_alto(celda, dem):
+    """(x, y) del centro del píxel más alto del DEM dentro de la celda, en metros."""
+    alturas, t = mask(dem, [celda], crop=True, filled=False)   # solo los píxeles de la celda
+    fila, col = np.unravel_index(np.ma.argmax(alturas[0]), alturas[0].shape)
+    return rasterio.transform.xy(t, fila, col)
+
+with rasterio.open("Metodologia/Topografia El Valle/dem_el_valle_utm17s_30m.tif") as dem:
+    xy = [punto_mas_alto(g, dem) for g in cand.geometry]   # cand: candidatas de 4.4 (EPSG:32717)
+altos = cand.assign(x_utm=[p[0] for p in xy], y_utm=[p[1] for p in xy])   # la antena va ahí
+
+esc2 = elegir_separados(altos.sort_values("alt_max_m", ascending=False), N=3, d_min=1500)
+print(esc2[["id_celda", "alt_max_m", "x_utm", "y_utm"]])
+# Se simulan esc2.head(1), esc2.head(2) y esc2.head(3), junto a las radiobases existentes</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las candidatas (déficit 4G ≥ 50 %, sin exclusión) con su altitud máxima, el
+      DEM Copernicus de 30 m y la simulación calibrada.</div>
+    <div><span>Sale</span><code>rsrp_esc2_N1.tif</code>, <code>rsrp_esc2_N2.tif</code> y
+      <code>rsrp_esc2_N3.tif</code>.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- ESCENARIO 3: CONTROL                                                                  -->
+<!-- ===================================================================================== -->
+<template data-info="n-escenario3" data-titulo="Escenario 3: control" data-tipo="Alternativa">
+  <p class="rm-lema">El Escenario 3 es el grupo de control: pone las radiobases en lugares sorteados
+    dentro de la zona con déficit. Responde a la pregunta "¿cuánto se ganaría sin ningún criterio?".
+    Un buen método tiene que superarlo con claridad.</p>
+
+  <h3>¿Qué se hace en este escenario?</h3>
+  <p>Se barajan las candidatas al azar y se toman las \(N\) primeras separadas al menos 1.5 km. Como un
+    solo sorteo puede tener buena o mala suerte, se repite con varias semillas (valor de partida: 5
+    sorteos) y se reporta la media y el rango.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Control</dt><dd>En un experimento, la condición de referencia sin el "tratamiento". Es
+      como el placebo en un ensayo médico: si el remedio no supera al placebo, no sirve.</dd></div>
+    <div><dt>Ubicaciones al azar</dt><dd>Todas las celdas candidatas tienen la misma probabilidad de
+      salir sorteadas; no se usa ninguna información para elegir.</dd></div>
+    <div><dt>Sorteo y semilla</dt><dd>En un computador, el azar se controla con una semilla
+      (<code>random_state</code>): la misma semilla da siempre el mismo sorteo, así el experimento
+      se puede repetir.</dd></div>
+    <div><dt>Dentro de la zona con déficit 4G</dt><dd>Las mismas candidatas de los Escenarios 1 y 2:
+      <code>deficit_4g</code> ≥ 0.5 y fuera de zonas de exclusión.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el control evita una trampa. Como todas las
+    candidatas tienen déficit 4G, <em>cualquier</em> radiobase puesta ahí gana algo de cobertura. Lo
+    que interesa no es si el modelo gana cobertura, sino si gana <strong>más que el
+    azar</strong>.</div>
+
+  <h3>Las fórmulas</h3>
+  $$P(c) = \frac{1}{\lvert \mathcal{C} \rvert} \qquad
+    \overline{\Delta A}_3(N) = \frac{1}{R}\sum_{r=1}^{R} \Delta A_3^{(r)}(N), \quad R = 5$$
+  <p>\(\Delta A_3^{(r)}(N)\) es el área que gana el sorteo \(r\) con \(N\) radiobases; se hace lo
+    mismo con la población.</p>
+
+  <h3>Un ejemplo con números (\(N = 3\))</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Sorteo (semilla)</th><th>ΔA (km²)</th><th>Población que gana</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="num">2.1</td><td class="num">900</td></tr>
+      <tr><td>1</td><td class="num">3.6</td><td class="num">1 850</td></tr>
+      <tr><td>2</td><td class="num">2.4</td><td class="num">1 020</td></tr>
+      <tr><td>3</td><td class="num">3.3</td><td class="num">1 600</td></tr>
+      <tr><td>4</td><td class="num">3.1</td><td class="num">1 180</td></tr>
+      <tr class="rm-fila-ganadora"><td><b>Media</b></td><td class="num"><b>2.9</b></td><td class="num"><b>1 310</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. El rango (2.1 a 3.6 km²) muestra cuánto depende del azar.
+    La regla del rombo final compara con la media de los sorteos; superar también al mejor sorteo es
+    una prueba extra de solidez que se reporta aparte.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">sorteos = [elegir_separados(cand.sample(frac=1, random_state=s), N=3, d_min=1500)
+           for s in range(5)]                             # 5 sorteos reproducibles
+
+# Después de medir en 4.5:
+m3 = metricas[metricas["escenario"].str.startswith("esc3")]
+resumen = m3.groupby("N")[["delta_area_km2", "delta_pob"]].agg(["mean", "min", "max"])
+print(resumen)</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Las mismas candidatas y la simulación calibrada.</div>
+    <div><span>Sale</span>Un ráster por sorteo y por \(N\); en la comparación se usa su media.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.5 MEDIR CADA ESCENARIO                                                              -->
+<!-- ===================================================================================== -->
+<template data-info="n-metricas" data-titulo="4.5 Medir cada escenario" data-tipo="Proceso">
+  <p class="rm-lema">Aquí cada mapa simulado se convierte en números: cuánta área de El Valle queda con
+    señal 4G útil, cuánta gente, cuántas escuelas y centros de salud pasan a tener cobertura, y cómo
+    cambia la señal en cada comunidad.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Cada ráster de RSRP se cruza, con GeoPandas y Rasterio, con las capas de la base de datos: el
+    límite de El Valle, la malla con la población, las escuelas, los centros de salud y las
+    comunidades. Todo se compara con el Escenario 0.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Área con RSRP ≥ −120 dBm</dt><dd>La superficie de El Valle donde la mejor señal 4G alcanza
+      el umbral. Se da en km² y en porcentaje de los 43.03 km² de la parroquia.</dd></div>
+    <div><dt>Aumento frente al Escenario 0</dt><dd>\(\Delta A = A_{\text{escenario}} - A_0\): lo que
+      aportan solo las radiobases nuevas.</dd></div>
+    <div><dt>Población que gana cobertura</dt><dd>Habitantes que viven en zonas que pasan de déficit a
+      cobertura. Sale de la población por celda de la Etapa 2, repartida desde el PDOT de El Valle
+      (24 314 habitantes en 49 comunidades).</dd></div>
+    <div><dt>Escuelas y centros de salud que ganan cobertura</dt><dd>Los puntos de la capa de
+      infraestructura (OpenStreetMap y PDOT) cuyo RSRP pasa de menos de −120 dBm a −120 dBm o
+      más.</dd></div>
+    <div><dt>Señal media en cada comunidad</dt><dd>El promedio del RSRP de los píxeles que caen dentro
+      de cada comunidad. Como el PDOT no trae polígonos, cada comunidad es el círculo de área
+      equivalente centrado en su centro de gravedad.</dd></div>
+    <div><dt>Píxel</dt><dd>Cada casilla del ráster: aquí, 30 × 30 m = 900 m².</dd></div>
+    <div><dt>Estadística zonal</dt><dd>Resumir (contar, sumar, promediar) los píxeles de un ráster que
+      caen dentro de cada polígono.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> las métricas le dan peso al beneficio social:
+    no basta con cubrir cerros vacíos. Por eso se mide la población del PDOT y los servicios
+    (escuelas y salud) además del área. Por ejemplo, Chilcapamba (63.21 ha y 1 736 habitantes según
+    la Tabla 4-51 del PDOT) se representa con un círculo de
+    \(r = \sqrt{632\,100 / \pi} \approx 449\) m de radio.</div>
+
+  <h3>Las fórmulas</h3>
+  <p><strong>Área</strong>, con \(a_p = 900\) m² el área de cada píxel y \(\mathbb{1}[\cdot]\) igual a 1
+    si se cumple lo que está entre corchetes y 0 si no (así se cuentan solo los píxeles con
+    cobertura):</p>
+  $$A_s = \sum_{p\,\in\,\text{El Valle}} \mathbb{1}\left[\text{RSRP}_s(p) \geq -120\right] a_p
+    \qquad \%A_s = 100\cdot\frac{A_s}{43.03\ \text{km}^2} \qquad \Delta A_s = A_s - A_0$$
+  <p><strong>Población</strong>, con \(f_s(c)\) la fracción de la celda \(c\) con RSRP ≥ −120 dBm:</p>
+  $$P_s = \sum_{c} \text{poblacion}_c \cdot f_s(c) \qquad \Delta P_s = P_s - P_0$$
+  <p><strong>Escuelas</strong> (igual para centros de salud); \(\wedge\) significa "y": la escuela
+    cuenta si antes no tenía cobertura y ahora sí:</p>
+  $$E_s = \sum_{e\,\in\,\text{escuelas}} \mathbb{1}\left[\text{RSRP}_0(e) \lt -120 \ \wedge\ \text{RSRP}_s(e) \geq -120\right]$$
+  <p><strong>Señal media</strong> de la comunidad \(k\), con \(\Pi_k\) los píxeles con señal dentro de
+    su círculo:</p>
+  $$\overline{\text{RSRP}}_{k,s} = \frac{1}{\lvert \Pi_k \rvert}\sum_{p\,\in\,\Pi_k} \text{RSRP}_s(p)$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="rm-ejemplo">
+    <p><strong>Área.</strong> En el Escenario 0 hay 23 889 píxeles con RSRP ≥ −120 dBm dentro de El
+      Valle: \(23\,889 \times 900\ \text{m}^2 = 21.50\) km² (50.0 %). En el Escenario 1 con
+      \(N = 3\) hay 29 667: 26.70 km² (62.0 %). Aumento: \(\Delta A = +5.20\) km².</p>
+    <p><strong>Población.</strong> Una celda de 100 m con 42 habitantes estaba cubierta en un 25 % y
+      pasa al 90 %: aporta \(42 \times 0.25 = 10.5\) y luego \(42 \times 0.90 = 37.8\) habitantes.
+      Gana 27.3.</p>
+    <p><strong>Escuela.</strong> Una escuela con −126 dBm en el Escenario 0 y −112 dBm en el
+      Escenario 1 cuenta como una escuela que gana cobertura.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Comunidad</th><th>Habitantes (PDOT)</th><th>Señal media, Esc. 0</th><th>Esc. 1 (N = 3)</th><th>Cambio</th></tr></thead>
+    <tbody>
+      <tr><td>Chilcapamba</td><td class="num">1 736</td><td class="num">−118.4 dBm</td><td class="num">−104.7 dBm</td><td class="num">+13.7 dB</td></tr>
+      <tr><td>Cochapamba</td><td class="num">1 389</td><td class="num">−112.0 dBm</td><td class="num">−101.3 dBm</td><td class="num">+10.7 dB</td></tr>
+      <tr><td>El Valle Centro</td><td class="num">1 362</td><td class="num">−96.2 dBm</td><td class="num">−95.9 dBm</td><td class="num">+0.3 dB</td></tr>
+      <tr><td>Quillopungo</td><td class="num">1 192</td><td class="num">−123.5 dBm</td><td class="num">−109.8 dBm</td><td class="num">+13.7 dB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Los habitantes son datos reales del PDOT (las cuatro comunidades más pobladas);
+    las señales son ilustrativas. El promedio se hace sobre los valores en dBm y deja fuera los
+    píxeles sin servicio.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import geopandas as gpd
+import rasterio
+from rasterio.features import shapes
+from shapely.geometry import shape
+from rasterstats import zonal_stats
+
+UMBRAL = -120                                               # dBm
+GPKG = "el_valle_etapa1.gpkg"                               # Producto 1, EPSG:32717
+limite = gpd.read_file(GPKG, layer="limite_el_valle")
+escuelas = gpd.read_file(GPKG, layer="escuelas")
+salud = gpd.read_file(GPKG, layer="salud")
+malla = gpd.read_file("malla_100m.gpkg")                    # id_celda, poblacion (2.4)
+
+pdot = pd.read_csv("poblacion_pdot_el_valle.csv")          # 1.2: comunidad, x_utm, y_utm, habitantes, area_ha
+radio = np.sqrt(pdot["area_ha"] * 1e4 / np.pi)              # r = √(A/π), en metros
+centros = gpd.GeoSeries(gpd.points_from_xy(pdot["x_utm"], pdot["y_utm"]), crs=32717)
+comunidades = gpd.GeoDataFrame(pdot, geometry=centros.buffer(radio), crs=32717)
+
+def zona_cubierta(ruta):
+    """Polígonos de El Valle con RSRP ≥ −120 dBm."""
+    with rasterio.open(ruta) as src:
+        rsrp, t, crs = src.read(1), src.transform, src.crs
+    cubierto = (rsrp &gt;= UMBRAL).astype("uint8")
+    geoms = [shape(g) for g, _ in shapes(cubierto, mask=cubierto == 1, transform=t)]
+    return gpd.clip(gpd.GeoDataFrame(geometry=geoms, crs=crs).dissolve(), limite)
+
+def rsrp_en(ruta, puntos):
+    with rasterio.open(ruta) as src:
+        return np.array([v[0] for v in src.sample([(p.x, p.y) for p in puntos.geometry])])
+
+def medir(ruta, ruta0="rsrp_esc0.tif"):
+    zona = zona_cubierta(ruta)
+    area = zona.area.sum() / 1e6                                            # km²
+    trozos = gpd.overlay(malla[["id_celda", "poblacion", "geometry"]], zona, how="intersection")
+    f = trozos.area / trozos["id_celda"].map(malla.set_index("id_celda").area)
+    pob = (trozos["poblacion"] * f).sum()                                   # habitantes cubiertos
+    ganan = {n: int(((rsrp_en(ruta0, c) &lt; UMBRAL) &amp; (rsrp_en(ruta, c) &gt;= UMBRAL)).sum())
+             for n, c in [("escuelas", escuelas), ("salud", salud)]}
+    media = [z["mean"] for z in zonal_stats(comunidades.geometry, ruta,
+                                            stats=["mean"], nodata=-9999)]
+    return area, pob, ganan, media
+
+def senal_por_comunidad(media, esc, N):
+    return pd.DataFrame({"comunidad": comunidades["comunidad"], "escenario": esc, "N": N,
+                         "rsrp_medio_dBm": media})
+
+A0, P0, _, media0 = medir("rsrp_esc0.tif")
+filas, senal = [], [senal_por_comunidad(media0, "esc0", 0)]
+for esc in ["esc1", "esc2"] + [f"esc3_s{s}" for s in range(5)]:      # 21 rásters
+    for N in (1, 2, 3):
+        A, P, g, media = medir(f"rsrp_{esc}_N{N}.tif")
+        filas.append({"escenario": esc, "N": N, "area_km2": A, "pct_area": 100 * A / 43.03,
+                      "delta_area_km2": A - A0, "delta_pob": P - P0,
+                      "escuelas": g["escuelas"], "salud": g["salud"]})
+        senal.append(senal_por_comunidad(media, esc, N))
+metricas = pd.DataFrame(filas)
+metricas.to_csv("metricas_etapa4.csv", index=False)                 # la lee la Etapa 5 (5.1)
+pd.concat(senal).to_csv("senal_comunidades.csv", index=False)       # 49 comunidades por caso</code></pre>
+
+  <h3>Cómo se ven los datos: el DataFrame <code>metricas</code></h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>escenario</th><th>N</th><th>area_km2</th><th>pct_area</th><th>delta_area_km2</th><th>delta_pob</th><th>escuelas</th><th>salud</th></tr></thead>
+    <tbody>
+      <tr><td>esc1</td><td class="num">3</td><td class="num">26.70</td><td class="num">62.0</td><td class="num">5.20</td><td class="num">2 870</td><td class="num">3</td><td class="num">1</td></tr>
+      <tr><td>esc2</td><td class="num">3</td><td class="num">25.80</td><td class="num">60.0</td><td class="num">4.30</td><td class="num">1 350</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>esc3_s0</td><td class="num">3</td><td class="num">23.60</td><td class="num">54.8</td><td class="num">2.10</td><td class="num">900</td><td class="num">1</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Tres filas ilustrativas. La tabla completa tiene una fila por escenario (y sorteo)
+    y por valor de \(N\).</p>
+
+  <div class="rm-io">
+    <div><span>Entra</span>Los rásters de RSRP del Escenario 0 y de cada escenario, y las capas de El
+      Valle: límite, malla con población, escuelas, centros de salud y comunidades del PDOT.</div>
+    <div><span>Sale</span>La tabla <code>metricas</code> (<code>metricas_etapa4.csv</code>, que usa la
+      Etapa 5) y la señal media de cada una de las 49 comunidades en cada escenario
+      (<code>senal_comunidades.csv</code>).</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- 4.6 COMPARAR LOS ESCENARIOS                                                           -->
+<!-- ===================================================================================== -->
+<template data-info="n-comparativo" data-titulo="4.6 Comparar los escenarios" data-tipo="Proceso">
+  <p class="rm-lema">Se ponen todos los resultados juntos, en una tabla y en mapas del mismo tamaño y
+    con la misma escala de colores, para ver de un vistazo qué criterio de ubicación rinde
+    más.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se arma la tabla de métricas (una fila por escenario y por \(N\), con la media de los sorteos en
+    el Escenario 3) y una lámina de mapas: Escenario 0, 1, 2 y 3 para el mismo \(N\), lado a lado.
+    También se calcula cuánto aporta cada radiobase adicional.</p>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Tabla de métricas</dt><dd>Reúne, para cada escenario y cada \(N\), el área cubierta, su
+      aumento, la población, las escuelas y los centros de salud que ganan cobertura.</dd></div>
+    <div><dt>Mapas de cobertura</dt><dd>El ráster de RSRP de cada simulación, pintado con los niveles
+      alta, media, baja y sin servicio, con el límite de El Valle y los sitios nuevos
+      encima.</dd></div>
+    <div><dt>Lado a lado</dt><dd>Misma extensión, misma escala y misma leyenda: así una diferencia de
+      color es una diferencia real de señal. En la plataforma web (Etapa 5) esto se convierte en el
+      comparador "antes y después".</dd></div>
+    <div><dt>Ganancia marginal</dt><dd>Cuánto agrega la radiobase número \(N\): la diferencia entre el
+      aumento con \(N\) y con \(N - 1\) radiobases.</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> la tabla también orienta cuántas radiobases
+    conviene instalar: si la tercera aporta mucho menos que la primera, quizá con dos basta. Además
+    deja ver el conflicto entre área y población: un cerro alto puede cubrir mucha superficie vacía,
+    mientras que un sitio cerca de las comunidades cubre menos área pero más habitantes.</div>
+
+  <h3>La fórmula</h3>
+  $$\text{Ganancia marginal}(N) = \Delta A(N) - \Delta A(N - 1), \qquad \Delta A(0) = 0$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Escenario</th><th>N</th><th>Área (km²)</th><th>% de El Valle</th><th>ΔA (km²)</th><th>Población que gana</th><th>% de 24 314</th><th>Escuelas</th><th>C. de salud</th></tr></thead>
+    <tbody>
+      <tr><td>0 · existentes</td><td>—</td><td class="num">21.5</td><td class="num">50.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>1 · modelo</td><td class="num">1</td><td class="num">23.8</td><td class="num">55.3</td><td class="num">+2.3</td><td class="num">+1 250</td><td class="num">5.1</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>1 · modelo</td><td class="num">2</td><td class="num">25.4</td><td class="num">59.0</td><td class="num">+3.9</td><td class="num">+2 180</td><td class="num">9.0</td><td class="num">2</td><td class="num">1</td></tr>
+      <tr class="rm-fila-ganadora"><td><b>1 · modelo</b></td><td class="num">3</td><td class="num">26.7</td><td class="num">62.0</td><td class="num"><b>+5.2</b></td><td class="num"><b>+2 870</b></td><td class="num">11.8</td><td class="num">3</td><td class="num">1</td></tr>
+      <tr><td>2 · más altos</td><td class="num">1</td><td class="num">23.6</td><td class="num">54.8</td><td class="num">+2.1</td><td class="num">+610</td><td class="num">2.5</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>2 · más altos</td><td class="num">2</td><td class="num">24.9</td><td class="num">57.9</td><td class="num">+3.4</td><td class="num">+1 020</td><td class="num">4.2</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>2 · más altos</td><td class="num">3</td><td class="num">25.8</td><td class="num">60.0</td><td class="num">+4.3</td><td class="num">+1 350</td><td class="num">5.6</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>3 · azar (media)</td><td class="num">1</td><td class="num">22.6</td><td class="num">52.5</td><td class="num">+1.1</td><td class="num">+480</td><td class="num">2.0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>3 · azar (media)</td><td class="num">2</td><td class="num">23.6</td><td class="num">54.8</td><td class="num">+2.1</td><td class="num">+900</td><td class="num">3.7</td><td class="num">1</td><td class="num">0</td></tr>
+      <tr><td>3 · azar (media)</td><td class="num">3</td><td class="num">24.4</td><td class="num">56.7</td><td class="num">+2.9</td><td class="num">+1 310</td><td class="num">5.4</td><td class="num">1</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. Ganancia marginal del Escenario 1: 2.3, 1.6 y 1.3 km² para
+    la primera, segunda y tercera radiobase; cada una aporta un poco menos.</p>
+
+  <p><strong>Con \(N = 3\), lo que gana cada escenario</strong> (barra más larga = mejor):</p>
+  <div class="rm-barras">
+    <div><span>Esc. 1 · área</span><i style="--v:100%"></i><b>5.2</b></div>
+    <div><span>Esc. 2 · área</span><i style="--v:83%"></i><b>4.3</b></div>
+    <div><span>Esc. 3 · área</span><i style="--v:56%"></i><b>2.9</b></div>
+    <div><span>Esc. 1 · personas</span><i style="--v:100%"></i><b>2 870</b></div>
+    <div><span>Esc. 2 · personas</span><i style="--v:47%"></i><b>1 350</b></div>
+    <div><span>Esc. 3 · personas</span><i style="--v:46%"></i><b>1 310</b></div>
+  </div>
+  <p class="rm-nota">Área en km²; personas en habitantes. En este ejemplo los puntos altos cubren casi
+    tanta área como el modelo, pero menos de la mitad de población.</p>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+import rasterio
+from rasterio.plot import show
+from matplotlib.colors import ListedColormap, BoundaryNorm
+
+# 1) Tabla: el Escenario 3 se resume con la media de sus sorteos
+tabla = (metricas.assign(grupo=metricas["escenario"].str[:4])      # esc1, esc2, esc3
+                 .groupby(["grupo", "N"])[["area_km2", "pct_area", "delta_area_km2",
+                                            "delta_pob", "escuelas", "salud"]]
+                 .mean().round(1))
+tabla["marginal_km2"] = tabla.groupby(level="grupo")["delta_area_km2"].diff().fillna(
+    tabla["delta_area_km2"])
+print(tabla)
+
+# 2) Mapas lado a lado, con la misma escala de niveles
+colores = ListedColormap(["#BDBDBD", "#E0492F", "#E8B400", "#18A34B"])  # sin servicio, baja, media, alta
+cortes = BoundaryNorm([-10000, -140, -120, -100, 0], colores.N)
+rutas = {"Escenario 0": "rsrp_esc0.tif", "Escenario 1": "rsrp_esc1_N3.tif",
+         "Escenario 2": "rsrp_esc2_N3.tif", "Escenario 3": "rsrp_esc3_s0_N3.tif"}
+
+fig, ejes = plt.subplots(1, 4, figsize=(16, 4.5), sharex=True, sharey=True)
+for eje, (titulo, ruta) in zip(ejes, rutas.items()):
+    with rasterio.open(ruta) as src:
+        show(src, ax=eje, cmap=colores, norm=cortes)
+    limite.boundary.plot(ax=eje, color="black", linewidth=0.8)
+    eje.set_title(titulo)
+    eje.set_axis_off()
+fig.savefig("comparacion_N3.png", dpi=200, bbox_inches="tight")</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La tabla <code>metricas</code> de 4.5 y los rásters de cada escenario.</div>
+    <div><span>Sale</span>Una tabla comparativa y una lámina de mapas por cada \(N\), que pasan al
+      rombo de decisión.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- DECISIÓN: ¿EL ESCENARIO 1 CUBRE MÁS ÁREA Y POBLACIÓN?                                 -->
+<!-- ===================================================================================== -->
+<template data-info="d-mejora-cobertura" data-titulo="¿El Escenario 1 cubre más área y población que el 2 y el 3?" data-tipo="Decisión">
+  <p class="rm-lema">Es la pregunta final de la evaluación: ¿las ubicaciones del modelo le ganan al
+    criterio tradicional y al azar? Si la respuesta es sí, los resultados pasan a la plataforma web;
+    si no, el modelo vuelve a ajustarse.</p>
+
+  <h3>Cómo se lee el rombo</h3>
+  <ul>
+    <li><strong>Sí</strong> → la flecha baja a la Etapa 5, a <em>5.1 Exportar los
+      resultados</em>.</li>
+    <li><strong>No</strong> → la flecha sale por el conector <strong>A</strong> y reaparece en la
+      Etapa 3, entrando a <em>3.3 Ajustar los hiperparámetros</em>.</li>
+  </ul>
+
+  <h3>Qué significa cada término del bloque</h3>
+  <dl class="rm-terminos">
+    <div><dt>Escenario 1</dt><dd>Las radiobases nuevas en las ubicaciones del Random Forest
+      (Producto 4).</dd></div>
+    <div><dt>Cubre más área</dt><dd>Su aumento de área con RSRP ≥ −120 dBm (\(\Delta A\)) es mayor
+      que el del Escenario 2 y que la media del Escenario 3.</dd></div>
+    <div><dt>Y población</dt><dd>Además, su aumento de población cubierta (\(\Delta P\)) también es
+      mayor. Se exigen las dos cosas a la vez.</dd></div>
+    <div><dt>Que el 2 y el 3</dt><dd>Hay que superar a los dos: al criterio tradicional (los puntos
+      más altos) y al control (el azar).</dd></div>
+  </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> se exige ganar en área <em>y</em> en
+    población porque el objetivo es cobertura con beneficio social. Ganar solo en área podría
+    significar cubrir cerros deshabitados; ganar solo en población podría deberse a una sola celda
+    muy poblada. La regla se aplica para cada \(N\) (1, 2 y 3); es un <strong>valor de
+    partida</strong>. Además de "sí" o "no", se reporta cuánto gana en km² y en habitantes.</div>
+
+  <h3>La regla</h3>
+  $$\text{Sí} \iff \forall N \in \{1, 2, 3\}:\;
+    \Delta A_1(N) \gt \max\big(\Delta A_2(N),\, \overline{\Delta A}_3(N)\big)
+    \ \wedge\
+    \Delta P_1(N) \gt \max\big(\Delta P_2(N),\, \overline{\Delta P}_3(N)\big)$$
+
+  <h3>Un ejemplo con números</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>N</th><th>ΔA (km²): Esc. 1 · 2 · 3</th><th>¿Gana en área?</th><th>ΔP (hab.): Esc. 1 · 2 · 3</th><th>¿Gana en población?</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>2.3 · 2.1 · 1.1</td><td>Sí</td><td>1 250 · 610 · 480</td><td>Sí</td></tr>
+      <tr><td class="num">2</td><td>3.9 · 3.4 · 2.1</td><td>Sí</td><td>2 180 · 1 020 · 900</td><td>Sí</td></tr>
+      <tr><td class="num">3</td><td>5.2 · 4.3 · 2.9</td><td>Sí</td><td>2 870 · 1 350 · 1 310</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-ejemplo">
+    <p>Con los valores de 4.6 el Escenario 1 gana en los seis casos: <strong>respuesta "Sí"</strong>,
+      se pasa a la Etapa 5.</p>
+    <p>Pero si con \(N = 1\) el punto más alto hubiera cubierto 2.6 km² (frente a 2.3), el Escenario 2
+      ganaría en área y la respuesta sería <strong>"No"</strong>, aunque el modelo lleve cobertura al
+      doble de personas. La regla es exigente a propósito.</p>
+    <p class="rm-nota">Valores ilustrativos.</p>
+  </div>
+
+  <h3>Así se ve en Python</h3>
+<pre><code class="language-python">t = (metricas.assign(grupo=metricas["escenario"].str[:4])
+             .groupby(["grupo", "N"]).mean(numeric_only=True))   # esc3 = media de los sorteos
+
+gana = True
+for N in (1, 2, 3):
+    e1, e2, e3 = t.loc[("esc1", N)], t.loc[("esc2", N)], t.loc[("esc3", N)]
+    gana_area = e1.delta_area_km2 &gt; max(e2.delta_area_km2, e3.delta_area_km2)
+    gana_pob = e1.delta_pob &gt; max(e2.delta_pob, e3.delta_pob)
+    print(f"N = {N}: área {gana_area}, población {gana_pob}")
+    gana = gana and gana_area and gana_pob
+
+print("Sí: pasar a la Etapa 5" if gana else "No: volver por el conector A a 3.3")</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La tabla comparativa de 4.6.</div>
+    <div><span>Sale</span>"Sí": los resultados pasan a la Etapa 5. "No": el modelo vuelve a ajustarse
+      por el conector A.</div>
+  </div>
+</template>
+
+
+<!-- ===================================================================================== -->
+<!-- CONECTOR A (SALIDA HACIA LA ETAPA 3)                                                  -->
+<!-- ===================================================================================== -->
+<template data-info="con-a1" data-titulo="Conector A: reajustar el modelo (3.3)" data-tipo="Conector">
+  <p class="rm-lema">El círculo con la letra A es un atajo del diagrama: une este punto con el otro
+    círculo A de la Etapa 3 sin dibujar una flecha que cruce toda la página. Por aquí sale el flujo
+    cuando el modelo no le gana al criterio tradicional o al azar.</p>
+
+  <h3>¿De dónde sale y adónde va?</h3>
+  <div class="rm-camino">
+    <span>Etapa 4: ¿El Escenario 1 cubre más área y población que el 2 y el 3?</span><i>No</i><span class="a">A</span><i></i>
+    <span>Etapa 3: 3.3 Ajustar los hiperparámetros</span>
+  </div>
+  <p>Desde 3.3 se recorre de nuevo la Etapa 3 (entrenar, evaluar, elegir el mejor modelo, filtrar y
+    elegir sitios) hasta obtener un Producto 4 nuevo, que vuelve a entrar a la Etapa 4.</p>
+
+  <h3>Qué significa cada término</h3>
+  <dl class="rm-terminos">
+    <div><dt>Conector</dt><dd>Un símbolo estándar de los diagramas de flujo: dos círculos con la misma
+      letra son el mismo punto.</dd></div>
+    <div><dt>A</dt><dd>El nombre del par. El otro círculo A está en la Etapa 3, justo encima de
+      3.3.</dd></div>
+    <div><dt>Reajustar el modelo (3.3)</dt><dd>Volver a la búsqueda de hiperparámetros del Random
+      Forest y, si hace falta, revisar lo que lo alimenta, para que recomiende sitios que cubran
+      más.</dd></div>
+  </dl>
+
+  <h3>Qué se revisa al volver</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Ampliar la rejilla de hiperparámetros de 3.3 (más árboles,
+      otras profundidades u otro número de variables por nodo).</div></div>
+    <div class="rm-paso"><span>2</span><div>Mirar la importancia de las variables (3.6): si el modelo
+      casi no usa las de relieve (altitud, TPI, área visible), puede estar eligiendo sitios
+      "tapados".</div></div>
+    <div class="rm-paso"><span>3</span><div>Revisar las reglas que siguen al modelo: el umbral de déficit
+      del filtro (3.10) y la separación mínima de 1.5 km (3.11), que son valores de
+      partida.</div></div>
+  </div>
+  <p>Lo que <strong>no</strong> se toca es la regla de medir: la simulación calibrada y la radiobase
+    tipo quedan como están. Si solo cambian los hiperparámetros, las candidatas siguen siendo las
+    mismas y basta con volver a simular el Escenario 1. Si cambian las candidatas (otra malla ganadora
+    u otro umbral en 3.10), se rehacen también los Escenarios 2 y 3, para que los tres sigan eligiendo
+    del mismo conjunto.</p>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> este regreso une los objetivos OE2 (el modelo)
+    y OE3 (la evaluación con Radio Mobile): la herramienta tradicional no solo juzga al modelo,
+    también lo corrige. Para no caer en un ciclo sin fin se fija un máximo de regresos (valor de
+    partida: 2). Si aun así el modelo no gana, ese hallazgo se documenta como resultado: también es
+    una respuesta válida a la pregunta de la tesis.</div>
+
+  <h3>La condición que activa el regreso</h3>
+  $$\exists\, N \in \{1, 2, 3\}:\;
+    \Delta A_1(N) \leq \max\big(\Delta A_2(N),\, \overline{\Delta A}_3(N)\big)
+    \ \vee\
+    \Delta P_1(N) \leq \max\big(\Delta P_2(N),\, \overline{\Delta P}_3(N)\big)
+    \;\Rightarrow\; \text{volver por A}$$
+
+  <h3>Así se ve como ciclo</h3>
+<pre><code class="language-python">MAX_REGRESOS = 2                                   # valor de partida
+
+for vuelta in range(MAX_REGRESOS + 1):
+    modelo = ajustar_y_entrenar(rejilla)           # Etapa 3, desde 3.3
+    sitios = recomendar(modelo, N=3)               # 3.10 y 3.11 → nuevo Producto 4
+    m_esc1 = simular_y_medir(sitios)               # 4.4 y 4.5, solo el Escenario 1
+    if gana_a_esc2_y_esc3(m_esc1, m_esc2, m_esc3):
+        break                                      # "Sí": a la Etapa 5
+    rejilla = ampliar(rejilla)                     # "No": regreso por el conector A</code></pre>
+
+  <div class="rm-io">
+    <div><span>Entra</span>La respuesta "No" del rombo de la Etapa 4.</div>
+    <div><span>Sale</span>Una nueva vuelta desde 3.3, que termina en un Producto 4 nuevo.</div>
+  </div>
+</template>
+
+{% endraw %}

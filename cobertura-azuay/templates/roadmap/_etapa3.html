@@ -23,142 +23,196 @@
     serie de preguntas de sí o no sobre la celda: <em>¿le falta cobertura 4G?, ¿el terreno es muy
     empinado?, ¿vive gente cerca?</em></p>
 
+  <h3>Qué significa cada término de la franja</h3>
+  <dl class="rm-terminos">
+    <div><dt>OE2</dt><dd>El segundo objetivo específico de la tesis: <em>"Implementar un modelo de
+      inteligencia artificial que analice y recomiende ubicaciones para nuevas radiobases según
+      criterios de cobertura, topografía y beneficio social"</em>.</dd></div>
+    <div><dt>Modelo predictivo</dt><dd>Un programa que aprende de ejemplos ya etiquetados y después da
+      la respuesta para casos nuevos: aquí, si una celda de El Valle es adecuada (1) o no (0) para una
+      radiobase 4G, y con qué nota.</dd></div>
+    <div><dt>Random Forest</dt><dd>El algoritmo elegido (Breiman, 2001): un bosque de árboles de
+      decisión que votan. Se detalla en 3.2.</dd></div>
+  </dl>
+
   <div class="rm-tesis"><strong>En esta tesis</strong> solo se usan los mapas de cobertura <strong>4G
     (LTE)</strong> que las operadoras entregan a la ARCOTEL y las radiobases <strong>4G</strong>
     existentes. Cada "ejemplo" que ve el modelo es una celda de la malla que cubre El Valle
-    (43.03 km²), descrita con 20 variables de cobertura 4G, relieve, población y viabilidad de
-    instalación.</div>
+    (43.03 km²), descrita con <strong>19 variables</strong> de cobertura 4G, relieve, beneficio social
+    (con la población del PDOT de El Valle) y viabilidad de instalación.</div>
 
   <h3>Las tres partes de la etapa</h3>
   <div class="rm-pasos">
-    <div class="rm-paso"><span>1</span><div><strong>Encontrar el mejor modelo.</strong> Configuración
-      experimental → Modelo base → Ajuste de hiperparámetros → Entrenamiento → Evaluación. Se repite
-      mientras el modelo siga mejorando.</div></div>
-    <div class="rm-paso"><span>2</span><div><strong>Entender el modelo.</strong> Importancia de
-      variables → Reducción de variables → Registro de resultados. Todo esto se hace para cada una
-      de las 6 configuraciones.</div></div>
-    <div class="rm-paso"><span>3</span><div><strong>Usarlo para recomendar.</strong> Selección del
-      mejor modelo → Mapa de idoneidad → Filtrado de candidatas → Ranking → Ubicaciones
-      recomendadas.</div></div>
+    <div class="rm-paso"><span>1</span><div><strong>Encontrar el mejor modelo de cada
+      combinación.</strong> 3.1 Tomar la siguiente combinación → 3.2 Entrenar un modelo base → 3.3
+      Ajustar los hiperparámetros → 3.4 Entrenar el bosque final → 3.5 Evaluar con el 30 % de prueba.
+      Si el F1 no sube al menos 0.01, se vuelve a 3.3.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Entender el modelo y guardarlo.</strong> 3.6 Medir
+      la importancia de las variables → 3.7 Simplificar y comparar → 3.8 Registrar la combinación.
+      Las partes 1 y 2 se repiten hasta completar las 6 combinaciones.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Usarlo para recomendar.</strong> 3.9 Elegir el
+      mejor modelo → Producto 3: mapa de idoneidad → 3.10 Filtrar candidatas → 3.11 Elegir los sitios
+      → Producto 4: ubicaciones recomendadas.</div></div>
   </div>
+  <p>Además, el círculo <strong>A</strong> que está sobre 3.3 recibe el regreso desde la Etapa 4: si
+    las ubicaciones del modelo no cubren más área y población que las de los otros escenarios, el
+    modelo se vuelve a ajustar.</p>
 
   <h3>Cómo se ven los datos que recibe</h3>
-  <p>La Etapa 2 entrega una <strong>tabla de entrenamiento</strong>: una fila por celda, una columna
-    por variable y, al final, la etiqueta (1 = celda adecuada, 0 = no adecuada).</p>
+  <p>La Etapa 2 entrega seis <strong>tablas de entrenamiento</strong> (Producto 2): una fila por celda,
+    una columna por variable y, al final, la etiqueta (1 = celda adecuada, 0 = no adecuada).</p>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>id_celda</th><th>deficit_4g</th><th>dist_rb4g_km</th><th>alt_media_m</th><th>pendiente_deg</th><th>poblacion</th><th>…</th><th>exclusion</th><th>etiqueta</th></tr></thead>
     <tbody>
-      <tr><td>C0421</td><td class="num">0.85</td><td class="num">3.2</td><td class="num">2 790</td><td class="num">12.4</td><td class="num">145</td><td>…</td><td class="num">0</td><td class="num"><b>1</b></td></tr>
-      <tr><td>C0422</td><td class="num">0.10</td><td class="num">0.6</td><td class="num">2 610</td><td class="num">4.1</td><td class="num">380</td><td>…</td><td class="num">0</td><td class="num"><b>0</b></td></tr>
+      <tr><td>C0421</td><td class="num">0.85</td><td class="num">3.2</td><td class="num">2 635</td><td class="num">12.4</td><td class="num">145</td><td>…</td><td class="num">0</td><td class="num"><b>1</b></td></tr>
+      <tr><td>C0422</td><td class="num">0.10</td><td class="num">0.6</td><td class="num">2 643</td><td class="num">4.1</td><td class="num">380</td><td>…</td><td class="num">0</td><td class="num"><b>0</b></td></tr>
       <tr><td>C0517</td><td class="num">1.00</td><td class="num">5.8</td><td class="num">3 010</td><td class="num">31.7</td><td class="num">0</td><td>…</td><td class="num">1</td><td class="num"><b>0</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos: sirven para entender la forma de la tabla, no son datos reales.</p>
+  <p class="rm-nota">Valores ilustrativos: sirven para entender la forma de la tabla, no son datos reales.
+    El "…" esconde las otras 13 variables.</p>
 
   <h3>El esqueleto en Python</h3>
-<pre><code class="language-python">for tamano, estrategia in configuraciones:              # 6 combinaciones
-    X, y, bloques = cargar_tabla(tamano, estrategia)      # sale de la Etapa 2
-    modelo = ajustar_hiperparametros(X, y, bloques)       # búsqueda en malla + VC espacial
-    metricas = evaluar(modelo, X_prueba, y_prueba)        # F1, AUC-ROC, error OOB...
-    registrar(tamano, estrategia, modelo, metricas)
+<pre><code class="language-python">registro = []
+for tamano, estrategia in combinaciones:                    # 3.1: 6 vueltas
+    X, y, bloques = cargar_tabla(tamano, estrategia)        # Producto 2 + partición de 2.8
+    f1_ref = entrenar_modelo_base(X, y, bloques)            # 3.2
+    modelo = ajustar_y_entrenar(X, y, bloques, f1_ref)      # 3.3 a 3.5 + rombo del F1
+    variables = simplificar(modelo, X, y)                   # 3.6 y 3.7
+    registro.append(resumen(tamano, estrategia, modelo, variables))   # 3.8
 
-mejor = elegir_mejor(registro)                            # mayor F1 (y AUC si empatan)
-malla["idoneidad"] = mejor.predict_proba(malla[variables])[:, 1]
-sitios = ranking(filtrar(malla), N=3, d_min=1500)        # Ubicaciones recomendadas</code></pre>
+mejor, variables = elegir_mejor(registro)                   # 3.9: mayor F1 (AUC si empatan)
+malla["idoneidad"] = mejor.predict_proba(malla[variables])[:, 1]      # Producto 3
+candidatas = filtrar(malla)                                 # 3.10
+sitios = elegir_sitios(candidatas, N=3, d_min=1500)         # 3.11: Producto 4</code></pre>
+  <p class="rm-nota">Es un esqueleto: cada función se desarrolla en el bloque correspondiente.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Tabla de entrenamiento de la Etapa 2 (celdas × 20 variables + etiqueta).</div>
-    <div><span>Sale</span>1, 2 y 3 ubicaciones recomendadas, que se simulan en la Etapa 4 con Radio Mobile.</div>
+    <div><span>Entra</span>Producto 2: las 6 tablas de entrenamiento de la Etapa 2 (celdas × 19 variables + etiqueta), ya divididas en 70 % y 30 % y con su bloque de 1 km (valor de partida, paso 2.8).</div>
+    <div><span>Sale</span>Producto 3 (mapa de idoneidad) y Producto 4 (1, 2 y 3 ubicaciones recomendadas), que se simulan en la Etapa 4 con Radio Mobile.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- CONFIGURACIÓN EXPERIMENTAL                                                            -->
+<!-- 3.1 TOMAR LA SIGUIENTE COMBINACIÓN                                                    -->
 <!-- ===================================================================================== -->
-<template data-info="n-configuracion" data-titulo="Configuración experimental" data-tipo="Proceso">
-  <p class="rm-lema">Antes de entrenar hay que tomar dos decisiones: con qué "lupa" se mira el territorio
-    (el tamaño de celda) y cómo se le enseña al modelo qué es una buena ubicación (la estrategia de
-    etiquetado). Hay 3 lupas y 2 formas de enseñar: 6 combinaciones, y se prueban todas.</p>
+<template data-info="n-configuracion" data-titulo="3.1 Tomar la siguiente combinación" data-tipo="Proceso">
+  <p class="rm-lema">Es el inicio del ciclo de la etapa: se toma una de las seis combinaciones de malla y
+    estrategia de etiquetado que todavía no se ha evaluado y, con su tabla, se entrena y se evalúa un
+    modelo. Hay 3 mallas y 2 formas de etiquetar: 6 combinaciones, y se prueban todas.</p>
 
-  <h3>¿Qué pasa en este paso?</h3>
-  <p>No se entrena un solo modelo, sino seis. Cada combinación produce su propia tabla de
-    entrenamiento y su propio modelo, y al final de la etapa se comparan para quedarse con el mejor.
-    Este bloque es el inicio del ciclo: aquí se elige cuál de las seis combinaciones toca
-    ahora.</p>
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se revisa la lista de las 6 combinaciones y se toma la
+      primera que falte. La primera vez es C1 (malla de 100 m con la estrategia A).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se carga su tabla de entrenamiento (Producto 2). Ya viene
+      dividida en 70 % de entrenamiento y 30 % de prueba y trae el bloque de 1 km de cada celda
+      (paso 2.8).</div></div>
+    <div class="rm-paso"><span>3</span><div>La tabla pasa a 3.2. Cuando esta combinación queda
+      registrada (3.8), el rombo "¿Ya se evaluaron las 6 combinaciones?" devuelve el flujo aquí con la
+      siguiente: es la flecha "tomar la siguiente combinación".</div></div>
+  </div>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Configuración experimental</dt><dd>Una combinación concreta de decisiones de diseño que
-      se prueba y luego se compara con las demás. Es como probar la misma receta con distintos
-      ingredientes para ver cuál sale mejor.</dd></div>
-    <div><dt>Tamaño de celda</dt><dd>El lado de cada cuadrado de la malla que cubre El Valle:
-      <strong>100, 250 o 500 m</strong>. Una celda pequeña ubica el sitio con más precisión, pero
-      tiene menos información dentro y más "ruido". Una celda grande es más estable, pero señala una
-      zona demasiado amplia (es la limitación que reportan Zhang et al. con celdas de 500 m).</dd></div>
+    <div><dt>Combinación</dt><dd>Un par formado por una malla y una estrategia de etiquetado. Cada
+      combinación tiene su propia tabla y su propio modelo, y al final (3.9) se comparan. Es como
+      probar la misma receta con distintos ingredientes para ver cuál sale mejor.</dd></div>
+    <div><dt>Siguiente</dt><dd>La próxima combinación de la lista que aún no pasó por los pasos 3.2 a
+      3.8. El orden no cambia el resultado, porque al final se comparan todas.</dd></div>
+    <div><dt>Malla (100, 250 o 500 m)</dt><dd>La cuadrícula que cubre El Valle; cada cuadrado (celda)
+      es un posible sitio. Una celda pequeña ubica el sitio con más precisión, pero tiene menos
+      información dentro y más "ruido". Una celda grande es más estable, pero señala una zona
+      demasiado amplia (es la limitación que reportan Zhang et al. con celdas de 500 m).</dd></div>
     <div><dt>Estrategia de etiquetado</dt><dd>La regla que decide qué celdas se le muestran al modelo
       como ejemplos <strong>adecuados (1)</strong> y cuáles como <strong>no adecuados
       (0)</strong>. Sin etiquetas el modelo no tiene de qué aprender.</dd></div>
     <div><dt>Estrategia A</dt><dd>Aprender de lo que ya decidieron las operadoras: las celdas donde hoy
-      hay una radiobase 4G son positivas; una muestra de celdas sin radiobase son negativas. Es la
-      idea de Niu et al. (estaciones de metro) y Sakti et al. (radiobases en Indonesia).</dd></div>
-    <div><dt>Estrategia B</dt><dd>Reglas multicriterio: una celda es positiva si tiene déficit de
-      cobertura 4G, terreno viable y beneficio social alto a la vez.</dd></div>
-    <div><dt>× (por)</dt><dd>Se cruzan todas las opciones: cada tamaño con cada estrategia.</dd></div>
-    <div><dt>6 combinaciones</dt><dd>3 tamaños × 2 estrategias = 6 modelos a comparar.</dd></div>
+      hay una radiobase 4G son positivas (1); una muestra al azar de celdas sin radiobase son negativas
+      (0). Es la idea de Niu et al. (estaciones de metro) y Sakti et al. (radiobases en
+      Indonesia).</dd></div>
+    <div><dt>Estrategia B</dt><dd>Reglas multicriterio: una celda es positiva (1) si a la vez tiene
+      déficit 4G ≥ 50 %, pendiente menor de 15°, está a menos de 500 m de una vía y tiene población;
+      el resto es 0. Son valores de partida.</dd></div>
+    <div><dt>6 combinaciones en total</dt><dd>3 mallas × 2 estrategias = 6 modelos a comparar.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong>, El Valle mide unos 43.03 km². Cuanto más pequeña
-    la celda, más filas tiene la tabla. Con la estrategia A las celdas positivas son pocas (solo
-    donde ya hay una radiobase 4G), así que las clases quedan muy desbalanceadas. Con la
-    estrategia B suelen salir más celdas positivas.</div>
+  <div class="rm-tesis"><strong>En esta tesis</strong> los tres tamaños no son arbitrarios: son los que
+    usan los trabajos del estado del arte que ubican infraestructura con Random Forest (100 m en Niu et
+    al., 250 m en Sakti et al. y 500 m en Zhang et al.). Con la estrategia A las celdas positivas son
+    pocas (solo donde ya hay una radiobase 4G) y la tabla es corta: lleva 5 celdas sin radiobase
+    sorteadas por cada positiva (valor de partida del paso 2.7), así que alrededor del 17 % son
+    positivas. Con la estrategia B se etiquetan todas las celdas y suele haber muchas más positivas en
+    número absoluto.</div>
 
   <h3>La fórmula</h3>
-  $$N_{\text{config}} = \underbrace{3}_{\text{tamaños}} \times \underbrace{2}_{\text{estrategias}} = 6$$
+  $$N_{\text{comb}} = \underbrace{3}_{\text{mallas}} \times \underbrace{2}_{\text{estrategias}} = 6$$
   $$n_{\text{celdas}} \approx \frac{A_{\text{El Valle}}}{\ell^{2}} = \frac{43.03\ \text{km}^2}{\ell^{2}}$$
   <p>donde \(\ell\) es el lado de la celda en km.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Configuración</th><th>Tamaño de celda</th><th>Estrategia</th><th>Celdas aprox.</th></tr></thead>
+    <thead><tr><th>Combinación</th><th>Malla</th><th>Estrategia</th><th>Celdas de la malla (aprox.)</th></tr></thead>
     <tbody>
-      <tr><td>C1</td><td>100 m</td><td>A · radiobases 4G existentes</td><td class="num">≈ 4 303</td></tr>
-      <tr><td>C2</td><td>100 m</td><td>B · multicriterio</td><td class="num">≈ 4 303</td></tr>
-      <tr><td>C3</td><td>250 m</td><td>A · radiobases 4G existentes</td><td class="num">≈ 688</td></tr>
-      <tr><td>C4</td><td>250 m</td><td>B · multicriterio</td><td class="num">≈ 688</td></tr>
-      <tr><td>C5</td><td>500 m</td><td>A · radiobases 4G existentes</td><td class="num">≈ 172</td></tr>
-      <tr><td>C6</td><td>500 m</td><td>B · multicriterio</td><td class="num">≈ 172</td></tr>
+      <tr><td>C1</td><td>100 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 4 303</td></tr>
+      <tr><td>C2</td><td>100 m</td><td>B · reglas multicriterio</td><td class="num">≈ 4 303</td></tr>
+      <tr><td>C3</td><td>250 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 688</td></tr>
+      <tr><td>C4</td><td>250 m</td><td>B · reglas multicriterio</td><td class="num">≈ 688</td></tr>
+      <tr><td>C5</td><td>500 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 172</td></tr>
+      <tr><td>C6</td><td>500 m</td><td>B · reglas multicriterio</td><td class="num">≈ 172</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Por ejemplo, con celdas de 250 m: \(43.03 / 0.25^2 = 43.03 / 0.0625 \approx 688\) celdas.</p>
+  <p class="rm-nota">Por ejemplo, con celdas de 250 m: \(43.03 / 0.25^2 = 43.03 / 0.0625 \approx 688\) celdas.
+    Con la estrategia A la tabla de entrenamiento usa solo una parte de ellas.</p>
+
+  <h3>Cómo se ve la tabla de una combinación</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>deficit_4g</th><th>…</th><th>exclusion</th><th>etiqueta</th><th>particion</th><th>bloque</th></tr></thead>
+    <tbody>
+      <tr><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">0.85</td><td>…</td><td class="num">0</td><td class="num"><b>1</b></td><td>entrenamiento</td><td>727_9675</td></tr>
+      <tr><td>C0422</td><td class="num">727 625</td><td class="num">9 675 125</td><td class="num">0.10</td><td>…</td><td class="num">0</td><td class="num"><b>0</b></td><td>prueba</td><td>727_9675</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. Entre <code>deficit_4g</code> y <code>exclusion</code> están
+    las 19 variables; <code>x_utm</code>, <code>y_utm</code> (centro de la celda en EPSG:32717),
+    <code>particion</code> y <code>bloque</code> no las ve el modelo: solo sirven para dividir y validar.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">from itertools import product
+import pandas as pd
 
-tamanos = [100, 250, 500]        # lado de la celda, en metros
-estrategias = ["A", "B"]         # A: radiobases 4G existentes · B: multicriterio
+mallas = [100, 250, 500]         # lado de la celda, en metros
+estrategias = ["A", "B"]         # A: aprender de las operadoras · B: reglas multicriterio
 
-configuraciones = list(product(tamanos, estrategias))
+combinaciones = list(product(mallas, estrategias))
 # [(100, 'A'), (100, 'B'), (250, 'A'), (250, 'B'), (500, 'A'), (500, 'B')]
 
-for tamano, estrategia in configuraciones:
-    tabla = pd.read_parquet(f"tabla_{tamano}m_{estrategia}.parquet")   # de la Etapa 2
-    print(tamano, estrategia, tabla.shape, tabla["etiqueta"].mean())</code></pre>
+for i, (tamano, estrategia) in enumerate(combinaciones, start=1):
+    nombre = f"C{i}"                                            # C1 ... C6
+    tabla = pd.read_parquet(f"tabla_{tamano}m_{estrategia}.parquet")    # Producto 2 (Etapa 2)
+    print(nombre, tamano, estrategia, tabla.shape, round(tabla["etiqueta"].mean(), 3))
+    # ... pasos 3.2 a 3.8 con esta tabla ...</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las 6 tablas de entrenamiento de la Etapa 2 (una por combinación).</div>
-    <div><span>Sale</span>La combinación que toca entrenar en esta vuelta del ciclo.</div>
+    <div><span>Entra</span>Las 6 tablas de entrenamiento de la Etapa 2 y la lista de combinaciones ya evaluadas.</div>
+    <div><span>Sale</span>La tabla de la combinación que toca en esta vuelta del ciclo, lista para 3.2.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- MODELO BASE RANDOM FOREST                                                             -->
+<!-- 3.2 ENTRENAR UN MODELO BASE                                                           -->
 <!-- ===================================================================================== -->
-<template data-info="n-modelo-base" data-titulo="Modelo base Random Forest" data-tipo="Proceso">
+<template data-info="n-modelo-base" data-titulo="3.2 Entrenar un modelo base" data-tipo="Proceso">
   <p class="rm-lema">Es el punto de partida: un bosque de 100 árboles de decisión que votan si una
-    celda es adecuada o no para una radiobase 4G. Se entrena con los valores por defecto para tener
+    celda es adecuada o no para una radiobase 4G. Se entrena con los valores habituales para tener
     una primera referencia contra la cual medir las mejoras.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se crea un Random Forest con \(B = 100\) árboles, \(m = \sqrt{p}\) variables por nodo y el criterio
+    de Gini. Se mide su F1 con la misma validación espacial que usará 3.3 (esa será la "ronda 0") y se
+    entrena con el 70 % de las celdas.</p>
 
   <h3>¿Qué es un árbol y qué es un bosque?</h3>
   <p>Un <strong>árbol de decisión</strong> clasifica una celda con una serie de preguntas de sí o no:
@@ -179,32 +233,34 @@ for tamano, estrategia in configuraciones:
     <div><dt>\(B = 100\) árboles</dt><dd>Cuántos árboles tiene el bosque (en scikit-learn,
       <code>n_estimators</code>). Más árboles hacen la votación más estable. No causan sobreajuste,
       solo hacen el cálculo más lento.</dd></div>
-    <div><dt>\(m = \sqrt{p}\) características por nodo</dt><dd>\(p\) es el número de variables de la
-      tabla (aquí, 20). En cada pregunta el árbol solo puede elegir entre \(m\) variables sorteadas:
-      \(\sqrt{20} \approx 4.47\), es decir, 4. Así no todos los árboles empiezan preguntando por lo
+    <div><dt>\(m = \sqrt{p}\) variables por nodo</dt><dd>\(p\) es el número de variables de la tabla
+      (aquí, 19). En cada pregunta el árbol solo puede elegir entre \(m\) variables sorteadas:
+      \(\sqrt{19} \approx 4.36\), es decir, 4. Así no todos los árboles empiezan preguntando por lo
       mismo (por ejemplo, el déficit 4G).</dd></div>
     <div><dt>Nodo</dt><dd>Cada punto del árbol donde se hace una pregunta. Las hojas son los finales,
       donde ya se da la respuesta.</dd></div>
-    <div><dt>Criterio de división de Gini</dt><dd>La regla para elegir la mejor pregunta en cada nodo:
-      la que deja los grupos resultantes más "puros", es decir, con celdas mayoritariamente de una
-      sola clase.</dd></div>
+    <div><dt>Criterio de Gini</dt><dd>La regla para elegir la mejor pregunta en cada nodo: la que deja
+      los grupos resultantes más "puros", es decir, con celdas mayoritariamente de una sola
+      clase.</dd></div>
     <div><dt>Modelo base</dt><dd>La versión sin ajustar. Sirve de línea de partida: cualquier ajuste
       posterior tiene que superarla.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, cada árbol aprende combinaciones como
     "mucho déficit 4G + terreno no muy empinado + gente viviendo cerca → adecuada". El bosque junta
-    100 de esas "opiniones" para decidir sobre cada celda de El Valle.</div>
+    100 de esas "opiniones" para decidir sobre cada celda de El Valle. Si en el paso 2.6 se quitó
+    alguna variable redundante, \(p\) baja y \(m\) se recalcula solo.</div>
 
   <h3>Las fórmulas</h3>
-  <p><strong>Impureza de Gini</strong> de un nodo, donde \(p_k\) es la proporción de celdas de la
-    clase \(k\) (adecuada o no adecuada):</p>
-  $$G = \sum_{k} p_k\,(1 - p_k) = 1 - \sum_{k} p_k^{2}$$
+  <p><strong>Impureza de Gini</strong> de un nodo, donde \(p_1\) es la proporción de celdas adecuadas
+    y \(p_0\) la de no adecuadas:</p>
+  $$G = p_0\,(1 - p_0) + p_1\,(1 - p_1) = 1 - \left(p_0^{2} + p_1^{2}\right)$$
   <p><strong>Voto del bosque</strong> para una celda \(c\), donde \(h_b(c)\) es la respuesta del
-    árbol \(b\):</p>
+    árbol \(b\) y \(\mathbb{1}[\cdot]\) vale 1 si lo que está entre corchetes es cierto y 0 si no: la
+    suma cuenta los votos "adecuada".</p>
   $$\hat{p}(c) = \frac{1}{B}\sum_{b=1}^{B} \mathbb{1}\left[h_b(c) = 1\right]
     \qquad \hat{y}(c) = \begin{cases} 1 & \text{si } \hat{p}(c) \geq 0.5 \\ 0 & \text{si no} \end{cases}$$
-  <p><strong>Variables por nodo:</strong> \(m = \lfloor \sqrt{p} \rfloor = \lfloor \sqrt{20} \rfloor = 4\).</p>
+  <p><strong>Variables por nodo:</strong> \(m = \lfloor \sqrt{p} \rfloor = \lfloor \sqrt{19} \rfloor = \lfloor 4.36 \rfloor = 4\).</p>
 
   <h3>Un ejemplo con números: cómo elige una pregunta</h3>
   <div class="rm-ejemplo">
@@ -213,7 +269,7 @@ for tamano, estrategia in configuraciones:
       <em>"¿deficit_4g &gt; 0.5?"</em>:</p>
     <ul>
       <li>Sí: 12 celdas (9 adecuadas, 3 no) → \(G = 1 - (0.75^2 + 0.25^2) = 0.375\)</li>
-      <li>No: 28 celdas (1 adecuada, 27 no) → \(G = 1 - \left(\tfrac{1}{28}^2 + \tfrac{27}{28}^2\right) = 0.069\)</li>
+      <li>No: 28 celdas (1 adecuada, 27 no) → \(G = 1 - \left[\left(\tfrac{1}{28}\right)^2 + \left(\tfrac{27}{28}\right)^2\right] = 0.069\)</li>
     </ul>
     <p>Impureza media ponderada: \(\tfrac{12}{40}(0.375) + \tfrac{28}{40}(0.069) = 0.161\).
       <strong>Reducción: \(0.375 - 0.161 = 0.214\)</strong>. Si otra pregunta, como <em>"¿poblacion
@@ -223,46 +279,59 @@ for tamano, estrategia in configuraciones:
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GroupKFold, cross_val_score
 
 modelo_base = RandomForestClassifier(
     n_estimators=100,          # B = 100 árboles
-    max_features="sqrt",       # m = √p variables candidatas en cada nodo
+    max_features="sqrt",       # m = √p: con p = 19, int(4.36) = 4 variables por nodo
     criterion="gini",          # criterio de división
-    class_weight="balanced",   # compensa que haya pocas celdas adecuadas
-    oob_score=True,            # calcula el error OOB (ver "Entrenamiento")
+    class_weight="balanced",   # pesos por clase (2.8): compensa que haya pocas celdas adecuadas
+    oob_score=True,            # calcula el error OOB (ver 3.4)
     random_state=42,           # resultados reproducibles
 )
-modelo_base.fit(X_ent, y_ent)</code></pre>
+
+# F1 de referencia ("ronda 0"): misma validación espacial por bloques que usa 3.3
+f1_base = cross_val_score(modelo_base, X_ent, y_ent, groups=bloque_ent,
+                          cv=GroupKFold(n_splits=10), scoring="f1").mean()
+modelo_base.fit(X_ent, y_ent)
+print("F1 del modelo base:", round(f1_base, 3))</code></pre>
 
   <h3>Cómo se ven los datos: X e y</h3>
-  <p>El modelo recibe dos cosas: <code>X</code>, la tabla de variables (una fila por celda, 20
+  <p>El modelo recibe dos cosas: <code>X</code>, la tabla de variables (una fila por celda, 19
     columnas), e <code>y</code>, la columna de etiquetas.</p>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Grupo</th><th>Columnas de X</th></tr></thead>
     <tbody>
-      <tr><td>Cobertura 4G</td><td><code>deficit_4g</code>, <code>clase_4g</code>, <code>dist_rb4g_km</code>, <code>n_rb4g_2km</code></td></tr>
-      <tr><td>Topografía</td><td><code>alt_media_m</code>, <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code>, <code>visibilidad_km2</code></td></tr>
-      <tr><td>Beneficio social</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code>, <code>n_escuelas</code>, <code>n_salud</code>, <code>n_urbanizaciones</code></td></tr>
-      <tr><td>Viabilidad</td><td><code>dist_via_m</code>, <code>dist_red_m</code>, <code>uso_suelo</code>, <code>conductividad_S_m</code>, <code>exclusion</code></td></tr>
+      <tr><td>Cobertura 4G (4)</td><td><code>deficit_4g</code>, <code>clase_4g</code>, <code>dist_rb4g_km</code>, <code>n_rb4g_2km</code></td></tr>
+      <tr><td>Topografía (5)</td><td><code>alt_media_m</code>, <code>alt_max_m</code>, <code>pendiente_deg</code>, <code>tpi_m</code>, <code>visibilidad_km2</code></td></tr>
+      <tr><td>Beneficio social (6)</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code>, <code>n_escuelas</code>, <code>n_salud</code>, <code>n_urbanizaciones</code></td></tr>
+      <tr><td>Viabilidad (4)</td><td><code>dist_via_m</code>, <code>uso_suelo</code>, <code>conductividad_S_m</code>, <code>exclusion</code></td></tr>
       <tr><td><b>y</b></td><td><code>etiqueta</code>: 1 = adecuada, 0 = no adecuada</td></tr>
     </tbody>
   </table></div>
+  <p class="rm-nota">4 + 5 + 6 + 4 = 19 variables. <code>bloque_ent</code> es la columna
+    <code>bloque</code> de las celdas de entrenamiento: indica a qué cuadro de 1 km pertenece cada una.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla de la configuración elegida, ya dividida en entrenamiento y prueba.</div>
-    <div><span>Sale</span>Un primer modelo y su F1 de referencia.</div>
+    <div><span>Entra</span>La tabla de la combinación elegida en 3.1, ya dividida en entrenamiento y prueba.</div>
+    <div><span>Sale</span>Un primer modelo y su F1 de referencia (la "ronda 0" del rombo del F1).</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- AJUSTE DE HIPERPARÁMETROS                                                             -->
+<!-- 3.3 AJUSTAR LOS HIPERPARÁMETROS                                                       -->
 <!-- ===================================================================================== -->
-<template data-info="n-hiperparametros" data-titulo="Ajuste de hiperparámetros" data-tipo="Proceso">
+<template data-info="n-hiperparametros" data-titulo="3.3 Ajustar los hiperparámetros" data-tipo="Proceso">
   <p class="rm-lema">Los hiperparámetros son las "perillas" del bosque que no aprende por sí solo:
     cuántos árboles, qué tan profundos y cuántas variables mira cada pregunta. Aquí se prueban
-    todas las combinaciones y se queda la que mejor predice en zonas de El Valle que el modelo no
-    vio.</p>
+    todas las combinaciones de perillas y se queda la que mejor predice en zonas de El Valle que el
+    modelo no vio.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se arma una lista de valores para cada perilla (3 × 3 × 2 = 18 combinaciones). Cada una se
+    entrena y se mide 10 veces, dejando fuera cada vez un grupo distinto de bloques de 1 km, y se
+    promedia su F1. Gana la que tiene el F1 medio más alto.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
@@ -271,24 +340,29 @@ modelo_base.fit(X_ent, y_ent)</code></pre>
       umbrales de cada árbol).</dd></div>
     <div><dt>Búsqueda en malla (<em>Grid Search</em>)</dt><dd>Probar todas las combinaciones de una
       lista de valores, una por una, y quedarse con la mejor. Es la técnica que usan Yuliana et al.
-      para predecir cobertura 5G.</dd></div>
+      para predecir cobertura 5G. Ojo: esta "malla" es una cuadrícula de valores de las perillas, no
+      tiene nada que ver con las mallas de celdas del territorio.</dd></div>
     <div><dt>Validación cruzada</dt><dd>Dividir los datos en \(k\) partes; se entrena con
-      \(k-1\) y se mide con la que sobra, y se repite hasta que cada parte fue una vez la de
-      prueba. El resultado es el promedio.</dd></div>
-    <div><dt>Espacial por bloques</dt><dd>Las partes no se arman al azar sino por zonas del mapa.
-      Las celdas vecinas se parecen mucho entre sí (autocorrelación espacial). Si una celda queda en
-      entrenamiento y su vecina en prueba, el modelo "hace trampa" y parece mejor de lo que
-      es.</dd></div>
-    <div><dt>\(k = 10\)</dt><dd>El territorio se divide en 10 grupos de bloques y se entrena 10
-      veces.</dd></div>
-    <div><dt><code>n_estimators</code>: 100, 300, 500</dt><dd>Cuántos árboles tiene el bosque.</dd></div>
+      \(k-1\) y se mide con la que sobra (la parte de validación), y se repite hasta que cada parte
+      fue una vez la de validación. El resultado es el promedio.</dd></div>
+    <div><dt>Espacial</dt><dd>Las partes no se arman al azar sino por zonas del mapa. Las celdas
+      vecinas se parecen mucho entre sí (autocorrelación espacial). Si una celda queda en
+      entrenamiento y su vecina en la parte de validación, el modelo "hace trampa" y parece mejor de
+      lo que es.</dd></div>
+    <div><dt>\(k = 10\) bloques</dt><dd>El Valle se corta en cuadros de 1 km × 1 km (tamaño de
+      partida, fijado en el paso 2.8): con la cuadrícula alineada a kilómetros enteros de UTM, 64
+      cuadros tocan la parroquia. Esos cuadros se reparten en 10 grupos y se entrena 10 veces, dejando
+      fuera un grupo cada vez.</dd></div>
+    <div><dt><code>n_estimators</code>: 100, 300, 500</dt><dd>Cuántos árboles tiene el bosque
+      (\(B\)).</dd></div>
     <div><dt><code>max_depth</code>: 10, 20, sin límite</dt><dd>El máximo de preguntas encadenadas.
       Un árbol muy profundo memoriza los ejemplos; uno muy corto se queda sin capacidad para
       aprender.</dd></div>
-    <div><dt><code>max_features</code>: \(\sqrt{p}\), \(p/3\)</dt><dd>Cuántas variables sorteadas
-      puede considerar cada pregunta: con \(p = 20\), son 4 o 6.</dd></div>
     <div><dt>sin límite</dt><dd>En scikit-learn, <code>None</code>: el árbol crece hasta que cada hoja
       tiene celdas de una sola clase.</dd></div>
+    <div><dt><code>max_features</code>: \(\sqrt{p}\), \(p/3\)</dt><dd>Cuántas variables sorteadas
+      puede considerar cada pregunta (\(m\)): con \(p = 19\), \(\sqrt{19} \approx 4.36 \to 4\) o
+      \(19/3 \approx 6.33 \to 6\).</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, la validación espacial importa mucho: el
@@ -302,8 +376,9 @@ modelo_base.fit(X_ent, y_ent)</code></pre>
       <span>1</span><span>2</span><span class="prueba">3</span><span>4</span><span>5</span>
       <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
     </div>
-    <p>Ronda 3 de 10: el bloque 3 (naranja) se usa para medir y los otros nueve para entrenar. En la
-      siguiente ronda le toca al bloque 4, y así hasta el 10.</p>
+    <p>Cada casilla es un grupo de bloques de 1 km. Ronda 3 de 10: el grupo 3 (naranja) se usa para
+      medir y los otros nueve para entrenar. En la siguiente ronda le toca al grupo 4, y así hasta el
+      10.</p>
   </div>
 
   <h3>Las fórmulas</h3>
@@ -312,70 +387,84 @@ modelo_base.fit(X_ent, y_ent)</code></pre>
   <p>Para cada combinación \(\theta\) se promedia el F1 de las 10 rondas y se elige la mejor:</p>
   $$\overline{F1}(\theta) = \frac{1}{k}\sum_{j=1}^{k} F1_j(\theta)
     \qquad \theta^{*} = \arg\max_{\theta}\ \overline{F1}(\theta)$$
+  <p>Probar todo tiene un costo de cómputo alto (180 bosques de hasta 500 árboles por cada una de las
+    6 combinaciones); es la misma limitación que señalan Yuliana et al.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Puesto</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>F1 medio (10 bloques)</th></tr></thead>
+    <thead><tr><th>Puesto</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>F1 medio (10 grupos)</th></tr></thead>
     <tbody>
       <tr><td>1</td><td class="num">300</td><td class="num">20</td><td>sqrt (4)</td><td class="num"><b>0.66 ± 0.07</b></td></tr>
       <tr><td>2</td><td class="num">500</td><td class="num">20</td><td>sqrt (4)</td><td class="num">0.66 ± 0.08</td></tr>
       <tr><td>3</td><td class="num">300</td><td>sin límite</td><td>p/3 (6)</td><td class="num">0.63 ± 0.09</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos. El "±" es la desviación entre bloques: si es grande, el
+  <p class="rm-nota">Valores ilustrativos. El "±" es la desviación entre grupos: si es grande, el
     modelo acierta en unas zonas de El Valle y falla en otras.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GridSearchCV, GroupKFold
 
-# Bloques de 1 km × 1 km a partir de las coordenadas UTM de cada celda
-bloque = (df["x_utm"] // 1000).astype(int).astype(str) + "_" + \
-         (df["y_utm"] // 1000).astype(int).astype(str)
+# Bloque de 1 km × 1 km de cada celda (2.8), a partir de su centro en UTM
+bloque = ((tabla["x_utm"] // 1000).astype(int).astype(str) + "_" +
+          (tabla["y_utm"] // 1000).astype(int).astype(str))
+bloque_ent = bloque.loc[X_ent.index]          # solo las celdas del 70 %
 
 rejilla = {
     "n_estimators": [100, 300, 500],
     "max_depth": [10, 20, None],       # None = sin límite
-    "max_features": ["sqrt", 0.33],    # 0.33 ≈ p/3
+    "max_features": ["sqrt", 1/3],     # √19 → 4 variables · 19/3 → 6 variables
 }
 busqueda = GridSearchCV(
     RandomForestClassifier(class_weight="balanced", random_state=42),
     rejilla,
     scoring="f1",                      # se optimiza el F1
     cv=GroupKFold(n_splits=10),        # validación cruzada espacial, k = 10
-    n_jobs=-1,
+    n_jobs=-1,                         # usa todos los núcleos del procesador
 )
-busqueda.fit(X_ent, y_ent, groups=bloque_ent)
+busqueda.fit(X_ent, y_ent, groups=bloque_ent)      # 18 × 10 = 180 entrenamientos
 print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
+  <p class="rm-nota">Con la estrategia A hay pocas celdas adecuadas y algún grupo podría quedarse sin
+    ninguna. En ese caso se puede usar <code>StratifiedGroupKFold</code>, que respeta los bloques y
+    además reparte las celdas adecuadas entre los 10 grupos.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>El modelo base y la tabla de entrenamiento. También llega aquí la flecha "No" del rombo siguiente y el conector A desde la Etapa 4.</div>
+    <div><span>Entra</span>El modelo base (3.2) y la tabla de entrenamiento. También llegan aquí la flecha "No" del rombo del F1 y el conector A desde la Etapa 4.</div>
     <div><span>Sale</span>La mejor combinación de hiperparámetros \(\theta^{*}\).</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- ENTRENAMIENTO                                                                         -->
+<!-- 3.4 ENTRENAR EL BOSQUE FINAL                                                          -->
 <!-- ===================================================================================== -->
-<template data-info="n-entrenamiento" data-titulo="Entrenamiento" data-tipo="Proceso">
+<template data-info="n-entrenamiento" data-titulo="3.4 Entrenar el bosque final" data-tipo="Proceso">
   <p class="rm-lema">Con las perillas ya elegidas, el bosque aprende en serio usando el 70 % de las
     celdas. De paso, cada árbol se pone a prueba con las celdas que no le tocaron: ese es el error
     OOB.</p>
 
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se construye un bosque nuevo con los hiperparámetros \(\theta^{*}\) de 3.3, se entrena con todo el
+    70 % de entrenamiento y se pide a scikit-learn que calcule el error OOB.</p>
+
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Entrenamiento (ajuste del bosque)</dt><dd>El momento en que el algoritmo construye los
-      \(B\) árboles a partir de los datos: decide qué preguntas hacer y con qué umbrales.</dd></div>
+    <div><dt>Bosque final</dt><dd>El Random Forest definitivo de esta combinación (hasta que un nuevo
+      ajuste lo supere): el algoritmo construye sus \(B\) árboles, es decir, decide qué preguntas
+      hacer y con qué umbrales.</dd></div>
     <div><dt>70 % de las celdas</dt><dd>El conjunto de entrenamiento. El 30 % restante se guarda sin
-      tocarlo para el examen final (Evaluación). La división es <strong>estratificada</strong>: las
+      tocarlo para el examen final (3.5). La división es <strong>estratificada</strong>: las
       dos partes tienen la misma proporción de celdas adecuadas.</dd></div>
+    <div><dt>Mejores hiperparámetros</dt><dd>Los valores de <code>n_estimators</code>,
+      <code>max_depth</code> y <code>max_features</code> que ganaron la búsqueda en malla de 3.3
+      (\(\theta^{*}\)).</dd></div>
     <div><dt><em>Bootstrap</em></dt><dd>Cada árbol recibe una "bolsa" de celdas sacadas al azar
       <em>con reemplazo</em>, del mismo tamaño que el conjunto. Por eso algunas celdas aparecen
       repetidas y otras no aparecen.</dd></div>
     <div><dt>OOB (<em>out-of-bag</em>, "fuera de la bolsa")</dt><dd>Las celdas que no entraron en la
-      bolsa de un árbol. Son, en promedio, un 36.8 % del total. Para ese árbol son datos
-      nuevos.</dd></div>
+      bolsa de un árbol. Son, en promedio, un 36.8 % del total (alrededor de un tercio). Para ese
+      árbol son datos nuevos.</dd></div>
     <div><dt>Error OOB</dt><dd>Cada celda se predice solo con los árboles que <strong>no</strong> la
       vieron y se cuentan los errores. Es una evaluación "gratis", sin apartar más datos.</dd></div>
   </dl>
@@ -390,18 +479,21 @@ print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
   <p>Probabilidad de que una celda quede fuera de la bolsa de un árbol, con \(n\) celdas de
     entrenamiento:</p>
   $$P(\text{fuera}) = \left(1 - \frac{1}{n}\right)^{n} \;\xrightarrow{\;n \to \infty\;}\; e^{-1} \approx 0.368$$
-  <p>Error OOB, donde \(\hat{y}_i^{\,OOB}\) es el voto de los árboles que no vieron la celda \(i\):</p>
+  <p>Error OOB, donde \(\hat{y}_i^{\,OOB}\) es el voto de los árboles que no vieron la celda \(i\) y
+    \(\mathbb{1}[\cdot]\) suma 1 por cada celda mal clasificada:</p>
   $$\text{err}_{OOB} = \frac{1}{n}\sum_{i=1}^{n} \mathbb{1}\left[\hat{y}_i^{\,OOB} \neq y_i\right]$$
 
   <h3>Un ejemplo con números</h3>
   <div class="rm-ejemplo">
-    <p>Con celdas de 250 m hay unas 688 celdas: 482 para entrenar (70 %) y 206 para la prueba
-      (30 %). Cada árbol deja fuera unas \(482 \times 0.368 \approx 177\) celdas.</p>
+    <p>Con celdas de 250 m hay unas 688 celdas (si la tabla las incluye todas, como en la
+      estrategia B): 481 para entrenar (70 %) y 207 para la prueba (30 %; scikit-learn redondea la
+      prueba hacia arriba, como en 2.8). Cada árbol deja fuera unas
+      \(481 \times 0.368 \approx 177\) celdas.</p>
     <p>La bolsa del árbol 1 podría ser: C0012, C0012, C0045, C0101, C0101, C0101, C0233… (C0012
       entra dos veces, C0101 tres veces). Las que nunca aparecen, como C0421, son OOB para ese
       árbol.</p>
-    <p>Si, al predecir cada celda solo con los árboles que no la vieron, fallan 26 de las 482:
-      \(\text{err}_{OOB} = 26 / 482 \approx 5.4\%\).</p>
+    <p>Si, al predecir cada celda solo con los árboles que no la vieron, fallan 26 de las 481:
+      \(\text{err}_{OOB} = 26 / 481 \approx 5.4\%\).</p>
     <p class="rm-nota">Números ilustrativos.</p>
   </div>
 
@@ -409,11 +501,12 @@ print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
 <pre><code class="language-python">from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 
+# Partición de 2.8 (se hace una sola vez por tabla, antes de 3.2)
 X_ent, X_prueba, y_ent, y_prueba = train_test_split(
     X, y, test_size=0.30, stratify=y, random_state=42)     # 70 % / 30 %
 
 modelo = RandomForestClassifier(
-    **busqueda.best_params_,       # hiperparámetros elegidos en el paso anterior
+    **busqueda.best_params_,       # hiperparámetros elegidos en 3.3
     class_weight="balanced",
     oob_score=True,                # activa el cálculo OOB
     random_state=42,
@@ -423,23 +516,28 @@ print("Exactitud OOB:", round(modelo.oob_score_, 3))
 print("Error OOB:   ", round(1 - modelo.oob_score_, 3))</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Los hiperparámetros \(\theta^{*}\) y el 70 % de las celdas.</div>
+    <div><span>Entra</span>Los hiperparámetros \(\theta^{*}\) de 3.3 y el 70 % de las celdas.</div>
     <div><span>Sale</span>El bosque entrenado y su error OOB.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- EVALUACIÓN                                                                            -->
+<!-- 3.5 EVALUAR CON EL 30 % DE PRUEBA                                                     -->
 <!-- ===================================================================================== -->
-<template data-info="n-evaluacion" data-titulo="Evaluación con el 30 % de prueba" data-tipo="Proceso">
+<template data-info="n-evaluacion" data-titulo="3.5 Evaluar con el 30 % de prueba" data-tipo="Proceso">
   <p class="rm-lema">Es el examen final: se le muestran al modelo celdas que nunca vio (el 30 %
     guardado) y se cuentan sus aciertos y errores de varias maneras, porque cada medida responde una
     pregunta distinta.</p>
 
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>El bosque de 3.4 clasifica cada celda de prueba (0 o 1) y le da una puntuación entre 0 y 1. Se
+    compara con la etiqueta real y se calculan la matriz de confusión y las cinco medidas del
+    bloque.</p>
+
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>30 % de prueba</dt><dd>Las celdas apartadas al inicio, que no participaron en el
+    <div><dt>30 % de prueba</dt><dd>Las celdas apartadas en 2.8, que no participaron en el
       entrenamiento ni en el ajuste.</dd></div>
     <div><dt>Matriz de confusión</dt><dd>Una tabla de 2 × 2 que cruza lo real con lo predicho:
       <strong>VP</strong> (adecuada y el modelo dijo adecuada), <strong>FN</strong> (adecuada pero dijo
@@ -456,8 +554,6 @@ print("Error OOB:   ", round(1 - modelo.oob_score_, 3))</code></pre>
     <div><dt>AUC-ROC</dt><dd>La curva ROC dibuja cuántas celdas adecuadas se detectan (TPR) frente a
       cuántas falsas alarmas se aceptan (FPR) al mover el umbral de decisión. El AUC es el área bajo
       esa curva: 0.5 equivale a adivinar al azar y 1 a un modelo perfecto.</dd></div>
-    <div><dt>Error OOB</dt><dd>El error calculado durante el entrenamiento con las celdas fuera de la
-      bolsa (ver "Entrenamiento"). Si se parece al error de prueba, el modelo es estable.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis:</strong> un <strong>falso positivo</strong> significa
@@ -465,6 +561,10 @@ print("Error OOB:   ", round(1 - modelo.oob_score_, 3))</code></pre>
     un mal sitio (caro). Un <strong>falso negativo</strong> significa dejar pasar una buena
     ubicación. Como las celdas adecuadas son pocas, la exactitud engaña. Por eso la métrica
     principal es el <strong>F1</strong>, acompañada del <strong>AUC-ROC</strong>.</div>
+  <p class="rm-nota">Un cuidado: el 30 % de prueba se separó al azar (estratificado), no por bloques,
+    así que tiene celdas vecinas de las de entrenamiento y su F1 puede salir algo optimista. Por eso
+    las decisiones (el rombo del F1 y el paso 3.9) se toman con el F1 de la validación espacial, y la
+    prueba solo confirma.</p>
 
   <h3>Las fórmulas</h3>
   $$\text{exactitud} = \frac{VP + VN}{VP + VN + FP + FN}
@@ -472,7 +572,7 @@ print("Error OOB:   ", round(1 - modelo.oob_score_, 3))</code></pre>
     \qquad \text{exhaustividad} = \frac{VP}{VP + FN}$$
   $$F1 = 2\cdot\frac{\text{precisión}\cdot\text{exhaustividad}}{\text{precisión} + \text{exhaustividad}}$$
   $$TPR = \frac{VP}{VP + FN} \qquad FPR = \frac{FP}{FP + VN} \qquad
-    AUC = \int_{0}^{1} TPR\; d(FPR) = P\big(s(c^{+}) > s(c^{-})\big)$$
+    AUC = \int_{0}^{1} TPR\; d(FPR) = P\big(s(c^{+}) \gt s(c^{-})\big)$$
   <p>La última forma dice que el AUC es la probabilidad de que una celda adecuada tomada al azar
     reciba más puntuación que una no adecuada tomada al azar.</p>
 
@@ -480,27 +580,29 @@ print("Error OOB:   ", round(1 - modelo.oob_score_, 3))</code></pre>
   <div class="rm-matriz">
     <div class="rm-matriz-tabla">
       <div></div><div class="cab">Predicha: adecuada</div><div class="cab">Predicha: no adecuada</div>
-      <div class="cab">Real: adecuada</div><div class="ok">VP = 18</div><div class="mal">FN = 6</div>
-      <div class="cab">Real: no adecuada</div><div class="mal">FP = 12</div><div class="ok">VN = 170</div>
+      <div class="cab">Real: adecuada</div><div class="ok">VP = 27</div><div class="mal">FN = 9</div>
+      <div class="cab">Real: no adecuada</div><div class="mal">FP = 18</div><div class="ok">VN = 153</div>
     </div>
     <div>
-      <p>206 celdas de prueba (malla de 250 m):</p>
+      <p>207 celdas de prueba (malla de 250 m): 36 adecuadas y 171 no adecuadas, como en el ejemplo
+        de 2.8.</p>
       <ul>
-        <li>Exactitud = (18 + 170) / 206 = <b>0.913</b></li>
-        <li>Precisión = 18 / 30 = <b>0.600</b></li>
-        <li>Exhaustividad = 18 / 24 = <b>0.750</b></li>
+        <li>Exactitud = (27 + 153) / 207 = <b>0.870</b></li>
+        <li>Precisión = 27 / 45 = <b>0.600</b></li>
+        <li>Exhaustividad = 27 / 36 = <b>0.750</b></li>
         <li>F1 = 2 · 0.6 · 0.75 / 1.35 = <b>0.667</b></li>
       </ul>
     </div>
   </div>
   <div class="rm-ejemplo">
     <p><strong>¿Por qué no basta la exactitud?</strong> Un "modelo" que siempre dijera "no adecuada"
-      acertaría 182 de 206 celdas: 88.3 % de exactitud. Pero no recomendaría ningún sitio: su F1 es
+      acertaría 171 de 207 celdas: 82.6 % de exactitud. Pero no recomendaría ningún sitio: su F1 es
       0.</p>
     <p>Como referencia, en el estado del arte Sakti et al. obtuvieron un AUC de 0.73 al ubicar
       radiobases con Random Forest, y Niu et al. una exactitud del 89.6 % al ubicar estaciones de
       metro.</p>
-    <p class="rm-nota">La matriz es ilustrativa.</p>
+    <p class="rm-nota">La matriz es ilustrativa. Junto a estas métricas se anota el error OOB de 3.4:
+      si se parece al error de prueba, el modelo es estable.</p>
   </div>
 
   <h3>Así se ve en Python</h3>
@@ -518,112 +620,131 @@ print("AUC-ROC:  ", round(roc_auc_score(y_prueba, y_prob), 3))
 print("Error OOB:", round(1 - modelo.oob_score_, 3))</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>El bosque entrenado y el 30 % de celdas de prueba.</div>
-    <div><span>Sale</span>Las métricas del modelo, que pasan al rombo de decisión.</div>
+    <div><span>Entra</span>El bosque entrenado en 3.4 y el 30 % de celdas de prueba.</div>
+    <div><span>Sale</span>Las métricas del modelo, que pasan al rombo "¿El F1 subió al menos 0.01?".</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- DECISIÓN: ¿MEJORES RESULTADOS?                                                        -->
+<!-- DECISIÓN: ¿EL F1 SUBIÓ AL MENOS 0.01?                                                 -->
 <!-- ===================================================================================== -->
-<template data-info="d-mejora" data-titulo="¿Mejores resultados que en la iteración anterior?" data-tipo="Decisión">
-  <p class="rm-lema">Es un control de calidad: si el último ajuste superó al anterior, el modelo se
-    acepta y se sigue adelante. Si no lo superó, se vuelve a ajustar las perillas con otros valores.</p>
+<template data-info="d-mejora" data-titulo="¿El F1 subió al menos 0.01 frente a la ronda anterior?" data-tipo="Decisión">
+  <p class="rm-lema">Es un control de calidad: si el último ajuste superó al anterior por un margen
+    claro, el modelo se acepta y se sigue adelante. Si no lo superó, se vuelven a ajustar las perillas
+    con otros valores.</p>
 
   <h3>Cómo se lee el rombo</h3>
   <p>Los rombos del diagrama son <strong>decisiones</strong>: de ellos salen dos caminos. En este:</p>
   <ul>
-    <li><strong>No</strong> → la flecha sube al <em>Ajuste de hiperparámetros</em>: se prueba otra
+    <li><strong>No</strong> → la flecha sube a <em>3.3 Ajustar los hiperparámetros</em>: se prueba otra
       rejilla (por ejemplo, más profundidades o más árboles).</li>
-    <li><strong>Sí</strong> → la flecha sigue hacia <em>Importancia de variables</em>.</li>
+    <li><strong>Sí</strong> → la flecha sigue a la izquierda, hacia <em>3.6 Medir la importancia de las
+      variables</em>.</li>
   </ul>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Resultados</dt><dd>El F1 medio de la validación cruzada espacial. El 30 % de prueba solo
+    <div><dt>El F1</dt><dd>El F1 medio de la validación cruzada espacial (3.3). El 30 % de prueba solo
       se usa para confirmar: si se tomaran las decisiones con él, el modelo terminaría "aprendiéndose
       el examen".</dd></div>
-    <div><dt>Iteración</dt><dd>Una vuelta completa de ajuste → entrenamiento → evaluación.</dd></div>
-    <div><dt>Mejores</dt><dd>Que el F1 suba al menos una cantidad mínima, fijada de antemano (aquí,
-      0.01). Mejoras más pequeñas suelen ser puro azar.</dd></div>
+    <div><dt>Subió al menos 0.01</dt><dd>Que la diferencia \(\Delta F1\) sea de 0.01 o más. Es un valor
+      de partida, fijado de antemano: mejoras más pequeñas suelen ser puro azar (cambian con solo
+      mover la semilla aleatoria).</dd></div>
+    <div><dt>Ronda</dt><dd>Una vuelta completa de 3.3 → 3.4 → 3.5 con una rejilla de valores.</dd></div>
+    <div><dt>La ronda anterior</dt><dd>La referencia contra la que se compara. En la primera ronda es
+      el modelo base de 3.2 (la "ronda 0"); después, la mejor ronda anterior.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, este bucle evita dos extremos: quedarse con
     el primer modelo sin intentar mejorarlo, o ajustar sin fin. Para no caer en un bucle infinito se
-    fija también un máximo de rondas (por ejemplo, 3).</div>
+    propone también un máximo de rondas (por ejemplo, 3); si se agota sin mejora, se sigue con el
+    mejor modelo obtenido hasta ahí y se anota en el registro (3.8).</div>
 
   <h3>La regla</h3>
-  $$\Delta F1 = \overline{F1}_{\text{nuevo}} - \overline{F1}_{\text{anterior}}
+  $$\Delta F1 = \overline{F1}_{\text{ronda actual}} - \overline{F1}_{\text{ronda anterior}}
     \qquad \text{¿} \Delta F1 \geq 0.01 \text{?}$$
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Ronda</th><th>Qué se cambió</th><th>F1 medio</th><th>ΔF1</th><th>Decisión</th></tr></thead>
     <tbody>
-      <tr><td>0</td><td>Modelo base</td><td class="num">0.61</td><td>—</td><td>Referencia</td></tr>
-      <tr><td>1</td><td>Rejilla inicial</td><td class="num">0.61</td><td class="num">+0.00</td><td>No: probar otra rejilla</td></tr>
-      <tr><td>2</td><td>Se añade <code>max_depth</code> = 20 y <code>max_features</code> = p/3</td><td class="num">0.66</td><td class="num">+0.05</td><td><b>Sí: continuar</b></td></tr>
+      <tr><td>0</td><td>Modelo base (3.2)</td><td class="num">0.61</td><td>—</td><td>Referencia</td></tr>
+      <tr><td>1</td><td>Rejilla de 3.3 (18 combinaciones)</td><td class="num">0.66</td><td class="num">+0.05</td><td><b>Sí: continuar a 3.6</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos.</p>
+  <p class="rm-nota">Valores ilustrativos. Si la ronda 1 hubiera dado 0.615 (+0.005), la respuesta
+    sería No y se probaría otra rejilla con valores que no están en la de 3.3, por ejemplo
+    <code>n_estimators</code> = 800 o <code>max_depth</code> = 30.</p>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">TOLERANCIA = 0.01
-MAX_RONDAS = 3
+<pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GridSearchCV, GroupKFold
 
-f1_anterior = f1_modelo_base
+TOLERANCIA = 0.01      # mejora mínima de F1 (valor de partida)
+MAX_RONDAS = 3         # tope propuesto para no ajustar sin fin
+
+rf = RandomForestClassifier(class_weight="balanced", random_state=42)
+f1_anterior = f1_base                                   # ronda 0: el modelo base (3.2)
 for ronda, rejilla in enumerate(rejillas_a_probar[:MAX_RONDAS], start=1):
-    busqueda = GridSearchCV(rf, rejilla, scoring="f1",
+    busqueda = GridSearchCV(rf, rejilla, scoring="f1", n_jobs=-1,
                             cv=GroupKFold(n_splits=10)).fit(X_ent, y_ent, groups=bloque_ent)
-    if busqueda.best_score_ - f1_anterior &gt;= TOLERANCIA:     # "Sí": mejoró
-        mejor = busqueda.best_estimator_
+    delta = busqueda.best_score_ - f1_anterior
+    print(f"Ronda {ronda}: F1 = {busqueda.best_score_:.3f}  (ΔF1 = {delta:+.3f})")
+    if delta &gt;= TOLERANCIA:                             # "Sí": pasa a 3.6
         break
-    # "No": se vuelve al ajuste con la siguiente rejilla</code></pre>
+    f1_anterior = max(f1_anterior, busqueda.best_score_)  # "No": vuelve a 3.3</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las métricas de la Evaluación.</div>
-    <div><span>Sale</span>"Sí": el modelo aceptado. "No": vuelta al ajuste de hiperparámetros.</div>
+    <div><span>Entra</span>Las métricas de 3.5 y el F1 de la ronda anterior.</div>
+    <div><span>Sale</span>"Sí": el modelo aceptado, hacia 3.6. "No": vuelta a 3.3 con otra rejilla.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- IMPORTANCIA DE VARIABLES                                                              -->
+<!-- 3.6 MEDIR LA IMPORTANCIA DE LAS VARIABLES                                             -->
 <!-- ===================================================================================== -->
-<template data-info="n-importancia" data-titulo="Importancia de variables" data-tipo="Proceso">
+<template data-info="n-importancia" data-titulo="3.6 Medir la importancia de las variables" data-tipo="Proceso">
   <p class="rm-lema">Con el modelo ya aceptado, se le pregunta: ¿en qué te fijaste más para decidir?
     Así se sabe cuánto pesan el déficit 4G, el relieve o la población en cada recomendación.</p>
 
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se calculan dos rankings de las 19 variables: uno que el bosque trae de fábrica (reducción de
+    Gini) y otro que se obtiene desordenando cada variable y viendo cuánto empeora el F1
+    (permutación). Si los dos coinciden en las primeras posiciones, la conclusión es sólida.</p>
+
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Importancia de variables</dt><dd>Un puntaje por columna que dice cuánto ayudó a
+    <div><dt>Importancia de las variables</dt><dd>Un puntaje por columna que dice cuánto ayudó a
       clasificar. Sirve para explicar el modelo, porque un bosque de 300 árboles no se puede leer a
       mano.</dd></div>
     <div><dt>Reducción media del índice de Gini (MDI)</dt><dd>Cada vez que una variable se usa en una
       pregunta, "purifica" un poco los grupos (baja su Gini). Se suman esas reducciones en todos
       los árboles y se promedian. Es rápida, pero favorece a las variables con muchos valores
       distintos, como la altitud.</dd></div>
-    <div><dt>Permutación</dt><dd>Se desordena al azar una sola columna, rompiendo su relación con la
-      etiqueta, y se mide cuánto empeora el modelo. Si empeora mucho, esa variable era
-      importante.</dd></div>
-    <div><dt>Muestras OOB</dt><dd>En la versión original de Breiman, la permutación se hace sobre las
-      celdas fuera de la bolsa de cada árbol, que son datos que ese árbol no vio. En scikit-learn se
-      hace sobre el 30 % de prueba, que cumple el mismo papel.</dd></div>
+    <div><dt>Permutación de cada variable</dt><dd>Se desordena al azar una sola columna, rompiendo su
+      relación con la etiqueta, y se mide cuánto empeora el modelo. Si empeora mucho, esa variable era
+      importante. En la versión original de Breiman se hace sobre las celdas fuera de la bolsa (OOB) de
+      cada árbol; aquí se hace sobre las partes de validación de los bloques de 1 km (dentro del
+      70 %), para que el 30 % de prueba siga sin intervenir en ninguna decisión.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, esto permite decir <em>por qué</em> el modelo
     recomienda una zona: por ejemplo, porque tiene mucho déficit 4G y está lejos de la radiobase 4G
     más cercana. Es lo mismo que hicieron Jeske et al. (permutación sobre OOB, donde las variables
-    de la antena fueron las más influyentes) y Niu et al. (reducción de Gini).</div>
+    de la antena fueron las más influyentes) y Niu et al. (reducción de Gini). En Zhang et al. las dos
+    variables decisivas fueron la población de la celda y la distancia al centro de salud más
+    cercano, dos ideas que aquí aparecen como <code>poblacion</code> y <code>n_salud</code>.</div>
 
   <h3>Las fórmulas</h3>
   <p><strong>MDI</strong> de la variable \(j\): se suman las reducciones de Gini \(\Delta G(t)\) en los
     nodos \(t\) que preguntan por \(j\), ponderadas por la fracción de celdas \(n_t / n\) que pasan
     por ese nodo, y se promedia en los \(B\) árboles:</p>
   $$\text{MDI}(j) = \frac{1}{B}\sum_{b=1}^{B}\ \sum_{t \in b\,:\,v(t) = j} \frac{n_t}{n}\,\Delta G(t)$$
-  <p><strong>Permutación</strong> de la variable \(j\):</p>
-  $$\text{Imp}_{\text{perm}}(j) = F1\big(\text{datos originales}\big) - F1\big(\text{datos con } x_j \text{ desordenada}\big)$$
+  <p><strong>Permutación</strong> de la variable \(j\), promediada en las 10 partes \(f\) de la
+    validación espacial:</p>
+  $$\text{Imp}_{\text{perm}}(j) = \frac{1}{10}\sum_{f=1}^{10}\Big[F1_f\big(\text{datos originales}\big) - F1_f\big(\text{datos con } x_j \text{ desordenada}\big)\Big]$$
 
   <h3>Un ejemplo con números</h3>
   <div class="rm-barras">
@@ -633,52 +754,85 @@ for ronda, rejilla in enumerate(rejillas_a_probar[:MAX_RONDAS], start=1):
     <div><span>pendiente_deg</span><i style="--v:38%"></i><b>0.09</b></div>
     <div><span>alt_media_m</span><i style="--v:33%"></i><b>0.08</b></div>
     <div><span>dist_via_m</span><i style="--v:25%"></i><b>0.06</b></div>
-    <div><span>… 14 más</span><i style="--v:96%" class="resto"></i><b>0.23</b></div>
+    <div><span>… 13 más</span><i style="--v:96%" class="resto"></i><b>0.23</b></div>
   </div>
-  <p class="rm-nota">MDI ilustrativo; los valores de todas las variables suman 1. Si al desordenar
+  <p class="rm-nota">MDI ilustrativo; los valores de las 19 variables suman 1. Si al desordenar
     <code>deficit_4g</code> el F1 cae de 0.66 a 0.41, su importancia por permutación es 0.25.</p>
+  <div class="rm-ejemplo">
+    <p><strong>Un cuidado al leerlo:</strong> aunque en 2.6 se quitan los pares casi iguales
+      (\(|\rho| \gt 0.9\)), quedan variables bastante parecidas, por ejemplo <code>dist_rb4g_km</code>
+      y <code>n_rb4g_2km</code> (\(\rho \approx -0.86\) en el ejemplo de 2.5) o <code>poblacion</code> y
+      <code>pob_sin_4g</code>. Esas variables se reparten la importancia y cada una parece menos
+      importante de lo que es: al desordenar una, el bosque todavía puede apoyarse en la otra.
+      Por eso conviene leer el ranking por grupos (cobertura 4G, topografía, beneficio social y
+      viabilidad) y no solo variable por variable.</p>
+  </div>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">import pandas as pd
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+from sklearn.base import clone
 from sklearn.inspection import permutation_importance
+from sklearn.model_selection import GroupKFold
 
 # 1) Reducción media del índice de Gini (viene calculada dentro del modelo)
 imp_gini = pd.Series(modelo.feature_importances_, index=X.columns)
 print(imp_gini.sort_values(ascending=False).head(10))
 
-# 2) Permutación: cuánto cae el F1 al desordenar cada columna
-perm = permutation_importance(modelo, X_prueba, y_prueba,
-                              scoring="f1", n_repeats=20, random_state=42)
-imp_perm = pd.Series(perm.importances_mean, index=X.columns)
+# 2) Permutación en las partes de validación espacial (dentro del 70 %):
+#    cuánto cae el F1 al desordenar cada columna (20 veces cada una)
+imps = []
+for ent, val in GroupKFold(n_splits=10).split(X_ent, y_ent, groups=bloque_ent):
+    m = clone(modelo).fit(X_ent.iloc[ent], y_ent.iloc[ent])
+    r = permutation_importance(m, X_ent.iloc[val], y_ent.iloc[val],
+                               scoring="f1", n_repeats=20, random_state=42)
+    imps.append(r.importances_mean)
+imp_perm = pd.Series(np.mean(imps, axis=0), index=X.columns)
 print(imp_perm.sort_values(ascending=False).head(10))</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>El modelo aceptado y las celdas de prueba.</div>
-    <div><span>Sale</span>El ranking de variables según los dos métodos.</div>
+    <div><span>Entra</span>El modelo aceptado en el rombo del F1 y las celdas de entrenamiento con su bloque de 1 km.</div>
+    <div><span>Sale</span>El ranking de las 19 variables según los dos métodos.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- REDUCCIÓN DE VARIABLES                                                                -->
+<!-- 3.7 SIMPLIFICAR Y COMPARAR                                                            -->
 <!-- ===================================================================================== -->
-<template data-info="n-reduccion" data-titulo="Reducción de variables" data-tipo="Proceso">
+<template data-info="n-reduccion" data-titulo="3.7 Simplificar y comparar" data-tipo="Proceso">
   <p class="rm-lema">Si unas pocas variables explican casi todo, se entrena un modelo más simple solo
     con ellas y se comprueba que no pierde calidad. Además, se compara contra un árbol solitario
     para demostrar que usar un bosque vale la pena.</p>
 
+  <h3>¿Qué se hace en este paso?</h3>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div>Se toman las \(p_r\) variables de mayor importancia por
+      permutación (3.6).</div></div>
+    <div class="rm-paso"><span>2</span><div>Se reentrena el bosque solo con ellas, con los mismos
+      hiperparámetros.</div></div>
+    <div class="rm-paso"><span>3</span><div>Se entrena un árbol CART con esas mismas variables.</div></div>
+    <div class="rm-paso"><span>4</span><div>Se comparan los tres (bosque completo, bosque reducido y
+      árbol) y se decide con cuál se queda esta combinación.</div></div>
+  </div>
+
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Reentrenamiento</dt><dd>Volver a entrenar el bosque, con los mismos hiperparámetros,
+    <div><dt>Simplificar</dt><dd>Quitar las variables que casi no aportan. Un modelo con menos
+      variables es más fácil de explicar y de aplicar.</dd></div>
+    <div><dt>Reentrenar</dt><dd>Volver a entrenar el bosque, con los mismos hiperparámetros,
       pero con menos columnas.</dd></div>
-    <div><dt>Las más influyentes</dt><dd>Las primeras \(k\) variables del ranking de importancia por
-      permutación. \(k\) se elige donde la curva de importancia "se aplana", o donde se acumula cerca
-      del 90 % de la importancia.</dd></div>
-    <div><dt>Árbol de decisión CART</dt><dd>Un único árbol (<em>Classification And Regression
-      Trees</em>), la pieza con la que se construye el bosque. Fácil de leer, pero inestable.</dd></div>
-    <div><dt>Línea base</dt><dd>Un modelo simple que sirve de vara de medir. Si el bosque no le gana
-      con claridad, no se justifica su complejidad. Zhang et al. reportaron 0.766 de exactitud con
-      Random Forest frente a cerca de 0.70 con un solo árbol.</dd></div>
+    <div><dt>Las variables más influyentes</dt><dd>Las primeras \(p_r\) del ranking de importancia por
+      permutación (\(p_r\): número de variables del modelo reducido). \(p_r\) se elige donde la curva
+      de importancia "se aplana", o donde se acumula cerca del 90 % de la importancia (valor de
+      partida).</dd></div>
+    <div><dt>Comparar</dt><dd>Medir el F1 de los tres modelos con la misma validación espacial (y
+      confirmarlo con el 30 % de prueba).</dd></div>
+    <div><dt>Árbol CART</dt><dd>Un único árbol de decisión (<em>Classification And Regression
+      Trees</em>), la misma pieza con la que se construye el bosque. Es fácil de leer, pero inestable.
+      Sirve de <strong>línea base</strong>: si el bosque no le gana con claridad, no se justifica su
+      complejidad. Zhang et al. reportaron 0.766 de exactitud con Random Forest frente a cerca de 0.70
+      con modelos de un solo árbol.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, menos variables significa menos capas que
@@ -687,59 +841,82 @@ print(imp_perm.sort_values(ascending=False).head(10))</code></pre>
     25 de sus 64 variables, el error solo subió 0.14 dB.</div>
 
   <h3>Las reglas</h3>
-  $$\Delta F1_{\text{red}} = F1_{\,20\ \text{variables}} - F1_{\,k\ \text{variables}} \leq 0.01
+  $$\Delta F1_{\text{red}} = F1_{\,19\ \text{variables}} - F1_{\,p_r\ \text{variables}} \leq 0.01
     \;\Rightarrow\; \text{se acepta el modelo reducido}$$
   $$\text{Ganancia del bosque} = F1_{RF} - F1_{CART}$$
+  <p>El margen de 0.01 es el mismo del rombo del F1 y es un valor de partida.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Modelo</th><th>Variables</th><th>F1 (prueba)</th><th>AUC-ROC</th></tr></thead>
+    <thead><tr><th>Modelo</th><th>Variables</th><th>F1 (VC espacial)</th><th>F1 (prueba)</th></tr></thead>
     <tbody>
-      <tr><td>Random Forest completo</td><td class="num">20</td><td class="num">0.67</td><td class="num">0.86</td></tr>
-      <tr><td><b>Random Forest reducido</b></td><td class="num"><b>8</b></td><td class="num"><b>0.66</b></td><td class="num"><b>0.85</b></td></tr>
-      <tr><td>Árbol CART (línea base)</td><td class="num">8</td><td class="num">0.55</td><td class="num">0.71</td></tr>
+      <tr><td>Random Forest completo</td><td class="num">19</td><td class="num">0.66</td><td class="num">0.67</td></tr>
+      <tr class="rm-fila-ganadora"><td><b>Random Forest reducido</b></td><td class="num"><b>8</b></td><td class="num"><b>0.66</b></td><td class="num"><b>0.66</b></td></tr>
+      <tr><td>Árbol CART (línea base)</td><td class="num">8</td><td class="num">0.55</td><td class="num">0.55</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos. Aquí el modelo reducido pierde solo 0.01 de F1 con 12
-    variables menos, y el bosque le saca 0.11 al árbol solitario.</p>
+  <p class="rm-nota">Valores ilustrativos. Aquí el modelo reducido no pierde nada en la validación
+    espacial y solo 0.01 en la prueba, con 11 variables menos, y el bosque le saca 0.11 al árbol
+    solitario.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import f1_score
+from sklearn.model_selection import GroupKFold, cross_val_score
 
-top = imp_perm.sort_values(ascending=False).head(8).index    # las 8 más influyentes
+top = list(imp_perm.sort_values(ascending=False).head(8).index)   # p_r = 8: las más influyentes
+
+def f1_espacial(estimador, columnas):
+    """F1 medio de la validación cruzada espacial (10 grupos de bloques de 1 km)."""
+    return cross_val_score(estimador, X_ent[columnas], y_ent, groups=bloque_ent,
+                           cv=GroupKFold(n_splits=10), scoring="f1").mean()
 
 rf_red = RandomForestClassifier(**busqueda.best_params_, class_weight="balanced",
-                                random_state=42).fit(X_ent[top], y_ent)
-cart = DecisionTreeClassifier(class_weight="balanced",
-                              random_state=42).fit(X_ent[top], y_ent)
+                                oob_score=True, random_state=42)
+cart = DecisionTreeClassifier(class_weight="balanced", random_state=42)
 
-for nombre, m in [("RF reducido", rf_red), ("CART", cart)]:
-    print(nombre, round(f1_score(y_prueba, m.predict(X_prueba[top])), 3))</code></pre>
+f1_completo = busqueda.best_score_              # ya calculado en 3.3
+f1_reducido = f1_espacial(rf_red, top)
+f1_cart = f1_espacial(cart, top)
+print(f"RF {X.shape[1]} var.: {f1_completo:.3f} · RF {len(top)} var.: {f1_reducido:.3f} · CART: {f1_cart:.3f}")
+
+if f1_completo - f1_reducido &lt;= 0.01:           # se queda el modelo reducido
+    modelo_final, variables_finales = rf_red.fit(X_ent[top], y_ent), top
+else:                                           # se queda el modelo completo
+    modelo_final, variables_finales = modelo, list(X.columns)</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>El ranking de importancia y el modelo aceptado.</div>
-    <div><span>Sale</span>El modelo final de esta configuración, completo o reducido, y su comparación con CART.</div>
+    <div><span>Entra</span>El ranking de importancia (3.6) y el modelo aceptado.</div>
+    <div><span>Sale</span>El modelo final de esta combinación, completo o reducido, y su comparación con CART.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- REGISTRO DE RESULTADOS                                                                -->
+<!-- 3.8 REGISTRAR LA COMBINACIÓN                                                          -->
 <!-- ===================================================================================== -->
-<template data-info="n-registro" data-titulo="Registro de resultados" data-tipo="Proceso">
-  <p class="rm-lema">Se anota todo lo que dio esta configuración en una tabla común, para compararla
+<template data-info="n-registro" data-titulo="3.8 Registrar la combinación" data-tipo="Proceso">
+  <p class="rm-lema">Se anota todo lo que dio esta combinación en una tabla común, para compararla
     después con las otras cinco y para poder repetir el experimento más adelante.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se agrega una fila a la tabla de resultados y se guarda en disco el modelo final junto con la lista
+    de variables que usa. Así, en 3.9 se puede elegir el mejor sin volver a entrenar nada.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Métricas</dt><dd>F1 de la validación cruzada, F1 de prueba, AUC-ROC, exactitud y error
-      OOB.</dd></div>
-    <div><dt>Importancia de variables</dt><dd>El ranking obtenido en el paso anterior y las variables
-      que quedaron tras la reducción.</dd></div>
-    <div><dt>Configuración evaluada</dt><dd>El tamaño de celda, la estrategia de etiquetado y los
-      hiperparámetros ganadores.</dd></div>
+    <div><dt>Registrar</dt><dd>Dejar constancia escrita de un resultado para no depender de la memoria
+      ni de volver a ejecutar el código.</dd></div>
+    <div><dt>La combinación</dt><dd>La malla y la estrategia de esta vuelta (por ejemplo, C3: 250 m con
+      la estrategia A).</dd></div>
+    <div><dt>Métricas</dt><dd>F1 y AUC-ROC de la validación cruzada espacial, F1 y AUC-ROC de la prueba
+      y error OOB.</dd></div>
+    <div><dt>Hiperparámetros</dt><dd>Los valores ganadores de <code>n_estimators</code>,
+      <code>max_depth</code> y <code>max_features</code> (3.3).</dd></div>
+    <div><dt>Variables</dt><dd>Cuántas y cuáles quedaron en el modelo final después de simplificar
+      (3.7).</dd></div>
+    <div><dt>Tabla de resultados</dt><dd>Un DataFrame, <code>registro</code>, con una fila por
+      combinación. Al terminar el ciclo tiene 6 filas y se guarda como CSV.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, esta tabla es la materia prima del capítulo de
@@ -748,128 +925,159 @@ for nombre, m in [("RF reducido", rf_red), ("CART", cart)]:
 
   <h3>Cómo se ven los datos: el DataFrame <code>registro</code></h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>config</th><th>celda_m</th><th>estrategia</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>n_var</th><th>f1_cv</th><th>f1_prueba</th><th>auc</th><th>err_oob</th></tr></thead>
+    <thead><tr><th>combinacion</th><th>celda_m</th><th>estrategia</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>n_var</th><th>f1_cv</th><th>auc_cv</th><th>f1_prueba</th><th>auc_prueba</th><th>err_oob</th></tr></thead>
     <tbody>
-      <tr><td>C3</td><td class="num">250</td><td>A</td><td class="num">300</td><td class="num">20</td><td>sqrt</td><td class="num">8</td><td class="num">0.66</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.054</td></tr>
-      <tr><td>C4</td><td class="num">250</td><td>B</td><td class="num">500</td><td>None</td><td>0.33</td><td class="num">11</td><td class="num">0.71</td><td class="num">0.69</td><td class="num">0.88</td><td class="num">0.071</td></tr>
+      <tr><td>C3</td><td class="num">250</td><td>A</td><td class="num">300</td><td class="num">20</td><td>sqrt</td><td class="num">8</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.054</td></tr>
+      <tr><td>C4</td><td class="num">250</td><td>B</td><td class="num">500</td><td>None</td><td>1/3</td><td class="num">11</td><td class="num">0.71</td><td class="num">0.88</td><td class="num">0.69</td><td class="num">0.87</td><td class="num">0.071</td></tr>
     </tbody>
   </table></div>
   <p class="rm-nota">Dos filas ilustrativas. Al final del ciclo la tabla tiene 6 filas, una por
-    configuración.</p>
+    combinación.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import joblib
 import pandas as pd
+from sklearn.metrics import f1_score, roc_auc_score
+from sklearn.model_selection import GroupKFold, cross_validate
 
-registro = []          # se crea una vez, antes del ciclo de configuraciones
+registro = []          # se crea una vez, antes del ciclo de combinaciones
 
+cv = cross_validate(modelo_final, X_ent[variables_finales], y_ent, groups=bloque_ent,
+                    cv=GroupKFold(n_splits=10), scoring=["f1", "roc_auc"])
 registro.append({
-    "config": nombre, "celda_m": tamano, "estrategia": estrategia,
+    "combinacion": nombre, "celda_m": tamano, "estrategia": estrategia,
     **busqueda.best_params_,
-    "n_var": len(top),
-    "f1_cv": busqueda.best_score_,
-    "f1_prueba": f1_score(y_prueba, modelo.predict(X_prueba[top])),
-    "auc": roc_auc_score(y_prueba, modelo.predict_proba(X_prueba[top])[:, 1]),
-    "err_oob": 1 - modelo.oob_score_,
+    "n_var": len(variables_finales),
+    "variables": ", ".join(variables_finales),
+    "f1_cv": cv["test_f1"].mean(),
+    "auc_cv": cv["test_roc_auc"].mean(),
+    "f1_prueba": f1_score(y_prueba, modelo_final.predict(X_prueba[variables_finales])),
+    "auc_prueba": roc_auc_score(y_prueba,
+                                modelo_final.predict_proba(X_prueba[variables_finales])[:, 1]),
+    "err_oob": 1 - modelo_final.oob_score_,
 })
-joblib.dump(modelo, f"modelos/rf_{tamano}m_{estrategia}.joblib")   # se guarda el modelo
+joblib.dump({"modelo": modelo_final, "variables": variables_finales},
+            f"modelos/rf_{tamano}m_{estrategia}.joblib")        # modelo + sus variables
 
 pd.DataFrame(registro).to_csv("resultados_etapa3.csv", index=False)</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Todo lo calculado para la configuración actual.</div>
+    <div><span>Entra</span>Todo lo calculado para la combinación actual (3.3 a 3.7).</div>
     <div><span>Sale</span>Una fila más en la tabla <code>registro</code> y el modelo guardado en disco.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- DECISIÓN: ¿SE EVALUARON TODAS LAS CONFIGURACIONES?                                    -->
+<!-- DECISIÓN: ¿YA SE EVALUARON LAS 6 COMBINACIONES?                                       -->
 <!-- ===================================================================================== -->
-<template data-info="d-configuraciones" data-titulo="¿Se evaluaron todas las configuraciones?" data-tipo="Decisión">
+<template data-info="d-configuraciones" data-titulo="¿Ya se evaluaron las 6 combinaciones?" data-tipo="Decisión">
   <p class="rm-lema">Es el contador del ciclo: mientras falte alguna de las 6 combinaciones, se vuelve
     al inicio de la etapa con la siguiente. Cuando ya están las seis, se pasa a elegir la mejor.</p>
 
   <h3>Cómo se lee el rombo</h3>
   <ul>
-    <li><strong>No</strong> → la flecha baja, recorre el borde izquierdo y entra en
-      <em>Configuración experimental</em>: "elegir la siguiente configuración".</li>
-    <li><strong>Sí</strong> → la flecha sigue hacia <em>Selección del mejor modelo</em>.</li>
+    <li><strong>No</strong> → la flecha baja, recorre el borde izquierdo y entra en <em>3.1 Tomar la
+      siguiente combinación</em>: es la nota "tomar la siguiente combinación" del diagrama.</li>
+    <li><strong>Sí</strong> → la flecha sigue a la derecha, hacia <em>3.9 Elegir el mejor
+      modelo</em>.</li>
   </ul>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Evaluaron</dt><dd>Que la configuración ya pasó por todo el ciclo: ajuste, entrenamiento,
-      evaluación, importancia, reducción y registro.</dd></div>
-    <div><dt>Todas las configuraciones</dt><dd>Las 6 combinaciones de tamaño de celda (100, 250 y
-      500 m) y estrategia de etiquetado (A y B).</dd></div>
+    <div><dt>Ya se evaluaron</dt><dd>Que la combinación pasó por todo el ciclo: modelo base, ajuste,
+      entrenamiento, evaluación, importancia, simplificación y registro (3.2 a 3.8). La prueba es que
+      tiene su fila en la tabla de resultados.</dd></div>
+    <div><dt>Las 6 combinaciones</dt><dd>Las tres mallas (100, 250 y 500 m) cruzadas con las dos
+      estrategias de etiquetado (A y B): C1 a C6.</dd></div>
   </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> el ciclo da exactamente 6 vueltas, una por cada
+    tabla del Producto 2 (C1 a C6). Solo la búsqueda de 3.3 ya cuesta 18 × 10 = 180 entrenamientos por
+    vuelta: al menos 6 × 180 = 1 080 en total si cada combinación necesita una sola ronda de ajuste,
+    sin contar el modelo base ni la simplificación. Las vueltas no dependen entre sí, así que el orden
+    no cambia el resultado. Lo que importa es que las seis terminen con su fila en
+    <code>registro</code>, porque 3.9 solo compara filas completas.</div>
 
   <h3>Un ejemplo: la lista de control</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Vuelta</th><th>Configuración</th><th>Estado</th></tr></thead>
+    <thead><tr><th>Vuelta</th><th>Combinación</th><th>Estado</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td>C1 · 100 m · A</td><td>✔ registrada</td></tr>
       <tr><td class="num">2</td><td>C2 · 100 m · B</td><td>✔ registrada</td></tr>
       <tr><td class="num">3</td><td>C3 · 250 m · A</td><td>✔ registrada</td></tr>
-      <tr><td class="num">4</td><td>C4 · 250 m · B</td><td>⟳ en curso</td></tr>
+      <tr><td class="num">4</td><td>C4 · 250 m · B</td><td>✔ registrada (recién)</td></tr>
       <tr><td class="num">5</td><td>C5 · 500 m · A</td><td>pendiente</td></tr>
       <tr><td class="num">6</td><td>C6 · 500 m · B</td><td>pendiente</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">En esta situación la respuesta es "No": quedan C5 y C6.</p>
+  <p class="rm-nota">En esta situación la respuesta es "No": quedan C5 y C6, así que el flujo vuelve a
+    3.1 y toma C5.</p>
 
   <h3>La regla</h3>
   $$\text{¿} \;\lvert \text{registro} \rvert = 6 \;\text{?}$$
+  <p>Es decir: ¿la tabla de resultados ya tiene 6 filas?</p>
 
   <h3>Así se ve en Python</h3>
   <p>En código, el rombo es simplemente el final del ciclo <code>for</code>: Python pasa a la
-    siguiente configuración ("No") hasta que se acaban ("Sí").</p>
-<pre><code class="language-python">for tamano, estrategia in configuraciones:      # 6 vueltas
-    ...                                         # todos los pasos de la etapa
+    siguiente combinación ("No") hasta que se acaban ("Sí").</p>
+<pre><code class="language-python">for tamano, estrategia in combinaciones:        # 6 vueltas
+    ...                                         # pasos 3.2 a 3.8
     registro.append(fila)
 
-assert len(registro) == 6                        # "Sí": todas evaluadas
-mejor_fila = elegir_mejor(pd.DataFrame(registro))</code></pre>
+assert len(registro) == 6                       # "Sí": todas evaluadas
+tabla = pd.DataFrame(registro)                  # pasa a 3.9</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla <code>registro</code> con las configuraciones ya evaluadas.</div>
-    <div><span>Sale</span>"No": la siguiente configuración. "Sí": las 6 filas completas.</div>
+    <div><span>Entra</span>La tabla <code>registro</code> con las combinaciones ya evaluadas.</div>
+    <div><span>Sale</span>"No": la siguiente combinación (vuelta a 3.1). "Sí": las 6 filas completas, hacia 3.9.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- SELECCIÓN DEL MEJOR MODELO                                                            -->
+<!-- 3.9 ELEGIR EL MEJOR MODELO                                                            -->
 <!-- ===================================================================================== -->
-<template data-info="n-mejor-modelo" data-titulo="Selección del mejor modelo" data-tipo="Proceso">
+<template data-info="n-mejor-modelo" data-titulo="3.9 Elegir el mejor modelo" data-tipo="Proceso">
   <p class="rm-lema">De los 6 modelos se elige el que mejor encuentra celdas adecuadas en zonas que no
-    vio: el de mayor F1 en la validación cruzada espacial y, si hay empate, el de mayor AUC.</p>
+    vio: el de mayor F1 en la validación espacial y, si hay empate, el de mayor AUC-ROC.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se ordena la tabla de resultados por F1 de la validación espacial, de mayor a menor, y se toma la
+    primera fila. Luego se carga desde el disco el modelo guardado de esa combinación, con su lista de
+    variables.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Mejor modelo</dt><dd>La combinación de configuración, hiperparámetros y variables que se
-      usará para puntuar todo El Valle.</dd></div>
-    <div><dt>Mayor F1</dt><dd>El criterio principal (ver "Evaluación"): equilibra no recomendar sitios
-      malos con no dejar pasar sitios buenos.</dd></div>
-    <div><dt>AUC</dt><dd>El criterio de desempate: mide qué tan bien ordena las celdas de mejor a
-      peor, sin depender de un umbral.</dd></div>
-    <div><dt>Validación cruzada espacial</dt><dd>Se compara con el F1 medio de los 10 bloques y no
-      con el de una sola partición, porque es más estable y representa mejor zonas nuevas.</dd></div>
+    <div><dt>Mejor modelo</dt><dd>La combinación de malla, estrategia, hiperparámetros y variables que
+      se usará para puntuar todo El Valle.</dd></div>
+    <div><dt>Mayor F1</dt><dd>El criterio principal (ver 3.5): equilibra no recomendar sitios malos con
+      no dejar pasar sitios buenos.</dd></div>
+    <div><dt>Validación espacial</dt><dd>Se compara el F1 medio de los 10 grupos de bloques de 1 km
+      (columna <code>f1_cv</code>) y no el de una sola partición, porque es más estable y representa
+      mejor lo que pasará en zonas nuevas.</dd></div>
+    <div><dt>Empate</dt><dd>Dos combinaciones con el mismo F1 al redondearlo a dos decimales (diferencia
+      menor que 0.01, el mismo margen del rombo del F1). Es un valor de partida.</dd></div>
+    <div><dt>AUC-ROC</dt><dd>El criterio de desempate: mide qué tan bien ordena las celdas de mejor a
+      peor, sin depender de un umbral. Justo eso es lo que se usa después, porque el mapa de idoneidad
+      ordena las celdas por su nota.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>Una advertencia honesta:</strong> las estrategias A y B definen
-    "adecuada" de maneras distintas, así que su F1 no mide exactamente lo mismo. Por eso la
-    comparación final no termina aquí: en la Etapa 4, Radio Mobile simula cuánta cobertura 4G
+    "adecuada" de maneras distintas, así que su F1 no mide exactamente lo mismo. Además, en la
+    estrategia B la etiqueta sale de una regla sobre cuatro de las 19 variables (déficit 4G, pendiente,
+    distancia a la vía y población), así que el bosque puede aprender a reproducir esa regla: un F1 alto
+    en B dice que el modelo imitó bien la regla, no necesariamente que los sitios sean mejores. Por eso
+    la comparación final no termina aquí: en la Etapa 4, Radio Mobile simula cuánta cobertura 4G
     agregan realmente las ubicaciones recomendadas. Esa es la prueba definitiva.</div>
 
   <h3>La regla</h3>
   $$c^{*} = \arg\max_{c\, \in\, \{C1, \dots, C6\}} \overline{F1}_{CV}(c)
-    \qquad \text{empate} \Rightarrow \text{mayor AUC}$$
+    \qquad \text{empate} \Rightarrow \text{mayor AUC-ROC}$$
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Configuración</th><th>Celda</th><th>Estrategia</th><th>F1 (VC espacial)</th><th>AUC</th></tr></thead>
+    <thead><tr><th>Combinación</th><th>Malla</th><th>Estrategia</th><th>F1 (VC espacial)</th><th>AUC-ROC (VC espacial)</th></tr></thead>
     <tbody>
       <tr><td>C1</td><td>100 m</td><td>A</td><td class="num">0.52</td><td class="num">0.80</td></tr>
       <tr><td>C2</td><td>100 m</td><td>B</td><td class="num">0.63</td><td class="num">0.84</td></tr>
@@ -879,53 +1087,73 @@ mejor_fila = elegir_mejor(pd.DataFrame(registro))</code></pre>
       <tr><td>C6</td><td>500 m</td><td>B</td><td class="num">0.64</td><td class="num">0.82</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos; en este caso ganaría C4.</p>
+  <p class="rm-nota">Valores ilustrativos; en este caso ganaría C4. Si C4 y C6 hubieran tenido ambos
+    0.71, habría ganado C4 por su AUC-ROC (0.88 frente a 0.82).</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import joblib
+import pandas as pd
 
 tabla = pd.DataFrame(registro)
-ganadora = tabla.sort_values(["f1_cv", "auc"], ascending=False).iloc[0]
-print(ganadora[["config", "celda_m", "estrategia", "f1_cv", "auc"]])
+tabla["f1_redondeado"] = tabla["f1_cv"].round(2)     # empate = mismo F1 con dos decimales
+ganadora = tabla.sort_values(["f1_redondeado", "auc_cv"], ascending=False).iloc[0]
+print(ganadora[["combinacion", "celda_m", "estrategia", "f1_cv", "auc_cv"]])
 
-mejor = joblib.load(f"modelos/rf_{ganadora.celda_m}m_{ganadora.estrategia}.joblib")</code></pre>
+paquete = joblib.load(f"modelos/rf_{ganadora.celda_m}m_{ganadora.estrategia}.joblib")
+mejor, variables = paquete["modelo"], paquete["variables"]</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla <code>registro</code> con las 6 configuraciones.</div>
-    <div><span>Sale</span>El modelo ganador y su tamaño de celda.</div>
+    <div><span>Entra</span>La tabla <code>registro</code> con las 6 combinaciones.</div>
+    <div><span>Sale</span>El modelo ganador, su malla y su lista de variables.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- MAPA DE IDONEIDAD                                                                     -->
+<!-- PRODUCTO 3: MAPA DE IDONEIDAD                                                         -->
 <!-- ===================================================================================== -->
-<template data-info="n-idoneidad" data-titulo="Mapa de idoneidad" data-tipo="Resultado">
+<template data-info="n-idoneidad" data-titulo="Producto 3: mapa de idoneidad" data-tipo="Producto">
   <p class="rm-lema">El modelo ganador le pone una nota de 0 a 1 a cada celda de El Valle: qué tan
     adecuada es para una nueva radiobase 4G. Pintadas sobre el mapa, esas notas forman el mapa de
-    idoneidad.</p>
+    idoneidad, el tercer producto de la metodología.</p>
+
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se toma la malla completa de la combinación ganadora (todas sus celdas, no solo las de
+    entrenamiento), se le pasan sus variables al modelo y se guarda, para cada celda, la fracción de
+    árboles que votan "adecuada". El resultado se exporta como capa geográfica.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Idoneidad</dt><dd>Aptitud o conveniencia (en inglés, <em>suitability</em>): qué tan buena
-      es una celda para instalar la radiobase. Es la misma idea del análisis de idoneidad con capas
-      GIS del marco teórico, pero aquí los pesos los aprende el modelo en lugar de fijarlos una
-      persona.</dd></div>
-    <div><dt>Fracción de votos</dt><dd>La proporción de árboles que dicen "adecuada". Si 73 de 100
-      árboles votan que sí, la fracción es 0.73.</dd></div>
-    <div><dt>Puntuación entre 0 y 1</dt><dd>0: ningún árbol la considera adecuada; 1: todos. Es más
-      útil que un simple sí o no, porque permite <strong>ordenar</strong> las celdas.</dd></div>
-    <div><dt>Mapa</dt><dd>La malla de celdas coloreada según su nota, en formato GeoJSON. En la
-      Etapa 5 se muestra en esta misma plataforma web.</dd></div>
+    <div><dt>Producto 3</dt><dd>El tercer resultado entregable del plan (el 1 es la base de datos
+      geoespacial y el 2 las seis tablas de entrenamiento). Es la base del filtrado (3.10) y se
+      publica en la plataforma web (Etapa 5).</dd></div>
+    <div><dt>Mapa de idoneidad</dt><dd>Idoneidad es aptitud o conveniencia (en inglés,
+      <em>suitability</em>): qué tan buena es una celda para instalar la radiobase. Es la misma idea
+      del análisis de idoneidad con capas GIS del marco teórico (Malczewski), pero aquí los pesos los
+      aprende el modelo en lugar de fijarlos una persona.</dd></div>
+    <div><dt>Nota de 0 a 1</dt><dd>0: ningún árbol la considera adecuada; 1: todos. Es más útil que un
+      simple sí o no, porque permite <strong>ordenar</strong> las celdas.</dd></div>
+    <div><dt>Cada celda de El Valle</dt><dd>Todas las celdas de la malla ganadora: unas 4 303, 688 o
+      172, según sea la de 100, 250 o 500 m.</dd></div>
+    <div><dt>Fracción de árboles que votan "adecuada"</dt><dd>La proporción de árboles que dicen
+      "adecuada". Si 73 de 100 árboles votan que sí, la fracción es 0.73; con el bosque ganador de 500
+      árboles, harían falta 365 votos.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>Un detalle técnico:</strong> en scikit-learn,
-    <code>predict_proba</code> promedia las probabilidades de las hojas de cada árbol. Cuando los
-    árboles crecen hasta tener hojas puras, eso coincide exactamente con la fracción de votos. Si se
-    limita <code>max_depth</code>, es una versión "suavizada" de la misma idea.</div>
+  <div class="rm-tesis"><strong>En esta tesis</strong> el mapa se calcula sobre toda la malla de la
+    combinación ganadora (≈ 4 303, 688 o 172 celdas) y cubre los 43.03 km² de El Valle. Incluye también
+    las celdas que ya tienen cobertura 4G o están en zona de exclusión, porque el filtro viene después
+    (3.10). Se publica en la plataforma web (Etapa 5): así se ven zonas enteras con nota alta y no solo
+    los 3 puntos finales.</div>
 
   <h3>La fórmula</h3>
   $$s(c) = \frac{1}{B}\sum_{b=1}^{B} \mathbb{1}\left[h_b(c) = 1\right] \in [0, 1]$$
+  <p>donde \(B\) es el número de árboles, \(h_b(c)\) el voto del árbol \(b\) (1 = adecuada) y
+    \(\mathbb{1}[\cdot]\) vale 1 si ese árbol votó "adecuada" y 0 si no.</p>
+  <p class="rm-nota">Un detalle técnico: en scikit-learn, <code>predict_proba</code> promedia las
+    probabilidades de las hojas de cada árbol. Cuando los árboles crecen hasta tener hojas puras, eso
+    coincide exactamente con la fracción de votos. Si se limita <code>max_depth</code>, es una versión
+    "suavizada" de la misma idea.</p>
 
   <h3>Un ejemplo: cómo se colorea</h3>
   <div class="rm-escala">
@@ -935,66 +1163,75 @@ mejor = joblib.load(f"modelos/rf_{ganadora.celda_m}m_{ganadora.estrategia}.jobli
     <div style="--c:#8E55B8" class="osc"><b>0.6 – 0.8</b>alta</div>
     <div style="--c:#5E2285" class="osc"><b>0.8 – 1.0</b>muy alta</div>
   </div>
-  <p>La celda C0421 recibe 73 votos de 100 → \(s = 0.73\) → se pinta como "alta".</p>
+  <p>La celda C0421 recibe 365 votos de 500 → \(s = 365/500 = 0.73\) → se pinta como "alta".</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import geopandas as gpd
 
-malla = gpd.read_file("malla_250m.gpkg")                 # todas las celdas de El Valle
-malla["idoneidad"] = mejor.predict_proba(malla[variables])[:, 1]
+malla = gpd.read_file(f"malla_{ganadora.celda_m}m.gpkg")      # todas las celdas de El Valle
+malla["idoneidad"] = mejor.predict_proba(malla[variables])[:, 1]   # columna 1 = "adecuada"
 
-malla.to_crs(4326).to_file("idoneidad_250m.geojson", driver="GeoJSON")   # para la web</code></pre>
+malla.to_crs(4326).to_file(f"idoneidad_{ganadora.celda_m}m.geojson",
+                           driver="GeoJSON")                  # para la web (Etapa 5)</code></pre>
 
   <h3>Cómo se ven los datos</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>id_celda</th><th>geometry</th><th>deficit_4g</th><th>idoneidad</th></tr></thead>
+    <thead><tr><th>id_celda</th><th>geometry</th><th>deficit_4g</th><th>exclusion</th><th>idoneidad</th></tr></thead>
     <tbody>
-      <tr><td>C0421</td><td>POLYGON ((727250 9675000, …))</td><td class="num">0.85</td><td class="num"><b>0.73</b></td></tr>
-      <tr><td>C0422</td><td>POLYGON ((727500 9675000, …))</td><td class="num">0.10</td><td class="num">0.12</td></tr>
-      <tr><td>C0517</td><td>POLYGON ((729000 9673250, …))</td><td class="num">1.00</td><td class="num">0.31</td></tr>
+      <tr><td>C0421</td><td>POLYGON ((727250 9675000, …))</td><td class="num">0.85</td><td class="num">0</td><td class="num"><b>0.73</b></td></tr>
+      <tr><td>C0422</td><td>POLYGON ((727500 9675000, …))</td><td class="num">0.10</td><td class="num">0</td><td class="num">0.12</td></tr>
+      <tr><td>C0517</td><td>POLYGON ((727500 9670250, …))</td><td class="num">1.00</td><td class="num">1</td><td class="num">0.31</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos, en coordenadas UTM 17S (EPSG:32717).</p>
+  <p class="rm-nota">Valores ilustrativos, en coordenadas UTM 17S (EPSG:32717); la esquina que se muestra
+    es la inferior izquierda de cada cuadrado de 250 m.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>El mejor modelo y la malla completa de El Valle.</div>
-    <div><span>Sale</span>Una nota de idoneidad por celda (y su mapa).</div>
+    <div><span>Entra</span>El mejor modelo (3.9) y la malla completa de El Valle.</div>
+    <div><span>Sale</span>Una nota de idoneidad por celda y su mapa (GeoJSON).</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- FILTRADO DE CANDIDATAS                                                                -->
+<!-- 3.10 FILTRAR CANDIDATAS                                                               -->
 <!-- ===================================================================================== -->
-<template data-info="n-filtrado" data-titulo="Filtrado de candidatas" data-tipo="Proceso">
+<template data-info="n-filtrado" data-titulo="3.10 Filtrar candidatas" data-tipo="Proceso">
   <p class="rm-lema">No toda celda con buena nota sirve. Se descartan las que ya tienen buena
     cobertura 4G (no tiene sentido poner una radiobase donde no hace falta) y las que están en zonas
     donde no se puede construir.</p>
 
+  <h3>¿Qué se hace en este paso?</h3>
+  <p>Se aplican dos condiciones a la vez sobre el mapa de idoneidad. Las celdas que cumplen las dos son
+    las candidatas; las demás salen de la competencia, por buena que sea su nota.</p>
+
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Candidata</dt><dd>Una celda que pasa los dos filtros y puede competir en el
-      ranking.</dd></div>
-    <div><dt>Déficit de cobertura 4G</dt><dd>Parte de la celda donde, según el mapa predictivo 4G, la
-      señal es débil (RSRP menor a −120 dBm) o no hay servicio.</dd></div>
+    <div><dt>Filtrar</dt><dd>Quedarse solo con las filas de la tabla que cumplen una condición.</dd></div>
+    <div><dt>Candidata</dt><dd>Una celda que pasa los dos filtros y puede competir en 3.11.</dd></div>
+    <div><dt>Déficit 4G</dt><dd>La variable <code>deficit_4g</code>: fracción del área de la celda donde,
+      según los mapas predictivos 4G, la señal es débil (RSRP menor de −120 dBm, nivel "baja") o no hay
+      servicio.</dd></div>
+    <div><dt>≥ 50 %</dt><dd>Al menos la mitad de la celda sin buena señal (\(\text{deficit\_4g} \geq
+      0.5\)). Es un valor de partida que se puede ajustar.</dd></div>
     <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>: la potencia de la señal de
       referencia LTE que recibe el celular, en dBm. Es la magnitud de los mapas 4G: alta
       (≥ −100 dBm), media (−120 a −100), baja (−140 a −120) y sin servicio.</dd></div>
-    <div><dt>Zonas de exclusión</dt><dd>Lugares donde no se puede o no conviene instalar: áreas
-      protegidas, cuerpos de agua, pendientes muy fuertes o terrenos sin acceso. Se definen como
-      capa en la Etapa 2.</dd></div>
+    <div><dt>Fuera de zonas de exclusión</dt><dd>Celdas con <code>exclusion</code> = 0. Las zonas de
+      exclusión son lugares donde no se puede o no conviene instalar: áreas protegidas, cuerpos de
+      agua, pendientes extremas. Se marcan como variable en la Etapa 2.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, el objetivo es cubrir <em>donde falta</em>
     4G. El modelo mide qué tan parecida es una celda a un buen sitio, pero no garantiza que ahí falte
-    cobertura. Por eso este filtro va después del modelo: asegura que cada recomendación ataque un
-    hueco real de cobertura 4G.</div>
+    cobertura (sobre todo con la estrategia A, que aprende de dónde están hoy las radiobases). Por eso
+    este filtro va después del modelo: asegura que cada recomendación ataque un hueco real de
+    cobertura 4G.</div>
 
   <h3>Las fórmulas</h3>
-  $$\text{déficit}_{4G}(c) = \frac{A\big(\text{RSRP} \lt -120\ \text{dBm o sin servicio}\big) \cap c}{A(c)}$$
+  $$\text{déficit}_{4G}(c) = \frac{A\big(\{\text{RSRP} \lt -120\ \text{dBm o sin servicio}\} \cap c\big)}{A(c)}$$
   $$\mathcal{C} = \left\{\, c \;:\; \text{déficit}_{4G}(c) \geq 0.5 \;\;\text{y}\;\; \text{exclusión}(c) = 0 \,\right\}$$
-  <p>El umbral de 0.5 (la mitad de la celda sin buena señal) es un valor de partida que se puede
-    ajustar.</p>
+  <p>\(A(\cdot)\) es un área en m² y \(\mathcal{C}\) es el conjunto de celdas candidatas.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -1010,7 +1247,7 @@ malla.to_crs(4326).to_file("idoneidad_250m.geojson", driver="GeoJSON")   # para 
     buena.</p>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">UMBRAL_DEFICIT = 0.5
+<pre><code class="language-python">UMBRAL_DEFICIT = 0.5          # 50 % de la celda (valor de partida)
 
 candidatas = malla[(malla["deficit_4g"] &gt;= UMBRAL_DEFICIT) &amp;
                    (malla["exclusion"] == 0)].copy()
@@ -1018,29 +1255,38 @@ candidatas = malla[(malla["deficit_4g"] &gt;= UMBRAL_DEFICIT) &amp;
 print(f"{len(candidatas)} de {len(malla)} celdas son candidatas")</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La malla con su nota de idoneidad.</div>
-    <div><span>Sale</span>Solo las celdas candidatas: con déficit 4G y construibles.</div>
+    <div><span>Entra</span>El mapa de idoneidad (Producto 3).</div>
+    <div><span>Sale</span>Solo las celdas candidatas: con déficit 4G ≥ 50 % y construibles.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- RANKING DE UBICACIONES                                                                -->
+<!-- 3.11 ELEGIR LOS SITIOS                                                                -->
 <!-- ===================================================================================== -->
-<template data-info="n-ranking" data-titulo="Ranking de ubicaciones" data-tipo="Proceso">
+<template data-info="n-ranking" data-titulo="3.11 Elegir los sitios" data-tipo="Proceso">
   <p class="rm-lema">Se ordenan las candidatas de mayor a menor nota y se eligen las \(N\) mejores,
     cuidando que estén separadas entre sí: dos radiobases pegadas cubrirían casi la misma zona.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Ranking</dt><dd>La lista de candidatas ordenada por idoneidad, de mayor a menor.</dd></div>
-    <div><dt>\(N\)</dt><dd>Cuántas radiobases nuevas se quieren recomendar: 1, 2 o 3.</dd></div>
-    <div><dt>Mayor puntuación</dt><dd>La nota de idoneidad \(s(c)\) del mapa.</dd></div>
-    <div><dt>Separación mínima entre sitios</dt><dd>La distancia mínima \(d_{\min}\) que debe haber
+    <div><dt>Sitio</dt><dd>El lugar propuesto para una radiobase nueva: el centro de una celda
+      candidata.</dd></div>
+    <div><dt>\(N\) celdas</dt><dd>Cuántas radiobases nuevas se quieren recomendar: 1, 2 o 3.</dd></div>
+    <div><dt>Mayor nota</dt><dd>La nota de idoneidad \(s(c)\) del mapa (Producto 3). Ordenar por nota es
+      armar un <strong>ranking</strong>: la lista de candidatas de mayor a menor.</dd></div>
+    <div><dt>Separadas al menos 1.5 km entre sí</dt><dd>La distancia mínima \(d_{\min}\) que debe haber
       entre dos sitios elegidos. Sin ella, las mejores notas suelen ser celdas vecinas del mismo
-      cerro y se "desperdiciarían" radiobases. Su valor se relaciona con el radio de cobertura de una
-      celda 4G en este terreno (por ejemplo, 1.5 km).</dd></div>
+      cerro y se "desperdiciarían" radiobases. 1.5 km es un valor de partida, relacionado con el radio
+      que cubre una radiobase 4G en este terreno.</dd></div>
   </dl>
+
+  <div class="rm-tesis"><strong>En esta tesis</strong> se eligen \(N = 1, 2\) y \(3\) sitios, solo entre
+    las candidatas de 3.10 (déficit 4G ≥ 50 % y fuera de zonas de exclusión). La distancia se mide entre
+    los centros de las celdas en UTM 17 Sur (EPSG:32717), en metros. El rectángulo que encierra a El Valle mide unos
+    8.4 × 9.4 km (de oeste a este y de sur a norte), así que una separación de 1.5 km deja espacio para tres sitios, salvo que todas las candidatas
+    queden juntas en una zona pequeña. Como la lista se recorre una sola vez en orden de nota, los
+    sitios de \(N = 1\) y \(N = 2\) son los primeros de \(N = 3\).</div>
 
   <h3>El procedimiento, paso a paso</h3>
   <div class="rm-pasos">
@@ -1052,22 +1298,24 @@ print(f"{len(candidatas)} de {len(malla)} celdas son candidatas")</code></pre>
   </div>
 
   <h3>La fórmula</h3>
-  $$d(c_i, c_j) = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2} \;\geq\; d_{\min}
+  $$d(c_i, c_j) = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2} \;\geq\; d_{\min} = 1\,500\ \text{m}
     \quad \text{para todo par de sitios elegidos}$$
-  <p>Como las coordenadas están en UTM (metros), la distancia se calcula directamente en metros.</p>
+  <p>Como las coordenadas están en UTM (EPSG:32717, en metros), la distancia se calcula directamente en
+    metros.</p>
 
   <h3>Un ejemplo con números (\(N = 3\), \(d_{\min} = 1.5\) km)</h3>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Orden</th><th>Celda</th><th>idoneidad</th><th>Distancia al sitio más cercano ya elegido</th><th>Resultado</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td>C0421</td><td class="num">0.73</td><td>—</td><td><b>Sitio 1</b></td></tr>
-      <tr><td class="num">2</td><td>C0422</td><td class="num">0.71</td><td class="num">0.25 km</td><td>Se salta (muy cerca)</td></tr>
+      <tr><td class="num">2</td><td>C0420</td><td class="num">0.71</td><td class="num">0.25 km</td><td>Se salta (muy cerca)</td></tr>
       <tr><td class="num">3</td><td>C0630</td><td class="num">0.64</td><td class="num">2.15 km</td><td><b>Sitio 2</b></td></tr>
       <tr><td class="num">4</td><td>C0655</td><td class="num">0.62</td><td class="num">0.90 km</td><td>Se salta (muy cerca)</td></tr>
       <tr><td class="num">5</td><td>C0709</td><td class="num">0.58</td><td class="num">1.90 km</td><td><b>Sitio 3</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos.</p>
+  <p class="rm-nota">Valores ilustrativos. C0420 es la celda vecina de C0421 (a 250 m): tiene casi la
+    misma nota, pero cubriría casi la misma zona.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import numpy as np
@@ -1086,68 +1334,76 @@ def elegir_sitios(candidatas, N, d_min=1500):
             break
     return pd.DataFrame(elegidos)
 
+candidatas["x_utm"] = candidatas.geometry.centroid.x    # centro de cada celda (m)
+candidatas["y_utm"] = candidatas.geometry.centroid.y
 sitios = elegir_sitios(candidatas, N=3)</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las celdas candidatas con su idoneidad.</div>
+    <div><span>Entra</span>Las celdas candidatas (3.10) con su idoneidad.</div>
     <div><span>Sale</span>Los \(N\) sitios mejor puntuados y bien separados.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- UBICACIONES RECOMENDADAS                                                              -->
+<!-- PRODUCTO 4: UBICACIONES RECOMENDADAS                                                  -->
 <!-- ===================================================================================== -->
-<template data-info="n-ubicaciones" data-titulo="Ubicaciones recomendadas" data-tipo="Resultado">
+<template data-info="n-ubicaciones" data-titulo="Producto 4: ubicaciones recomendadas" data-tipo="Producto">
   <p class="rm-lema">Es el resultado de toda la etapa: las coordenadas de 1, 2 y 3 nuevas radiobases 4G
     que el modelo propone para El Valle. Pasan a la Etapa 4 para comprobar en Radio Mobile cuánto
     mejoran realmente la cobertura.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Ubicaciones recomendadas</dt><dd>Los puntos concretos (el centro de cada celda elegida)
-      donde convendría instalar una radiobase 4G.</dd></div>
-    <div><dt>Escenario</dt><dd>Una situación que se simula: "¿qué pasa si se construye 1 radiobase?",
-      "¿y si se construyen 2?", "¿y 3?".</dd></div>
+    <div><dt>Producto 4</dt><dd>El cuarto resultado entregable del plan y la salida final de la Etapa 3.
+      Es la entrada de la Etapa 4.</dd></div>
+    <div><dt>Ubicaciones recomendadas</dt><dd>Los puntos concretos (el centro de cada celda elegida en
+      3.11) donde convendría instalar una radiobase 4G.</dd></div>
+    <div><dt>Coordenadas</dt><dd>La posición de cada sitio en dos formatos: UTM zona 17 Sur
+      (EPSG:32717, en metros), con la que se trabaja en toda la tesis, y latitud / longitud en grados
+      (WGS 84), que es como se ubica cada radiobase en Radio Mobile.</dd></div>
     <div><dt>\(N = 1, 2\) y \(3\)</dt><dd>Se prueban varios \(N\) porque cada radiobase cuesta. Así se
       ve cuánta cobertura aporta cada una adicional y dónde deja de compensar.</dd></div>
-    <div><dt>Nuevas radiobases</dt><dd>Se suman a las radiobases 4G que ya existen, no las
+    <div><dt>Nuevas radiobases 4G</dt><dd>Se suman a las radiobases 4G que ya existen, no las
       reemplazan.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, estas coordenadas se cargan en Radio Mobile
-    (Etapa 4) como el "Escenario 1: modelo propuesto", junto con las radiobases 4G existentes. Como
-    el ranking elige los sitios en orden, los escenarios quedan anidados: el de \(N = 2\) contiene
-    el sitio de \(N = 1\), y el de \(N = 3\) contiene los dos anteriores.</div>
+    (Etapa 4) como el "Escenario 1: modelo propuesto", junto con las radiobases 4G existentes. Se
+    comparan con el Escenario 2 (planificación tradicional: los puntos más altos de la zona con déficit
+    4G) y el Escenario 3 (control: sitios al azar en esa zona), con el mismo \(N\). Como 3.11 elige los
+    sitios en orden, los casos quedan anidados: \(N = 2\) contiene el sitio de \(N = 1\), y \(N = 3\)
+    contiene los dos anteriores.</div>
 
   <h3>Cómo se ven los datos</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>escenario</th><th>sitio</th><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>lat</th><th>lon</th><th>idoneidad</th><th>alt_media_m</th></tr></thead>
+    <thead><tr><th>sitio</th><th>se usa en</th><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>lat</th><th>lon</th><th>idoneidad</th><th>alt_media_m</th></tr></thead>
     <tbody>
-      <tr><td>N = 1</td><td class="num">1</td><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">−2.9373</td><td class="num">−78.9544</td><td class="num">0.73</td><td class="num">2 790</td></tr>
-      <tr><td>N = 2</td><td class="num">2</td><td>C0630</td><td class="num">729 125</td><td class="num">9 673 875</td><td class="num">−2.9486</td><td class="num">−78.9386</td><td class="num">0.64</td><td class="num">2 845</td></tr>
-      <tr><td>N = 3</td><td class="num">3</td><td>C0709</td><td class="num">726 625</td><td class="num">9 673 375</td><td class="num">−2.9532</td><td class="num">−78.9611</td><td class="num">0.58</td><td class="num">2 910</td></tr>
+      <tr><td class="num">1</td><td>N = 1, 2 y 3</td><td>C0421</td><td class="num">727 375</td><td class="num">9 675 125</td><td class="num">−2.9373</td><td class="num">−78.9544</td><td class="num">0.73</td><td class="num">2 635</td></tr>
+      <tr><td class="num">2</td><td>N = 2 y 3</td><td>C0630</td><td class="num">728 625</td><td class="num">9 676 875</td><td class="num">−2.9215</td><td class="num">−78.9432</td><td class="num">0.64</td><td class="num">2 652</td></tr>
+      <tr><td class="num">3</td><td>N = 3</td><td>C0709</td><td class="num">726 625</td><td class="num">9 673 375</td><td class="num">−2.9532</td><td class="num">−78.9611</td><td class="num">0.58</td><td class="num">2 677</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos. Radio Mobile trabaja con latitud y longitud (WGS 84), por
-    eso se convierten las coordenadas UTM.</p>
+  <p class="rm-nota">Sitios ilustrativos. Las tres celdas están dentro del límite de El Valle, su latitud y
+    longitud son la conversión exacta de sus coordenadas UTM y la altitud es la media del DEM
+    Copernicus en cada celda de 250 m.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import geopandas as gpd
 
-sitios["escenario"] = [f"N = {i}" for i in range(1, len(sitios) + 1)]
+sitios["sitio"] = range(1, len(sitios) + 1)           # 1, 2, 3 en orden de nota
 puntos = gpd.GeoDataFrame(
     sitios,
     geometry=gpd.points_from_xy(sitios.x_utm, sitios.y_utm),
-    crs=32717,                                   # UTM 17S
-).to_crs(4326)                                   # a latitud / longitud
+    crs=32717,                                        # UTM 17S
+).to_crs(4326)                                        # a latitud / longitud (WGS 84)
 sitios["lat"], sitios["lon"] = puntos.geometry.y, puntos.geometry.x
 
 sitios.to_csv("ubicaciones_recomendadas.csv", index=False)     # entrada de la Etapa 4</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Los \(N\) sitios del ranking.</div>
-    <div><span>Sale</span>Tres escenarios de ubicaciones, listos para simularse en la Etapa 4.</div>
+    <div><span>Entra</span>Los \(N\) sitios elegidos en 3.11.</div>
+    <div><span>Sale</span>Las coordenadas de 1, 2 y 3 radiobases nuevas, listas para simularse en la Etapa 4 (Escenario 1).</div>
   </div>
 </template>
 
@@ -1157,17 +1413,18 @@ sitios.to_csv("ubicaciones_recomendadas.csv", index=False)     # entrada de la E
 <!-- ===================================================================================== -->
 <template data-info="con-a2" data-titulo="Conector A" data-tipo="Conector">
   <p class="rm-lema">El círculo con la letra A es un atajo del diagrama: une este punto con otro
-    lejano sin dibujar una flecha que cruce toda la página. Aquí llega el flujo que regresa desde la
-    Etapa 4.</p>
+    lejano sin dibujar una flecha que cruce toda la página. Aquí, justo encima de 3.3, llega el flujo
+    que regresa desde la Etapa 4.</p>
 
   <h3>¿De dónde viene y qué significa?</h3>
-  <p>En la Etapa 4 se pregunta: <em>¿el escenario 1 mejora la cobertura satisfactoriamente?</em> Si
-    la respuesta es <strong>No</strong>, el flujo sale por otro círculo A y entra aquí, al
-    <strong>Ajuste de hiperparámetros</strong>. Es decir, el modelo se reajusta y se vuelven a
-    recomendar ubicaciones.</p>
+  <p>En la Etapa 4, después de <em>4.6 Comparar los escenarios</em>, un rombo pregunta: <em>¿el
+    Escenario 1 cubre más área y población que el 2 y el 3?</em> Si la respuesta es
+    <strong>No</strong>, el flujo sale por otro círculo A (con la nota "reajustar el modelo (3.3)") y
+    entra aquí, a <strong>3.3 Ajustar los hiperparámetros</strong>. Es decir, el modelo se reajusta y
+    se vuelven a recomendar ubicaciones.</p>
   <div class="rm-camino">
-    <span>Etapa 4: ¿El escenario 1 mejora la cobertura?</span><i>No</i><span class="a">A</span><i></i>
-    <span>Etapa 3: Ajuste de hiperparámetros</span>
+    <span>Etapa 4: ¿El Escenario 1 cubre más área y población que el 2 y el 3?</span><i>No</i><span class="a">A</span><i></i>
+    <span>Etapa 3: 3.3 Ajustar los hiperparámetros</span>
   </div>
 
   <h3>Qué significa cada término</h3>
@@ -1175,33 +1432,48 @@ sitios.to_csv("ubicaciones_recomendadas.csv", index=False)     # entrada de la E
     <div><dt>Conector</dt><dd>Un símbolo estándar de los diagramas de flujo: dos círculos con la misma
       letra son el mismo punto.</dd></div>
     <div><dt>A</dt><dd>El nombre del par. Si hubiera más saltos se usarían B, C, etc.</dd></div>
-    <div><dt>Mejorar satisfactoriamente</dt><dd>Que el área de El Valle con señal 4G aceptable
-      (RSRP ≥ −120 dBm) crezca lo suficiente al agregar las radiobases recomendadas.</dd></div>
+    <div><dt>Escenario 1, 2 y 3</dt><dd>Las tres formas de ubicar las mismas \(N\) radiobases nuevas en
+      Radio Mobile: con el modelo (1), a criterio en los puntos más altos de la zona con déficit 4G
+      (2) y al azar dentro de esa zona (3).</dd></div>
+    <div><dt>Cubrir más área y población</dt><dd>Que, con el mismo \(N\), el Escenario 1 deje más km²
+      de El Valle con RSRP ≥ −120 dBm y más habitantes con cobertura (población del PDOT repartida en
+      las celdas) que los otros dos.</dd></div>
+    <div><dt>Reajustar el modelo (3.3)</dt><dd>Volver a recorrer la Etapa 3 desde el ajuste de
+      hiperparámetros: otra rejilla y, si hace falta, otras variables. Luego se generan ubicaciones
+      nuevas y se vuelven a simular.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, este regreso cierra el ciclo entre el modelo y
-    la herramienta tradicional. Si Radio Mobile muestra que las ubicaciones del modelo aportan poca
-    cobertura 4G, se revisa el modelo: se amplía la rejilla de hiperparámetros, se cambian las
-    variables o se ajusta la separación mínima del ranking.</div>
+    la herramienta tradicional. Si las ubicaciones del modelo no le ganan ni al criterio de "el punto
+    más alto" ni al azar, el modelo no está aportando nada: se revisa ampliando la rejilla de
+    hiperparámetros, cambiando las variables o ajustando los valores de partida del filtrado
+    (déficit ≥ 50 %) y de la separación mínima (1.5 km).</div>
 
   <h3>La condición que activa el regreso</h3>
-  $$\Delta A = A^{(1)}_{\text{RSRP} \geq -120} - A^{(0)}_{\text{RSRP} \geq -120}
-    \qquad \text{si } \Delta A \lt \text{meta} \;\Rightarrow\; \text{volver por A}$$
-  <p>\(A^{(0)}\) es el área cubierta solo con las radiobases existentes (Escenario 0) y \(A^{(1)}\)
-    el área con las radiobases recomendadas por el modelo (Escenario 1), ambas en km².</p>
+  <p>Para cada \(N\), con \(A^{(e)}_N\) = área de El Valle con RSRP ≥ −120 dBm (km²) y \(P^{(e)}_N\) =
+    habitantes con cobertura en el escenario \(e\):</p>
+  $$\text{Sí} \iff A^{(1)}_N \gt \max\big(A^{(2)}_N,\, A^{(3)}_N\big) \;\;\text{y}\;\;
+    P^{(1)}_N \gt \max\big(P^{(2)}_N,\, P^{(3)}_N\big)$$
+  <p>Si no se cumple, se vuelve por A. Se propone exigirlo para \(N = 1, 2\) y \(3\).</p>
 
   <h3>Así se ve como ciclo</h3>
-<pre><code class="language-python">while True:
-    modelo = ajustar_y_entrenar(X, y, rejilla)       # Etapa 3
-    sitios = recomendar(modelo, N=3)
-    delta_area = simular_en_radio_mobile(sitios)     # Etapa 4 (fuera de Python)
-    if delta_area &gt;= META_KM2:
-        break                                        # "Sí": se sigue a la Etapa 5
-    rejilla = ampliar(rejilla)                       # "No": regreso por el conector A</code></pre>
+<pre><code class="language-python">MAX_VUELTAS = 3                                  # tope propuesto para no ciclar sin fin
+
+for vuelta in range(1, MAX_VUELTAS + 1):
+    modelo = ajustar_y_entrenar(X, y, rejilla)   # Etapa 3, desde 3.3
+    sitios = recomendar(modelo, N=3)             # 3.9 a 3.11: Producto 4
+    res = simular_escenarios(sitios)             # Etapa 4, en Radio Mobile (fuera de Python)
+    # res: una fila por escenario y N, con columnas area_km2 y poblacion
+    t = res.pivot(index="N", columns="escenario", values=["area_km2", "poblacion"])
+    gana = ((t["area_km2"][1] &gt; t["area_km2"][[2, 3]].max(axis=1)) &amp;
+            (t["poblacion"][1] &gt; t["poblacion"][[2, 3]].max(axis=1))).all()
+    if gana:
+        break                                    # "Sí": se sigue a la Etapa 5
+    rejilla = ampliar(rejilla)                   # "No": regreso por el conector A</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La respuesta "No" de la Etapa 4.</div>
-    <div><span>Sale</span>Una nueva vuelta de ajuste de hiperparámetros.</div>
+    <div><span>Entra</span>La respuesta "No" del rombo de la Etapa 4.</div>
+    <div><span>Sale</span>Una nueva vuelta desde 3.3 Ajustar los hiperparámetros.</div>
   </div>
 </template>
 

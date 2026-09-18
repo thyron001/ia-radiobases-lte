@@ -339,18 +339,15 @@ table.datos td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .rm-hoja { margin: 0 auto; }
 .rm-lienzo svg { display: block; width: 100%; height: auto; }
 
-/* Tipografía del diagrama: la misma familia que la versión en PDF (Helvetica) */
-#diagrama text { font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; fill: #000; }
-#diagrama .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; }
-
-/* Bloques con explicación: solo cambia el cursor, sin sombra ni efecto al pasar el ratón.
+/* El SVG trae sus propias fuentes incrustadas (las mismas del PDF): no se tocan aquí.
+   Bloques con explicación: solo cambia el cursor, sin sombra ni efecto al pasar el ratón.
    El contorno aparece únicamente al navegar con el teclado. */
 #diagrama .rm-clicable { cursor: pointer; outline: none; }
-#diagrama .rm-clicable:focus-visible .forma,
-#diagrama .barra.rm-clicable:focus-visible { stroke: #0B2540; stroke-width: 0.06; }
+#diagrama .rm-clicable:focus-visible > path:first-of-type,
+#diagrama .barra.rm-clicable:focus-visible path { stroke: #0B2540; stroke-width: 2.2; }
 
 .rm-ayuda { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: auto; }
-.rm-ayuda b { color: #7030A0; font-weight: 900; }
+.rm-ayuda b { color: var(--ink); font-weight: 900; }
 
 @media (max-width: 620px) {
   .rm-lienzo { padding: 10px; border-radius: 12px; }
@@ -397,26 +394,17 @@ body.rm-sin-scroll { overflow: hidden; }
   font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; color: var(--brand-dk);
 }
 
-/* Réplica del bloque del diagrama */
+/* Réplica del bloque: una copia exacta del símbolo del diagrama */
 .rm-simbolo {
-  position: relative; margin: 4px 0 18px; padding: 16px 18px 12px; text-align: center;
-  border: 1.5px solid var(--etapa); border-radius: 8px; background: #fff;
-  font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.45; color: #000;
+  position: relative; margin: 6px 0 18px; padding: 18px 14px 12px; text-align: center;
+  border: 1px solid var(--line); border-radius: 12px; background: #FAFBFD;
 }
-.rm-simbolo-res { background: var(--etapa-tinte); }
-.rm-simbolo-conf { border-style: dashed; }
-.rm-simbolo-decision { background: var(--etapa-tinte); border-radius: 999px; }
-.rm-simbolo-conector {
-  width: 64px; height: 64px; margin-left: auto; margin-right: auto; border-radius: 50%;
-  display: grid; place-items: center; padding: 0; border-color: #4D4D4D; font-weight: 800;
-}
+.rm-simbolo-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .rm-simbolo-etq {
-  position: absolute; top: -9px; left: 12px; padding: 0 6px; background: #fff;
+  position: absolute; top: -9px; left: 12px; padding: 0 6px; background: #fff; border-radius: 4px;
   font-family: 'Nunito', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
   text-transform: uppercase; color: var(--muted);
 }
-.rm-simbolo-conector .rm-simbolo-etq { left: 50%; transform: translateX(-50%); white-space: nowrap; }
-.rm-simbolo code { background: none; padding: 0; color: #000; font-size: 12.5px; }
 
 .rm-lema {
   font-size: 16px !important; font-weight: 700 !important; color: var(--ink) !important;

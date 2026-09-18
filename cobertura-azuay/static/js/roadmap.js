@@ -65,10 +65,10 @@
      2. Popups
      --------------------------------------------------------------------------------------- */
   var ETAPAS = {
-    "1": { nombre: "Etapa 1 · Adquisición y estructuración de datos", color: "#2E75B6", tinte: "#EAF2FA" },
-    "2": { nombre: "Etapa 2 · Diagnóstico y procesamiento de capas", color: "#278642", tinte: "#E9F5ED" },
+    "1": { nombre: "Etapa 1 · Recopilación y estructuración de datos", color: "#2E75B6", tinte: "#EAF2FA" },
+    "2": { nombre: "Etapa 2 · Diagnóstico 4G y construcción de variables", color: "#278642", tinte: "#E9F5ED" },
     "3": { nombre: "Etapa 3 · Modelo predictivo Random Forest", color: "#7030A0", tinte: "#F2EBF7" },
-    "4": { nombre: "Etapa 4 · Evaluación frente a planificación tradicional", color: "#CC6600", tinte: "#FCF0E3" },
+    "4": { nombre: "Etapa 4 · Evaluación frente a la planificación tradicional", color: "#CC6600", tinte: "#FCF0E3" },
     "5": { nombre: "Etapa 5 · Plataforma web interactiva", color: "#C0392B", tinte: "#FBECEA" }
   };
 
@@ -92,41 +92,34 @@
   function etapaDe(id) {
     if (id.indexOf("etapa-") === 0) return id.slice(6);
     var g = document.getElementById(id);
-    if (g && g.getAttribute("data-etapa")) return g.getAttribute("data-etapa");
-    if (id === "con-a2") return "3";
-    return "";
+    return (g && g.getAttribute("data-etapa")) || "";
   }
 
-  // Réplica del texto del bloque, respetando negritas, cursivas y monoespaciado del SVG.
-  function escapar(t) {
-    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-  function lineaHtml(textoSvg) {
-    var html = "";
-    textoSvg.childNodes.forEach(function (n) {
-      if (n.nodeType === 3) { html += escapar(n.textContent); return; }
-      var t = escapar(n.textContent);
-      if (n.getAttribute("font-weight") === "bold") html += "<b>" + t + "</b>";
-      else if (n.getAttribute("font-style") === "italic") html += "<i>" + t + "</i>";
-      else if ((n.getAttribute("class") || "").indexOf("mono") >= 0) html += "<code>" + t + "</code>";
-      else html += t;
-    });
-    return html;
-  }
+  // Réplica del bloque: se copia el propio símbolo del SVG (forma, texto y fuentes).
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var ESCALA_REPLICA = 2.1;          // píxeles por unidad del diagrama (1 unidad = 1 pt)
   function replicaBloque(id) {
     var g = document.getElementById(id);
-    if (!g) return null;
-    var clase = (g.getAttribute("class") || "").replace("bloque", "").trim().split(" ")[0] || "proc";
+    if (!g || !g.getBBox) return null;
+    var b = g.getBBox();
+    var m = 3;
+    var mini = document.createElementNS(SVGNS, "svg");
+    mini.setAttribute("viewBox", [b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m].join(" "));
+    mini.setAttribute("class", "rm-simbolo-svg");
+    mini.setAttribute("aria-hidden", "true");
+    mini.style.width = Math.round((b.width + 2 * m) * ESCALA_REPLICA) + "px";
+    var copia = g.cloneNode(true);
+    ["id", "tabindex", "role", "aria-label"].forEach(function (a) { copia.removeAttribute(a); });
+    copia.classList.remove("rm-clicable");
+    mini.appendChild(copia);
+
     var caja = document.createElement("div");
-    caja.className = "rm-simbolo rm-simbolo-" + clase;
+    caja.className = "rm-simbolo";
     var etiqueta = document.createElement("span");
     etiqueta.className = "rm-simbolo-etq";
-    etiqueta.textContent = "Lo que dice el bloque";
-    var contenido = document.createElement("div");
-    contenido.className = "rm-simbolo-txt";
-    contenido.innerHTML = Array.prototype.map.call(g.querySelectorAll("text"), lineaHtml).join("<br>");
+    etiqueta.textContent = "Así aparece en el diagrama";
     caja.appendChild(etiqueta);
-    caja.appendChild(contenido);
+    caja.appendChild(mini);
     return caja;
   }
 
@@ -205,7 +198,7 @@
     var nombre = plantillas[i].getAttribute("data-titulo");
     if (id.indexOf("etapa-") === 0) {
       var n = id.slice(6);
-      volverClicable(svg.querySelector('.banda[data-etapa="' + n + '"] .barra'), i, nombre);
+      volverClicable(svg.querySelector('.barra[data-etapa="' + n + '"]'), i, nombre);
       volverClicable(svg.querySelector('.rotulo[data-etapa="' + n + '"]'), i, nombre);
     } else {
       volverClicable(document.getElementById(id), i, nombre);

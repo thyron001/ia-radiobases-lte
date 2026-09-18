@@ -5,7 +5,7 @@
       "name": "cobertura",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "Papelera de reciclaje/cobertura-azuay/app.py"
+        "cobertura-azuay/app.py"
       ],
       "port": 5000
     }
