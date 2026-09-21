@@ -15,6 +15,10 @@ Pensada para desplegarse en **Dokploy** (Docker + Gunicorn).
 - **Comparador swipe**: Claro vs Movistar lado a lado.
 - **Ranking por parroquia**: % de cobertura por parroquia (tabla + choropleth).
 - **/archivos**: explicación didáctica de los datos + explorador de filas y columnas.
+- **/roadmap**: diagrama metodológico del trabajo de titulación, con una explicación por bloque.
+- **/cronograma**: el mismo roadmap con fechas. Plan día a día del 21 de septiembre al 6 de
+  noviembre de 2026: actividades por día con horas, entregable y criterio de "hecho", ventana de
+  fechas por bloque del diagrama, hitos, riesgos con plan B y lista de tareas sacrificables.
 
 ## Arquitectura (por qué es rápida)
 
@@ -34,8 +38,14 @@ cobertura-azuay/
 ├── data/
 │   ├── raw/              # Shapefiles crudos (no versionados; reproducibles)
 │   └── processed/        # Artefactos que usa la app (PMTiles, GeoJSON, JSON)
-├── static/ (css, js)
-└── templates/ (index, archivos, base)
+├── static/
+│   ├── css/, js/
+│   └── data/cronograma.json   # Plan del cronograma (generado, versionado)
+├── tools/
+│   ├── construir_diagrama.py  # TikZ -> SVG del roadmap
+│   ├── cronograma_datos.py    # FUENTE del cronograma: se edita aquí
+│   └── gen_cronograma.py      # Valida y genera static/data/cronograma.json
+└── templates/ (index, archivos, roadmap, cronograma, base)
 ```
 
 ## Desplegar en Dokploy (recomendado)
@@ -75,3 +85,17 @@ python app.py          # http://localhost:5000   (o: gunicorn app:app)
 
 > Los límites parroquiales provienen de **GADM v4.1** (nivel 3, Ecuador). Los datos de cobertura
 > son de Claro y Movistar; **CNT no está incluido**.
+
+## Editar el cronograma
+
+El plan día a día vive en `tools/cronograma_datos.py` (semanas, días, actividades, riesgos,
+hitos). Tras editarlo:
+
+```bash
+python tools/gen_cronograma.py
+```
+
+El generador valida antes de escribir: que no falte ningún día laborable entre el inicio y el
+fin, que las actividades de cada día sumen las horas del presupuesto diario, y que todos los
+bloques citados existan de verdad en `templates/roadmap/_etapa*.html`. Si algo falla, no
+escribe nada y dice qué corregir.

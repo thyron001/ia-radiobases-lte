@@ -6,8 +6,9 @@
  sobre un mapa interactivo. Toda la geometría pesada se sirve como teselas vectoriales
  (PMTiles) estáticas; este backend es liviano y solo:
 
-   · Sirve las páginas:  /  (mapa),  /archivos  (datos explicados + explorador)  y
-     /roadmap  (diagrama metodológico del trabajo de titulación).
+   · Sirve las páginas:  /  (mapa),  /archivos  (datos explicados + explorador),
+     /roadmap  (diagrama metodológico del trabajo de titulación)  y  /cronograma
+     (el mismo roadmap con fechas y actividades día a día).
    · Sirve los artefactos de data/processed/ con soporte de "range requests" (PMTiles).
    · Expone una pequeña API:
         GET /api/meta                  -> metadatos de capas, niveles, bounds.
@@ -25,6 +26,7 @@ import os
 import json
 
 from flask import Flask, render_template, jsonify, request, send_from_directory, abort
+from markupsafe import Markup, escape
 from shapely.geometry import shape, Point
 from shapely import STRtree
 
@@ -33,6 +35,7 @@ from shapely import STRtree
 # --------------------------------------------------------------------------------------
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PROCESSED = os.path.join(AQUI, "data", "processed")
+ESTATICOS = os.path.join(AQUI, "static", "data")
 
 app = Flask(__name__)
 
@@ -52,7 +55,17 @@ def _cargar_json(fn, defecto):
         return json.load(f)
 
 
+def _cargar_json_estatico(fn, defecto):
+    """JSON versionado en static/data/ (no generado por el preprocesamiento)."""
+    p = os.path.join(ESTATICOS, fn)
+    if not os.path.exists(p):
+        return defecto
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
 META = _cargar_json("meta.json", {})
+CRONOGRAMA = _cargar_json_estatico("cronograma.json", {})
 RANKING = _cargar_json("ranking_parroquias.json", [])
 
 # Bandas de cobertura -> geometrías shapely + índice espacial para consultas punto->operador.
@@ -98,6 +111,29 @@ def roadmap():
     """Diagrama metodologico del trabajo de titulacion (planificacion de la fase
     experimental). Es una pagina estatica: no necesita datos."""
     return render_template("roadmap.html", meta=META)
+
+
+@app.template_filter("codigo")
+def _codigo(texto):
+    """Convierte los `fragmentos entre comillas invertidas` del cronograma en <code>.
+    Todo lo demas se escapa: el JSON es contenido, no plantilla."""
+    txt = str(texto)
+    partes = txt.split("`")
+    if len(partes) % 2 == 0:            # numero impar de comillas: se deja tal cual
+        return escape(txt)
+    return Markup("".join(
+        ("<code>%s</code>" % escape(p)) if i % 2 else str(escape(p))
+        for i, p in enumerate(partes)))
+
+
+@app.route("/cronograma")
+def cronograma():
+    """El roadmap con fechas: plan dia a dia del 21 de septiembre al 6 de noviembre de
+    2026. Los datos vienen de static/data/cronograma.json, que genera
+    tools/gen_cronograma.py a partir de tools/cronograma_datos.py."""
+    if not CRONOGRAMA:
+        abort(404)
+    return render_template("cronograma.html", meta=META, cr=CRONOGRAMA)
 
 
 # --------------------------------------------------------------------------------------

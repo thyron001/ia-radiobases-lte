@@ -59,6 +59,12 @@ muestra la cobertura 2G/3G/4G de Claro y Movistar sobre el Azuay: mapa interacti
 operador y tecnología, comparador, ranking de cobertura por parroquia y recomendación del
 mejor operador en un punto dado.
 
+Además incluye dos páginas de planificación del propio trabajo de titulación:
+
+- `/roadmap`: el diagrama metodológico con una explicación por bloque.
+- `/cronograma`: ese mismo roadmap con fechas — plan día a día del 21 de septiembre al 6 de
+  noviembre de 2026, con actividades, horas, entregables, hitos, riesgos y plan B.
+
 ---
 
 *Repositorio académico — Universidad de Cuenca, Carrera de Ingeniería en Telecomunicaciones.*

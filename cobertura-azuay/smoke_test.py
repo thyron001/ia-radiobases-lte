@@ -23,6 +23,8 @@ print("== Smoke test ==")
 todo = True
 todo &= chk("GET /", c.get("/"))
 todo &= chk("GET /archivos", c.get("/archivos"))
+todo &= chk("GET /roadmap", c.get("/roadmap"))
+todo &= chk("GET /cronograma", c.get("/cronograma"))
 todo &= chk("GET /health", c.get("/health"), json_key="capas")
 todo &= chk("GET /api/meta", c.get("/api/meta"), json_key="n_parroquias")
 todo &= chk("GET /api/ranking", c.get("/api/ranking"))
