@@ -1,0 +1,2513 @@
+                       Universidad de Cuenca
+
+                              Facultad de Ingeniería
+
+                Carrera de Ingeniería en Telecomunicaciones
+
+
+   Desarrollo de un modelo predictivo basado en inteligencia artificial para
+recomendar ubicaciones de nuevas estaciones base en zonas con deficiencia
+                               de cobertura 4G (LTE)
+
+
+                                                    Trabajo de titulación previo a la ob-
+                                                    tención del título de Ingeniero en
+                                                    Telecomunicaciones
+
+
+
+
+Autores:
+Freddy Eduardo López Padilla
+Tyrone Miguel Novillo Bravo
+
+Director:
+Santiago Renán González Martínez
+ORCID:      xxxx-xxxx-xxxx-xxxx
+
+
+
+
+                                  Cuenca, Ecuador
+                                    2026-mm-dd
+                                                                                                             2
+
+
+                                                Resumen
+
+
+        Palabras clave del autor:
+
+
+
+
+El contenido de esta obra corresponde al derecho de expresión de los autores y no compromete el pensamiento
+institucional de la Universidad de Cuenca ni desata su responsabilidad frente a terceros. Los autores asumen la
+responsabilidad por la propiedad intelectual y los derechos de autor.
+
+Repositorio Institucional: https://dspace.ucuenca.edu.ec
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                                  3
+
+
+                                                   Abstract
+
+
+
+
+         Author Keywords:
+
+
+
+
+The content of this work corresponds to the right of expression of the authors and does not compromise the
+institutional thinking of the University of Cuenca, nor does it release its responsibility before third parties. The
+authors assume responsibility for the intellectual property and copyrights.
+
+Institutional Repository: https://dspace.ucuenca.edu.ec
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                            4
+
+
+
+
+                                     Índice general
+
+
+
+
+1 Introducción                                                                              8
+   1.1 Identificación del problema y antecedentes . . . . . . . . . . . . . . . .           8
+   1.2 Propuesta y justificación . . . . . . . . . . . . . . . . . . . . . . . . . . .     10
+   1.3 Objetivos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
+        1.3.1 Objetivo general . . . . . . . . . . . . . . . . . . . . . . . . . . .       12
+        1.3.2 Objetivos específicos . . . . . . . . . . . . . . . . . . . . . . . . .      12
+
+2 Marco Teórico                                                                            13
+   2.1 Fundamentos de propagación de señal en redes móviles . . . . . . . .                13
+        2.1.1 El canal radioeléctrico móvil y los mecanismos de propagación .              13
+        2.1.2 Pérdida de trayectoria, ensombrecimiento y desvanecimientos .                16
+        2.1.3 Efecto de la frecuencia, del terreno y del suelo . . . . . . . . . .         17
+        2.1.4 Nivel de señal, balance de enlace y umbrales de cobertura . . .              18
+        2.1.5 Modelos de propagación para la predicción de cobertura . . . . .             21
+   2.2 Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas
+        hacia 5G . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   22
+        2.2.1 2G: GSM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        22
+        2.2.2 3G: UMTS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       26
+        2.2.3 4G: LTE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      29
+        2.2.4 Perspectivas hacia 5G: NR . . . . . . . . . . . . . . . . . . . . .          32
+   2.3 Historia y evolución de operadoras móviles en Ecuador . . . . . . . . .             33
+        2.3.1 Marco institucional y regulatorio de las telecomunicaciones en
+                Ecuador . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    33
+        2.3.2 Origen y evolución de las operadoras         . . . . . . . . . . . . . . .   34
+        2.3.3 Despliegue de las generaciones móviles en Ecuador . . . . . . .              36
+   2.4 Planificación de redes celulares y herramientas tradicionales . . . . . .           38
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                             5
+
+
+        2.4.1 Proceso de planificación de una red celular . . . . . . . . . . . .           39
+        2.4.2 Modelos digitales de elevación y sistemas de información geo-
+               gráfica . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    41
+        2.4.3 Herramientas de software para la simulación de cobertura . . . .              43
+        2.4.4 Limitaciones de la planificación tradicional . . . . . . . . . . . . .        44
+   2.5 Fundamentos de inteligencia artificial aplicados a la predicción geoes-
+        pacial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    45
+        2.5.1 Aprendizaje automático supervisado . . . . . . . . . . . . . . . .            46
+        2.5.2 Árboles de decisión       . . . . . . . . . . . . . . . . . . . . . . . . .   47
+        2.5.3 Métodos de ensamble y bagging . . . . . . . . . . . . . . . . . .             49
+        2.5.4 El algoritmo Random Forest . . . . . . . . . . . . . . . . . . . . .          49
+        2.5.5 Evaluación de modelos de clasificación . . . . . . . . . . . . . .            51
+        2.5.6 Aprendizaje automático sobre datos geoespaciales . . . . . . . .              52
+
+Referencias                                                                                 54
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                  6
+
+
+                              Abreviaciones y acrónimos
+
+2G segunda generación de telefonía móvil. 18, 20, 36
+
+3G tercera generación de telefonía móvil. 18, 20, 36
+
+3GPP Third Generation Partnership Project. 20
+
+4G cuarta generación de telefonía móvil. 9, 12, 18, 20, 36, 37
+
+5G quinta generación de telefonía móvil. 8, 11, 12, 37, 38
+
+
+ARCOTEL Agencia de Regulación y Control de las Telecomunicaciones. 9, 11, 12,
+      33, 34, 36, 37
+
+
+CART árboles de clasificación y regresión (Classification and Regression Trees). 47,
+      49
+
+CNT Corporación Nacional de Telecomunicaciones. 35–37
+
+CONATEL Consejo Nacional de Telecomunicaciones. 34
+
+
+DEM modelo digital de elevación (Digital Elevation Model). 41–43
+
+
+GIS sistema de información geográfica. 42–45, 52
+
+
+IA inteligencia artificial. 10, 45, 46
+
+ITM Irregular Terrain Model. 44
+
+
+LOS línea de vista (Line of Sight). 14
+
+LOT Ley Orgánica de Telecomunicaciones. 34
+
+LTE Long Term Evolution. 10, 12, 43
+
+
+MINTEL Ministerio de Telecomunicaciones y de la Sociedad de la Información. 34
+
+ML aprendizaje automático. 46, 52
+
+
+NLOS sin línea de vista (Non Line of Sight). 14
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                             7
+
+
+OOB out-of-bag. 49, 51
+
+
+PIRE potencia isotrópica radiada equivalente. 19, 20
+
+
+RF Random Forest. 45, 46, 49–51, 53
+
+RSCP Received Signal Code Power . 20
+
+RSRP Reference Signal Received Power . 20
+
+
+SENATEL Secretaría Nacional de Telecomunicaciones. 34
+
+SMA servicio móvil avanzado. 35, 38
+
+SRTM Shuttle Radar Topography Mission. 42, 43
+
+SUPERTEL Superintendencia de Telecomunicaciones. 34
+
+
+UHF Ultra High Frequency . 44
+
+
+VHF Very High Frequency . 44
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     8
+
+
+                             Capítulo 1 Introducción
+
+En este capítulo se expone el contexto del presente Trabajo de Integración Curricular.
+En particular, la Sección 1.1 describe la problemática de la desviación de cobertura en
+las redes móviles y las limitaciones de los métodos convencionales de planificación,
+tomando como antecedente la situación del servicio móvil en la parroquia El Valle. Por
+otra parte, la Sección 1.2 presenta la solución propuesta y las razones que justifican
+su desarrollo. Finalmente, la Sección 1.3 detalla el objetivo general y los objetivos
+específicos que definen este trabajo.
+
+
+1.1. Identificación del problema y antecedentes
+
+
+Las redes móviles, por su naturaleza dinámica, exigen una optimización continua para
+prevenir el deterioro en la calidad del servicio [1]. Uno de los problemas más críticos
+es la desviación de cobertura celular, que se manifiesta en fenómenos como la cober-
+tura cruzada (cuando la señal de una celda excede su límite legítimo e interfiere con
+las celdas vecinas, causando interrupciones) o en la aparición de agujeros y zonas
+de cobertura pobre, donde la señal resulta indetectable pese a encontrarse dentro del
+área de servicio esperada [1, 2]. Este escenario se ha vuelto mucho más complejo
+con la llegada de nuevas tecnologías de acceso. En particular, la quinta generación
+de telefonía móvil (5G), en la cual las frecuencias más altas sufren atenuaciones más
+severas debido a la distancia y a los obstáculos físicos del entorno [3, 4]. En con-
+secuencia, el radio de cobertura de cada estación se reduce de forma drástica, lo
+que incrementa significativamente la cantidad de radiobases necesarias para cubrir
+un territorio [3].
+
+Pese a la magnitud de este desafío, los métodos convencionales para el diseño y la
+ubicación de estaciones base enfrentan importantes limitaciones operativas y compu-
+tacionales [3, 5]. Tradicionalmente, la planificación se sustenta en modelos empíricos
+que simplifican el entorno al representar el efecto de edificaciones, relieve y demás
+obstrucciones mediante parámetros fijos o valores promedio, así como cálculos de la
+pérdida de trayectoria principalmente en función de la distancia [3]. Como resultado,
+estos modelos carecen de la capacidad para reflejar las verdaderas características de
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     9
+
+
+propagación de cada escenario y generan errores significativos en entornos comple-
+jos y heterogéneos [2]. Si bien existen enfoques físicamente más precisos, como la
+simulación mediante trazado de rayos (ray tracing), su aplicación a gran escala resulta
+inviable, debido a que el tiempo de procesamiento crece enormemente según la com-
+plejidad del área [3]. A esto se suma que las herramientas de planificación clásicas
+suelen ofrecer una visión estática de la red, al ignorar las constantes fluctuaciones
+del tráfico y la distribución irregular de los usuarios, lo cual termina congestionando
+ciertas zonas y por tanto degradando el nivel de la señal.
+
+A las limitaciones de la planificación se suman las del control del servicio ya des-
+plegado. En éste ámbito, en nuestro país la Agencia de Regulación y Control de las
+Telecomunicaciones (ARCOTEL) es la encargada de verificar que los mapas predicti-
+vos de cobertura declarados por las operadoras correspondan con la cobertura real,
+y supervisa el cumplimiento de los parámetros de calidad del servicio móvil avanza-
+do en el país. Para verificar en campo dichos niveles de cobertura y de calidad, la
+agencia recurre principalmente a los drive tests, es decir, recorridos de medición con
+equipos especializados a lo largo de rutas definidas. Estas campañas, sin embargo,
+se limitan a trayectos y períodos puntuales, por lo que no permiten auditar de manera
+continua la totalidad del territorio ni contrastar a gran escala los mapas declarados
+con el estado real del servicio, especialmente en zonas rurales y periurbanas.
+
+Un ejemplo de este tipo de zonas es El Valle, parroquia rural del cantón Cuenca ubi-
+cada al sureste de la ciudad y colindante con su área urbana. En el presente Trabajo
+de Integración Curricular, esta parroquia se plantea como escenario de análisis. En tal
+contexto, los mapas predictivos de cobertura de cuarta generación de telefonía mó-
+vil (4G) de la operadora Movistar para la parroquia El Valle, provistos por ARCOTEL,
+evidencian de forma clara la fragmentación del servicio móvil en la zona. Como se
+observa en la Figura 1.1, la cobertura de alta intensidad se concentra en los sectores
+norte y centro de la parroquia, mientras que las zonas sur, este y periféricas presen-
+tan predominantemente cobertura baja o media, con amplias áreas sin servicio, lo que
+limita el acceso a los servicios de banda ancha móvil.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     10
+
+
+
+
+Figura 1.1: Cobertura predictiva 4G (LTE) de la operadora Movistar en la parroquia El
+Valle. Fuente: ARCOTEL.
+
+
+1.2. Propuesta y justificación
+
+
+A partir del problema descrito, en el presente Trabajo de Integración Curricular se pro-
+pone el diseño y la implementación de un modelo predictivo basado en inteligencia
+artificial (IA) que, a partir del análisis de datos geoespaciales, topográficos y demo-
+gráficos, genere y evalúe múltiples alternativas de ubicación para nuevas estaciones
+base de tecnología Long Term Evolution (LTE) en zonas con cobertura deficiente, to-
+mando como caso de estudio la parroquia El Valle del cantón Cuenca. El modelo em-
+pleará como variables de entrada mapas predictivos de cobertura móvil de segunda
+(2G), tercera (3G) y cuarta generación (4G), curvas de nivel e información topográfica,
+ubicaciones de infraestructuras clave, como hospitales, escuelas y urbanizaciones, y
+mapas de conductividad del suelo para el análisis de propagación de la señal. El sis-
+tema se diseñará a partir de datos institucionales procesados mediante software libre
+de información geográfica. Posteriormente, con dicha información, se entrenará un
+algoritmo de aprendizaje automático para luego validar sus recomendaciones frente a
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                      11
+
+
+una herramienta tradicional de simulación de cobertura. Finalmente, se publicarán los
+resultados en una plataforma web interactiva.
+
+La elección de la tecnología 4G (LTE) como capa principal de análisis responde a una
+doble motivación. Por un lado, LTE constituye la infraestructura de mayor despliegue
+actual en el país, lo que garantiza la disponibilidad de datos de cobertura, así como
+la posibilidad de aplicar de forma inmediata los resultados. Por otro lado, su plani-
+ficación presenta desafíos metodológicos directamente extrapolables a las redes de
+quinta generación, dado que el despliegue inicial de 5G se realiza en la modalidad
+Non-Standalone (NSA), en la que la nueva red se apoya sobre la infraestructura LTE
+existente para el plano de control y la señalización. Optimizar la ubicación de las esta-
+ciones base 4G constituye, por tanto, un precedente metodológico directo que sienta
+las bases para una densificación futura hacia 5G.
+
+El desarrollo de este modelo responde a una necesidad concreta y verificable del
+sector de las telecomunicaciones en Ecuador. Frente a las herramientas tradiciona-
+les, como Radio Mobile, que únicamente simulan escenarios previamente definidos
+por un ingeniero, sin ofrecer comparativas ni recomendaciones basadas en datos. La
+propuesta aporta un valor diferencial al automatizar la generación y la evaluación de
+alternativas de ubicación, incorporando variables objetivas de cobertura, topografía
+y demografía. De este modo, se reduce la dependencia de criterios subjetivos y se
+disminuye la necesidad de costosas campañas de medición en campo. Además, el
+sistema resultante es replicable para otras zonas del país, por lo que constituye una
+herramienta de apoyo a la toma de decisiones tanto para las operadoras móviles como
+para ARCOTEL en sus labores de regulación y planificación.
+
+
+1.3. Objetivos
+
+
+En esta sección se describe el objetivo general del presente Trabajo de Integración
+Curricular y los objetivos específicos que permiten cumplirlo.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    12
+
+
+1.3.1. Objetivo general
+
+
+Desarrollar un modelo predictivo basado en inteligencia artificial para recomendar ubi-
+caciones adecuadas de nuevas estaciones base en zonas con cobertura 4G (LTE)
+deficiente, como precedente metodológico para el despliegue de redes 5G, utilizando
+la parroquia El Valle como escenario de evaluación del sistema.
+
+
+1.3.2. Objetivos específicos
+
+
+  1. Obtener y estructurar los datos de entrada del modelo —incluyendo mapas de
+     cobertura móvil, priorizando la tecnología 4G (LTE) como capa de análisis prin-
+     cipal, ubicaciones georreferenciadas de radiobases existentes y topografía de la
+     parroquia El Valle— a partir de fuentes institucionales como ARCOTEL.
+
+  2. Implementar un modelo de inteligencia artificial que analice y recomiende ubica-
+     ciones para nuevas radiobases según criterios de cobertura, topografía y bene-
+     ficio social.
+
+  3. Evaluar el desempeño del modelo propuesto mediante la comparación de sus
+     resultados con simulaciones obtenidas en herramientas tradicionales de planifi-
+     cación de redes.
+
+  4. Desarrollar una plataforma web interactiva que permita visualizar y comparar
+     sobre mapas las ubicaciones recomendadas por el modelo.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     13
+
+
+                             Capítulo 2 Marco Teórico
+
+Dentro de este capítulo se reúnen los fundamentos teóricos del presente Trabajo de
+Integración Curricular. En primer lugar, la Sección 2.1 aborda los principios de propa-
+gación de señal en redes móviles, describiendo los mecanismos físicos que determi-
+nan cómo viajan las ondas de radio, las métricas de señal relevantes y los modelos
+tradicionales de predicción de cobertura. La Sección 2.2 recorre la evolución de las
+tecnologías de telefonía móvil desde la segunda hasta la cuarta generación, y expo-
+ne las perspectivas hacia la quinta generación. La Sección 2.3 describe la historia y
+el desarrollo de las operadoras móviles en Ecuador. La Sección 2.4 presenta los en-
+foques y herramientas tradicionales utilizados en la planificación de redes celulares,
+identificando sus alcances y limitaciones. Finalmente, la Sección 2.5 introduce los fun-
+damentos de inteligencia artificial dentro del contexto de la predicción geoespacial.
+
+
+2.1. Fundamentos de propagación de señal en redes móviles
+
+
+La cobertura de una red móvil depende de la forma en que las ondas de radio via-
+jan desde la estación base hasta el terminal del usuario. Comprender este proceso
+permite interpretar los mapas de cobertura utilizados en este trabajo y justificar las
+variables de entrada del modelo propuesto. Esta sección se organiza en cinco partes.
+La Sección 2.1.1 describe el canal radioeléctrico móvil y los mecanismos básicos de
+propagación. La Sección 2.1.2 explica cómo varía la potencia recibida con la distan-
+cia y con el entorno. La Sección 2.1.3 analiza el efecto de la frecuencia, del terreno
+y de las características eléctricas del suelo. La Sección 2.1.4 presenta el balance de
+enlace y los umbrales que definen la cobertura. Finalmente, la Sección 2.1.5 revi-
+sa los modelos de propagación empleados para predecir la cobertura, junto con sus
+limitaciones.
+
+
+2.1.1. El canal radioeléctrico móvil y los mecanismos de propagación
+
+
+El canal radioeléctrico móvil es el medio por el que viaja la señal entre la estación
+base y el terminal del usuario. A diferencia de otros medios de transmisión, este canal
+no es estable. El terminal cambia de posición, y el entorno, compuesto por el relieve,
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     14
+
+
+las edificaciones y la vegetación, modifica la señal en cada punto. Por esta razón, la
+potencia que llega al receptor varía en el espacio y en el tiempo [6, 7].
+
+El caso más simple de propagación ocurre en el espacio libre, cuando existe una
+trayectoria directa y despejada entre las antenas. En esta condición, la pérdida básica
+de propagación se calcula con la Ecuación (2.1), derivada del modelo de Friis [7]:
+
+
+                         Lbf = 32.45 + 20 log10 (f ) + 20 log10 (d)               (2.1)
+
+
+donde Lbf es la pérdida básica en dB, f es la frecuencia en MHz y d es la distancia
+en km. La ecuación muestra que la pérdida crece con la distancia y con la frecuencia.
+Este valor representa el mínimo teórico, pues en un entorno real las pérdidas siempre
+son mayores. Por ello, el espacio libre se emplea como referencia de comparación [6].
+
+En un escenario móvil real, la señal llega al receptor a través de varios caminos ge-
+nerados por tres mecanismos básicos [6]. La reflexión (reflection) se produce cuando
+la onda incide sobre superficies de gran tamaño en comparación con su longitud de
+onda, como el suelo o las fachadas de los edificios. La difracción (diffraction) ocurre
+cuando la onda encuentra el borde de un obstáculo, como la cima de un cerro, y logra
+curvarse para alcanzar puntos ubicados detrás de él. La dispersión (scattering) apa-
+rece cuando la onda choca con objetos pequeños o con superficies rugosas, como la
+vegetación, y se reparte en múltiples direcciones. La Figura 2.1 ilustra estos tres me-
+canismos junto con la componente de línea de vista (line-of-sight component) en un
+escenario móvil típico. La figura también muestra el ensombrecimiento (shadowing),
+un efecto que se describe en la Sección 2.1.2.
+
+La existencia de una trayectoria directa define dos condiciones de propagación. Cuan-
+do las antenas se ven entre sí, el enlace opera en condición de línea de vista (Line
+of Sight) (LOS). Cuando un obstáculo bloquea esa trayectoria, el enlace opera en
+condición sin línea de vista (Non Line of Sight) (NLOS) [6]. La visibilidad radioeléc-
+trica es más exigente que la visual. Alrededor de la trayectoria directa se forma un
+volumen elipsoidal, conocido como primera zona de Fresnel, que concentra la mayor
+parte de la energía. La Figura 2.2 ilustra las tres primeras zonas de Fresnel alrede-
+dor del trayecto de LOS entre dos antenas. Si un obstáculo invade la primera zona,
+aparecen pérdidas adicionales aunque exista visibilidad óptica. Como criterio práctico,
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                      15
+
+
+
+
+Figura 2.1: Mecanismos de propagación en un escenario móvil típico. Fuente: elabo-
+ración propia, con base en [8].
+
+se recomienda mantener despejado al menos el 60 % del radio de esta zona [6, 7].
+En territorios con relieve irregular, como los valles interandinos, el terreno invade con
+frecuencia la primera zona de Fresnel. En estos casos, la difracción se convierte en el
+mecanismo dominante y el perfil del terreno pasa a ser el factor que decide la cober-
+tura [7].
+
+
+
+
+Figura 2.2: Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente:
+elaboración propia, con base en [9].
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                             16
+
+
+2.1.2. Pérdida de trayectoria, ensombrecimiento y desvanecimientos
+
+
+La potencia recibida en un canal móvil varía en tres escalas distintas [6]. La primera
+es la pérdida de trayectoria (path loss), que corresponde a la disminución promedio de
+la potencia con la distancia. La segunda es el ensombrecimiento (shadowing), una va-
+riación lenta causada por los obstáculos de gran tamaño presentes en el entorno. La
+tercera es el desvanecimiento de pequeña escala (fading), una variación rápida pro-
+ducida por la propagación multitrayecto. La Figura 2.3 muestra cómo se superponen
+estos tres efectos a medida que el receptor se aleja del transmisor.
+
+                                                                              Pérdida media (path loss)
+       Potencia recibida (dBm)
+
+
+
+
+                                                                              Ensombrecimiento
+                                                                              (variación lenta)
+                                                                              Desvanecimiento de pequeña
+                                                                              escala (variación rápida)
+
+
+
+
+                                 Distancia entre el transmisor y el receptor (escala logarítmica)
+
+Figura 2.3: Variación de la potencia recibida en función de la distancia. Fuente: elabo-
+ración propia, con base en [6].
+
+
+La pérdida de trayectoria se representa mediante el modelo log-distancia de la Ecua-
+ción (2.2) [6]:                                                                       
+                                                                                  d
+                                                 L(d) = L(d0 ) + 10 n log10                                (2.2)
+                                                                                  d0
+
+donde L(d) es la pérdida media a la distancia d, d0 es una distancia de referencia y
+n es el exponente de pérdida. El exponente indica la rapidez con la que se atenúa la
+señal y depende del entorno. La Tabla 2.1 presenta valores típicos de este parámetro.
+En el espacio libre n vale 2, mientras que en entornos urbanos con obstrucciones
+puede llegar a 5, lo que implica una atenuación mucho más rápida.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    17
+
+
+Tabla 2.1: Valores típicos del exponente de pérdida de trayectoria según el entorno.
+Fuente: adaptada de [6].
+       Entorno                                       Exponente de pérdida n
+       Espacio libre                                              2
+       Radio celular en zona urbana                           2.7 a 3.5
+       Radio celular urbano con ensombrecimiento                3a5
+       Interior de edificios con línea de vista               1.6 a 1.8
+       Interior de edificios con obstrucciones                  4a6
+
+
+
+El ensombrecimiento refleja el hecho de que dos puntos ubicados a la misma distan-
+cia de la estación base pueden recibir niveles de señal muy distintos. La causa son los
+obstáculos que se interponen en cada trayecto, como cerros, arboledas o edificacio-
+nes. Este efecto se modela como una variable aleatoria con distribución log-normal,
+con desviaciones típicas de entre 6 y 10 dB en entornos exteriores [6, 7]. Su con-
+secuencia práctica es que la cobertura se define en términos estadísticos. Por ello,
+el diseño de la red incluye una reserva de potencia, llamada margen de ensombre-
+cimiento, para garantizar el servicio en un porcentaje alto de las ubicaciones, por lo
+general entre el 90 y el 95 % [6].
+
+El desvanecimiento de pequeña escala se origina cuando las réplicas de la señal que
+llegan por distintos caminos se suman con fases diferentes. El resultado son variacio-
+nes profundas y rápidas del nivel recibido, incluso en desplazamientos comparables
+a la longitud de onda. Cuando no existe una componente dominante, la envolvente
+de la señal sigue una distribución de Rayleigh. Cuando existe una trayectoria directa
+fuerte, sigue una distribución de Rice [6, 7]. Los estudios de cobertura trabajan con
+la pérdida media y el ensombrecimiento, mientras que el desvanecimiento rápido se
+absorbe dentro de los márgenes de diseño [7].
+
+
+2.1.3. Efecto de la frecuencia, del terreno y del suelo
+
+
+Además de la distancia, tres factores del entorno determinan el alcance real de una
+estación base: la frecuencia de operación, el relieve del terreno y las características
+eléctricas del suelo.
+
+La frecuencia influye de dos maneras. Por un lado, la pérdida básica crece con la
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     18
+
+
+frecuencia, como indica la Ecuación (2.1). Por otro lado, la difracción pierde eficacia
+a medida que la frecuencia aumenta, de modo que los obstáculos generan sombras
+más severas [6, 7]. En consecuencia, las bandas bajas, como las de 700 y 850 MHz,
+producen celdas extensas y penetran mejor en las edificaciones. Las bandas medias
+y altas, como las de 1900 y 2100 MHz, ofrecen mayor capacidad, pero exigen más
+estaciones para cubrir la misma área. Por esta razón, la cobertura de las tecnologías
+desplegadas en bandas bajas suele ser más amplia que la de aquellas que operan en
+bandas superiores. La Figura 2.4 ilustra este comportamiento con los mapas predicti-
+vos de cobertura de la operadora CONECEL en la ciudad de Cuenca. La huella de la
+red 2G, desplegada en bandas más bajas, cubre el centro urbano y sus alrededores
+de forma casi continua (Figura 2.4(a)). En cambio, las huellas de 3G y de 4G se con-
+centran alrededor de los emplazamientos de las estaciones base y dejan más zonas
+con cobertura media o baja entre ellos (Figuras 2.4(b) y 2.4(c)).
+
+El terreno define la existencia de línea de vista entre la estación base y el usuario.
+Las elevaciones generan zonas de sombra radioeléctrica detrás de ellas, y el perfil del
+terreno a lo largo del trayecto determina las pérdidas por difracción [7]. A este factor
+se suma el tipo de ocupación del suelo. Un entorno urbano denso, uno suburbano
+y uno rural producen niveles de atenuación diferentes, por lo que los modelos de
+propagación los tratan como categorías separadas [6].
+
+Por último, el suelo participa de forma directa en la propagación. Una parte de la
+energía llega al receptor tras reflejarse en la superficie terrestre, y la intensidad de
+esa reflexión depende de la conductividad y de la permitividad del terreno [6]. Estos
+parámetros varían según el tipo de superficie, por ejemplo, suelo húmedo, suelo seco
+o zonas urbanizadas, y se encuentran caracterizados por frecuencia [10]. Debido a
+esto, la información sobre las características del suelo forma parte de los insumos
+habituales en los estudios de propagación y de cobertura.
+
+
+2.1.4. Nivel de señal, balance de enlace y umbrales de cobertura
+
+
+El nivel de señal se expresa en dBm, es decir, en decibelios con referencia a un miliva-
+tio. Esta escala logarítmica facilita el manejo del amplio rango de potencias presente
+en un enlace móvil, desde vatios en el transmisor hasta valores cercanos a 10−12
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    19
+
+
+
+
+                    (a)                                         (b)
+
+
+
+
+                                         (c)
+
+Figura 2.4: Comparación de los mapas predictivos de cobertura de la operadora CO-
+NECEL en la ciudad de Cuenca, clasificados por niveles. (a) Cobertura 2G. (b) Co-
+bertura 3G. (c) Cobertura 4G (LTE). Fuente: elaboración propia a partir de datos de
+ARCOTEL.
+
+vatios en el receptor [7].
+
+El balance de enlace es la herramienta que relaciona la potencia transmitida con la po-
+tencia recibida. Parte de la potencia isotrópica radiada equivalente (PIRE), que combi-
+na la potencia del transmisor con la ganancia de su antena, y descuenta las pérdidas
+del trayecto, como se muestra en la Ecuación (2.3) [7]:
+
+
+                              PRX = PIRE − Lb + GRX                               (2.3)
+
+
+donde PRX es la potencia recibida en dBm, Lb es la pérdida total de propagación en
+dB y GRX es la ganancia de la antena receptora en dB. El receptor necesita un nivel
+mínimo de señal para operar con calidad aceptable, conocido como sensibilidad. La
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     20
+
+
+Tabla 2.2: Métricas de nivel de señal por generación de telefonía móvil. Fuente: ela-
+boración propia, con base en [7, 11].
+            Generación Métrica Descripción
+             2G            RxLev     Nivel de potencia recibida de la por-
+                                     tadora de la celda servidora
+             3G            RSCP      Potencia recibida del código del ca-
+                                     nal piloto
+             4G            RSRP      Potencia promedio recibida de las
+                                     señales de referencia de la celda
+
+
+diferencia entre la PIRE y la sensibilidad, sumada a la ganancia de la antena recep-
+tora, define la pérdida máxima que el enlace puede tolerar. Al combinar ese valor con
+un modelo de propagación se obtiene el alcance de la celda [6, 7].
+
+Cada generación de telefonía móvil utiliza su propia métrica para medir el nivel de
+señal recibido. En las redes 2G se emplea el parámetro RxLev, que corresponde al
+nivel de potencia recibido de la celda servidora. En las redes 3G se utiliza la Received
+Signal Code Power (RSCP), que mide la potencia recibida del canal piloto. En las re-
+des 4G se emplea la Reference Signal Received Power (RSRP), definida por el Third
+Generation Partnership Project (3GPP) como la potencia promedio recibida de las se-
+ñales de referencia de la celda [11]. La Tabla 2.2 resume estas métricas. Un aspecto
+importante es que la RSRP se mide sobre un conjunto reducido de subportadoras
+y no sobre el canal completo. Por este motivo, sus valores numéricos resultan más
+bajos que los de las métricas de 2G y 3G, y los umbrales de cobertura de tecnologías
+distintas no son comparables entre sí de forma directa [11].
+
+En la práctica, se considera que un punto del territorio tiene cobertura cuando el nivel
+de señal estimado o medido supera un umbral definido, con una probabilidad determi-
+nada. A partir de este criterio, la cobertura se representa en mapas que clasifican el
+territorio en niveles, por ejemplo, cobertura alta, media y baja, según rangos de poten-
+cia recibida [12]. Las leyendas de la Figura 2.4 muestran esta clasificación: las redes
+2G y 3G emplean umbrales de −85 a −105 dBm, mientras que la red 4G, al medir con
+la RSRP, emplea umbrales de −100 a −140 dBm.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                      21
+
+
+2.1.5. Modelos de propagación para la predicción de cobertura
+
+
+Medir el nivel de señal en cada punto del territorio no resulta práctico. Por ello, la
+cobertura se estima mediante modelos de propagación, es decir, expresiones que
+predicen la pérdida de trayectoria en función de la frecuencia, la distancia, las alturas
+de las antenas y las características del entorno. Según su origen, estos modelos se
+clasifican en empíricos, semiempíricos y deterministas [6, 7].
+
+Los modelos empíricos se construyen a partir de campañas de medición y ajustan
+fórmulas al comportamiento observado. El más difundido es el modelo de Okumura-
+Hata, que convierte las curvas experimentales de Okumura en expresiones matemá-
+ticas. Es válido para frecuencias de 150 a 1500 MHz y distancias de 1 a 20 km, e
+incluye correcciones para entornos urbanos, suburbanos y rurales [6, 7]. El modelo
+COST 231 extiende este rango hasta 2000 MHz, lo que permite cubrir las bandas de
+1800 y 1900 MHz [7]. Existen también modelos semiempíricos, que combinan formu-
+laciones teóricas, como la difracción sobre los tejados, con ajustes experimentales [7].
+La principal ventaja de estas dos familias es su bajo costo computacional.
+
+Los modelos deterministas calculan la propagación en cada sitio a partir de la física
+del problema. El ejemplo más representativo es el trazado de rayos (ray tracing), que
+reconstruye las trayectorias de reflexión y difracción sobre una base cartográfica de-
+tallada del terreno y de las edificaciones, su precisión es alta. Sin embargo, requiere
+información muy detallada del entorno y su tiempo de cómputo crece con la compleji-
+dad del área, lo que hace inviable su aplicación a gran escala [3].
+
+Las limitaciones de estos enfoques motivan la búsqueda de alternativas. Los modelos
+empíricos representan el entorno mediante parámetros fijos o valores promedio, por
+lo que no capturan la heterogeneidad real del relieve ni de las edificaciones, y generan
+errores significativos en escenarios complejos [2, 3]. Los modelos deterministas, por
+su parte, trasladan el problema al costo computacional [3]. Frente a este panorama,
+los enfoques basados en datos aprenden la relación entre las variables del entorno
+y el nivel de señal a partir de ejemplos, y alcanzan una precisión competitiva con un
+costo de cálculo menor [1, 13].
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     22
+
+
+2.2. Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas hacia
+5G
+
+
+La telefonía móvil ha experimentado una evolución continua desde sus primeras ver-
+siones digitales hasta los sistemas actuales, impulsada siempre por la necesidad de
+ofrecer mayor capacidad, velocidades más altas y servicios más variados. En este
+apartado se presenta dicha evolución, empezando por la Sección 2.2.1, que describe
+la tecnología de segunda generación GSM, su arquitectura, su interfaz de radio y las
+extensiones de datos que introdujo con GPRS y EDGE. La Sección 2.2.2 aborda la
+tercera generación con UMTS, que reemplazó la interfaz de radio por WCDMA y evo-
+lucionó hacia velocidades mucho mayores mediante HSPA. La Sección 2.2.3 trata la
+cuarta generación con LTE, un sistema completamente basado en IP que simplificó la
+arquitectura de red y amplió drásticamente las capacidades de datos. Finalmente, la
+Sección 2.2.4 expone brevemente las perspectivas de la quinta generación con NR,
+sus escenarios de uso y sus tecnologías clave.
+
+
+2.2.1. 2G: GSM
+
+
+La segunda generación de telefonía móvil, conocida como GSM (Global System for
+Mobile Communications), nació como una respuesta europea a la necesidad de te-
+ner un sistema celular común entre países. Su origen se remonta a 1982, cuando la
+CEPT (Conferencia Europea de Administraciones de Correos y Telecomunicaciones)
+creó el llamado Groupe Spécial Mobile, un grupo de trabajo encargado de diseñar un
+estándar digital que reemplazara a los sistemas analógicos de primera generación, los
+cuales eran incompatibles entre sí y muy vulnerables al fraude. En 1989 este grupo
+pasó a formar parte del ETSI (Instituto Europeo de Normas de Telecomunicaciones).
+El estándar se publicó por fases (Fase 1, Fase 2 y Fase 2+), lo que permitió que la tec-
+nología evolucionara de forma ordenada e incorporara nuevas bandas de frecuencia
+como DCS 1800 en Europa y PCS 1900 en Norteamérica [14].
+
+A diferencia de sus antecesores analógicos, GSM es un sistema completamente di-
+gital que funciona con conmutación de circuitos, es decir, cuando dos dispositivos
+móviles establecen una conexión, la red reserva un camino exclusivo entre ambos
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     23
+
+
+durante toda la llamada. Este camino se establece a través del MSC (Mobile Swit-
+ching Center ), que es el corazón de la red y se encarga de conmutar las llamadas,
+gestionar la movilidad de los usuarios y conectarse con otras redes, incluida la red
+telefónica fija [15, 16]. En cuanto al acceso al medio, GSM combina dos técnicas: FD-
+MA, que divide el espectro en portadoras de 200 kHz cada una, y TDMA, que divide
+cada portadora en 8 ranuras de tiempo dentro de una trama de 4.615 ms, de modo
+que hasta 8 usuarios pueden compartir una misma frecuencia [15, 17]. Originalmente
+el sistema operaba en la banda de 900 MHz, pero luego se extendió a 1800 MHz y
+1900 MHz para aumentar la capacidad. La modulación empleada es GMSK, elegida
+por su eficiencia y robustez frente a interferencias [14, 16].
+
+La arquitectura de la red GSM se organiza en subsistemas bien definidos. Por un lado
+está el BSS (Base Station Subsystem), encargado de toda la parte inalámbrica, com-
+puesto por las BTS (Base Transceiver Station), que son las antenas y transceptores
+que se comunican directamente con los teléfonos, y las BSC (Base Station Contro-
+ller ), que controlan a varias BTS, asignan canales de radio y gestionan los traspasos
+entre celdas cercanas.
+
+Por otro lado está el NSS (Network Switching Subsystem), donde se encuentra el
+MSC como centro de conmutación, junto con varias bases de datos fundamentales: el
+HLR (Home Location Register ), que guarda los datos permanentes de cada abonado
+como su número y los servicios contratados, el VLR (Visitor Location Register ), que
+almacena información temporal de los usuarios que se encuentran en la zona de un
+MSC determinado, el AuC (Authentication Center ), que contiene las claves secretas
+para autenticar a los usuarios, y el EIR (Equipment Identity Register ), que registra la
+identidad de los equipos y permite bloquear teléfonos robados.
+
+Todo esto se complementa con el OMC (Operations and Maintenance Center ), desde
+donde el operador supervisa y administra la red, y con el subsistema de red inteligente
+(IN), que hace posibles servicios como las cuentas prepago [15, 16]. La Figura 2.5
+muestra esta arquitectura y las interfaces que enlazan sus elementos: la interfaz Um
+conecta la estación móvil con la BTS, la interfaz Abis une la BTS con su BSC y la
+interfaz A comunica el BSS con el NSS, mientras que el OMC supervisa la red a través
+de la interfaz Q3. En la figura aparece además el transcodificador (TC), ubicado entre
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                24
+
+
+la BSC y el MSC mediante la interfaz Ater, que comprime la voz para transportarla de
+forma eficiente dentro de la red [16].
+
+                                    Subsistema de operación y mantenimiento (OSS)
+
+                                                        OMC
+
+                                                                                Q3
+
+                     Um           Abis              Ater         A
+
+                           BTS              BSC            TC            MSC         VLR
+                                                                                     D
+         Terminal
+                                                                           C
+                           BTS                                                       HLR
+       SIM                                                                           H
+
+          MS               BTS              BSC            TC                        AuC
+
+                                                                            F
+                                                                                     EIR
+                           BTS                                              I
+                                                                                     GCR
+
+                                                                         Subsistema de
+                            Subsistema de estación base (BSS)        conmutación de red (NSS)
+
+
+
+Figura 2.5: Arquitectura de la red GSM con sus principales subsistemas e interfaces.
+Fuente: elaboración propia, con base en [16].
+
+Del lado del usuario se encuentra la MS (Mobile Station), que es el teléfono junto con
+la tarjeta SIM (Subscriber Identity Module). La SIM fue una de las grandes innova-
+ciones de GSM, ya que separa la identidad del abonado del equipo físico: en ella se
+guardan la identidad del usuario, las claves de autenticación y datos como los contac-
+tos, lo que permite cambiar de teléfono simplemente moviendo la tarjeta [14, 17]. En
+materia de seguridad, GSM introdujo mecanismos que los sistemas analógicos no te-
+nían: la red autentica al usuario mediante un desafío criptográfico basado en la clave
+almacenada en la SIM y en el AuC, y además cifra la comunicación por la interfaz de
+radio, protegiendo la privacidad de las conversaciones y reduciendo drásticamente la
+clonación y el fraude [14, 17].
+
+Dos capacidades hicieron de GSM un sistema verdaderamente móvil a nivel inter-
+nacional: el handover y el roaming. El handover es el procedimiento por el cual una
+llamada en curso se transfiere de una celda a otra sin cortarse mientras el usuario
+se desplaza, y existen varios tipos dependiendo si el cambio ocurre entre BTS de
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   25
+
+
+una misma BSC, entre BSC distintas o incluso entre MSC diferentes. El roaming, por
+su parte, permite que un abonado utilice su teléfono en redes de otros operadores o
+países gracias a la interacción entre el HLR de su red de origen y el VLR de la red
+visitada, siempre que existan acuerdos entre operadores [16, 17].
+
+En cuanto a los servicios, GSM se diseñó principalmente para voz, con códecs que
+comprimen la señal a 13 kbps en su versión full rate, además de versiones half rate
+y enhanced full rate con mejor calidad. Sin embargo, el servicio que resultó ser un
+éxito inesperado fue el SMS (Short Message Service), que permite enviar mensajes
+de texto cortos tanto de punto a punto como en modo difusión a todas las personas de
+una celda. También se ofrecieron servicios de datos por conmutación de circuitos con
+velocidades de entre 9.6 y 14.4 kbps, fax, y servicios suplementarios como llamada en
+espera, desvío de llamadas, bloqueo de llamadas e identificación del número llamante
+[14, 15].
+
+Con el crecimiento del interés por el acceso a datos, GSM evolucionó dentro de la mis-
+ma generación con dos mejoras importantes. La primera fue GPRS (General Packet
+Radio Service), a veces llamada 2.5G, que agregó a la red una parte de conmutación
+de paquetes con nuevos nodos como el SGSN (Serving GPRS Support Node) y el
+GGSN (Gateway GPRS Support Node), permitiendo que los usuarios estén siempre
+conectados, paguen por volumen de datos en lugar de por tiempo, y alcancen ve-
+locidades teóricas de hasta 170 kbps, aunque en la práctica rondaban los 60 kbps
+[15, 17]. La segunda fue EDGE (Enhanced Data rates for GSM Evolution), que sin
+cambiar la estructura de la red mejoró la capa física reemplazando la modulación
+GMSK por 8PSK e introduciendo esquemas de modulación y codificación adaptati-
+vos, con lo que se alcanzaron velocidades de hasta 270 kbps teóricos, unos 220 kbps
+reales [15, 17]. Estas mejoras prepararon el camino hacia la tercera generación, pero
+también prolongaron enormemente la vida útil de GSM, que llegó a ser el sistema
+móvil más desplegado del mundo [15].
+
+Sin embargo, por más mejoras que se hicieran, GSM y sus extensiones seguían ata-
+das a una interfaz de radio diseñada para transmitir voz, con canales estrechos de
+200 kHz que limitaban de raíz cualquier aumento significativo de velocidad. Aplica-
+ciones como la navegación web fluida, el correo con archivos adjuntos o el video
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   26
+
+
+demandaban un salto que ya no podía lograrse con parches sobre la red existente.
+Ese salto llegó con la tercera generación, UMTS, que abandonó el esquema TDMA en
+favor de una nueva técnica de acceso de banda ancha y portadoras mucho más am-
+plias, manteniendo al mismo tiempo la red central heredada de GSM y GPRS, tema
+que se desarrolla a continuación [15, 16].
+
+
+2.2.2. 3G: UMTS
+
+
+La tercera generación de telefonía móvil llegó de la mano de UMTS (Universal Mobi-
+le Telecommunications System), un sistema desarrollado bajo el marco IMT-2000 de
+la Unión Internacional de Telecomunicaciones, que utilizó las bandas cercanas a los
+2 GHz para su despliegue. Su interfaz de radio, WCDMA (Wideband Code Division
+Multiple Access), fue seleccionada por el ETSI en enero de 1998 y su estandarización
+pasó a manos del 3GPP (3rd Generation Partnership Project), organismo que desde
+entonces publica las especificaciones de la tecnología móvil en versiones sucesivas
+llamadas releases [18]. El cambio más profundo de UMTS respecto a GSM está en
+la forma de acceder al medio. En lugar de dividir el espectro en frecuencias y ranuras
+de tiempo, WCDMA permite que todos los usuarios transmitan al mismo tiempo y en
+la misma portadora de 5 MHz, distinguiéndolos mediante códigos: cada bit de infor-
+mación se ensancha multiplicándolo por una secuencia de códigos a una velocidad
+de 3.84 millones de chips por segundo (3.84 Mcps), usando códigos de canalización
+OVSF para separar los canales de un mismo usuario y códigos de aleatorización para
+distinguir a los distintos usuarios y estaciones base [15, 18]. Este esquema trae con-
+sigo fenómenos propios, como la necesidad de un control de potencia muy preciso
+para evitar que la cobertura de una celda se reduzca a medida que aumenta su car-
+ga, además del efecto near-far, donde un usuario cercano a la antena bloquea a los
+lejanos [15, 16].
+
+En cuanto a la arquitectura, UMTS mantiene lo desarrollado en GSM pero renueva
+por completo la parte de acceso. El equipo de usuario (UE) está formado por el termi-
+nal y la tarjeta USIM, evolución de la SIM. La red de acceso, llamada UTRAN (UMTS
+Terrestrial Radio Access Network ), se compone del Node B, que es la estación base
+encargada del procesamiento de la capa física, y del RNC (Radio Network Controller ),
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   27
+
+
+que controla varios Node B y administra los recursos de radio, conectándose entre sí
+y con la red central mediante las interfaces Iub, Iur e Iu [16, 18]. La red central de
+UMTS en su primera versión es prácticamente la misma heredada de GSM y GPRS,
+con el MSC y el VLR para las llamadas por circuitos, y el SGSN y el GGSN para los
+datos por paquetes, además del HLR. Esto permitió a los operadores desplegar 3G
+reutilizando su núcleo de red existente y mantener el roaming y la gestión de movi-
+lidad ya conocidos [16, 18]. Posteriormente, con el Release 5, se añadió el IMS (IP
+Multimedia Subsystem), pensado para ofrecer servicios multimedia sobre IP [18]. La
+Figura 2.6 presenta esta arquitectura. En ella se aprecia cómo la interfaz Iu se divi-
+de en dos ramas: IuCS, que conecta la UTRAN con el dominio de circuitos, formado
+por el MSC/VLR y la central de tránsito GMSC que enruta las llamadas hacia otras
+redes, e IuPS, que la conecta con el dominio de paquetes, formado por el SGSN y
+el GGSN. Los registros HLR, AuC y EIR, heredados de GSM, son compartidos por
+ambos dominios [16].
+
+      UE                   UTRAN                   Red central
+
+
+                                            MSC/
+                                                                 GMSC
+                                            VLR
+
+                                         IuCS
+              Uu            Iub
+    USIM/                                                                Otras
+                   NodeB           RNC          EIR HLR AuC              redes
+   Terminal
+                                         IuPS
+                                  Iur
+
+
+                                            SGSN                 GGSN
+                                   RNC
+
+
+Figura 2.6: Arquitectura básica del sistema UMTS con las interfaces de la UTRAN.
+Fuente: elaboración propia, con base en [16].
+
+En sus inicios, UMTS ofrecía velocidades de hasta 384 kbps, con la promesa teórica
+de llegar a 2 Mbps, lo que ya representaba un salto enorme frente a los aproximada-
+mente 60 kbps reales de GPRS y los 220 kbps de EDGE [15, 16]. Sin embargo, las
+mejoras más importantes llegaron después, con la familia de tecnologías conocida
+como HSPA (High Speed Packet Access). La primera fue HSDPA (High Speed Down-
+link Packet Access), estandarizada en el Release 5 en marzo de 2002, que mejoró
+drásticamente la descarga de datos gracias a tres ideas clave: mover el planificador
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   28
+
+
+de recursos desde el RNC hacia el Node B para que las decisiones se tomen mucho
+más rápido, introducir retransmisiones rápidas HARQ directamente en la capa física,
+y usar la modulación 16QAM, que duplica los bits por símbolo frente a la modulación
+anterior. Con esto las velocidades pasaron de 1.8 Mbps iniciales a 3.6, 7.2 y más de
+10 Mbps [19]. Luego, el Release 6, estandarizado en diciembre de 2004, trajo HSUPA
+(High Speed Uplink Packet Access), que aplicó ideas similares al enlace de subida
+(HARQ rápido, planificación en el Node B e intervalos de transmisión más cortos),
+alcanzando entre 1 y 4 Mbps [19]. La evolución no se detuvo ahí: mejoras posteriores
+incorporaron la modulación 64QAM, las antenas MIMO (varias antenas transmitiendo
+en paralelo), la conectividad continua de paquetes y la agregación de varias porta-
+doras, hasta el punto de que HSPA en su Release 11 puede alcanzar teóricamente
+336 Mbps combinando 8 portadoras con MIMO 4 × 4 [16, 19].
+
+En conjunto, las mejoras de UMTS sobre 2G pueden resumirse en velocidades de
+datos decenas de veces mayores, una latencia mucho menor que la de GPRS y ED-
+GE, la capacidad de cursar voz y datos simultáneamente, un uso más eficiente del
+espectro gracias a las portadoras anchas de 5 MHz, y una plataforma pensada desde
+el inicio para servicios multimedia como videollamadas y navegación web en el celular
+[15, 16].
+
+Aun así, UMTS arrastraba compromisos de diseño heredados de su época. Su red
+central seguía dividida en dos dominios, uno de circuitos para la voz y otro de paque-
+tes para los datos, lo que complicaba y encarecía la operación. Además, su arquitec-
+tura de acceso cuenta con el RNC como intermediario, y añadía retardos difíciles de
+eliminar. Aunque HSPA aprovechara al máximo la portadora de 5 MHz, el crecimiento
+explosivo del tráfico de datos exigía anchos de banda mayores, latencias todavía más
+bajas y una red concebida completamente sobre IP. La respuesta del 3GPP a estas
+necesidades llegó en el Release 8 con LTE (Long Term Evolution), un sistema que
+abandonó el CDMA, simplifica radicalmente la arquitectura y elimina por completo el
+dominio de circuitos, tema que se aborda a continuación [15, 16].
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     29
+
+
+2.2.3. 4G: LTE
+
+
+La cuarta generación de telefonía móvil se definió en LTE (Long Term Evolution) con
+un objetivo claro: construir un sistema pensado desde cero para los datos, capaz de
+asegurar la competitividad de las redes móviles a largo plazo. Sus requisitos de dise-
+ño incluían tasas de datos mucho mayores, una latencia inferior a 10 ms en el plano
+de usuario, mayor eficiencia espectral, flexibilidad para operar con anchos de banda
+desde 1.4 hasta 20 MHz, una arquitectura de red simplificada y costos de operación
+más bajos [20]. El cambio de filosofía más importante frente a sus antecesoras es que
+LTE es un sistema completamente basado en IP: desaparece el dominio de conmuta-
+ción de circuitos que GSM y UMTS habían mantenido para la voz. Por lo tanto, toda
+la información, viaja como paquetes [15, 20].
+
+En la interfaz de radio, LTE abandonó el CDMA de banda ancha de UMTS y adoptó
+esquemas basados en OFDM. Para el enlace de bajada utiliza OFDMA (Orthogonal
+Frequency Division Multiple Access), que divide la portadora en cientos de subpor-
+tadoras ortogonales muy angostas y reparte grupos de ellas entre los usuarios, lo
+que ofrece gran flexibilidad, robustez frente a las distorsiones del canal y receptores
+relativamente sencillos. Para el enlace de subida se eligió SC-FDMA (Single Carrier
+FDMA), una variante con menor relación entre potencia pico y potencia promedio
+(PAPR), lo que reduce el consumo de energía y el costo del transmisor del teléfono
+[16, 20]. A esto se suma el uso nativo de MIMO, es decir, múltiples antenas en trans-
+misión y recepción que permiten enviar varios flujos de datos en paralelo por el mismo
+canal, y el prefijo cíclico, que protege la señal contra los ecos producidos por la pro-
+pagación [16, 20]. Con todo esto, LTE alcanza picos de alrededor de 300 Mbps de
+bajada y 75 Mbps de subida con 20 MHz de ancho de banda [16].
+
+La arquitectura también se simplificó radicalmente y por eso se la conoce como arqui-
+tectura plana. El sistema completo se denomina EPS (Evolved Packet System) y se
+divide en dos partes. La red de acceso, E-UTRAN (Evolved UTRAN), está formada
+por un único tipo de nodo denominado eNodeB, el cual absorbe las funciones que
+antes repartían el Node B y el RNC. Es decir, gestiona los recursos de radio, la se-
+guridad del enlace y los handovers, comunicándose directamente con sus vecinos sin
+intermediarios, lo que reduce la latencia y la señalización [16, 20].
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   30
+
+
+La red central, llamada EPC (Evolved Packet Core), se compone del MME (Mobi-
+lity Management Entity), que maneja la señalización, la movilidad y el registro de los
+usuarios, el S-GW (Serving Gateway), que actúa como ancla de movilidad en el plano
+de usuario cuando el teléfono cambia de eNodeB, el P-GW (PDN Gateway ), que co-
+necta con Internet y asigna las direcciones IP, el HSS (Home Subscriber Server ),
+heredero del HLR como base de datos de abonados, y el PCRF (Policy and Char-
+ging Rules Function), encargado de las políticas de calidad de servicio y tarificación
+[16, 20].
+
+Como la voz ya no tiene una red de circuitos propia, las llamadas se cursan como voz
+sobre IP mediante la plataforma IMS, en lo que se conoce como VoLTE, aunque en
+los primeros despliegues se usaron mecanismos de fallback que devolvían al usuario
+a las redes 2G o 3G durante la llamada [15, 20]. La Figura 2.7 ilustra los elementos y
+las interfaces del EPS. Los eNodeB se comunican entre sí mediante la interfaz X2 y
+se conectan a la red central mediante las interfaces S1, que separan la señalización
+dirigida al MME (S1-MME) del tráfico de usuario dirigido al S-GW (S1-U). La figura
+muestra además la interconexión con las redes de acceso heredadas de 2G (GERAN)
+y de 3G (UTRAN), que se integran al EPC a través del SGSN, lo que hace posible la
+movilidad entre tecnologías durante el servicio [16].
+
+Las mejoras de LTE continuaron a través de los releases del 3GPP. El Release 9
+añadió refinamientos como las celdas domésticas (Home eNodeB o femtoceldas) y
+mejoras de beamforming, mientras que el Release 10 dio origen a LTE-Advanced, la
+versión que cumplió formalmente los requisitos de la cuarta generación según la UIT.
+LTE-Advanced introdujo la agregación de portadoras, que permite combinar varias
+portadoras hasta sumar 100 MHz de ancho de banda, elevó el MIMO hasta configu-
+raciones de 8 × 8 en bajada y 4 × 4 en subida, e incorporó técnicas de coordinación
+entre celdas como CoMP y eICIC para reducir la interferencia en los bordes. Con ello,
+las velocidades objetivo superaron 1 Gbps de bajada y 500 Mbps de subida [16, 20].
+Otras capacidades notables son las funciones de configuración y optimización auto-
+máticas de la red (SON), que reducen los costos de operación al automatizar tareas
+que antes requerían intervención manual [16].
+
+En resumen, frente a UMTS, las mejoras de LTE fueron evidentes: velocidades de
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                       31
+
+
+                         GERAN                                   UTRAN
+                                                    Núcleo CS
+                                  BTS                 3GPP           NodeB
+
+
+                                  BSC                 MSC                RNC
+
+
+                                                                   Núcleo PS
+                                                                     3GPP
+
+                                                     SGSN         GGSN           PDN
+
+
+
+
+                                         HSS
+
+                                                                           EPS
+           E-UTRAN                      S6a                               EPC
+                                                     S3
+                           S1-MME                         S4
+              eNodeB                          MME
+
+               X2                         S11
+                           S1-U
+                                                            S5
+              eNodeB                          S-GW                P-GW           PDN
+
+
+
+
+Figura 2.7: Elementos e interfaces del EPS y su interconexión con las redes de acceso
+2G y 3G. Fuente: elaboración propia, con base en [16].
+
+decenas a cientos de veces mayores, latencias de unos pocos milisegundos, una red
+completamente IP con menos nodos y menor costo, anchos de banda flexibles que
+facilitan el despliegue en distintos espectros, y una plataforma que convirtió al teléfono
+en una verdadera terminal de banda ancha móvil [16, 20].
+
+Sin embargo, hacia mediados de la década de 2010 empezó a quedar claro que ni
+siquiera LTE-Advanced bastaría para las posteriores aplicaciones. El tráfico de datos
+móviles crecía de forma explosiva, y al mismo tiempo emergían necesidades muy dis-
+tintas entre sí como el Internet de las cosas (IoT) con miles de millones de dispositivos
+sencillos y de bajo consumo, las aplicaciones críticas como los vehículos autónomos y
+la industria, que exigen latencias de apenas un milisegundo y confiabilidad extrema, y
+la demanda de velocidades de varios gigabits que obligaba a explorar frecuencias mu-
+cho más altas, como las ondas milimétricas, junto con celdas más densas y antenas
+masivas.
+
+Para atender estos diversos escenarios, era necesaria una nueva red e interfaz de
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    32
+
+
+radio. Estos nuevos requerimientos fueron atendidos por la red móvil de quinta gene-
+ración con NR (New Radio) [21].
+
+
+2.2.4. Perspectivas hacia 5G: NR
+
+
+Las perspectivas hacia 5G apuntan a un notorio aumento en la capacidad total de las
+redes respecto a 4G, a conectar una cantidad enorme y diversa de dispositivos y a
+reducir la latencia de ida y vuelta hasta 1 ms, unas diez veces menos que en LTE,
+pensando en aplicaciones como el Internet táctil, los juegos interactivos y la realidad
+virtual y aumentada [21]. Para lograrlo se identificaron tres caminos principales: la
+densificación extrema de la red mediante celdas pequeñas y comunicación directa
+entre dispositivos, el aprovechamiento de las ondas milimétricas (bandas de 30 a
+300 GHz) que ofrecen grandes cantidades de espectro pero exigen haces estrechos
+y direccionales para vencer las pérdidas de propagación, y el massive MIMO, que
+multiplica las antenas en las estaciones base para mejorar la eficiencia espectral. A
+esto se sumaba la idea de una red más flexible y basada en la nube, apoyada en la
+virtualización de funciones (NFV) y las redes definidas por software (SDN) [21].
+
+Estas perspectivas se concretaron en el Release 15 del 3GPP, donde se estandarizó
+la nueva interfaz de radio llamada NR (New Radio). NR fue diseñada desde el inicio
+para ser flexible y atender tres escenarios de uso muy distintos entre sí: eMBB (banda
+ancha móvil mejorada), URLLC (comunicaciones ultra confiables y de baja latencia) y
+mMTC (comunicaciones masivas tipo máquina, orientadas a IoT). Para ello incorpora
+una numerología flexible, es decir, espaciamientos de subportadora y duraciones de
+trama ajustables según la banda y el servicio, y opera en dos rangos de frecuencia:
+FR1, en las bandas tradicionales, y FR2, en las ondas milimétricas (24.25 a 52.6 GHz),
+donde el beamforming resulta indispensable para lograr cobertura y rendimiento [22].
+Los releases posteriores ampliaron el alcance de NR hacia los escenarios previstos
+en la visión de 5G: el Release 16 añadió, entre otros, mejoras de confiabilidad para
+el URLLC industrial, comunicaciones vehiculares mediante sidelink, operación en es-
+pectro no licenciado y posicionamiento [23], mientras que el Release 17 incorporó los
+dispositivos de capacidad reducida (RedCap) para IoT, las redes no terrestres (NTN)
+para comunicación satelital y mejoras de cobertura y MIMO [24].
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    33
+
+
+Un aspecto clave del despliegue de 5G es la arquitectura Non-Standalone (NSA), de-
+finida en el Release 15. Se trata de un modo de operación en el que NR no funciona
+sola, sino apoyada sobre la infraestructura 4G existente: las estaciones base 5G (lla-
+madas en-gNB) se conectan al núcleo de red de LTE, el EPC, en lugar de a un núcleo
+5G propio. Su funcionamiento se basa en la conectividad dual EN-DC (E-UTRAN NR
+Dual Connectivity ), en la que el teléfono se comunica simultáneamente con dos esta-
+ciones: el eNodeB de 4G actúa como nodo maestro, encargándose de la señalización
+y el control de la conexión, mientras que el nodo 5G actúa como nodo secundario y
+aporta su capacidad para acelerar la transferencia de datos [22]. Esta estructura es
+viable desde el punto de vista práctico y económico: permite a los operadores ofre-
+cer las ventajas inmediatas de NR, como mayor capacidad y velocidad, sin tener que
+reemplazar toda su red central, reutilizando la cobertura, la gestión de movilidad y
+la inversión ya realizada en LTE; por eso NSA se concibió como el paso intermedio
+natural del despliegue [22].
+
+
+2.3. Historia y evolución de operadoras móviles en Ecuador
+
+
+El despliegue en el Ecuador de las tecnologías descritas en la sección anterior estuvo
+marcado por la evolución de sus operadoras y de su marco regulatorio. Esta sección
+presenta dicho contexto nacional. La Sección 2.3.1 describe la evolución de las insti-
+tuciones que regulan las telecomunicaciones en el país, desde la apertura del sector
+en la década de 1990 hasta la creación de ARCOTEL. La Sección 2.3.2 presenta el
+origen de las tres operadoras del país y los cambios de propiedad y de marca que
+explican su forma actual. La Sección 2.3.3 recorre el despliegue de cada generación
+en el país, la infraestructura instalada y las bandas de frecuencia en las que opera el
+servicio.
+
+
+2.3.1. Marco institucional y regulatorio de las telecomunicaciones en Ecuador
+
+
+La organización actual del sector de telecomunicaciones ecuatoriano es el resultado
+de una serie de reformas legales. El punto de partida fue la Ley Especial de Telecomu-
+nicaciones, expedida en agosto de 1992. Esta ley reguló la prestación de los servicios
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                      34
+
+
+de telecomunicaciones en el país y creó la Superintendencia de Telecomunicaciones
+(SUPERTEL) como organismo técnico de control del sector [25]. Bajo este marco se
+otorgaron las primeras concesiones de telefonía móvil celular del Ecuador.
+
+En 1995, una ley reformatoria reorganizó la administración del sector [26]. Esta re-
+forma creó el Consejo Nacional de Telecomunicaciones (CONATEL), encargado de la
+administración y regulación de las telecomunicaciones en representación del Estado.
+También creó la Secretaría Nacional de Telecomunicaciones (SENATEL), responsa-
+ble de la ejecución de la política del sector. La SUPERTEL conservó las funciones de
+supervisión y control. Este esquema de tres organismos rigió el sector durante las dos
+décadas siguientes.
+
+La estructura institucional vigente se definió a partir de 2008. La Constitución de ese
+año declaró a las telecomunicaciones como un sector estratégico y como un servicio
+público cuya provisión es responsabilidad del Estado [27]. Sobre esa base, el Decreto
+Ejecutivo No. 8 de 2009 creó el Ministerio de Telecomunicaciones y de la Sociedad
+de la Información (MINTEL), encargado desde entonces de la rectoría de las políti-
+cas públicas del sector [28]. Posteriormente, la Ley Orgánica de Telecomunicaciones
+(LOT), publicada en febrero de 2015, derogó a la ley de 1992 y constituye el marco
+normativo actual [29]. Su artículo 142 creó la Agencia de Regulación y Control de las
+Telecomunicaciones (ARCOTEL) como entidad adscrita al MINTEL. La nueva agen-
+cia asumió en un solo organismo las funciones del CONATEL, de la SENATEL y de
+la SUPERTEL. Entre sus competencias están la administración y el control del es-
+pectro radioeléctrico, el otorgamiento de títulos habilitantes y el control de la calidad
+del servicio y de las obligaciones de los prestadores. La agencia también mantiene
+y publica las estadísticas del sector y determina la información que los prestadores
+deben reportar [29].
+
+
+2.3.2. Origen y evolución de las operadoras
+
+
+Las primeras concesiones de telefonía móvil celular del país se otorgaron en 1993,
+con una duración de 15 años cada una [30]. Una correspondió al Consorcio Ecuato-
+riano de Telecomunicaciones (CONECEL S.A.), que operó con la marca Porta. La otra
+correspondió a OTECEL S.A., que inició con la marca Celular Power. La Figura 2.8 re-
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                          35
+
+
+sume los cambios de propiedad y de marca de las operadoras del país desde ese
+año.
+              1993                   2000                          2011
+         Concesión (Porta)          Telmex                      Marca Claro
+ CONECEL
+
+               1993                             2004
+            Concesión                         Telefónica                                          2025
+          (Celular Power)                     (Movistar)                                    Millicom (Tigo)
+   OTECEL
+                          1997
+                        BellSouth
+
+                                             2003                2010
+                                        Telecsa (Alegro)   Fusión en CNT EP
+       Estatal
+
+
+                     1995            2000           2005         2010         2015   2020        2025
+
+
+
+Figura 2.8: Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con
+sus cambios de propiedad y de marca. Fuente: elaboración propia, con base en [30,
+31].
+
+
+La propiedad de las dos concesionarias cambió en los años siguientes. En 1997, la
+estadounidense BellSouth adquirió el 61 % de las acciones de OTECEL, y el servicio
+pasó a prestarse bajo esa marca. En 2000, la mexicana Telmex adquirió el 60 % de
+CONECEL [30]. En 2004, la española Telefónica compró la totalidad de las acciones
+de OTECEL, que luego adoptó la marca Movistar. En marzo de 2011, la marca Porta
+fue reemplazada por Claro, la marca que América Móvil utiliza en los países donde
+opera [30].
+
+La tercera operadora nació del sector estatal. En 2003, las empresas estatales de
+telefonía fija Andinatel S.A. y Pacifictel S.A. constituyeron TELECSA S.A., que recibió
+una concesión del servicio móvil avanzado (SMA) y entró al mercado con la marca
+Alegro [30]. En 2008, Andinatel y Pacifictel se fusionaron y formaron la Corporación
+Nacional de Telecomunicaciones (CNT). En 2010, esta se transformó en empresa
+pública y absorbió a TELECSA. Desde entonces presta el servicio móvil como tercera
+operadora del país [30].
+
+El cambio más reciente ocurrió en OTECEL. En octubre de 2025, Telefónica vendió su
+filial ecuatoriana al grupo Millicom por 380 millones de dólares. Este grupo opera en
+América Latina bajo la marca Tigo [31]. La razón social de la empresa se mantiene,
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                   36
+
+
+por lo que en los registros de ARCOTEL las tres operadoras constan como CONECEL
+S.A., OTECEL S.A. y CNT EP. A febrero de 2026, el servicio suma más de 18 millo-
+nes de líneas activas. La Figura 2.9 muestra la participación de mercado: CONECEL
+concentra el 52.7 % de las líneas, OTECEL el 29.6 % y CNT el 17.7 % [32].
+
+                              CNT
+                            17.7 %
+
+
+
+
+                                                       CONECEL
+                                                       52.7 %
+                     OTECEL
+                      29.6 %
+
+
+
+Figura 2.9: Participación de mercado del servicio móvil avanzado por operadora, a
+febrero de 2026. Fuente: elaboración propia, con base en [32].
+
+
+
+2.3.3. Despliegue de las generaciones móviles en Ecuador
+
+
+Las concesiones de 1993 entregaron a CONECEL y a OTECEL segmentos del rango
+de 800 a 900 MHz, en condiciones iguales para las dos empresas [33]. Sobre esas
+frecuencias operaron las primeras redes celulares del país. El paso a la segunda
+generación no fue simultáneo. CONECEL completó de forma temprana una migración
+total hacia GSM. OTECEL mantuvo tecnologías como TDMA y CDMA hasta su venta
+a Telefónica en 2004, y después migró de forma progresiva hacia GSM [33]. Con la
+tercera generación, basada en UMTS, las redes del país incorporaron el acceso a
+datos de banda ancha móvil.
+
+Esa infraestructura de las primeras generaciones sigue en servicio. Al cierre de 2024,
+el país contaba con 21 827 radiobases instaladas: el 49.8 % de CONECEL, el 29.5 %
+de OTECEL y el 20.7 % de CNT [34]. La Figura 2.10 muestra su distribución por tecno-
+logía y por operadora. Las redes 2G y 3G continúan en operación, con 3 209 y 8 002
+radiobases. CNT no registra radiobases 2G. La tecnología 4G concentra la mayor
+parte de la infraestructura, con 10 615 radiobases [34].
+
+El despliegue de 4G estuvo ligado a la entrega de espectro. La Figura 2.11 presen-
+ta la evolución de las radiobases 4G desde 2013. El proceso inició ese año con la
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                                                                                            37
+
+
+                                                                                CONECEL                     OTECEL                   CNT EP
+                                                                                                                         10 615
+                                                10 000
+                                                                                                                          2 538
+
+                                                                                           8 002
+                                                 8 000
+
+                                                                                            1 983                         2 433
+
+                                                 6 000
+                                  Radiobases
+
+
+
+
+                                                                                            2 933
+                                                 4 000
+                                                                 3 209
+                                                                  1 072                                                   5 644
+                                                 2 000
+                                                                                            3 086
+                                                                  2 137
+                                                                                                                                              CNT EP: 1
+                                                      0
+                                                                  2G                        3G                            4G                    5G
+
+
+Figura 2.10: Radiobases instaladas por tecnología y por operadora, a diciembre de
+2024. Fuente: elaboración propia, con base en [34].
+
+concesión de espectro a CNT, en las bandas de 700 MHz y AWS (1700/2100 MHz).
+En febrero de 2015 se aprobó la entrega de espectro adicional para OTECEL y CO-
+NECEL, en las bandas AWS y de 1900 MHz [34]. Desde entonces, el crecimiento de
+CONECEL fue el más acelerado. Esta operadora cerró 2024 con 5 644 radiobases
+4G, frente a las 2 538 de CNT y las 2 433 de OTECEL, y concentró el 53.17 % de la
+implementación de la tecnología [34].
+
+                   6 000      Asignación de                                                                                                            5 644
+                              espectro a CNT EP                                                                                                5 379              CONECEL
+                                                                                                                                      5 031
+                   5 000                                     Asignación de espectro a
+                                                             CONECEL y OTECEL                                                4 501
+
+                   4 000                                                                                         3 767
+   Radiobases 4G
+
+
+
+
+                                                                                                    3 212
+                   3 000
+                                                                                                                                                       2 538      CNT EP
+                                                                                         2 364                               2 348    2 277    2 348
+                                                                                                                                                       2 433      OTECEL
+                   2 000                                                                                         1 706                         2 234
+
+                                                                          1 258                                                       1 780
+                                                                                        1 069    1 108
+                                                                                                                             1 465
+                   1 000                                                       870                               1 280
+                                                                                                         1 069
+                                                                              723        747
+
+                      0
+                           2013                2014       2015     2016       2017       2018       2019         2020        2021      2022    2023        2024
+
+
+
+Figura 2.11: Evolución de las radiobases 4G por operadora, período 2013 a 2024.
+Fuente: elaboración propia, con base en [34].
+
+La quinta generación se encuentra en su etapa inicial. Durante 2024, ARCOTEL au-
+torizó a CNT el rango de 3400 a 3450 MHz y otorgó autorizaciones temporales de
+uso experimental en la banda de 3.5 GHz a las tres operadoras, destinadas a pruebas
+5G [35]. En diciembre de ese año, CNT instaló la primera radiobase 5G del país, en
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    38
+
+
+la provincia de Pichincha [34]. En octubre de 2025, la misma operadora anunció el
+despliegue comercial de su red 5G en la banda de 3.5 GHz, con 422 radiobases pre-
+vistas, un inicio en Quito y Guayaquil y una meta de cobertura nacional para mediados
+de 2026 [36]. En paralelo, durante 2025 se concretó la renovación de los títulos ha-
+bilitantes del SMA de CONECEL y OTECEL, y en noviembre de ese año se adjudicó
+espectro adicional a CONECEL para la introducción de nuevas tecnologías [37]. Las
+redes 5G requerirán una densidad de radiobases mayor que la de las generaciones
+previas [21].
+
+La Figura 2.12 resume las principales bandas de frecuencia del SMA en el Ecuador
+y las operadoras que las utilizan. Las bandas bajas, como las de 700 y 850 MHz,
+favorecen el alcance de cada radiobase, mientras que las bandas altas, como la de
+3.5 GHz, aportan capacidad, conforme a lo expuesto en la Sección 2.1.3.
+
+          700 MHz         850 MHz          AWS 1700/2100   1900 MHz     3.5 GHz
+
+                           CONECEL              CNT         CONECEL
+                CNT                                                        CNT
+                                              CONECEL
+                            OTECEL                           OTECEL
+                                               OTECEL
+              4G           2G y 3G               4G            4G          5G
+          desde 2013   concesión de 1993     2013 y 2015   desde 2015   2024–2025
+
+
+Figura 2.12: Principales bandas de frecuencia del servicio móvil avanzado en el Ecua-
+dor, con las operadoras que las utilizan y la generación que soportan. Fuente: elabo-
+ración propia, con base en [33–35, 38].
+
+
+
+2.4. Planificación de redes celulares y herramientas tradicionales
+
+
+El modelo propuesto en este trabajo recomienda ubicaciones para nuevas estaciones
+base. Esa tarea pertenece al campo de la planificación de redes celulares, por lo que
+conviene conocer cómo se resuelve con los métodos tradicionales y qué limitaciones
+presentan. La Sección 2.4.1 describe el proceso clásico de planificación, desde el
+dimensionamiento hasta la optimización. La Sección 2.4.2 explica el papel de los mo-
+delos digitales de elevación y de los sistemas de información geográfica en el análisis
+del territorio. La Sección 2.4.3 revisa las herramientas de software empleadas para
+simular la cobertura. Finalmente, la Sección 2.4.4 resume las limitaciones del enfoque
+tradicional, que motivan el modelo desarrollado en este trabajo.
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                              39
+
+
+2.4.1. Proceso de planificación de una red celular
+
+
+Planificar una red celular consiste en decidir cuántas estaciones base se necesitan,
+en qué lugares deben instalarse y con qué parámetros deben operar. El objetivo es
+cubrir un territorio con la calidad de servicio prevista y al menor costo posible [39].
+La literatura describe este proceso como una secuencia de etapas que avanza de lo
+general a lo particular [39, 40]. La Figura 2.13 resume estas etapas.
+
+                                     Requisitos del proyecto
+                          área a cubrir, banda de frecuencia, tráfico y terreno
+
+
+
+                 Dimensionamiento
+                  Planificación por cobertura           Planificación por capacidad
+                      radio de celda a partir                celdas necesarias según
+                      del balance de enlace                      usuarios y tráfico
+
+
+
+                                                          se toma el mayor número de sitios
+
+                                      Planificación nominal
+                                  rejilla teórica de celdas hexagonales
+
+
+                                     Planificación detallada
+                                sitios definitivos sobre la cartografía real
+
+
+                                            Optimización
+                         ajuste de parámetros antes y después del lanzamiento
+
+
+Figura 2.13: Etapas del proceso tradicional de planificación de una red celular. Fuente:
+elaboración propia, con base en [39, 40].
+
+El punto de partida son los requisitos del proyecto. Estos incluyen la zona que se
+desea cubrir, la banda de frecuencia disponible, la tasa de datos objetivo y el nivel de
+servicio esperado. A ellos se suma la información del entorno, como el tipo de terreno,
+la densidad de población y el crecimiento previsto del tráfico [39, 41]. De estos datos
+dependen el modelo de propagación que conviene emplear y la exigencia del resto
+del diseño.
+
+Con los requisitos definidos se realiza el dimensionamiento, que entrega una primera
+estimación del número de estaciones necesarias [39]. La estimación se obtiene por
+dos caminos independientes. La planificación por cobertura parte del balance de en-
+lace descrito en la Sección 2.1.4 y calcula la pérdida máxima que el enlace puede
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                         40
+
+
+tolerar. Ese valor se convierte en un radio de celda mediante un modelo de propaga-
+ción empírico, como Okumura-Hata [41, 42]. Al dividir la superficie del área de estudio
+entre el área que cubre una celda se obtiene el número de sitios que garantiza la
+cobertura [43].
+
+La planificación por capacidad sigue el camino opuesto. Parte de la cantidad de usua-
+rios esperados y de la tasa de datos que se les quiere ofrecer, y determina cuántos
+usuarios puede atender una celda y cuántos sitios se necesitan para servir a toda la
+población [41]. El número definitivo de sitios es el mayor entre el valor de cobertura y
+el de capacidad, según cuál de las dos condiciones resulte más exigente [43].
+
+La siguiente etapa es la planificación nominal. Las estaciones se distribuyen de forma
+teórica sobre el mapa siguiendo una rejilla regular de celdas hexagonales, cada una
+centrada en un sitio [43]. El hexágono se usa porque es la figura que más se parece
+al círculo de cobertura de una antena y que, a la vez, permite dividir el territorio sin
+dejar huecos. La Figura 2.14 ilustra esta idea. La rejilla nominal asume que el terreno
+es homogéneo y que todas las celdas tienen el mismo radio. El supuesto funciona
+en zonas urbanas planas, pero pierde validez en territorios con relieve irregular [44].
+Por esta razón, la rejilla sirve como punto de partida para estimar costos y guiar la
+búsqueda de sitios, no como la ubicación final de las estaciones [44].
+
+
+
+
+                                                                     R
+
+
+
+
+                        (a)                                    (b)
+
+
+Figura 2.14: Modelo de celdas de la planificación nominal. (a) La cobertura circular
+de cada antena deja huecos entre celdas vecinas o exige traslapes. (b) Las celdas
+hexagonales dividen el territorio sin huecos, con un radio R igual al alcance calculado
+en el dimensionamiento. Fuente: elaboración propia, con base en [43].
+
+Durante la planificación detallada, la rejilla teórica se ajusta al territorio real. Con las
+herramientas que se describen en la Sección 2.4.3 se cargan la cartografía digital,
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     41
+
+
+las alturas del terreno y el uso del suelo, y se calculan predicciones de cobertura en
+cada punto del mapa [39, 40]. En esta fase se eligen los emplazamientos definitivos.
+La elección considera restricciones prácticas, como el acceso por carretera, la dispo-
+nibilidad de energía eléctrica y las zonas donde no se permite instalar antenas [45].
+
+El proceso cierra con la optimización, que se realiza antes y después del lanzamiento
+comercial de la red. Su propósito es corregir los problemas que aparecen cuando el
+diseño teórico se enfrenta al tráfico y a la interferencia reales [39, 40]. Encontrar la
+ubicación óptima de un conjunto de estaciones es un problema matemático difícil de
+resolver de forma exacta. Por ello, la investigación reciente recurre a técnicas como
+los algoritmos genéticos, que buscan soluciones cercanas al óptimo en un tiempo de
+cómputo razonable [43, 45].
+
+Todas estas etapas dependen de información confiable sobre el territorio. En zonas
+rurales o montañosas, el relieve modifica la forma real de la cobertura y aleja los
+sitios óptimos de la rejilla teórica [44]. Los instrumentos que permiten trabajar con la
+topografía real se presentan en la Sección 2.4.2.
+
+
+2.4.2. Modelos digitales de elevación y sistemas de información geográfica
+
+
+La planificación detallada requiere una representación digital del relieve. Esa repre-
+sentación es el modelo digital de elevación (Digital Elevation Model) (DEM), una malla
+regular de celdas en la que cada celda almacena la altura del terreno en ese punto
+[46]. El panel (a) de la Figura 2.15 muestra esta estructura. A partir de la malla se
+derivan productos como la pendiente y el perfil de elevación entre dos puntos. El perfil
+determina si existe línea de vista entre una antena y el usuario, como ilustra el panel
+(b) de la misma figura. Por esta razón, el DEM es el insumo central de los cálculos de
+cobertura sobre terreno real [46].
+
+La utilidad de un DEM depende de su resolución y de su precisión vertical [46]. La
+resolución es el tamaño de cada celda de la malla. La precisión vertical mide qué
+tan cerca está la altura almacenada del valor real del terreno. Los modelos globales
+expresan su resolución en segundos de arco. Cerca de la línea ecuatorial, un segundo
+de arco equivale a unos 30 m.
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                            42
+
+
+         altura del terreno en cada celda (m)
+
+            2560   2585   2620   2665   2710
+
+
+            2585   2615   2660   2715   2760             estación base       línea de vista obstruida
+
+            2620   2665   2720   2770   2810
+
+
+
+
+                                                altura
+                                                                                                  usuario
+            2650   2700   2760   2820   2855
+
+
+            2680   2735   2795   2850   2890
+
+
+                                                                         distancia
+           30 m
+
+                          (a)                                               (b)
+
+
+Figura 2.15: Función del modelo digital de elevación en los estudios de cobertura. (a)
+Malla de alturas de un DEM con resolución de 30 m. (b) Perfil del terreno entre la
+estación base y un usuario, obtenido del DEM, en el que el relieve obstruye la línea
+de vista. Fuente: elaboración propia, con base en [46].
+
+El ejemplo más conocido es el de la Shuttle Radar Topography Mission (SRTM). En
+el año 2000, esta misión recorrió gran parte del planeta con un radar montado en un
+transbordador espacial y produjo un DEM casi global con resolución de un segundo
+de arco [47]. La misión se diseñó con una meta de error de altura de 16 m, pero
+las validaciones posteriores midieron errores de entre 5 y 9 m [48]. El error crece en
+zonas de relieve pronunciado [48]. Además, en áreas de vegetación densa el radar
+no midió el suelo desnudo, sino una altura cercana a la copa de los árboles [47].
+Estas imprecisiones se propagan a todo cálculo que dependa del modelo, incluidas
+las predicciones de cobertura [46].
+
+Un sistema de información geográfica (GIS) permite combinar el DEM con el resto
+de la información del territorio. Cada característica se guarda en una capa separada.
+Una capa puede contener la elevación, otra el uso del suelo, otra las vías de acceso
+y otra las restricciones legales o ambientales. Al superponer las capas se obtiene,
+para cada punto del mapa, una valoración de qué tan favorable es ese lugar para
+instalar infraestructura [49]. Este procedimiento se conoce como análisis de idoneidad
+(suitability analysis) y es la base de la selección de sitios en muchos dominios, incluida
+la ubicación de estaciones base [4, 49]. La Figura 2.16 ilustra la superposición. Los
+métodos multicriterio refinan el análisis asignando a cada capa un peso según su
+importancia para la decisión [49].
+
+Este trabajo aprovecha el mismo principio. Las variables de entrada del modelo pro-
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    43
+
+
+                                                     Restricciones
+
+
+                                                     Vías de acceso
+
+
+                                                     Uso del suelo
+
+
+                                                     Elevación (DEM)
+
+
+
+
+                                                     Mapa de idoneidad
+
+
+Figura 2.16: Análisis de idoneidad mediante capas de un GIS. Cada capa describe una
+característica del territorio y su superposición produce un mapa que valora cada punto
+como candidato para instalar infraestructura. La línea discontinua marca la evaluación
+de una misma ubicación a través de las capas. Fuente: elaboración propia, con base
+en [49].
+
+puesto, como la altitud, la pendiente y la población de cada celda del territorio, se
+extraen de capas de un GIS, según se detalla en la Sección 2.5.6. Ahora bien, un
+GIS describe el territorio, pero no predice cómo se propaga la señal sobre él. Esa
+tarea corresponde a los programas de simulación de cobertura que se revisan en la
+Sección 2.4.3.
+
+
+2.4.3. Herramientas de software para la simulación de cobertura
+
+
+Un programa de simulación de cobertura combina tres insumos. Estos son el DEM del
+área de estudio, los parámetros de cada estación (potencia, altura y tipo de antena)
+y un modelo de propagación de los descritos en la Sección 2.1.5. Con ellos estima
+el nivel de señal en cada punto del mapa. Entre las herramientas comerciales más
+citadas en la planificación de redes LTE están Atoll, ICS Telecom y Mentum Planet
+[39, 42]. Atoll, en particular, integra todas las etapas de la Figura 2.13 dentro de un
+mismo entorno de trabajo [39].
+
+En el ámbito del software libre destaca Radio Mobile. Este programa carga de forma
+directa los datos de elevación de la SRTM y no tiene costo de licencia, por lo que
+se emplea con frecuencia en estudios académicos y en proyectos rurales [44]. Su
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                         44
+
+
+modelo de propagación es Longley-Rice, también conocido como Irregular Terrain
+Model (ITM). En lugar de aplicar correcciones por tipo de entorno, este modelo calcula
+la pérdida a partir del perfil real del terreno entre el transmisor y cada punto de destino,
+un perfil como el del panel (b) de la Figura 2.15 [50].
+
+Ningún modelo de propagación resulta el más preciso en todos los escenarios. Una
+comparación con mediciones de campo en las bandas Very High Frequency (VHF)
+y Ultra High Frequency (UHF) encontró que Longley-Rice fue el modelo más exacto
+en VHF, con una desviación promedio de 4.1 dB, aunque tendió a sobrestimar la
+atenuación en los tramos sin línea de vista en UHF [50]. Otro estudio, realizado en
+un campus con terreno de colinas, empleó Radio Mobile para calcular la pérdida por
+difracción en los puntos donde el relieve bloqueaba la línea de vista [51]. La elección
+de la herramienta debe ajustarse, por tanto, al tipo de terreno, a la banda de frecuencia
+y a los recursos del estudio [50].
+
+Esta revisión respalda la elección de Radio Mobile como herramienta de evaluación
+en este trabajo. El programa es de acceso libre, integra los datos de elevación ya
+descritos y su modelo de propagación se apoya en el perfil real del terreno, una con-
+dición apropiada para una parroquia de relieve variado como El Valle. No obstante,
+incluso con estas herramientas, las decisiones centrales del proceso siguen en ma-
+nos del planificador. Esta dependencia origina las limitaciones que se examinan en la
+Sección 2.4.4.
+
+
+2.4.4. Limitaciones de la planificación tradicional
+
+
+El proceso descrito en esta sección depende del criterio del ingeniero a cargo. Es la
+persona quien decide qué modelo de propagación emplear, qué corrección de entorno
+aplicar, qué capas del GIS considerar y con qué peso, y cuál de los sitios candidatos
+es el más adecuado. Estas decisiones se apoyan sobre todo en la experiencia previa.
+Resultan difíciles de justificar de forma objetiva y pueden variar de un ingeniero a otro
+frente al mismo problema. Los programas de simulación no eliminan esta dependen-
+cia, pues se limitan a evaluar los escenarios que el planificador define de antemano.
+
+A la subjetividad se suma la precisión limitada de los modelos empíricos. Estos mo-
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                        45
+
+
+delos representan el entorno mediante categorías y valores promedio, por lo que no
+capturan las características reales de cada zona de propagación. El resultado es una
+planificación poco confiable y una calidad de servicio deficiente para el usuario final
+[3]. Los métodos de optimización automática, como los algoritmos genéticos aplicados
+a la ubicación de estaciones base, reducen el trabajo manual. Sin embargo, requieren
+que una persona defina las reglas, la función objetivo y las restricciones del problema
+[2].
+
+El análisis de idoneidad con GIS arrastra una limitación parecida, porque los pesos
+de las capas los fija una persona [4]. Además, la planificación tradicional no está
+preparada para aprovechar el volumen de datos geoespaciales, demográficos y de
+infraestructura disponible en la actualidad [4].
+
+El aprendizaje automático ofrece una alternativa frente a estas limitaciones. Un mo-
+delo entrenado con datos no necesita que una persona defina cómo se combinan los
+factores del territorio, sino que aprende esas relaciones a partir de ejemplos reales.
+Con este enfoque se han obtenido predicciones de cobertura más precisas que las de
+los métodos convencionales [1]. Los fundamentos de estas técnicas se presentan en
+la Sección 2.5.
+
+
+2.5. Fundamentos de inteligencia artificial aplicados a la predicción geoespa-
+cial
+
+
+El modelo desarrollado en este Trabajo de Integración Curricular debe decidir qué
+zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa deci-
+sión se sustenta en técnicas de inteligencia artificial (IA), en particular en el algoritmo
+Random Forest (RF). Esta sección presenta los fundamentos necesarios para com-
+prender dicho algoritmo. La Sección 2.5.1 introduce el aprendizaje automático super-
+visado. La Sección 2.5.2 describe los árboles de decisión, que constituyen la pieza
+básica del método. La Sección 2.5.3 explica cómo la combinación de varios mode-
+los mejora la predicción. La Sección 2.5.4 presenta el funcionamiento de RF y sus
+propiedades. La Sección 2.5.5 define las métricas empleadas para evaluar un clasi-
+ficador. Finalmente, la Sección 2.5.6 muestra cómo estas técnicas se aplican sobre
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     46
+
+
+datos geoespaciales.
+
+
+2.5.1. Aprendizaje automático supervisado
+
+
+La IA agrupa las técnicas que permiten a un computador resolver tareas asociadas a
+la inteligencia humana [52]. El aprendizaje automático (ML) es la rama de la IA en la
+que el computador aprende a partir de datos, en lugar de seguir reglas programadas
+de forma explícita [52]. Dentro de esta rama, el enfoque más utilizado es el aprendizaje
+supervisado.
+
+En el aprendizaje supervisado el algoritmo recibe ejemplos formados por variables de
+entrada y una respuesta correcta conocida, llamada etiqueta (label) [52]. Las variables
+de entrada se conocen como características (features). A partir de esos ejemplos, el
+algoritmo aprende una función que relaciona las entradas con la salida. Esa función
+se emplea luego para predecir la respuesta de casos nuevos [52].
+
+Los problemas supervisados se dividen en dos tipos según su salida [53]. En los
+problemas de clasificación la salida es una categoría. Un ejemplo en este trabajo es
+decidir si una celda del territorio es adecuada o no adecuada para una radiobase.
+En los problemas de regresión la salida es un valor numérico continuo, como una
+puntuación de aptitud. RF resuelve ambos tipos de problema [54].
+
+El objetivo de un modelo supervisado es generalizar, es decir, predecir bien sobre
+datos que no participaron en su aprendizaje [53]. Por esta razón, los ejemplos dispo-
+nibles se dividen en un conjunto de entrenamiento y un conjunto de prueba. El primero
+se usa para ajustar el modelo y el segundo para estimar su error real [53]. Un modelo
+demasiado simple no logra capturar la relación entre las variables y comete errores
+altos en ambos conjuntos. Este problema se conoce como subajuste (underfitting)
+[53].
+
+El caso contrario se denomina sobreajuste (overfitting). Un modelo demasiado com-
+plejo memoriza los ejemplos de entrenamiento, incluido su ruido, y pierde capacidad
+de generalización [52, 53]. La Figura 2.17 ilustra este comportamiento. El error de
+entrenamiento disminuye de forma continua al aumentar la complejidad del modelo.
+En cambio, el error de prueba baja hasta un punto óptimo y luego vuelve a crecer. El
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                    47
+
+
+algoritmo estudiado en este trabajo incorpora mecanismos específicos para controlar
+el sobreajuste, como se explica en la Sección 2.5.4.
+
+                                  subajuste                       complejidad       sobreajuste
+            Error de predicción                                     óptima
+
+
+
+
+                                                                                error de prueba
+
+
+
+                                                                      error de entrenamiento
+
+
+
+
+                                              Complejidad del modelo
+
+Figura 2.17: Comportamiento del error de entrenamiento y del error de prueba en
+función de la complejidad del modelo. Fuente: elaboración propia.
+
+
+
+2.5.2. Árboles de decisión
+
+
+Un árbol de decisión es un modelo que predice mediante una secuencia de preguntas
+sobre las características del ejemplo [52]. Su estructura tiene tres elementos. Los no-
+dos internos contienen una pregunta que compara una característica con un umbral.
+Las ramas representan las respuestas posibles a esa pregunta. Las hojas contienen
+la predicción final [52, 53].
+
+Los árboles empleados en este trabajo pertenecen a la familia de árboles de clasifi-
+cación y regresión (Classification and Regression Trees) (CART) [55]. Estos árboles
+son binarios, pues cada pregunta tiene solo dos respuestas posibles, y sirven tanto
+para clasificación como para regresión [55]. El árbol se construye por división recursi-
+va del conjunto de entrenamiento. En cada nodo se evalúan las divisiones posibles y
+se elige la característica y el umbral que producen los subconjuntos más puros [53].
+Un subconjunto es puro cuando sus ejemplos pertenecen en su mayoría a una misma
+clase.
+
+La pureza de un nodo m se mide con el índice de Gini, que se calcula mediante la
+Ecuación (2.4) [53, 55]
+                                                     K
+                                                     X
+                                              Gm =         p̂mk (1 − p̂mk )                       (2.4)
+                                                     k=1
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                       48
+
+
+donde K es el número de clases y p̂mk es la proporción de ejemplos de la clase k en
+el nodo m. El índice toma valores cercanos a cero cuando el nodo es puro [53]. En
+cada división se busca la mayor reducción de este índice. Otra medida habitual con el
+mismo propósito es la entropía [52, 55]. La división se repite hasta cumplir un criterio
+de parada, como un número mínimo de ejemplos por hoja [55].
+
+La Figura 2.18 muestra un árbol de ejemplo construido con dos variables de este
+trabajo, la pendiente del terreno y la población de la celda. El panel (a) presenta las
+preguntas y las hojas del árbol. El panel (b) muestra el efecto geométrico del modelo.
+Cada pregunta divide el espacio de características en rectángulos y cada hoja asigna
+una predicción constante a su rectángulo [53]. Esta estructura hace que el árbol sea
+fácil de interpretar, pues sus reglas se leen de forma directa [53].
+
+
+                     pendiente < 15◦
+                                                población (hab)
+
+
+
+
+                     sí            no                                    adecuada
+
+         población > 120 hab      no adecuada
+                                                                  120                    no adecuada
+            sí         no
+                                                                        no adecuada
+       adecuada     no adecuada
+
+                                                                                    15
+                                                                          pendiente del terreno (◦ )
+                            (a)                                                          (b)
+
+Figura 2.18: Árbol de decisión de ejemplo para clasificar una celda candidata (a) y
+partición del espacio de características inducida por sus divisiones (b). Fuente: elabo-
+ración propia.
+
+Un árbol individual presenta dos debilidades. La primera es su tendencia al sobre-
+ajuste. Si el árbol crece hasta separar todos los ejemplos, memoriza el conjunto de
+entrenamiento y generaliza mal [53]. La segunda es su inestabilidad. Un cambio pe-
+queño en los datos de entrenamiento puede producir un árbol muy distinto [55]. Los
+métodos de ensamble aprovechan esa inestabilidad para construir un modelo colecti-
+vo más preciso y estable.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    49
+
+
+2.5.3. Métodos de ensamble y bagging
+
+
+Un método de ensamble (ensemble) combina las predicciones de varios modelos in-
+dividuales [52]. La idea central es que los errores de un modelo tienden a ser com-
+pensados por los aciertos de los demás. Por ello, la predicción colectiva suele ser más
+precisa que la de cualquier miembro individual [52, 55]. Para que esto funcione, los
+modelos combinados deben ser diferentes entre sí [55].
+
+La técnica de bagging, abreviatura de bootstrap aggregating, construye esa diversidad
+a partir de los datos [55]. Primero se generan B muestras bootstrap, es decir, muestras
+aleatorias con reemplazo del mismo tamaño que el conjunto de entrenamiento [53].
+En cada muestra algunos ejemplos se repiten y otros quedan fuera. Luego se entrena
+un árbol con cada muestra. La predicción final se obtiene por promedio en regresión o
+por votación mayoritaria en clasificación [53]. Esta agregación reduce la varianza del
+modelo y beneficia en especial a los árboles, por su carácter inestable [53, 55].
+
+El muestreo con reemplazo deja fuera de cada muestra alrededor de un tercio de
+los ejemplos [53]. Esos ejemplos se denominan observaciones out-of-bag (OOB) del
+árbol correspondiente. Como el árbol no los utilizó durante su entrenamiento, sirven
+para estimar el error de generalización sin reservar un conjunto de prueba adicional
+[53, 54]. Esta estimación se conoce como error OOB.
+
+El bagging tiene una limitación. Si una característica es muy dominante, casi todos los
+árboles la eligen en sus primeras divisiones y terminan siendo parecidos entre sí [53].
+Árboles parecidos producen errores correlacionados y la agregación pierde eficacia.
+El algoritmo RF surge como respuesta a este problema.
+
+
+2.5.4. El algoritmo Random Forest
+
+
+RF fue propuesto por Breiman como una extensión del bagging [54]. El algoritmo
+entrena B árboles CART sobre muestras bootstrap y añade una segunda fuente de
+aleatoriedad. En cada nodo de cada árbol solo se evalúa un subconjunto aleatorio
+de m características, en lugar de las p disponibles [54]. Los valores habituales son
+    √
+m ≈ p en clasificación y m ≈ p/3 en regresión [53].
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                                             50
+
+
+Esta restricción impide que una característica dominante controle las divisiones de
+todos los árboles. El resultado es un conjunto de árboles menos correlacionados entre
+sí, cuya agregación reduce la varianza con mayor eficacia que el bagging [53]. La
+diversidad del bosque es la fuente de su precisión [54].
+
+Para predecir un caso nuevo, cada árbol emite su respuesta y el bosque las combi-
+na. En regresión, la predicción final es el promedio de las respuestas y se calcula
+mediante la Ecuación (2.5) [53]
+
+                                                         B
+                                                1 Xˆ
+                                           ŷ =       fb (x)                                               (2.5)
+                                                B b=1
+
+
+donde fˆb (x) es la predicción del árbol b para la entrada x. En clasificación, cada árbol
+vota por una clase y gana la clase con más votos [54]. La fracción de votos obtenida
+por cada clase funciona además como una medida de confianza de la predicción
+[54]. En este trabajo, esa fracción permite convertir una clasificación binaria en una
+puntuación continua para ordenar las celdas candidatas. La Figura 2.19 resume el
+flujo completo del algoritmo.
+
+                           muestra
+                          bootstrap 1                          ŷ1
+                                                 árbol 1
+
+
+                           muestra                           ŷ2       votación mayoritaria   predicción
+        conjunto de
+       entrenamiento      bootstrap 2                                      o promedio           final ŷ
+                                                 árbol 2
+                               ..                   ..
+                                .                    .        ŷB
+
+                           muestra
+                         bootstrap B
+                                                  árbol B
+                       muestreo con       subconjunto aleatorio de
+                        reemplazo       características en cada nodo
+
+
+  Figura 2.19: Esquema del algoritmo Random Forest. Fuente: elaboración propia.
+
+RF posee propiedades valiosas para este trabajo. Su error de generalización con-
+verge a un límite cuando aumenta el número de árboles, de modo que agregar más
+árboles no produce sobreajuste [54]. Cada pregunta del árbol compara una sola ca-
+racterística con un umbral propio. Por ello, el bosque admite variables en unidades y
+escalas distintas, como dBm, metros o habitantes, sin transformación previa. Además,
+la combinación de muchas divisiones permite capturar relaciones no lineales entre las
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                       51
+
+
+variables y la respuesta [53].
+
+El algoritmo también reporta la importancia de cada característica (feature importan-
+ce) [54]. Esta medida acumula la reducción de impureza que produce cada caracterís-
+tica en todas sus divisiones, promediada sobre los árboles del bosque [53]. Con ella
+es posible identificar qué variables pesan más en la decisión del modelo. Como con-
+traparte, el bosque completo pierde la lectura directa de un árbol individual, pues la
+precisión del ensamble se obtiene a costa de interpretabilidad [53]. Otra limitación es
+que el modelo no extrapola bien fuera del rango de valores con el que fue entrenado,
+pues sus predicciones provienen de promedios de los ejemplos de entrenamiento.
+
+
+2.5.5. Evaluación de modelos de clasificación
+
+
+El desempeño de un clasificador se mide sobre datos que no participaron en su en-
+trenamiento [53]. La forma más simple es la partición fija en entrenamiento y prueba
+descrita en la Sección 2.5.1. Una alternativa más robusta es la validación cruzada
+(cross-validation) de k particiones [52]. Los datos se dividen en k partes iguales. El
+modelo se entrena k veces, dejando fuera una parte distinta en cada ronda para me-
+dir el error, y los resultados se promedian [52, 53]. En RF, el error OOB ofrece una
+estimación adicional sin costo extra, como se explicó en la Sección 2.5.3.
+
+En un problema binario, los resultados sobre el conjunto de prueba se organizan en
+una matriz de confusión [53]. En este trabajo, la clase positiva representa una celda
+adecuada para una radiobase. La Figura 2.20 muestra la estructura de esta matriz.
+Los verdaderos positivos (VP) y los verdaderos negativos (VN) son los aciertos del
+modelo. Los falsos positivos (FP) y los falsos negativos (FN) son los dos tipos de error
+posibles [53].
+
+De la matriz de confusión se derivan las métricas de desempeño [52, 53]. La exactitud
+(accuracy ) es la fracción total de aciertos y se calcula mediante la Ecuación (2.6)
+
+                                              VP + VN
+                           exactitud =                                             (2.6)
+                                         VP + VN + FP + FN
+
+La precisión (precision) indica qué fracción de las celdas declaradas adecuadas lo es
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                               52
+
+
+                                                          Clase predicha
+                                                 positiva                    negativa
+
+                                                     VP                         FN
+                              positiva
+
+
+                 Clase real
+                                              verdadero positivo           falso negativo
+
+
+
+                                                     FP                         VN
+                              negativa
+                                                falso positivo          verdadero negativo
+
+
+
+Figura 2.20: Matriz de confusión para un problema de clasificación binaria. Fuente:
+elaboración propia.
+
+en realidad, según la Ecuación (2.7)
+
+                                                                   VP
+                                           precisión =                                       (2.7)
+                                                                 VP + FP
+
+La exhaustividad (recall) mide qué fracción de las celdas realmente adecuadas fue
+detectada por el modelo, conforme a la Ecuación (2.8)
+
+                                                                     VP
+                                         exhaustividad =                                     (2.8)
+                                                                   VP + FN
+
+La medida F1 combina las dos métricas anteriores mediante su media armónica, co-
+mo expresa la Ecuación (2.9) [52]
+
+                                              precisión · exhaustividad
+                                   F1 = 2 ·                                                  (2.9)
+                                              precisión + exhaustividad
+
+La exactitud puede ser engañosa cuando una clase domina el conjunto de datos [53].
+En esos casos, la precisión, la exhaustividad y la medida F1 describen mejor el com-
+portamiento del modelo.
+
+
+2.5.6. Aprendizaje automático sobre datos geoespaciales
+
+
+Aplicar ML sobre un territorio requiere convertir el espacio geográfico en una tabla
+de ejemplos. Para ello, la zona de estudio se divide en una malla regular de celdas.
+Cada celda se convierte en una fila de la tabla y sus características se extraen de las
+capas de un GIS [4]. En este trabajo esas características incluyen el nivel de señal, la
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     53
+
+
+altitud, la pendiente del terreno y la población de cada celda. Con esta representación,
+un problema geoespacial adopta la forma tabular que los algoritmos supervisados
+requieren.
+
+RF ha mostrado buenos resultados en problemas geoespaciales de esta naturaleza.
+En la predicción de cobertura móvil, un estudio comparativo encontró que RF obtuvo el
+menor error cuadrático medio frente a varios modelos de aprendizaje profundo (deep
+learning) [1]. En la estimación espacial de población, un modelo basado en RF superó
+a las bases de datos globales tradicionales con un coeficiente de determinación de
+0.913 [5]. Ambos casos involucran variables heterogéneas del territorio, similares a
+las de este trabajo.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     54
+
+
+                                    Referencias
+
+ [1] H. Yuliana, Iskandar, y Hendrawan, “Comparative analysis of machine learning
+    algorithms for 5G coverage prediction: Identification of dominant feature para-
+    meters and prediction accuracy,” IEEE Access, vol. 12, pp. 18 939–18 956, Feb.
+    2024.
+
+ [2] I. K. Valavanis, G. E. Athanasiadou, D. Zarbouti, y G. V. Tsoulos, “Base-station
+    location optimization for LTE systems with genetic algorithms,” in Proc. 20th Eu-
+    ropean Wireless Conference (EW 2014), Barcelona, Spain, 2014, pp. 1–6.
+
+ [3] J. Isabona, A. L. Imoize, S. Ojo, P. Venkatareddy, S. K. Hinga, M. Sánchez-Chero,
+    y S. Méndez Ancca, “Accurate base station placement in 4G LTE networks using
+    multiobjective genetic algorithm optimization,” Wireless Communications and Mo-
+    bile Computing, vol. 2023, num. 1, p. 7476736, 2023.
+
+ [4] K. Vasdev, “GIS for 5G network deployment: Optimizing coverage and capa-
+    city with spatial analysis,” Journal of Artificial Intelligence and Cloud Computing,
+    vol. 1, num. 3, pp. 1–3, Ago. 2022.
+
+ [5] Z. Zhao, H. Guo, X. Jiang, Y. Zhang, C. Lu, C. Zhang y otros, “A population spa-
+    tialization method based on the integration of feature selection and an improved
+    random forest model,” PLOS ONE, vol. 20, num. 4, p. e0321263, Abr. 2025.
+
+ [6] T. S. Rappaport, Wireless Communications: Principles and Practice.          Upper
+    Saddle River, NJ, USA: Prentice Hall, 1996.
+
+ [7] J. M. Hernando Rábanos, Comunicaciones móviles.         Madrid, España: Editorial
+    Centro de Estudios Ramón Areces, 1997.
+
+ [8] D. S. De Silva y H. U. Aboklosa, “Development of a MATLAB toolbox for mobile ra-
+    dio channel simulators,” Master’s thesis, University of Agder, Grimstad, Noruega,
+    2011.
+
+ [9] C. Plockelman, “Telecommunications report: Section 3.2 of the building height
+    guidelines (2018), cleeves riverside quarter development,” Independent Site Ma-
+    nagement Limited, Dublín, Irlanda, Tech. Rep., Oct. 2025.
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                      55
+
+
+[10] UIT-R, “Características eléctricas de la superficie de la Tierra,” Unión Internacio-
+     nal de Telecomunicaciones, Ginebra, Suiza, Tech. Rep. Recomendación UIT-R
+     P.527-6, 2021.
+
+[11] 3GPP, “Evolved universal terrestrial radio access (E-UTRA); physical layer; mea-
+     surements,” 3rd Generation Partnership Project, Tech. Rep. TS 36.214, V19.0.0,
+     2025, release 19.
+
+[12] L. Lan, X. Gou, Y. Xie, y M. Wu, “Intelligent GSM cell coverage analysis system
+     based on GIS,” Journal of Computers, vol. 6, num. 5, pp. 897–904, May 2011.
+
+[13] T. C. Obiefuna y B. O. Omijeh, “5G network coverage hole prediction and detec-
+     tion using machine learning,” European Journal of Engineering and Technology
+     Research, vol. 9, num. 1, pp. 1–9, Ene. 2024.
+
+[14] S. M. Redl, M. K. Weber, y M. W. Oliphant, GSM and Personal Communications
+     Handbook.     Boston, MA: Artech House, 1998.
+
+[15] M. Sauter, From GSM to LTE: An Introduction to Mobile Networks and Mobile
+     Broadband.    Chichester, UK: John Wiley & Sons, 2011.
+
+[16] J. T. J. Penttinen, The Telecommunications Handbook: Engineering Guidelines for
+     Fixed, Mobile and Satellite Systems. Chichester, UK: John Wiley & Sons, 2015.
+
+[17] K. Wesolowski, Mobile Communication Systems. Chichester, UK: John Wiley &
+     Sons, 2002.
+
+[18] H. Holma y A. Toskala, WCDMA for UMTS: Radio Access for Third Generation
+     Mobile Communications, 3ra ed.      Chichester, UK: John Wiley & Sons, 2004.
+
+[19] ——, HSDPA/HSUPA for UMTS: High Speed Radio Access for Mobile Communi-
+     cations.   Chichester, UK: John Wiley & Sons, 2006.
+
+[20] S. Sesia, I. Toufik, y M. Baker, LTE, The UMTS Long Term Evolution: From Theory
+     to Practice, 2da ed.   Chichester, UK: John Wiley & Sons, 2011.
+
+[21] J. G. Andrews, S. Buzzi, W. Choi, S. V. Hanly, A. Lozano, A. C. K. Soong, y J. C.
+     Zhang, “What will 5g be?” IEEE Journal on Selected Areas in Communications,
+     vol. 32, num. 6, pp. 1065–1082, 2014.
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     56
+
+
+[22] 3GPP, “Release 15 description; summary of rel-15 work items,” 3rd Generation
+     Partnership Project (3GPP), Technical Report TR 21.915 V15.0.0, 2019.
+
+[23] ETSI, “5g; nr; nr and ng-ran overall description; stage-2 (3gpp ts 38.300 version
+     16.2.0 release 16),” European Telecommunications Standards Institute (ETSI),
+     Technical Specification TS 138 300 V16.2.0, 2020.
+
+[24] ——, “5g; nr; nr and ng-ran overall description; stage-2 (3gpp ts 38.300 version
+     17.1.0 release 17),” European Telecommunications Standards Institute (ETSI),
+     Technical Specification TS 138 300 V17.1.0, 2022.
+
+[25] Congreso Nacional del Ecuador, “Ley Especial de Telecomunicaciones, Ley No.
+     184,” Registro Oficial No. 996, Ago. 1992.
+
+[26] ——, “Ley Reformatoria a la Ley Especial de Telecomunicaciones, Ley No. 94,”
+     Registro Oficial No. 770, Ago. 1995.
+
+[27] Asamblea Constituyente del Ecuador, “Constitución de la República del Ecuador,”
+     Registro Oficial No. 449, Oct. 2008.
+
+[28] Presidencia de la República del Ecuador, “Decreto Ejecutivo No. 8,” Registro Ofi-
+     cial No. 10, Ago. 2009, creación del Ministerio de Telecomunicaciones y de la
+     Sociedad de la Información.
+
+[29] Asamblea Nacional del Ecuador, “Ley Orgánica de Telecomunicaciones,” Tercer
+     Suplemento del Registro Oficial No. 439, Feb. 2015.
+
+[30] A. V. Estupiñán, “Análisis de la situación actual del servicio público de telefonía
+     fija frente al servicio de telefonía móvil en el Ecuador,” Revista INGENIO, vol. 1,
+     num. 2, pp. 31–54, 2019.
+
+[31] “Millicom adquirió la filial de Telefónica en Ecuador por USD 380 millones y con-
+     solida su expansión en Sudamérica,” Infobae, Oct. 2025.
+
+[32] ARCOTEL, “Reporte Estadístico Mensual No. 2: Febrero 2026,” Agencia de Re-
+     gulación y Control de las Telecomunicaciones, Quito, Ecuador, Tech. Rep., 2026.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                    57
+
+
+[33] G. A. Camacho Intriago, “Ilegalidad en la valoración de los derechos de concesión
+    del SMA: prescindencia de disposiciones del marco regulatorio de las telecomu-
+    nicaciones por parte del Estado ecuatoriano en la valoración de los derechos de
+    concesión del Servicio Móvil Avanzado de CONECEL S.A. y OTECEL S.A.” Tesis
+    de grado, Universidad San Francisco de Quito, Quito, Ecuador, 2009.
+
+[34] ARCOTEL, “Boletín Estadístico del Sector de las Telecomunicaciones: Cierre
+    2024,” Agencia de Regulación y Control de las Telecomunicaciones, Quito, Ecua-
+    dor, Tech. Rep., 2024.
+
+[35] ——, “Cumplimiento de la Fase Preparatoria para el Despliegue de la Tecnología
+    5G: Informe 2024,” Agencia de Regulación y Control de las Telecomunicaciones,
+    Quito, Ecuador, Tech. Rep., 2025.
+
+[36] “CNT anuncia que hasta diciembre de 2025 las principales ciudades de Ecuador
+    tendrán red móvil 5G,” Primicias, Oct. 2025.
+
+[37] ARCOTEL, “Informe Narrativo de Rendición de Cuentas 2025,” Agencia de Re-
+    gulación y Control de las Telecomunicaciones, Quito, Ecuador, Tech. Rep., 2026.
+
+[38] G. X. Guayanlema Córdova, “Estudio técnico de ocupación del espectro radio-
+    eléctrico para redes de Servicio Móvil Avanzado (SMA) 5G en el Ecuador,” Tra-
+    bajo de titulación, Universidad de las Américas, Quito, Ecuador, 2018.
+
+[39] M. Elbagir Mohammed y K. Hamid Bilal, “Lte radio planning using atoll radio plan-
+    ning and optimization software,” International Journal of Science and Research
+    (IJSR), vol. 3, num. 10, pp. 1460–1464, 2014.
+
+[40] R. Cosnita, C. Caba, y I. Nafornita, “Radio network planning using a design-build-
+    operate model,” IEEE International Conference Proceedings, 2017.
+
+[41] S. K. Jha, R. Rokaya, A. Bhagat, A. R. Khan, y L. Aryal, “Lte network: Coverage
+    and capacity planning, 4g cellular network planning around banepa,” in 2017 In-
+    ternational Conference on Networking and Network Applications (NaNA). IEEE,
+    2017, pp. 180–185.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                     58
+
+
+[42] R. S. Hassan, T. A. Rahman, y A. Y. Abdulrahmen, “Lte coverage network plan-
+     ning and comparison with different propagation models,” TELKOMNIKA, vol. 12,
+     num. 1, pp. 153–162, 2014.
+
+[43] H. Ghazzai, E. Yaacoub, M.-S. Alouini, Z. Dawy, y A. Abu-Dayya, “Optimized lte
+     cell planning with varying spatial and temporal user densities,” IEEE Transactions
+     on Vehicular Technology, 2015.
+
+[44] T. I. Téllez García, “Despliegue de una red lte en una zona rural al sureste de
+     madrid,” Master’s thesis, Universidad Rey Juan Carlos, 2013.
+
+[45] S. Tayal y otros, “Optimization models for selecting base station sites,” in Advan-
+     ces in Data and Information Sciences, 2019, pp. 637–647.
+
+[46] S. P. Wechsler, “Uncertainties associated with digital elevation models for hydro-
+     logic applications: A review,” Hydrology and Earth System Sciences, vol. 11, pp.
+     1481–1500, 2007.
+
+[47] T. G. Farr, P. A. Rosen, E. Caro, R. Crippen, R. Duren, S. Hensley, M. Kobrick,
+     M. Paller, E. Rodriguez, L. Roth, D. Seal, S. Shaffer, J. Shimada, J. Umland,
+     M. Werner, M. Oskin, D. Burbank, y D. Alsdorf, “The shuttle radar topography
+     mission,” Reviews of Geophysics, vol. 45, num. 2, p. RG2004, 2007.
+
+[48] E. Rodriguez, C. S. Morris, y J. E. Belz, “A global assessment of the srtm per-
+     formance,” Photogrammetric Engineering & Remote Sensing, vol. 72, num. 3, pp.
+     249–260, 2006.
+
+[49] J. Malczewski, “Gis-based land-use suitability analysis: A critical overview,” Pro-
+     gress in Planning, vol. 62, pp. 3–65, 2004.
+
+[50] T. Mlinar, U. Podgrajšek, y B. Batagelj, “Comparison of coverage-prediction mo-
+     dels for modern mobile radio networks,” Electronics, vol. 12, num. 22, p. 4554,
+     2023.
+
+[51] B. Subba, N. Dema, y T. Wangmo, “Analysis on prediction of path loss for mo-
+     bile network in jnec, dewathang at 1800 mhz,” Journal of Applied Engineering,
+     Technology and Management (JAETM), vol. 1, num. 1, pp. 57–66, 2021.
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+                                                                                       59
+
+
+[52] S. J. Russell y P. Norvig, Artificial Intelligence: A Modern Approach, 3ra ed. Up-
+     per Saddle River, NJ, USA: Prentice Hall, 2010.
+
+[53] G. James, D. Witten, T. Hastie, y R. Tibshirani, An Introduction to Statistical Lear-
+     ning: with Applications in R, 2da ed.   New York, NY, USA: Springer, 2021.
+
+[54] L. Breiman, “Random forests,” Machine Learning, vol. 45, num. 1, pp. 5–32, 2001.
+
+[55] R. O. Duda, P. E. Hart, y D. G. Stork, Pattern Classification, 2da ed.    New York,
+     NY, USA: Wiley-Interscience, 2001.
+
+
+
+
+Freddy Eduardo López Padilla - Tyrone Miguel Novillo Bravo
+
