@@ -1,0 +1,70 @@
+======================================================================
+PASO 1-2: Malla sintética generada
+======================================================================
+Celdas candidatas: 600
+Celdas etiquetadas como adecuadas: 277 (46.2 %)
+
+Primeras 5 filas:
+ senal_actual_dbm  dist_radiobase_km  altitud_m  pendiente_grados  poblacion_servida  dist_via_km  adecuada
+            -82.4               3.92     2896.0              27.5               1223         2.07         0
+           -100.9               6.14     2886.0              28.1               1192         1.60         0
+            -77.8               7.25     3080.0               6.1                442         1.16         0
+            -86.6               5.82     2997.0              31.2               1584         2.44         0
+           -119.8               7.71     2519.0              30.4               1383         2.13         1
+
+======================================================================
+PASO 3: División de datos
+======================================================================
+Entrenamiento: 450 celdas | Prueba: 150 celdas
+
+======================================================================
+PASO 4: Modelo entrenado
+======================================================================
+Bosque con 200 árboles de decisión.
+
+======================================================================
+PASO 5: Evaluación sobre celdas que el modelo nunca vio
+======================================================================
+Exactitud (accuracy): 0.833
+
+Matriz de confusión (filas = real, columnas = predicho):
+                   Pred: no adecuada  Pred: adecuada
+Real: no adecuada                 75               6
+Real: adecuada                    19              50
+
+Reporte por clase:
+              precision    recall  f1-score   support
+
+ No adecuada       0.80      0.93      0.86        81
+    Adecuada       0.89      0.72      0.80        69
+
+    accuracy                           0.83       150
+   macro avg       0.85      0.83      0.83       150
+weighted avg       0.84      0.83      0.83       150
+
+======================================================================
+PASO 6: Importancia de cada variable
+======================================================================
+    senal_actual_dbm  0.439  ███████████████████████████████████████████
+    pendiente_grados  0.179  █████████████████
+   poblacion_servida  0.159  ███████████████
+   dist_radiobase_km  0.085  ████████
+           altitud_m  0.070  ██████
+         dist_via_km  0.068  ██████
+======================================================================
+PASO 7: Top 10 de celdas recomendadas (mayor puntuación)
+======================================================================
+     senal_actual_dbm  dist_radiobase_km  altitud_m  pendiente_grados  poblacion_servida  dist_via_km  puntuacion
+322            -106.9               5.01     3118.0              12.6               1230         1.42       0.985
+349            -119.8               2.85     2691.0               4.2               1090         0.75       0.985
+111            -113.9               5.46     3147.0               8.0               1075         2.62       0.985
+422            -124.7               7.94     3067.0              18.7               1842         0.99       0.985
+94             -108.4               7.29     2742.0              14.2                964         2.54       0.980
+281            -115.0               4.89     2547.0               9.0               1014         0.83       0.975
+199            -107.9               5.72     2778.0              23.4                997         1.26       0.970
+139            -120.4               3.45     2762.0               1.9                677         0.14       0.960
+435            -113.9               5.25     2788.0              39.4               1721         2.28       0.960
+394            -124.3               7.41     3084.0              26.9                740         1.40       0.950
+
+Listo. Este es, en miniatura, el flujo del modelo de la tesis:
+datos por celda -> entrenamiento -> evaluación -> puntuación -> ranking.
