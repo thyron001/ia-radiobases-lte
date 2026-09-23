@@ -188,24 +188,18 @@
 \draw[flecha] (elim.west) -| (eda.south);
 
 \bloque{n-etiquetas}{proc}{2}{\node[proc=cCapas, minimum height=1.55cm] (etq) at (16.6,-18.4)
-  {\tit{2.7}{Etiquetar las celdas}1 = adecuada para una radiobase, 0 = no adecuada. Se prueban dos estrategias};}
+  {\tit{2.7}{Etiquetar las celdas}1 = adecuada para una radiobase, 0 = no adecuada, con una sola regla de etiquetado};}
 \draw[flecha] (d2) -- (etq) node[lbl, midway, above] {No};
 
+\bloque{n-regla}{proc}{2}{\node[proc=cCapas, text width=11.4cm, minimum height=1.55cm] (regla) at (19.7,-20.75)
+  {\textbf{Regla de etiquetado calibrada con las radiobases existentes}\\[1pt] El perfil de sitio viable sale de las radiobases 4G actuales: pendiente y distancia a la vía hasta su percentil 90, y población desde su percentil 10.\\ 1 = celda con déficit 4G $\geq$ 50\,\% que cae dentro de ese perfil; 0 = el resto};}
 \draw[linea] (etq.south) -- (16.6,-19.55);
-\draw[linea] (16.6,-19.55) -- (22.8,-19.55);
-\bloque{n-estrategia-a}{conf}{2}{\node[conf=cCapas, minimum height=1.55cm] (estA) at (16.6,-20.75)
-  {\textbf{Estrategia A: aprender de las operadoras}\\[1pt] 1 = celda con una radiobase 4G existente; 0 = muestra al azar de celdas sin radiobase};}
-\bloque{n-estrategia-b}{conf}{2}{\node[conf=cCapas, minimum height=1.55cm] (estB) at (22.8,-20.75)
-  {\textbf{Estrategia B: reglas multicriterio}\\[1pt] 1 = déficit 4G $\geq$ 50\,\%, pendiente $<$ 15$^\circ$, a menos de 500~m de una vía y con población; 0 = el resto};}
-\draw[flecha] (16.6,-19.55) -- (estA.north);
-\draw[flecha] (22.8,-19.55) -- (estB.north);
-\draw[linea] (estA.south) -- (16.6,-21.85);
-\draw[linea] (estB.south) -- (22.8,-21.85);
-\draw[linea] (16.6,-21.85) -- (22.8,-21.85);
+\draw[linea] (16.6,-19.55) -- (19.7,-19.55);
+\draw[flecha] (19.7,-19.55) -- (regla.north);
 
 \bloque{n-tablas}{res}{2}{\node[res=cCapas, text width=6.0cm, minimum height=1.2cm] (tab) at (19.7,-22.75)
-  {\textbf{Producto 2: seis tablas de entrenamiento}\\[1pt] 3 mallas $\times$ 2 estrategias; una fila por celda con 19 variables y su etiqueta};}
-\draw[flecha] (19.7,-21.85) -- (tab.north);
+  {\textbf{Producto 2: tres tablas de entrenamiento}\\[1pt] Una por malla; cada fila es una celda con sus 19 variables y su etiqueta};}
+\draw[flecha] (regla.south) -- (tab.north);
 
 \bloque{n-balanceo}{proc}{2}{\node[proc=cCapas, text width=7.8cm, minimum height=1.2cm] (bal) at (10.4,-22.75)
   {\tit{2.8}{Balancear y dividir cada tabla}Pesos por clase; 70\,\% entrenamiento y 30\,\% prueba (estratificado); bloques de 1~km para la validación espacial};}
@@ -217,7 +211,7 @@
 \etapa{cModelo}{-23.9}{-35.5}{Etapa 3 (OE2)}{Modelo predictivo Random Forest}{3}
 
 \bloque{n-configuracion}{proc}{3}{\node[proc=cModelo, minimum height=2.3cm] (conf) at (4.2,-26.0)
-  {\tit{3.1}{Tomar la siguiente combinación}Una malla (100, 250 o 500~m) con una estrategia de etiquetado (A o B): 6 combinaciones en total};}
+  {\tit{3.1}{Tomar la siguiente malla}Una de las tres mallas de celdas (100, 250 o 500~m): se entrena y evalúa un modelo con cada una};}
 \draw[flecha] (bal.west) -- (4.2,-22.75) -- (conf.north);
 
 \bloque{n-modelo-base}{proc}{3}{\node[proc=cModelo, minimum height=2.3cm] (base) at (10.4,-26.0)
@@ -250,14 +244,14 @@
 \draw[flecha] (imp) -- (red);
 
 \bloque{n-registro}{proc}{3}{\node[proc=cModelo, minimum height=1.55cm] (reg) at (4.2,-31.7)
-  {\tit{3.8}{Registrar la combinación}Guardar métricas, hiperparámetros y variables en la tabla de resultados};}
+  {\tit{3.8}{Registrar los resultados}Guardar métricas, hiperparámetros y variables de cada malla en la tabla de resultados};}
 \draw[flecha] (red) -- (reg);
 
-\bloque{d-configuraciones}{decision}{3}{\node[dec=cModelo] (d4) at (10.4,-31.7) {¿Ya se evaluaron\\ las 6\\ combinaciones?};}
+\bloque{d-configuraciones}{decision}{3}{\node[dec=cModelo] (d4) at (10.4,-31.7) {¿Ya se evaluaron\\ las 3 mallas?};}
 \draw[flecha] (reg) -- (d4);
 \draw[flecha] (d4.south) -- (10.4,-33.1) -- (1.27,-33.1) |- (conf.west);
 \node[lbl, anchor=west] at (10.5,-32.85) {No};
-\node[nota, anchor=south west] at (1.37,-33.1) {tomar la siguiente combinación};
+\node[nota, anchor=south west] at (1.37,-33.1) {tomar la siguiente malla};
 
 \bloque{n-mejor-modelo}{proc}{3}{\node[proc=cModelo, minimum height=1.55cm] (mej) at (16.6,-31.7)
   {\tit{3.9}{Elegir el mejor modelo}Mayor F1 en la validación espacial; si hay empate, mayor AUC-ROC};}

@@ -29,7 +29,7 @@
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
     <div><dt>Etapa 2</dt><dd>La segunda de las cinco etapas del plan de trabajo. Recibe el Producto 1
-      (la base de datos geoespacial limpia de El Valle) y entrega el Producto 2 (las seis tablas de
+      (la base de datos geoespacial limpia de El Valle) y entrega el Producto 2 (las tres tablas de
       entrenamiento).</dd></div>
     <div><dt>OE1 y OE2</dt><dd>OE significa objetivo específico. La etapa cierra el
       <strong>OE1</strong> (obtener y estructurar los datos): el diagnóstico describe cómo está hoy la
@@ -68,9 +68,10 @@
       histogramas, valores atípicos y faltantes; si dos variables son casi iguales
       (\(|\rho| \gt 0.9\) de Spearman), quedarse con una.</div></div>
     <div class="rm-paso"><span>4</span><div><strong>Etiquetar y preparar (2.7 y 2.8).</strong> Marcar
-      cada celda con 1 o 0 según dos estrategias (A: aprender de las radiobases existentes; B: reglas
-      multicriterio). Salen 3 mallas × 2 estrategias = 6 tablas, que se balancean y se dividen en
-      70 % para entrenar y 30 % para probar.</div></div>
+      cada celda con 1 o 0 con una sola regla, calibrada con las radiobases 4G que ya existen: es 1
+      la celda a la que le falta 4G y cuyas variables caen dentro del perfil de esas radiobases. Sale
+      una tabla por malla (3 en total), que se balancea y se divide en 70 % para entrenar y 30 % para
+      probar.</div></div>
   </div>
 
   <h3>Las 19 variables, de un vistazo</h3>
@@ -89,10 +90,10 @@
   $$n_{\text{celdas}} \approx \frac{43.03\ \text{km}^2}{\ell^{2}}
     \;\Rightarrow\; \ell = 100\ \text{m}: 4\,303 \qquad \ell = 250\ \text{m}: 688 \qquad \ell = 500\ \text{m}: 172$$
   $$p = \underbrace{4}_{\text{cobertura}} + \underbrace{5}_{\text{topografía}} + \underbrace{6}_{\text{social}} + \underbrace{4}_{\text{viabilidad}} = 19
-    \qquad \underbrace{3}_{\text{mallas}} \times \underbrace{2}_{\text{estrategias}} = 6 \text{ tablas}$$
+    \qquad \underbrace{3}_{\text{mallas}} \times \underbrace{1}_{\text{regla de etiquetado}} = 3 \text{ tablas}$$
 
   <h3>Cómo se ve el resultado</h3>
-  <p>Cada una de las seis tablas del Producto 2 tiene esta forma (aquí, tres celdas de la malla de
+  <p>Cada una de las tres tablas del Producto 2 tiene esta forma (aquí, tres celdas de la malla de
     250 m):</p>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>deficit_4g</th><th>alt_media_m</th><th>pendiente_deg</th><th>poblacion</th><th>dist_via_m</th><th>…</th><th>etiqueta</th></tr></thead>
@@ -111,16 +112,16 @@
     malla = crear_malla(limite, lado)                       # celdas de lado × lado metros
     malla = calcular_variables(malla)                       # 2.4: 19 columnas por celda
     malla = explorar_y_depurar(malla)                       # 2.5 y 2.6: fuera redundancias
-    for estrategia in ("A", "B"):                           # 2.7: dos formas de etiquetar
-        tabla = etiquetar(malla, estrategia)
-        tabla.to_parquet(f"tabla_{lado}m_{estrategia}.parquet")   # Producto 2: 6 archivos</code></pre>
+    perfil = perfil_sitio_viable(radiobases_4g, lado)       # 2.7: umbrales de las radiobases reales
+    tabla = etiquetar(malla, perfil)                        # 2.7: una sola etiqueta, 1 o 0
+    tabla.to_parquet(f"tabla_{lado}m.parquet")              # Producto 2: 3 archivos</code></pre>
 
   <div class="rm-io">
     <div><span>Entra</span>Producto 1: la base de datos geoespacial de El Valle en EPSG:32717 (cobertura
       4G en bandas disjuntas, radiobases 4G, DEM, población del PDOT, infraestructura, suelo y
       límite).</div>
-    <div><span>Sale</span>Producto 2: seis tablas de entrenamiento, balanceadas y divididas en el
-      paso 2.8, listas para la Etapa 3.</div>
+    <div><span>Sale</span>Producto 2: tres tablas de entrenamiento, una por malla, balanceadas y
+      divididas en el paso 2.8, listas para la Etapa 3.</div>
   </div>
 </template>
 
@@ -325,7 +326,7 @@ print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code
 
   <div class="rm-tesis"><strong>En esta tesis</strong> el umbral de −120 dBm se usa en todo el plan,
     para que las etapas sean coherentes: la variable <code>deficit_4g</code> (2.4) es la fracción de
-    cada celda dentro de esta zona; la estrategia B (2.7) y el filtro 3.10 piden déficit ≥ 50 %; y la
+    cada celda dentro de esta zona; la regla de etiquetado (2.7) y el filtro 3.10 piden déficit ≥ 50 %; y la
     Etapa 4 mide con Radio Mobile cuánta área pasa a tener RSRP ≥ −120 dBm. Tomar como déficit la zona
     donde <em>ninguna</em> operadora llega bien es una propuesta de partida: también podría trabajarse
     con el déficit de una sola operadora.</div>
@@ -562,8 +563,8 @@ for lado in (100, 250, 500):
   <div class="rm-tesis"><strong>En esta tesis</strong> esta malla da la ubicación más precisa: el
     centro de la celda está, como mucho, a 71 m de cualquiera de sus puntos. Es la escala que usaron
     Niu et al. para ubicar estaciones de metro. Su punto débil es que cada celda es tan pequeña que
-    muchas variables quedan en 0 (sin escuelas, sin habitantes) y que, con la estrategia A, las celdas
-    con una radiobase 4G son una fracción mínima del total.</div>
+    muchas variables quedan en 0 (sin escuelas, sin habitantes), y la regla de etiquetado del paso
+    2.7 pide población para dar un 1.</div>
 
   <h3>Los números de esta malla</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -576,28 +577,25 @@ for lado in (100, 250, 500):
       <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">100</td><td>\((1000/100)^2\)</td></tr>
       <tr><td>Habitantes promedio por celda</td><td class="num">≈ 5.7</td><td>\(24\,314 / 4\,303\)</td></tr>
       <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">83</td><td>cálculo preliminar</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 3 012 / 1 291</td><td>70 % / 30 %</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba</td><td class="num">≈ 3 012 / 1 291</td><td>70 % / 30 % de todas las celdas</td></tr>
     </tbody>
   </table></div>
 
   <h3>Ventajas y desventajas</h3>
   <ul>
-    <li><strong>A favor:</strong> precisión de ubicación; muchas filas para aprender (en la estrategia
-      B); distingue una loma de la quebrada de al lado.</li>
+    <li><strong>A favor:</strong> precisión de ubicación; muchas filas para aprender; distingue una
+      loma de la quebrada de al lado.</li>
     <li><strong>En contra:</strong> cada celda tiene solo 9 a 16 píxeles del DEM (unos 11 en
       promedio), así que la altitud media y la pendiente son más "ruidosas"; la población repartida
-      queda muy diluida; hay que calcular 4 300 cuencas visuales (la variable más lenta); y, en la
-      estrategia A, las positivas son poquísimas. Si hubiera, por ejemplo, 10 radiobases 4G dentro de
-      El Valle, serían a lo sumo 10 de 4 303 celdas (0.2 %). Como los 0 se sortean (5 por cada
-      positiva, paso 2.7), la tabla A queda en 1:5, pero con solo unas 60 filas y miles de celdas sin
-      radiobase entre las que sortear: el resultado puede cambiar bastante según qué celdas salgan en
-      el sorteo.</li>
+      queda muy diluida, y eso choca con la regla de etiquetado (2.7): una celda de 1 ha puede
+      quedarse con dos o tres habitantes y recibir 0 aunque esté en plena zona poblada. Eso se
+      compensa en parte, porque el perfil de sitio viable se vuelve a medir con cuadrados de 100 m
+      alrededor de las radiobases: el umbral de población baja junto con la población de las celdas.
+      Además hay que calcular 4 300 cuencas visuales, la variable más lenta de todas.</li>
   </ul>
-  <p class="rm-nota">El número de radiobases es ilustrativo. El conteo de Chilcapamba es un cálculo
-    preliminar con los datos reales del PDOT y una malla alineada a múltiplos de 100 m. Las filas de
-    entrenamiento y prueba siguen la regla de scikit-learn: el 30 % de prueba se redondea hacia
-    arriba.</p>
+  <p class="rm-nota">El conteo de Chilcapamba es un cálculo preliminar con los datos reales del PDOT
+    y una malla alineada a múltiplos de 100 m. Las filas de entrenamiento y prueba siguen la regla de
+    scikit-learn: el 30 % de prueba se redondea hacia arriba.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import pandas as pd
@@ -609,8 +607,8 @@ print(pd.Series([p["count"] for p in px]).describe())  # entre 9 y 16 píxeles p
 
   <div class="rm-io">
     <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 100\) m.</div>
-    <div><span>Sale</span><code>malla_100m.gpkg</code>: unas 4 300 celdas, que dan las tablas C1
-      (estrategia A) y C2 (estrategia B).</div>
+    <div><span>Sale</span><code>malla_100m.gpkg</code>: unas 4 300 celdas, que dan la tabla
+      <code>tabla_100m.parquet</code> del Producto 2.</div>
   </div>
 </template>
 
@@ -648,8 +646,7 @@ print(pd.Series([p["count"] for p in px]).describe())  # entre 9 y 16 píxeles p
       <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">16</td><td>\((1000/250)^2\)</td></tr>
       <tr><td>Habitantes promedio por celda</td><td class="num">≈ 35.3</td><td>\(24\,314 / 688\)</td></tr>
       <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">18</td><td>cálculo preliminar</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 481 / 207</td><td>70 % / 30 %</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba</td><td class="num">≈ 481 / 207</td><td>70 % / 30 % de todas las celdas</td></tr>
     </tbody>
   </table></div>
 
@@ -680,8 +677,8 @@ print(len(malla_250), bloque.nunique(), bloque.value_counts().max())   # como mu
 
   <div class="rm-io">
     <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 250\) m.</div>
-    <div><span>Sale</span><code>malla_250m.gpkg</code>: unas 690 celdas, que dan las tablas C3
-      (estrategia A) y C4 (estrategia B).</div>
+    <div><span>Sale</span><code>malla_250m.gpkg</code>: unas 690 celdas, que dan la tabla
+      <code>tabla_250m.parquet</code> del Producto 2.</div>
   </div>
 </template>
 
@@ -720,20 +717,19 @@ print(len(malla_250), bloque.nunique(), bloque.value_counts().max())   # como mu
       <tr><td>Celdas por bloque de 1 km (paso 2.8)</td><td class="num">4</td><td>\((1000/500)^2\)</td></tr>
       <tr><td>Habitantes promedio por celda</td><td class="num">≈ 141.4</td><td>\(24\,314 / 172\)</td></tr>
       <tr><td>Celdas que toca el círculo de Chilcapamba</td><td class="num">8</td><td>cálculo preliminar</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia B, todas las celdas)</td><td class="num">≈ 120 / 52</td><td>70 % / 30 %</td></tr>
-      <tr><td>Filas de entrenamiento / prueba (estrategia A)</td><td>positivas + 5 negativas por cada una</td><td>sorteo de 2.7, luego 70 % / 30 %</td></tr>
+      <tr><td>Filas de entrenamiento / prueba</td><td class="num">≈ 120 / 52</td><td>70 % / 30 % de todas las celdas</td></tr>
     </tbody>
   </table></div>
 
   <h3>Ventajas y desventajas</h3>
   <ul>
     <li><strong>A favor:</strong> variables muy estables (de 256 a 289 píxeles del DEM por celda);
-      cálculo rápido; en la estrategia A hay pocas celdas sin radiobase entre las que sortear los 0,
-      así que el sorteo abarca buena parte de la parroquia y depende menos de la suerte.</li>
-    <li><strong>En contra:</strong> solo unas 120 filas para entrenar en la estrategia B; una celda
-      mezcla zonas con y sin señal, así que <code>deficit_4g</code> toma muchos valores intermedios
-      (0.3, 0.6...); y el sitio propuesto puede quedar hasta 354 m del mejor punto real de la
-      celda.</li>
+      cálculo rápido; casi ninguna celda se queda sin habitantes, así que la condición de población
+      de la regla de etiquetado (2.7) casi nunca es la que decide el 0.</li>
+    <li><strong>En contra:</strong> solo unas 120 filas para entrenar; una celda mezcla zonas con y
+      sin señal, así que <code>deficit_4g</code> toma muchos valores intermedios (0.3, 0.6...) y
+      menos celdas llegan al 50 % que pide la regla de etiquetado; y el sitio propuesto puede quedar
+      hasta 354 m del mejor punto real de la celda.</li>
   </ul>
 
   <h3>Así se ve en Python: comprobar que las mallas encajan</h3>
@@ -750,8 +746,8 @@ print(madre.groupby("id_celda_500").size().value_counts())   # en el interior: 2
 
   <div class="rm-io">
     <div><span>Entra</span>El límite de El Valle y el lado \(\ell = 500\) m.</div>
-    <div><span>Sale</span><code>malla_500m.gpkg</code>: unas 170 celdas, que dan las tablas C5
-      (estrategia A) y C6 (estrategia B).</div>
+    <div><span>Sale</span><code>malla_500m.gpkg</code>: unas 170 celdas, que dan la tabla
+      <code>tabla_500m.parquet</code> del Producto 2.</div>
   </div>
 </template>
 
@@ -1086,7 +1082,8 @@ malla = m.reset_index()</code></pre>
     <p><strong>Pendiente.</strong> Un píxel tiene al este 2 712 m y al oeste 2 700 m; al norte 2 715 m y
       al sur 2 706 m. Entonces \(\partial z/\partial x = 12/60 = 0.20\) y
       \(\partial z/\partial y = 9/60 = 0.15\). \(\sqrt{0.20^2 + 0.15^2} = 0.25\) y
-      \(\arctan(0.25) = 14.0^\circ\): justo por debajo de los 15° de la estrategia B.</p>
+      \(\arctan(0.25) = 14.0^\circ\): una ladera suave, dentro del perfil de sitio viable que se
+      calibra en 2.7.</p>
     <p><strong>TPI.</strong> Una celda con altitud media de 2 790 m, rodeada por un vecindario que
       promedia 2 745 m: TPI = <b>+45 m</b> (loma). Otra con 2 610 m en un entorno de 2 650 m:
       TPI = <b>−40 m</b> (hondonada).</p>

@@ -261,9 +261,9 @@ rho.round(2).to_csv("spearman_250m.csv")</code></pre>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> la pregunta se hace en las tres mallas (100,
     250 y 500 m), porque al cambiar el tamaño de celda cambian las correlaciones. Como propuesta,
-    para que las seis combinaciones de la Etapa 3 se puedan comparar entre sí, se usa la misma lista
-    de variables en las tres mallas: basta con que un par supere 0.9 en una de ellas para responder
-    "Sí".</div>
+    para que los tres modelos de la Etapa 3 (uno por malla) se puedan comparar entre sí, se usa la
+    misma lista de variables en las tres mallas: basta con que un par supere 0.9 en una de ellas
+    para responder "Sí".</div>
 
   <h3>¿Por qué importa, si el Random Forest tolera variables parecidas?</h3>
   <p>El bosque no "se rompe" con dos variables gemelas, pero sí se ven afectadas dos cosas:</p>
@@ -416,7 +416,7 @@ print(pd.crosstab(X["uso_suelo"], X["conductividad_S_m"]))</code></pre>
     <li><strong><code>alt_media_m</code>:</strong> la media resume todos los píxeles de la celda; el
       máximo depende de un solo píxel de 30 m del DEM (criterio 4).</li>
     <li><strong><code>deficit_4g</code>:</strong> es el problema central de la tesis (criterio 2) y lo
-      usan la estrategia B (2.7) y el filtro de candidatas (3.10).</li>
+      usan la regla de etiquetado (2.7) y el filtro de candidatas (3.10).</li>
   </ul>
   <p class="rm-nota">Decisiones ilustrativas: los pares reales dependen de la matriz que salga en 2.5.</p>
 
@@ -465,13 +465,14 @@ print(len(VARIABLES), "variables:", VARIABLES)       # 16 en este ejemplo</code>
 <template data-info="n-etiquetas" data-titulo="2.7 Etiquetar las celdas" data-tipo="Proceso">
   <p class="rm-lema">Para aprender, el modelo necesita ejemplos resueltos: celdas marcadas con 1
     (buen sitio para una radiobase 4G) o con 0 (no lo es). Nadie tiene esa lista para El Valle, así
-    que se construye de dos maneras distintas y después se comparan.</p>
+    que se construye con <strong>una sola regla</strong>, calibrada con las radiobases que las
+    operadoras ya instalaron.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
-  <p>A cada una de las tres tablas (100, 250 y 500 m) se le agregan dos columnas nuevas:
-    <code>etiqueta_A</code>, con la estrategia A, y <code>etiqueta_B</code>, con la estrategia B. Las
-    variables no cambian; solo se añade la "respuesta" que el modelo debe aprender a dar. En el
-    diagrama, por eso, de este bloque salen dos flechas: una hacia cada estrategia.</p>
+  <p>A cada una de las tres tablas (100, 250 y 500 m) se le agrega una columna nueva,
+    <code>etiqueta</code>, con un 1 o un 0 en cada celda. Las variables no cambian; solo se añade la
+    "respuesta" que el modelo debe aprender a dar. En el diagrama, por eso, de este bloque sale una
+    sola flecha: hacia la regla de etiquetado, que es el bloque siguiente.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
@@ -488,38 +489,41 @@ print(len(VARIABLES), "variables:", VARIABLES)       # 16 en este ejemplo</code>
     <div><dt>Clasificación binaria</dt><dd>Un problema con solo dos respuestas posibles, 1 o 0. El
       Random Forest de la Etapa 3 es un clasificador de este tipo, aunque además entrega una nota de 0
       a 1 (la fracción de árboles que votan "1").</dd></div>
-    <div><dt>Estrategia de etiquetado</dt><dd>La regla que decide qué celdas reciben 1 y cuáles 0.
-      Como el modelo aprende a imitar las etiquetas, esta regla define qué significa "buen sitio".</dd></div>
-    <div><dt>Se prueban dos estrategias</dt><dd>Porque no hay una respuesta "verdadera" conocida y
-      cada forma de construirla tiene un defecto distinto. Se entrenan las dos y en el paso 3.9 se
-      elige la que mejor acierta en zonas que el modelo no vio (validación espacial).</dd></div>
+    <div><dt>Regla de etiquetado</dt><dd>La regla que decide qué celdas reciben 1 y cuáles 0. Como el
+      modelo aprende a imitar las etiquetas, esta regla define qué significa "buen sitio". Es el
+      bloque siguiente del diagrama.</dd></div>
+    <div><dt>Una sola regla</dt><dd>La regla junta las dos cosas que hacen bueno a un sitio: que
+      <em>haga falta</em> cobertura ahí y que <em>se pueda</em> construir ahí. Tener una sola evita
+      multiplicar los experimentos de la Etapa 3 y, sobre todo, evita tener que decidir después cuál
+      de varias listas de etiquetas era la buena: como no existe una respuesta verdadera con la que
+      compararlas, esa pregunta no tendría forma de responderse.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> las etiquetas son la decisión más delicada del
-    modelo: un Random Forest solo puede ser tan bueno como los ejemplos con los que aprende. Por eso
-    se combinan las 2 estrategias con las 3 mallas (6 combinaciones en la Etapa 3). En 3.9 gana la
-    combinación con mayor F1 (una nota de 0 a 1 que resume qué tan bien acierta el modelo las celdas
-    adecuadas, combinando precisión y exhaustividad; se explica en 3.5). Después, el modelo ganador
-    pasa por una prueba independiente: en la Etapa 4, Radio Mobile (el programa que simula la
-    cobertura de las radiobases) mide si sus ubicaciones agregan más cobertura 4G que las de la
-    planificación tradicional y las elegidas al azar.</div>
+    modelo: un Random Forest solo puede ser tan bueno como los ejemplos con los que aprende. Con una
+    sola regla, la Etapa 3 recorre las 3 mallas (100, 250 y 500 m) y en 3.9 gana la que obtiene mayor
+    F1 (una nota de 0 a 1 que resume qué tan bien acierta el modelo las celdas adecuadas, combinando
+    precisión y exhaustividad; se explica en 3.5). Después, el modelo ganador pasa por una prueba
+    independiente: en la Etapa 4, Radio Mobile (el programa que simula la cobertura de las
+    radiobases) mide si sus ubicaciones agregan más cobertura 4G que las de la planificación
+    tradicional y las elegidas al azar.</div>
 
-  <h3>Las dos estrategias frente a frente</h3>
+  <h3>Qué aporta cada ingrediente de la regla</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th></th><th style="white-space:normal">Estrategia A: aprender de las operadoras</th><th style="white-space:normal">Estrategia B: reglas multicriterio</th></tr></thead>
+    <thead><tr><th style="white-space:normal">Ingrediente</th><th style="white-space:normal">Qué aporta</th><th style="white-space:normal">Qué defecto evita</th></tr></thead>
     <tbody>
-      <tr><td style="white-space:normal"><b>¿Quién define "adecuada"?</b></td><td style="white-space:normal">Claro y Movistar, con los sitios que ya construyeron</td><td style="white-space:normal">Reglas escritas por el autor de la tesis</td></tr>
-      <tr><td style="white-space:normal"><b>¿De dónde sale el 1?</b></td><td style="white-space:normal">Celdas con una radiobase 4G existente (formularios RFE-1A y SMA-RT-008)</td><td style="white-space:normal">Celdas que cumplen 4 condiciones de déficit 4G, pendiente, vía y población</td></tr>
-      <tr><td style="white-space:normal"><b>¿Y el 0?</b></td><td style="white-space:normal">Una muestra al azar de celdas sin radiobase</td><td style="white-space:normal">Todas las demás celdas</td></tr>
-      <tr><td style="white-space:normal"><b>Ventaja</b></td><td style="white-space:normal">Refleja decisiones reales de ingeniería</td><td style="white-space:normal">Apunta directamente a donde falta 4G y vive gente</td></tr>
-      <tr><td style="white-space:normal"><b>Riesgo</b></td><td style="white-space:normal">Recomendar sitios parecidos a los que ya existen</td><td style="white-space:normal">Los umbrales los fija una persona</td></tr>
-      <tr><td style="white-space:normal"><b>¿Cuántos 1?</b></td><td style="white-space:normal">Pocos: tantos como celdas con radiobase 4G</td><td style="white-space:normal">Más: todas las celdas que cumplen las reglas</td></tr>
+      <tr><td style="white-space:normal"><b>Déficit 4G ≥ 50 %</b><br>(paso 2.2)</td><td style="white-space:normal">Apunta a donde <em>falta</em> cobertura, no a donde ya la hay</td><td style="white-space:normal">Recomendar sitios parecidos a los que ya existen</td></tr>
+      <tr><td style="white-space:normal"><b>Perfil de sitio viable</b><br>(pendiente, vía y población)</td><td style="white-space:normal">Define "viable" como lo definen las radiobases reales, no una opinión</td><td style="white-space:normal">Umbrales puestos a dedo por una persona</td></tr>
+      <tr><td style="white-space:normal"><b>Percentiles 90 y 10</b></td><td style="white-space:normal">Un número que sale de los datos y se puede recalcular y auditar</td><td style="white-space:normal">Que un solo caso extremo estire el umbral y lo vuelva inútil</td></tr>
+      <tr><td style="white-space:normal"><b>0 = el resto</b></td><td style="white-space:normal">Todas las celdas quedan etiquetadas</td><td style="white-space:normal">Depender de una muestra al azar de negativos</td></tr>
     </tbody>
   </table></div>
-  <p>Los dos riesgos ya aparecen en la memoria. La limitación señalada para Niu et al. es que su
-    modelo, al aprender solo de las estaciones de metro existentes, recomienda lugares parecidos a
-    ellas. Y en el análisis de idoneidad con capas GIS, los pesos de las capas los fija una
-    persona.</p>
+  <p>Los dos primeros defectos de la columna derecha ya aparecen en la memoria. La limitación señalada para
+    Niu et al. es que su modelo, al aprender solo de las estaciones de metro existentes, recomienda
+    lugares parecidos a ellas. Y en el análisis de idoneidad con capas GIS, los pesos de las capas los
+    fija una persona. La regla del bloque siguiente los esquiva: aprende de los sitios reales solo
+    <em>qué condiciones</em> hacen viable una radiobase, y usa esas condiciones para señalar celdas
+    <em>nuevas</em>, allí donde hoy falta señal.</p>
 
   <h3>La fórmula</h3>
   <p>Después de etiquetar, cada tabla es un conjunto de pares (variables, respuesta):</p>
@@ -530,17 +534,16 @@ print(len(VARIABLES), "variables:", VARIABLES)       # 16 en este ejemplo</code>
 
   <h3>Cómo se ven los datos</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>id_celda</th><th>deficit_4g</th><th>pendiente_deg</th><th>dist_via_m</th><th>poblacion</th><th>…</th><th>etiqueta_A</th><th>etiqueta_B</th></tr></thead>
+    <thead><tr><th>id_celda</th><th>deficit_4g</th><th>pendiente_deg</th><th>dist_via_m</th><th>poblacion</th><th>…</th><th>etiqueta</th></tr></thead>
     <tbody>
-      <tr><td>C0421</td><td class="num">0.85</td><td class="num">12.4</td><td class="num">180</td><td class="num">145</td><td>…</td><td>(vacía)</td><td class="num"><b>1</b></td></tr>
-      <tr><td>C0388</td><td class="num">0.20</td><td class="num">6.3</td><td class="num">90</td><td class="num">410</td><td>…</td><td class="num"><b>1</b></td><td class="num"><b>0</b></td></tr>
-      <tr><td>C0517</td><td class="num">1.00</td><td class="num">31.7</td><td class="num">1 250</td><td class="num">0</td><td>…</td><td class="num"><b>0</b></td><td class="num"><b>0</b></td></tr>
+      <tr><td>C0421</td><td class="num">0.85</td><td class="num">12.4</td><td class="num">180</td><td class="num">145</td><td>…</td><td class="num"><b>1</b></td></tr>
+      <tr><td>C0388</td><td class="num">0.20</td><td class="num">6.3</td><td class="num">90</td><td class="num">410</td><td>…</td><td class="num"><b>0</b></td></tr>
+      <tr><td>C0517</td><td class="num">1.00</td><td class="num">31.7</td><td class="num">1 250</td><td class="num">0</td><td>…</td><td class="num"><b>0</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos. C0388 tiene radiobases 4G de Claro y Movistar (1 en la
-    estrategia A), pero por eso mismo ya tiene buena señal (0 en la B): las dos estrategias pueden no
-    estar de acuerdo. En la estrategia A, las celdas que no salieron en el sorteo se quedan sin
-    etiqueta.</p>
+  <p class="rm-nota">Valores ilustrativos. C0388 tiene radiobases 4G de Claro y Movistar, y por eso
+    mismo ya tiene buena señal: no hace falta otra, así que es 0. C0517 es una ladera sin acceso ni
+    habitantes: aunque le falta 4G, no es un sitio viable. Ninguna celda queda sin etiqueta.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import geopandas as gpd
@@ -549,270 +552,313 @@ radiobases_4g = gpd.read_file("el_valle.gpkg", layer="radiobases_4g")   # de 1.3
 
 for tamano in (100, 250, 500):
     malla = gpd.read_file(f"malla_{tamano}m.gpkg")        # celdas + variables (2.4 a 2.6)
-    malla["etiqueta_A"] = etiquetar_A(malla, radiobases_4g)   # ver "Estrategia A"
-    malla["etiqueta_B"] = etiquetar_B(malla)                  # ver "Estrategia B"
+    perfil = perfil_sitio_viable(medir_radiobases(radiobases_4g, tamano))   # ver bloque siguiente
+    malla["etiqueta"] = etiquetar(malla, perfil)
     malla.to_file(f"malla_{tamano}m.gpkg", driver="GPKG")
-    print(tamano, "m |",
-          "A:", malla["etiqueta_A"].value_counts(dropna=False).to_dict(), "|",
-          "B:", malla["etiqueta_B"].value_counts().to_dict())</code></pre>
+    print(tamano, "m |", {k: round(v, 1) for k, v in perfil.items()},
+          "|", malla["etiqueta"].value_counts().to_dict())</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las tres tablas con las variables ya depuradas (sin redundancias).</div>
-    <div><span>Sale</span>Las mismas tablas con dos columnas de etiqueta, una por estrategia.</div>
+    <div><span>Entra</span>Las tres tablas con las variables ya depuradas (sin redundancias) y las
+      radiobases 4G del paso 1.3.</div>
+    <div><span>Sale</span>Las mismas tablas con una columna <code>etiqueta</code>: 1 o 0 en todas las
+      celdas.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- ESTRATEGIA A: APRENDER DE LAS OPERADORAS                                              -->
+<!-- REGLA DE ETIQUETADO CALIBRADA CON LAS RADIOBASES EXISTENTES                           -->
 <!-- ===================================================================================== -->
-<template data-info="n-estrategia-a" data-titulo="Estrategia A: aprender de las operadoras" data-tipo="Alternativa">
+<template data-info="n-regla" data-titulo="Regla de etiquetado calibrada con las radiobases existentes" data-tipo="Proceso">
   <p class="rm-lema">Claro y Movistar ya eligieron, con sus propios estudios, dónde poner cada
-    radiobase 4G. Esta estrategia usa esas decisiones como ejemplos: las celdas donde hay una
-    radiobase son "buenos sitios" (1) y una muestra al azar de las demás hace de contraejemplo (0).</p>
+    radiobase 4G. Esta regla no copia esos sitios: los <strong>mide</strong>, para averiguar qué
+    condiciones acepta una radiobase de verdad. Después marca con 1 las celdas que cumplen esas
+    condiciones <em>y</em> además se quedaron sin cobertura.</p>
+
+  <h3>La idea general</h3>
+  <p>Señalar un buen sitio exige responder dos preguntas: <strong>¿hace falta</strong> una radiobase
+    aquí y <strong>¿se puede poner</strong> aquí. La primera la contesta el déficit 4G del paso 2.2.
+    La segunda la contestan las radiobases que ya existen: si en El Valle y su alrededor hay
+    radiobases en laderas de 18° y a 200 m de una vía, entonces 18° y 200 m son condiciones
+    aceptables para una radiobase, porque alguien ya las aceptó y construyó. Ese conjunto de
+    condiciones es el <strong>perfil de sitio viable</strong>, y lo definen los sitios reales de las
+    operadoras, no el autor de la tesis.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <div class="rm-pasos">
-    <div class="rm-paso"><span>1</span><div>Tomar las radiobases 4G del paso 1.3: las de Claro
-      (formulario RFE-1A, con las coordenadas de las estructuras del RNE-1A) y las de Movistar
-      (SMA-RT-008.1, con la tecnología del SMA-RT-008.2), ya filtradas por LTE y en coordenadas
-      UTM.</div></div>
-    <div class="rm-paso"><span>2</span><div>Averiguar en qué celda cae cada radiobase (unión espacial:
-      qué cuadrado contiene cada punto).</div></div>
-    <div class="rm-paso"><span>3</span><div>Marcar con 1 las celdas que tienen al menos una.</div></div>
-    <div class="rm-paso"><span>4</span><div>Sortear, entre las celdas sin radiobase, un número fijo de
-      negativas: 5 por cada positiva (valor de partida). Esas se marcan con 0.</div></div>
-    <div class="rm-paso"><span>5</span><div>Las celdas que no salieron en el sorteo se quedan sin
-      etiqueta: no se usan para entrenar, pero en la Etapa 3 reciben su nota como todas las
-      demás.</div></div>
+    <div class="rm-paso"><span>1</span><div><strong>Tomar las radiobases 4G del paso 1.3:</strong> las
+      de Claro (formulario RFE-1A, con las coordenadas de las estructuras del RNE-1A) y las de
+      Movistar (SMA-RT-008.1, con la tecnología del SMA-RT-008.2), ya filtradas por LTE, en
+      coordenadas UTM y con una sola fila por estructura. Son las de El Valle y 5 km a la
+      redonda.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Medir cada radiobase como si fuera una
+      celda.</strong> Alrededor de cada una se dibuja un cuadrado del mismo lado que la malla y se le
+      calculan, con las mismas recetas del paso 2.4, tres variables: <code>pendiente_deg</code>,
+      <code>dist_via_m</code> y <code>poblacion</code>.</div></div>
+    <div class="rm-paso"><span>3</span><div><strong>Fijar los umbrales con percentiles.</strong>
+      Pendiente y distancia a la vía, hasta el <strong>percentil 90</strong> de las radiobases;
+      población, desde su <strong>percentil 10</strong>. Esos tres números son el perfil de sitio
+      viable.</div></div>
+    <div class="rm-paso"><span>4</span><div><strong>Etiquetar todas las celdas.</strong> Recibe 1 la
+      celda con <code>deficit_4g</code> ≥ 0.5 cuyas tres variables caen dentro del perfil; el resto
+      recibe 0. No hay celdas sin etiqueta ni sorteos de por medio.</div></div>
+    <div class="rm-paso"><span>5</span><div><strong>Repetir en cada malla.</strong> El perfil se vuelve
+      a medir con cuadrados de 100, 250 y 500 m, porque la pendiente media y la población dependen
+      del tamaño del cuadrado con el que se miden.</div></div>
   </div>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Aprender de las operadoras</dt><dd>Imitar el criterio que siguieron Claro y Movistar
-      (cobertura, demanda, acceso, permisos) sin conocerlo explícitamente: el modelo lo deduce de
-      cómo son las celdas donde sí instalaron una radiobase.</dd></div>
+    <div><dt>Calibrada con las radiobases existentes</dt><dd>Que los números de la regla no se eligen
+      a ojo: se leen de los sitios que Claro y Movistar ya construyeron. Calibrar es ajustar un
+      instrumento contra algo cuyo valor se conoce; aquí el "patrón" son decisiones reales de
+      ingeniería.</dd></div>
     <div><dt>Radiobase 4G existente</dt><dd>Una estación base LTE ya en operación (en LTE se llama
-      <em>eNodeB</em>), reportada por la operadora a la ARCOTEL en sus formularios. Solo cuentan las
-      de tecnología LTE.</dd></div>
-    <div><dt>Celda con una radiobase</dt><dd>Una celda que contiene el punto de la estructura. Si Claro
-      y Movistar tienen radiobases en la misma celda (por ejemplo, en la misma torre), la celda sigue
-      siendo un solo 1. Las radiobases de los 5 km alrededor de El Valle no caen en ninguna celda: no
-      generan etiquetas, pero sí cuentan para <code>dist_rb4g_km</code> y
-      <code>n_rb4g_2km</code>.</dd></div>
-    <div><dt>Muestra al azar</dt><dd>Un sorteo de celdas en el que todas tienen la misma probabilidad
-      de salir. Se fija una semilla (<code>random_state</code>) para que el sorteo sea siempre el mismo
-      y el experimento se pueda repetir.</dd></div>
-    <div><dt>Celdas sin radiobase</dt><dd>Ojo: no son necesariamente malas. Muchas simplemente todavía
-      no tienen una radiobase, y los buenos sitios que se buscan están justamente entre ellas. Por eso
-      el 0 de esta estrategia es "ruidoso": en aprendizaje automático, este caso se conoce como
-      aprender con positivos y no etiquetados.</dd></div>
-    <div><dt>¿Por qué una muestra y no todas?</dt><dd>Porque las positivas son muy pocas. Con todas las
-      celdas sin radiobase como 0 habría decenas de negativas por cada positiva, y el modelo aprendería
-      sobre todo a decir "no", incluso a sitios que podrían ser buenos.</dd></div>
-  </dl>
-
-  <div class="rm-tesis"><strong>En esta tesis</strong> esta estrategia sigue la idea de Niu et al., que
-    tomaron las celdas de las 27 estaciones de metro existentes como ejemplos de ubicación adecuada, y
-    de Sakti et al., que entrenaron su Random Forest sobre las radiobases existentes en Indonesia. El
-    número de celdas positivas es casi el mismo en las tres mallas (el número de celdas ocupadas por
-    radiobases 4G), pero con celdas más pequeñas hay muchas más negativas entre las que sortear.</div>
-
-  <div class="rm-tesis"><strong>Una trampa que hay que evitar:</strong> en una celda con radiobase, la
-    distancia a la radiobase 4G más cercana (<code>dist_rb4g_km</code>) es casi 0, hay al menos una
-    radiobase a menos de 2 km (<code>n_rb4g_2km</code>) y la cobertura 4G es buena justamente
-    <em>porque</em> la radiobase está ahí. Si esas variables entran tal cual, el modelo aprende "es
-    adecuada donde ya hay una radiobase", algo inútil para recomendar sitios nuevos. Propuesta, a
-    validar: en la estrategia A, calcular esas dos distancias sin contar la radiobase de la propia
-    celda, o entrenar sin las variables de cobertura 4G.</div>
-
-  <h3>La regla</h3>
-  $$y^{A}_c = \begin{cases}
-      1 &amp; \text{si en la celda } c \text{ hay al menos una radiobase 4G} \\
-      0 &amp; \text{si } c \text{ salió en el sorteo de celdas sin radiobase} \\
-      \text{vacía} &amp; \text{en otro caso}
-    \end{cases}
-    \qquad n_0 = r \cdot n_1, \quad r = 5$$
-  <p>\(n_1\) es el número de celdas con radiobase, \(n_0\) el de negativas sorteadas y \(r\) la
-    proporción (valor de partida). Se usa la letra \(r\) para no confundirla con \(k = 10\), el número
-    de partes de la validación cruzada espacial (paso 2.8).</p>
-
-  <h3>Un ejemplo con números</h3>
-  <div class="rm-ejemplo">
-    <p>Supón que en la malla de 250 m (688 celdas) hay 12 celdas con una radiobase 4G:</p>
-    <ul>
-      <li>Positivas: \(n_1 = 12\).</li>
-      <li>Negativas sorteadas: \(n_0 = 5 \times 12 = 60\).</li>
-      <li>Sin etiqueta: \(688 - 72 = 616\) celdas, que se puntúan después en el mapa de idoneidad.</li>
-      <li>Proporción en la tabla de entrenamiento: 12 de 72, es decir, 16.7 % de positivas. Si se usaran
-        todas las celdas sin radiobase como 0, serían 12 de 688: solo 1.7 %.</li>
-    </ul>
-    <p>En la malla de 100 m (≈ 4 303 celdas) las positivas seguirían siendo unas 12, y quedarían unas
-      4 231 celdas sin etiqueta.</p>
-    <p class="rm-nota">Valores ilustrativos: el número real de radiobases 4G dentro de El Valle sale del
-      paso 1.3.</p>
-  </div>
-
-  <h3>Así se ve en Python</h3>
-<pre><code class="language-python">import geopandas as gpd
-import pandas as pd
-
-def etiquetar_A(malla, radiobases_4g, r=5, semilla=42):
-    """1 = celda con radiobase 4G; 0 = muestra al azar (r por cada 1); vacío = el resto."""
-    # 1) ¿En qué celda cae cada radiobase? (las de fuera de El Valle no caen en ninguna)
-    en_celda = gpd.sjoin(radiobases_4g, malla[["id_celda", "geometry"]], predicate="within")
-    positivas = set(en_celda["id_celda"])
-
-    # 2) Sorteo de negativas entre las celdas sin radiobase
-    sin_rb = malla.loc[~malla["id_celda"].isin(positivas), "id_celda"]
-    negativas = set(sin_rb.sample(n=r * len(positivas), random_state=semilla))
-
-    etiqueta = pd.Series(pd.NA, index=malla.index, dtype="Int8")
-    etiqueta[malla["id_celda"].isin(positivas)] = 1
-    etiqueta[malla["id_celda"].isin(negativas)] = 0
-    return etiqueta
-
-malla["etiqueta_A"] = etiquetar_A(malla, radiobases_4g)
-print(malla["etiqueta_A"].value_counts(dropna=False))    # p. ej. &lt;NA&gt; 616 · 0: 60 · 1: 12</code></pre>
-
-  <h3>Cómo se ven los datos</h3>
-  <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>id_celda</th><th>Radiobases 4G en la celda</th><th>¿Salió en el sorteo?</th><th>etiqueta_A</th></tr></thead>
-    <tbody>
-      <tr><td>C0251</td><td class="num">1 (Claro)</td><td>—</td><td class="num"><b>1</b></td></tr>
-      <tr><td>C0388</td><td class="num">2 (Claro y Movistar)</td><td>—</td><td class="num"><b>1</b></td></tr>
-      <tr><td>C0517</td><td class="num">0</td><td>Sí</td><td class="num"><b>0</b></td></tr>
-      <tr><td>C0421</td><td class="num">0</td><td>No</td><td>(vacía)</td></tr>
-    </tbody>
-  </table></div>
-  <p class="rm-nota">Filas ilustrativas.</p>
-
-  <div class="rm-io">
-    <div><span>Entra</span>Las tres mallas y las radiobases 4G de El Valle (paso 1.3).</div>
-    <div><span>Sale</span>La columna <code>etiqueta_A</code> de cada malla: 1, 0 o vacía.</div>
-  </div>
-</template>
-
-
-<!-- ===================================================================================== -->
-<!-- ESTRATEGIA B: REGLAS MULTICRITERIO                                                    -->
-<!-- ===================================================================================== -->
-<template data-info="n-estrategia-b" data-titulo="Estrategia B: reglas multicriterio" data-tipo="Alternativa">
-  <p class="rm-lema">En lugar de copiar a las operadoras, se escribe una definición explícita de buen
-    sitio: donde falta 4G, el terreno no es muy empinado, hay una vía cerca y vive gente. Una celda
-    que cumple las cuatro condiciones es 1; si falla una sola, es 0.</p>
-
-  <h3>¿Qué se hace en este paso?</h3>
-  <p>Se revisan cuatro columnas de cada celda y se comprueba cada condición. No hace falta ningún dato
-    nuevo: todo sale de las variables calculadas en 2.4. A diferencia de la estrategia A, aquí
-    <strong>todas</strong> las celdas reciben etiqueta.</p>
-
-  <h3>Qué significa cada término del bloque</h3>
-  <dl class="rm-terminos">
-    <div><dt>Reglas multicriterio</dt><dd>Decidir combinando varios criterios a la vez, como en el
-      análisis de idoneidad con capas GIS del marco teórico (Malczewski): cada capa describe un aspecto
-      del territorio y se superponen. Aquí se usa la forma más simple, la superposición
-      <strong>booleana</strong>: cada criterio es un sí o no, y deben cumplirse todos.</dd></div>
+      <em>eNodeB</em>), reportada por la operadora a la ARCOTEL en sus formularios. Un mismo sitio
+      suele tener varios sectores (antenas apuntando a distintos azimuts): cuenta como
+      <strong>una</strong> radiobase, no como tres.</dd></div>
+    <div><dt>Perfil de sitio viable</dt><dd>Los tres umbrales que salen de esas radiobases: una
+      pendiente máxima, una distancia máxima a la vía y una población mínima. Describe el "tipo de
+      lugar" en el que una operadora acepta construir.</dd></div>
+    <div><dt>Medir una radiobase como una celda</dt><dd>Un umbral solo sirve si se compara con algo
+      medido igual. Por eso alrededor de cada radiobase se dibuja un cuadrado del mismo lado que las
+      celdas y se le aplican las mismas recetas del paso 2.4: la pendiente media de sus píxeles del
+      DEM, la distancia de su centro a la vía más cercana y la población que le toca del PDOT.</dd></div>
+    <div><dt>Percentil</dt><dd>El valor que deja por debajo un porcentaje dado de los datos. El
+      percentil 90 de la pendiente es el valor que 9 de cada 10 radiobases no superan; el percentil
+      10 de la población es el que solo 1 de cada 10 no alcanza.</dd></div>
+    <div><dt>¿Por qué 90 y 10, y no el máximo y el mínimo?</dt><dd>Porque el máximo depende de un solo
+      caso raro: una radiobase en una cima aislada estiraría el umbral de pendiente hasta hacerlo
+      inútil, y una en pleno páramo pondría la población mínima en 0. Los percentiles 90 y 10 dejan
+      fuera ese 10 % extremo de cada lado y se quedan con el comportamiento habitual. Son valores de
+      partida: se pueden ampliar a 95 y 5.</dd></div>
     <div><dt>Déficit 4G ≥ 50 %</dt><dd><code>deficit_4g</code> ≥ 0.5: al menos la mitad del área de la
       celda tiene señal 4G débil (RSRP menor que −120 dBm) o no tiene servicio, según los mapas
       predictivos que las operadoras entregan a la ARCOTEL. Es la condición "aquí hace falta
-      cobertura".</dd></div>
+      cobertura", y es la que impide que la regla señale sitios donde ya hay buena señal.</dd></div>
     <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>: la potencia con la que el teléfono
       recibe las señales de referencia de la celda LTE, en dBm. En los mapas 4G: alta ≥ −100 dBm,
       media de −120 a −100, baja de −140 a −120, y sin servicio por debajo.</dd></div>
-    <div><dt>Pendiente &lt; 15°</dt><dd><code>pendiente_deg</code> menor que 15 grados, es decir, menos
-      de un 26.8 % de inclinación: el terreno sube menos de 27 m por cada 100 m. En laderas más
-      fuertes, levantar la torre y llegar con materiales es más difícil y caro.</dd></div>
-    <div><dt>A menos de 500 m de una vía</dt><dd><code>dist_via_m</code> menor que 500: hace falta un
-      acceso para construir la radiobase y darle mantenimiento.</dd></div>
-    <div><dt>Con población</dt><dd><code>poblacion</code> mayor que 0: la celda tiene habitantes
-      asignados desde el PDOT de El Valle. Una radiobase donde no vive nadie no aporta beneficio
-      social.</dd></div>
-    <div><dt>0 = el resto</dt><dd>Toda celda que falla al menos una de las cuatro condiciones.</dd></div>
-    <div><dt>Valores de partida</dt><dd>50 %, 15° y 500 m son umbrales propuestos, no resultados. Se
-      puede probar cómo cambian las etiquetas si se mueven (análisis de sensibilidad).</dd></div>
+    <div><dt>Pendiente del terreno</dt><dd><code>pendiente_deg</code>: el ángulo medio del terreno con
+      la horizontal, en grados. En laderas fuertes, levantar la torre y llegar con materiales es más
+      difícil y caro.</dd></div>
+    <div><dt>Distancia a la vía más cercana</dt><dd><code>dist_via_m</code>: hace falta un acceso para
+      construir la radiobase y darle mantenimiento.</dd></div>
+    <div><dt>Población del entorno</dt><dd><code>poblacion</code>: los habitantes asignados desde el
+      PDOT de El Valle. Una radiobase donde no vive nadie no aporta beneficio social.</dd></div>
+    <div><dt>0 = el resto</dt><dd>Toda celda que falla al menos una de las cuatro condiciones. Como no
+      hay sorteo de negativos, todas las celdas quedan etiquetadas y el conjunto es siempre el mismo:
+      el experimento se repite igual sin depender de una semilla.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> la estrategia B pone por escrito el objetivo
-    del trabajo: llevar cobertura 4G donde falta, en terreno viable y con beneficio social. Las zonas
-    de exclusión (áreas protegidas, agua...) no están en la regla: se descartan después, al filtrar
-    las candidatas en el paso 3.10. Su punto débil se parece al que el marco teórico señala para el
-    análisis de idoneidad con GIS, donde los pesos de las capas los fija una persona: aquí, los
-    umbrales también los fija una persona.</div>
+  <div class="rm-tesis"><strong>En esta tesis</strong> esta regla junta en un solo criterio dos
+    ideas que en los antecedentes van por separado, y por eso el diagrama la dibuja como un proceso
+    normal y no como una alternativa que se prueba. De Niu et al.
+    —que tomaron las celdas de las 27 estaciones de metro existentes como ejemplos de ubicación
+    adecuada— y de Sakti et al., que entrenaron su Random Forest sobre las radiobases existentes en
+    Indonesia, se conserva la idea de aprender de decisiones reales. Pero la limitación que la
+    memoria señala para Niu et al. es justamente que, al aprender solo de las estaciones existentes,
+    su modelo recomienda lugares parecidos a ellas. Aquí eso no puede pasar: de las radiobases reales
+    no se copia <em>dónde están</em>, sino <em>qué condiciones aceptan</em>, y la condición de déficit
+    4G ≥ 50 % manda a buscar justo donde todavía no hay ninguna. Del otro lado está el defecto
+    contrario, el del análisis de idoneidad con capas GIS (Malczewski), donde los pesos y umbrales de
+    las capas los fija una persona: aquí los umbrales los fijan los percentiles de un conjunto de
+    datos que cualquiera puede volver a medir.</div>
 
-  <div class="rm-tesis"><strong>Una advertencia honesta:</strong> la etiqueta B se calcula con cuatro
-    de las variables que después ve el modelo. El bosque puede entonces reproducir la regla casi a la
-    perfección y obtener un F1 muy alto (el F1 es una nota de 0 a 1 que resume qué tan bien acierta el
-    modelo las celdas adecuadas, combinando precisión y exhaustividad; se explica en 3.5) sin
-    descubrir nada nuevo. Lo que sí aporta es una nota de 0 a 1 en lugar de un sí o no, que permite
-    ordenar las celdas, y el contraste con la estrategia A. Por eso un F1 alto en B no basta: la prueba
-    independiente llega en la Etapa 4, donde Radio Mobile (el programa que simula la cobertura de las
-    radiobases) comprueba si las ubicaciones del modelo ganador cubren más área y población que las
-    de la planificación tradicional y las elegidas al azar. Propuesta, a validar:
-    entrenar también una versión de B sin esas cuatro variables, para ver qué otras características
-    distinguen a las celdas que cumplen la regla.</div>
+  <h3>Una trampa que esta regla evita</h3>
+  <p>Si el 1 se pusiera en las celdas que <em>contienen</em> una radiobase, esas celdas tendrían
+    <code>dist_rb4g_km</code> casi 0, al menos una radiobase a menos de 2 km
+    (<code>n_rb4g_2km</code>) y buena cobertura justamente <em>porque</em> la radiobase está ahí. El
+    modelo aprendería "es adecuada donde ya hay una radiobase", algo inútil para recomendar sitios
+    nuevos, y habría que corregirlo a mano. Con esta regla no ocurre: una celda con radiobase tiene
+    poco déficit 4G, así que falla la primera condición y recibe 0. Las cuatro variables de cobertura
+    entran al modelo sin arreglos.</p>
 
-  <h3>La regla</h3>
-  $$y^{B}_c = \mathbf{1}\big[\text{deficit\_4g}_c \geq 0.5\big] \cdot
-    \mathbf{1}\big[\text{pendiente\_deg}_c \lt 15\big] \cdot
-    \mathbf{1}\big[\text{dist\_via\_m}_c \lt 500\big] \cdot
-    \mathbf{1}\big[\text{poblacion}_c \gt 0\big]$$
+  <h3>Las fórmulas</h3>
+  <p>Sea \(R\) el conjunto de radiobases 4G del paso 1.3 (El Valle y 5 km a la redonda) y
+    \(Q_{\alpha}\) el percentil \(\alpha\), es decir, el valor \(t\) que cumple:</p>
+  $$Q_{\alpha}\big(\{v_r\}_{r \in R}\big) = t \quad \text{tal que} \quad
+    \frac{\#\{\, r \in R : v_r \leq t \,\}}{|R|} = \frac{\alpha}{100}$$
+  <p>Los tres umbrales del <strong>perfil de sitio viable</strong>, medidos con cuadrados del lado de
+    la malla:</p>
+  $$\theta_{\text{pend}} = Q_{90}\big(\text{pendiente\_deg}\big) \qquad
+    \theta_{\text{vía}} = Q_{90}\big(\text{dist\_via\_m}\big) \qquad
+    \theta_{\text{pob}} = Q_{10}\big(\text{poblacion}\big)$$
+  <p>Y la etiqueta de la celda \(c\):</p>
+  $$y_c = \mathbf{1}\big[\text{deficit\_4g}_c \geq 0.5\big] \cdot
+    \mathbf{1}\big[\text{pendiente\_deg}_c \leq \theta_{\text{pend}}\big] \cdot
+    \mathbf{1}\big[\text{dist\_via\_m}_c \leq \theta_{\text{vía}}\big] \cdot
+    \mathbf{1}\big[\text{poblacion}_c \geq \theta_{\text{pob}}\big]$$
   <p>\(\mathbf{1}[\cdot]\) vale 1 si la condición se cumple y 0 si no. Como se multiplican, basta un
-    solo 0 para que la etiqueta sea 0: es un "Y" lógico. Y la pendiente en porcentaje:</p>
-  $$\tan 15^{\circ} \approx 0.268 \;\Rightarrow\; 26.8\ \% \text{ de inclinación}$$
+    solo 0 para que la etiqueta sea 0: es un "Y" lógico. Lo único que decide una persona es el 50 %
+    de déficit y los percentiles 90 y 10; los valores \(\theta\) salen de los datos.</p>
 
-  <h3>Un ejemplo con números</h3>
+  <h3>Un ejemplo con números: de dónde sale cada umbral</h3>
+  <p>Supón que el paso 1.3 deja 38 radiobases 4G entre El Valle y los 5 km a la redonda. Medidas con
+    cuadrados de 250 m alrededor de cada una:</p>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Celda</th><th>deficit_4g ≥ 0.5</th><th>pendiente_deg &lt; 15</th><th>dist_via_m &lt; 500</th><th>poblacion &gt; 0</th><th>etiqueta_B</th></tr></thead>
+    <thead><tr><th>Variable medida en la radiobase</th><th>Mínimo</th><th style="text-transform:none">\(Q_{10}\)</th><th>Mediana</th><th style="text-transform:none">\(Q_{90}\)</th><th>Máximo</th><th>Umbral del perfil</th></tr></thead>
+    <tbody>
+      <tr><td><code>pendiente_deg</code></td><td class="num">1.8°</td><td class="num">3.1°</td><td class="num">7.9°</td><td class="num"><b>18.7°</b></td><td class="num">27.4°</td><td class="num">≤ 18.7°</td></tr>
+      <tr><td><code>dist_via_m</code></td><td class="num">5</td><td class="num">12</td><td class="num">55</td><td class="num"><b>240</b></td><td class="num">910</td><td class="num">≤ 240 m</td></tr>
+      <tr><td><code>poblacion</code> (hab.)</td><td class="num">0</td><td class="num"><b>11</b></td><td class="num">96</td><td class="num">512</td><td class="num">780</td><td class="num">≥ 11 hab.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rm-ejemplo">
+    <p><strong>Cómo sale el 18.7°.</strong> Con las 38 pendientes ordenadas de menor a mayor,
+      \(0.90 \times (38 - 1) = 33.3\): el percentil 90 cae entre la 34.ª radiobase (18.4°) y la 35.ª
+      (19.3°), y se interpola:
+      \(18.4 + 0.3 \times (19.3 - 18.4) = 18.7°\). Los otros dos umbrales salen igual, cambiando el
+      porcentaje.</p>
+    <p><strong>Lo interesante es compararlos con umbrales puestos a ojo.</strong> Si una persona
+      hubiera escrito "pendiente menor que 15° y vía a menos de 500 m", se habría equivocado en los
+      dos sentidos a la vez: el umbral de pendiente sale <em>más permisivo</em> de lo supuesto
+      (18.7°, porque sí hay radiobases en laderas de más de 15°), y el de la vía, <em>bastante más
+      exigente</em> (240 m, porque las operadoras casi no construyen lejos de un acceso). Ninguno de
+      los dos lo decidió el autor de la tesis.</p>
+    <p class="rm-nota">Valores ilustrativos: el número real de radiobases y sus medidas salen del
+      paso 1.3. El percentil se calcula con la interpolación lineal que usan por defecto
+      <code>numpy.quantile</code> y <code>pandas.Series.quantile</code>.</p>
+  </div>
+
+  <h3>Un ejemplo con números: etiquetar las celdas</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Celda</th><th>deficit_4g ≥ 0.5</th><th>pendiente_deg ≤ 18.7</th><th>dist_via_m ≤ 240</th><th>poblacion ≥ 11</th><th>etiqueta</th></tr></thead>
     <tbody>
       <tr><td>C0421</td><td>0.85 ✔</td><td>12.4 ✔</td><td>180 ✔</td><td>145 ✔</td><td class="num"><b>1</b></td></tr>
       <tr><td>C0422</td><td>0.10 ✘</td><td>4.1 ✔</td><td>60 ✔</td><td>380 ✔</td><td class="num"><b>0</b></td></tr>
       <tr><td>C0517</td><td>1.00 ✔</td><td>31.7 ✘</td><td>1 250 ✘</td><td>0 ✘</td><td class="num"><b>0</b></td></tr>
-      <tr><td>C0630</td><td>0.55 ✔</td><td>9.8 ✔</td><td>420 ✔</td><td>38 ✔</td><td class="num"><b>1</b></td></tr>
+      <tr><td>C0630</td><td>0.55 ✔</td><td>9.8 ✔</td><td>220 ✔</td><td>38 ✔</td><td class="num"><b>1</b></td></tr>
       <tr><td>C0655</td><td>0.62 ✔</td><td>14.2 ✔</td><td>640 ✘</td><td>95 ✔</td><td class="num"><b>0</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos. C0422 ya tiene buena señal 4G; C0517 es una ladera sin
-    acceso ni habitantes; C0655 cumple casi todo, pero su vía más cercana está a 640 m. Un umbral de
-    700 m la convertiría en 1: por eso conviene revisar la sensibilidad a cada umbral.</p>
+  <p class="rm-nota">Valores ilustrativos. C0422 ya tiene buena señal 4G, así que no hace falta nada
+    ahí; C0517 es una ladera sin acceso ni habitantes; C0655 cumple casi todo, pero su vía más cercana
+    está a 640 m, más lejos de lo que aceptan 9 de cada 10 radiobases reales. En toda la malla de
+    250 m quedarían 120 celdas con 1 y 568 con 0 (17.4 % de positivas): son las que usa el ejemplo del
+    paso 2.8.</p>
+
+  <h3>El riesgo que queda y cómo se controla</h3>
+  <p>Si el perfil sale muy estrecho —por ejemplo, si casi todas las radiobases están en terreno plano
+    y pegadas a una vía— pueden quedar muy pocas celdas con 1, y con pocas positivas la validación por
+    bloques del paso 2.8 se vuelve frágil. Se controla con dos perillas, en este orden:</p>
+  <div class="rm-pasos">
+    <div class="rm-paso"><span>1</span><div><strong>Ampliar los percentiles:</strong> 95 en lugar de
+      90 y 5 en lugar de 10. El perfil se ensancha sin dejar de salir de los datos.</div></div>
+    <div class="rm-paso"><span>2</span><div><strong>Bajar el umbral de déficit:</strong> de 0.5 a 0.4.
+      Entran celdas donde falta señal en algo menos de la mitad del área.</div></div>
+  </div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>Ajuste</th><th>Pendiente</th><th>Vía</th><th>Población</th><th>Celdas con 1 (250 m)</th></tr></thead>
+    <tbody>
+      <tr><td style="white-space:normal">Percentiles 90 / 10, déficit ≥ 0.5 <em>(valores de partida)</em></td><td class="num">≤ 18.7°</td><td class="num">≤ 240 m</td><td class="num">≥ 11</td><td class="num"><b>120</b></td></tr>
+      <tr><td style="white-space:normal">Percentiles 95 / 5, déficit ≥ 0.5</td><td class="num">≤ 21.9°</td><td class="num">≤ 380 m</td><td class="num">≥ 4</td><td class="num">168</td></tr>
+      <tr><td style="white-space:normal">Percentiles 90 / 10, déficit ≥ 0.4</td><td class="num">≤ 18.7°</td><td class="num">≤ 240 m</td><td class="num">≥ 11</td><td class="num">155</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Valores ilustrativos. Se elige el ajuste más estrecho que deje suficientes
+    positivas para las 10 partes de la validación espacial (paso 2.8), y se deja anotado cuál se usó,
+    para que el resultado se pueda repetir.</p>
+
+  <div class="rm-tesis"><strong>Un detalle práctico:</strong> para medir las radiobases hace falta que
+    el DEM, la capa de vías y la población lleguen hasta donde están. Las capas de la Etapa 1 se
+    recortaron con un margen de 1.5 km alrededor de El Valle, y la población solo existe dentro de la
+    parroquia (las 49 comunidades del PDOT). Propuesta, a validar: ampliar ese margen hasta los 5 km
+    de las radiobases; si no fuera posible, calibrar la pendiente y la distancia a la vía con todas
+    las radiobases que caigan dentro del margen disponible y la población solo con las de El Valle,
+    anotando cuántas radiobases entraron en cada umbral.</div>
+
+  <div class="rm-tesis"><strong>Una advertencia honesta:</strong> la etiqueta se calcula con cuatro de
+    las variables que después ve el modelo. El bosque puede entonces reproducir la regla casi a la
+    perfección y obtener un F1 muy alto (el F1 es una nota de 0 a 1 que resume qué tan bien acierta el
+    modelo las celdas adecuadas, combinando precisión y exhaustividad; se explica en 3.5) sin
+    descubrir nada nuevo. Lo que sí aporta el modelo es una nota de 0 a 1 en lugar de un sí o no, que
+    permite <strong>ordenar</strong> las celdas y quedarse con las mejores, y el peso que reparte
+    entre las demás variables (paso 3.6). Por eso un F1 alto no basta: la prueba independiente llega
+    en la Etapa 4, donde Radio Mobile (el programa que simula la cobertura de las radiobases)
+    comprueba si las ubicaciones del modelo ganador cubren más área y población que las de la
+    planificación tradicional y las elegidas al azar. Propuesta, a validar: entrenar también una
+    versión sin esas cuatro variables, para ver qué otras características distinguen a las celdas que
+    cumplen la regla.</div>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">def etiquetar_B(malla, deficit=0.5, pendiente=15, via=500):
-    """1 si la celda cumple las cuatro reglas; 0 si falla alguna (valores de partida)."""
-    cumple = ((malla["deficit_4g"] &gt;= deficit) &amp;       # falta 4G en al menos la mitad
-              (malla["pendiente_deg"] &lt; pendiente) &amp;   # terreno construible
-              (malla["dist_via_m"] &lt; via) &amp;            # hay acceso
-              (malla["poblacion"] &gt; 0))                  # beneficia a alguien
+<pre><code class="language-python">import geopandas as gpd
+
+def medir_radiobases(radiobases, lado):
+    """Mide cada radiobase como si fuera una celda: un cuadrado de lado × lado a su alrededor."""
+    entorno = radiobases.copy()
+    entorno["geometry"] = radiobases.buffer(lado / 2, cap_style=3)   # cap_style=3: cuadrado
+    entorno = variables_topografia(entorno)      # pendiente_deg  (mismas recetas que 2.4)
+    entorno = variables_sociales(entorno)        # poblacion
+    entorno = variables_viabilidad(entorno)      # dist_via_m
+    return entorno[["pendiente_deg", "dist_via_m", "poblacion"]]
+
+def perfil_sitio_viable(medidas, p_alto=0.90, p_bajo=0.10):
+    """Los tres umbrales, leídos de las radiobases que ya existen."""
+    return {
+        "pendiente_deg": medidas["pendiente_deg"].quantile(p_alto),   # hasta el percentil 90
+        "dist_via_m":    medidas["dist_via_m"].quantile(p_alto),      # hasta el percentil 90
+        "poblacion":     medidas["poblacion"].quantile(p_bajo),       # desde el percentil 10
+    }
+
+def etiquetar(malla, perfil, deficit=0.5):
+    """1 = falta 4G y la celda cae dentro del perfil de sitio viable; 0 = el resto."""
+    cumple = ((malla["deficit_4g"]    &gt;= deficit) &amp;                   # aquí hace falta cobertura
+              (malla["pendiente_deg"] &lt;= perfil["pendiente_deg"]) &amp;   # terreno construible
+              (malla["dist_via_m"]    &lt;= perfil["dist_via_m"]) &amp;      # hay acceso
+              (malla["poblacion"]     &gt;= perfil["poblacion"]))         # beneficia a alguien
     return cumple.astype(int)
 
-malla["etiqueta_B"] = etiquetar_B(malla)
-print(malla["etiqueta_B"].value_counts())
+radiobases_4g = gpd.read_file("el_valle.gpkg", layer="radiobases_4g")   # 1.3: El Valle + 5 km
+medidas = medir_radiobases(radiobases_4g, 250)                          # una medida por radiobase
+perfil = perfil_sitio_viable(medidas)
+print({k: round(v, 1) for k, v in perfil.items()})
+# p. ej. {'pendiente_deg': 18.7, 'dist_via_m': 240.0, 'poblacion': 11.0}
 
-# Sensibilidad: ¿cuántas celdas son 1 si se mueve el umbral de déficit?
-for u in (0.4, 0.5, 0.6):
-    print(f"déficit ≥ {u}: {etiquetar_B(malla, deficit=u).sum()} celdas con 1")</code></pre>
+malla["etiqueta"] = etiquetar(malla, perfil)
+print(malla["etiqueta"].value_counts().to_dict())       # p. ej. {0: 568, 1: 120}
+
+# Sensibilidad: ¿cuántas celdas son 1 si se ensancha el perfil o se baja el déficit?
+for p_alto, p_bajo, u in ((0.90, 0.10, 0.5), (0.95, 0.05, 0.5), (0.90, 0.10, 0.4)):
+    p = perfil_sitio_viable(medidas, p_alto, p_bajo)
+    print(p_alto, p_bajo, u, "-&gt;", etiquetar(malla, p, deficit=u).sum(), "celdas con 1")</code></pre>
+
+  <h3>Cómo se ven los datos: las radiobases medidas</h3>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th>cod_estructura</th><th>operadora</th><th>pendiente_deg</th><th>dist_via_m</th><th>poblacion</th></tr></thead>
+    <tbody>
+      <tr><td>RB-0147</td><td>Claro</td><td class="num">6.2</td><td class="num">35</td><td class="num">412</td></tr>
+      <tr><td>RB-0219</td><td>Movistar</td><td class="num">18.4</td><td class="num">190</td><td class="num">64</td></tr>
+      <tr><td>RB-0355</td><td>Claro</td><td class="num">19.3</td><td class="num">910</td><td class="num">9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rm-nota">Filas ilustrativas: 38 en total, una por estructura. De esta tabla salen los tres
+    percentiles, y nada más: sus coordenadas no se usan para etiquetar.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las tres mallas con sus variables (en especial <code>deficit_4g</code>,
-      <code>pendiente_deg</code>, <code>dist_via_m</code> y <code>poblacion</code>).</div>
-    <div><span>Sale</span>La columna <code>etiqueta_B</code> de cada malla: 1 o 0 en todas las celdas.</div>
+    <div><span>Entra</span>Las radiobases 4G del paso 1.3 (El Valle y 5 km a la redonda) y las tres
+      mallas con sus variables, en especial <code>deficit_4g</code>, <code>pendiente_deg</code>,
+      <code>dist_via_m</code> y <code>poblacion</code>.</div>
+    <div><span>Sale</span>La columna <code>etiqueta</code> de cada malla, con 1 o 0 en todas las
+      celdas, y los tres umbrales del perfil de sitio viable de cada malla, anotados para poder
+      repetir el cálculo.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- PRODUCTO 2: SEIS TABLAS DE ENTRENAMIENTO                                              -->
+<!-- PRODUCTO 2: TRES TABLAS DE ENTRENAMIENTO                                              -->
 <!-- ===================================================================================== -->
-<template data-info="n-tablas" data-titulo="Producto 2: seis tablas de entrenamiento" data-tipo="Producto">
-  <p class="rm-lema">Es el entregable de la Etapa 2: seis tablas listas para entrenar, una por cada
-    combinación de tamaño de celda y estrategia de etiquetado. Cada fila es una celda de El Valle,
-    cada columna una variable y la última columna es la respuesta (1 o 0).</p>
+<template data-info="n-tablas" data-titulo="Producto 2: tres tablas de entrenamiento" data-tipo="Producto">
+  <p class="rm-lema">Es el entregable de la Etapa 2: tres tablas listas para entrenar, una por cada
+    tamaño de celda. Cada fila es una celda de El Valle, cada columna una variable y la última
+    columna es la respuesta (1 o 0).</p>
 
   <h3>¿Qué se hace en este paso?</h3>
-  <p>Las dos flechas de las estrategias A y B se juntan aquí. De cada malla se sacan dos tablas: una
-    con <code>etiqueta_A</code> como respuesta y otra con <code>etiqueta_B</code>. Antes de
-    guardarlas se comprueba que no haya vacíos en las variables y que las etiquetas solo valgan 0 o 1
-    (o estén vacías, en la estrategia A).</p>
+  <p>De cada malla sale una tabla, con la columna <code>etiqueta</code> del paso anterior como
+    respuesta. Antes de guardarlas se comprueba que no haya vacíos en las variables y que la etiqueta
+    solo valga 0 o 1 en todas las filas.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
@@ -822,12 +868,12 @@ for u in (0.4, 0.5, 0.6):
     <div><dt>Tabla de entrenamiento</dt><dd>La tabla de ejemplos resueltos con la que el modelo aprende
       y se evalúa. Es el único formato que entiende un algoritmo como el Random Forest: filas y
       columnas de números.</dd></div>
-    <div><dt>3 mallas × 2 estrategias</dt><dd>Se cruzan todas las opciones: cada tamaño de celda (100,
-      250 y 500 m) con cada estrategia (A y B). Resultan 6 tablas, que en la Etapa 3 son las 6
-      combinaciones C1 a C6.</dd></div>
-    <div><dt>Una fila por celda</dt><dd>Cada celda es un ejemplo. En la estrategia A solo se entrena
-      con las filas que tienen etiqueta (positivas y negativas sorteadas); las demás se guardan para
-      ponerles nota después.</dd></div>
+    <div><dt>Una por malla</dt><dd>Una tabla por cada tamaño de celda: 100, 250 y 500 m. Son las tres
+      que la Etapa 3 entrena y compara entre sí. Lo único que las distingue es el tamaño de la celda:
+      las variables y la regla de etiquetado son las mismas en las tres.</dd></div>
+    <div><dt>Una fila por celda</dt><dd>Cada celda es un ejemplo, y todas tienen etiqueta: no hay
+      filas vacías ni celdas apartadas por un sorteo. Las tres tablas tienen exactamente tantas filas
+      como celdas tiene su malla.</dd></div>
     <div><dt>19 variables</dt><dd>Las columnas calculadas en 2.4: cobertura 4G (4), topografía (5),
       beneficio social (6) y viabilidad (4). Si en 2.6 se quitó alguna redundante, la tabla tiene
       las que quedaron.</dd></div>
@@ -847,23 +893,23 @@ for u in (0.4, 0.5, 0.6):
     abre estas tablas una por una, por su nombre de archivo.</div>
 
   <h3>La fórmula</h3>
-  $$N_{\text{tablas}} = \underbrace{3}_{\text{mallas}} \times \underbrace{2}_{\text{estrategias}} = 6
+  $$N_{\text{tablas}} = \underbrace{3}_{\text{mallas}} \times \underbrace{1}_{\text{regla de etiquetado}} = 3
     \qquad n_{\text{filas}} \approx \frac{43.03\ \text{km}^2}{\ell^{2}}$$
   <p>donde \(\ell\) es el lado de la celda en km. Por ejemplo, con \(\ell = 0.1\) km:
     \(43.03 / 0.01 \approx 4\,303\) filas.</p>
 
-  <h3>Las seis tablas</h3>
+  <h3>Las tres tablas</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Combinación</th><th>Malla</th><th>Estrategia</th><th>Filas (celdas)</th><th>Filas con etiqueta</th><th>Archivo</th></tr></thead>
+    <thead><tr><th>Malla</th><th>Filas (celdas)</th><th>Filas con etiqueta</th><th>Columnas</th><th>Archivo</th></tr></thead>
     <tbody>
-      <tr><td>C1</td><td>100 m</td><td>A</td><td class="num">≈ 4 303</td><td style="white-space:normal">positivas + 5 negativas por cada una</td><td><code>tabla_100m_A.parquet</code></td></tr>
-      <tr><td>C2</td><td>100 m</td><td>B</td><td class="num">≈ 4 303</td><td style="white-space:normal">todas</td><td><code>tabla_100m_B.parquet</code></td></tr>
-      <tr><td>C3</td><td>250 m</td><td>A</td><td class="num">≈ 688</td><td style="white-space:normal">positivas + 5 negativas por cada una</td><td><code>tabla_250m_A.parquet</code></td></tr>
-      <tr><td>C4</td><td>250 m</td><td>B</td><td class="num">≈ 688</td><td style="white-space:normal">todas</td><td><code>tabla_250m_B.parquet</code></td></tr>
-      <tr><td>C5</td><td>500 m</td><td>A</td><td class="num">≈ 172</td><td style="white-space:normal">positivas + 5 negativas por cada una</td><td><code>tabla_500m_A.parquet</code></td></tr>
-      <tr><td>C6</td><td>500 m</td><td>B</td><td class="num">≈ 172</td><td style="white-space:normal">todas</td><td><code>tabla_500m_B.parquet</code></td></tr>
+      <tr><td>100 m</td><td class="num">≈ 4 303</td><td style="white-space:normal">todas</td><td style="white-space:normal">id_celda, x_utm, y_utm, 19 variables, etiqueta</td><td><code>tabla_100m.parquet</code></td></tr>
+      <tr><td>250 m</td><td class="num">≈ 688</td><td style="white-space:normal">todas</td><td style="white-space:normal">las mismas</td><td><code>tabla_250m.parquet</code></td></tr>
+      <tr><td>500 m</td><td class="num">≈ 172</td><td style="white-space:normal">todas</td><td style="white-space:normal">las mismas</td><td><code>tabla_500m.parquet</code></td></tr>
     </tbody>
   </table></div>
+  <p class="rm-nota">Las tres tablas tienen exactamente las mismas columnas, en el mismo orden: solo
+    cambia cuántas filas trae cada una. Así la Etapa 3 puede recorrerlas con el mismo código y
+    comparar los tres modelos sin trampas.</p>
 
   <h3>Cómo se ven los datos</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -874,7 +920,7 @@ for u in (0.4, 0.5, 0.6):
       <tr><td>C0517</td><td class="num">727 625</td><td class="num">9 670 375</td><td class="num">1.00</td><td class="num">5.8</td><td class="num">3 010</td><td>…</td><td class="num">1</td><td class="num"><b>0</b></td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Tres filas ilustrativas de <code>tabla_250m_B.parquet</code>; el "…" esconde las
+  <p class="rm-nota">Tres filas ilustrativas de <code>tabla_250m.parquet</code>; el "…" esconde las
     demás variables (entre ellas <code>pendiente_deg</code> y <code>poblacion</code>, que se ven en
     2.7). Las coordenadas son
     centros de celdas de 250 m dentro de El Valle y las altitudes medias salen del DEM Copernicus en
@@ -895,28 +941,25 @@ for u in (0.4, 0.5, 0.6):
   </table></div>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">from itertools import product
-import geopandas as gpd
+<pre><code class="language-python">import geopandas as gpd
 import pandas as pd
 
-for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combinaciones
+for tamano in (100, 250, 500):                       # 3 mallas, 3 tablas
     malla = gpd.read_file(f"malla_{tamano}m.gpkg")    # x_utm, y_utm: centro de cada celda (paso 2.3)
     tabla = pd.DataFrame(malla.drop(columns="geometry"))
-    tabla["etiqueta"] = tabla[f"etiqueta_{estrategia}"]
     tabla = tabla[["id_celda", "x_utm", "y_utm", *VARIABLES, "etiqueta"]]
 
-    assert tabla[VARIABLES].notna().all().all()             # sin vacíos (revisado en 2.5)
-    assert tabla["etiqueta"].dropna().isin([0, 1]).all()    # solo 0 o 1 (o vacía en A)
+    assert tabla[VARIABLES].notna().all().all()      # sin vacíos (revisado en 2.5)
+    assert tabla["etiqueta"].isin([0, 1]).all()      # solo 0 o 1, en todas las filas
 
     # Parquet guarda los tipos de cada columna y ocupa poco espacio
-    tabla.to_parquet(f"tabla_{tamano}m_{estrategia}.parquet", index=False)
-    print(tamano, estrategia, tabla.shape, tabla["etiqueta"].value_counts().to_dict())</code></pre>
+    tabla.to_parquet(f"tabla_{tamano}m.parquet", index=False)
+    print(tamano, tabla.shape, tabla["etiqueta"].value_counts().to_dict())</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las tres mallas con sus variables y las columnas <code>etiqueta_A</code> y
-      <code>etiqueta_B</code>.</div>
-    <div><span>Sale</span>Seis archivos <code>tabla_{malla}m_{estrategia}.parquet</code>, que se
-      preparan en 2.8 y se usan en la Etapa 3.</div>
+    <div><span>Entra</span>Las tres mallas con sus variables y su columna <code>etiqueta</code>.</div>
+    <div><span>Sale</span>Tres archivos <code>tabla_{malla}m.parquet</code>, que se preparan en 2.8 y
+      se usan en la Etapa 3.</div>
   </div>
 </template>
 
@@ -925,7 +968,7 @@ for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combina
 <!-- 2.8 BALANCEAR Y DIVIDIR CADA TABLA                                                    -->
 <!-- ===================================================================================== -->
 <template data-info="n-balanceo" data-titulo="2.8 Balancear y dividir cada tabla" data-tipo="Proceso">
-  <p class="rm-lema">Antes de entrenar, cada una de las seis tablas se prepara para que la evaluación
+  <p class="rm-lema">Antes de entrenar, cada una de las tres tablas se prepara para que la evaluación
     sea justa: se compensa que haya pocas celdas con 1, se aparta un 30 % para el examen final y se
     agrupan las celdas en bloques de 1 km (tamaño de partida), para que al validar el modelo tenga que
     acertar en zonas que no vio.</p>
@@ -945,7 +988,7 @@ for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combina
       prueba) y <code>bloque</code> (por ejemplo, <code>727_9675</code>). Así la Etapa 3 recibe cada
       tabla ya dividida.</div></div>
   </div>
-  <p>Se hace con las seis tablas y siempre con la misma semilla (<code>random_state=42</code>), para
+  <p>Se hace con las tres tablas y siempre con la misma semilla (<code>random_state=42</code>), para
     que cualquiera pueda repetir exactamente la misma división.</p>
 
   <h3>Qué significa cada término del bloque</h3>
@@ -973,8 +1016,8 @@ for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combina
       bloques completos: se entrena con unas zonas de El Valle y se mide en otras. Cada parte reúne
       varios bloques enteros. <code>GroupKFold</code> los reparte de modo que las 10 partes tengan un
       número parecido de <em>celdas</em>, no de bloques: en la malla de 250 m quedan unos 5 a 8
-      bloques por parte. En la estrategia A, con pocas celdas etiquetadas, muchos bloques quedan
-      vacíos y cada parte tiene menos.</dd></div>
+      bloques por parte. Como ahora todas las celdas tienen etiqueta, ningún bloque queda vacío y las
+      partes salen parejas en las tres mallas.</dd></div>
     <div><dt>Autocorrelación espacial</dt><dd>La razón de usar bloques: las celdas vecinas se parecen
       mucho (misma loma, misma señal). Si una celda queda en entrenamiento y su vecina en validación,
       el modelo "copia" la respuesta y parece mejor de lo que es.</dd></div>
@@ -1006,7 +1049,7 @@ for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combina
 
   <h3>Un ejemplo con números</h3>
   <div class="rm-ejemplo">
-    <p><strong>Pesos.</strong> Tabla C4 (250 m, estrategia B): 688 celdas, de las cuales 120 son 1 y
+    <p><strong>Pesos.</strong> La tabla de 250 m: 688 celdas, de las cuales 120 son 1 y
       568 son 0.</p>
     <ul>
       <li>\(w_1 = 688 / (2 \times 120) = 2.87\) y \(w_0 = 688 / (2 \times 568) = 0.61\).</li>
@@ -1042,12 +1085,13 @@ for tamano, estrategia in product((100, 250, 500), ("A", "B")):      # 6 combina
       para entrenar. Luego se repite con la parte 4, y así hasta completar las 10.</p>
   </div>
 
-  <div class="rm-tesis"><strong>Un cuidado con la estrategia A:</strong> si en una tabla hay menos
+  <div class="rm-tesis"><strong>Un cuidado si hay pocas positivas:</strong> si en una tabla hay menos
     celdas con 1 que partes (\(k = 10\)), alguna parte se queda sin positivas y su F1 sale 0,
-    arrastrando el promedio. Por ejemplo, con 12 positivas, el 30 % de prueba tendría solo 4 y el
-    entrenamiento 8. scikit-learn ofrece <code>StratifiedGroupKFold</code>, que reparte los bloques
-    cuidando también la proporción de 1; si aun así no alcanza, habrá que reducir \(k\) para esas
-    tablas.</div>
+    arrastrando el promedio. Puede pasar en la malla de 500 m, que tiene solo unas 172 celdas, o si el
+    perfil de sitio viable del paso 2.7 sale muy estrecho. Primero se ensancha el perfil (percentiles
+    95 y 5, o déficit ≥ 0.4). Si aun así quedan pocas, scikit-learn ofrece
+    <code>StratifiedGroupKFold</code>, que reparte los bloques cuidando también la proporción de 1; y
+    en último caso habrá que reducir \(k\) para esa tabla.</div>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import numpy as np
@@ -1055,10 +1099,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split, GroupKFold
 from sklearn.utils.class_weight import compute_class_weight
 
-archivo = "tabla_250m_B.parquet"                           # se repite con las 6 tablas
+archivo = "tabla_250m.parquet"                             # se repite con las 3 tablas
 tabla = pd.read_parquet(archivo)
-con_etiqueta = tabla.dropna(subset=["etiqueta"])           # en A: solo celdas con etiqueta
-X, y = con_etiqueta[VARIABLES], con_etiqueta["etiqueta"].astype(int)
+X, y = tabla[VARIABLES], tabla["etiqueta"].astype(int)     # todas las celdas tienen etiqueta
 
 # 1) Pesos por clase: w_j = n / (2 · n_j)   (lo mismo que hace class_weight="balanced")
 pesos = compute_class_weight("balanced", classes=np.array([0, 1]), y=y)
@@ -1080,13 +1123,12 @@ for i, (ent, val) in enumerate(cv.split(X_ent, y_ent, groups=bloque_ent), start=
           f"{int(y_ent.iloc[val].sum())} celdas con 1")
 
 # 5) Guardar la partición y el bloque en la misma tabla (los lee el paso 3.1)
-tabla["particion"] = "sin etiqueta"                        # en A: celdas que no entrenan
 tabla.loc[X_ent.index, "particion"] = "entrenamiento"
 tabla.loc[X_prueba.index, "particion"] = "prueba"
 tabla.to_parquet(archivo, index=False)</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Cada una de las seis tablas de entrenamiento (Producto 2).</div>
+    <div><span>Entra</span>Cada una de las tres tablas de entrenamiento (Producto 2).</div>
     <div><span>Sale</span>Cada tabla con dos columnas nuevas: <code>particion</code> (entrenamiento o
       prueba) y <code>bloque</code> (p. ej. <code>727_9675</code>). Los pesos por clase se aplican con
       <code>class_weight="balanced"</code> en la Etapa 3, que empieza en el paso 3.1.</div>

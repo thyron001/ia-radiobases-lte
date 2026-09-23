@@ -14,14 +14,13 @@ pipeline/
 
 ## Entorno de Python
 
-Python 3.11. El entorno virtual vive **fuera de OneDrive** (miles de archivos que
-OneDrive no debe sincronizar) en `C:\Users\tymin\venvs\tesis-pipeline`.
+Python 3.11. El entorno virtual está en `pipeline/.venv` (ignorado por git).
 
-Recrearlo desde cero:
+Recrearlo desde cero (desde `Metodologia/pipeline`):
 
 ```powershell
-py -3.11 -m venv C:\Users\tymin\venvs\tesis-pipeline
-C:\Users\tymin\venvs\tesis-pipeline\Scripts\activate
+py -3.11 -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 

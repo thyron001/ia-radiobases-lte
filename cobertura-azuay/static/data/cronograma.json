@@ -12,24 +12,24 @@
    "Las 3.5 h diarias son del proyecto, no de cada persona. Tyrone ejecuta la línea principal; las tareas de Freddy corren en paralelo y NO descuentan de esas 3.5 h.",
    "Todos los datos de entrada del roadmap ya están descargados. Lo que falta es armar la base geoespacial, no conseguir información.",
    "El entrenamiento se hace en la PC Windows de 16 GB. El VPS (1 vCPU, 4 GB) solo sirve la web: nunca entrena ni genera teselas.",
-   "El alcance es el completo: 3 mallas x 2 estrategias = 6 combinaciones, 3 escenarios en Radio Mobile y los capítulos 4, 5 y 6 de la memoria."
+   "El alcance es el completo: las 3 mallas de celdas con la regla única de etiquetado (3 modelos), 3 escenarios en Radio Mobile y los capítulos 4, 5 y 6 de la memoria."
   ],
-  "advertencia": "El plan cabe, pero sin holgura. Son 41 días laborables x 3.5 h = 143.5 h, menos 7 h de reuniones = 136.5 h de trabajo efectivo, y el alcance completo consume prácticamente todas. El colchón real son 4.5 h del jueves 5 y viernes 6 de noviembre. Si algo se atrasa más de dos días, no se alarga el plazo: se activa la lista de tareas sacrificables, en el orden en que está escrita. La señal de alarma más importante es el sábado 24 de octubre: si ese día no existe el Producto 4 (ubicaciones recomendadas), la Etapa 4 no cabe completa. El supuesto más optimista del plan son las 12 h de redacción para los capítulos 4, 5 y 6: solo salen si cada tabla y cada figura ya existe cuando te sientas a escribir, que es justo para lo que el plan reparte la escritura semana a semana. Si aún así no alcanza, el plan B es el sacrificable número 7: entregar el capítulo 5 con sus tablas y texto esquemático, y pulirlo en las correcciones.",
+  "advertencia": "El plan cabe, pero sin holgura. Son 41 días laborables x 3.5 h = 143.5 h, menos 7 h de reuniones = 136.5 h de trabajo efectivo, y el alcance completo consume prácticamente todas. El colchón real son 4.5 h del jueves 5 y viernes 6 de noviembre. Si algo se atrasa más de dos días, no se alarga el plazo: se activa la lista de tareas sacrificables, en el orden en que está escrita. La señal de alarma más importante es el sábado 24 de octubre: si ese día no existe el Producto 4 (ubicaciones recomendadas), la Etapa 4 no cabe completa. El supuesto más optimista del plan son las 13 h de redacción para los capítulos 4, 5 y 6: solo salen si cada tabla y cada figura ya existe cuando te sientas a escribir, que es justo para lo que el plan reparte la escritura semana a semana. Si aún así no alcanza, el plan B es el sacrificable número 7: entregar el capítulo 5 con sus tablas y texto esquemático, y pulirlo en las correcciones.",
   "n_dias": 41,
   "horas_totales": 143.5,
-  "n_bloques": 67,
-  "n_actividades": 84,
+  "n_bloques": 66,
+  "n_actividades": 85,
   "horas_por_carril": {
    "1": 18.5,
    "2": 48.0,
-   "3": 20.0,
+   "3": 19.0,
    "4": 16.5,
    "5": 8.5,
    "aprender": 10.5,
    "gestion": 9.5,
-   "memoria": 12.0
+   "memoria": 13.0
   },
-  "generado": "2026-09-21"
+  "generado": "2026-09-23"
  },
  "etapas": {
   "1": {
@@ -316,7 +316,7 @@
        "pasos": [
         "Detectar torres repetidas: varios registros a menos de 25 m son sectores de la misma estación, no estaciones distintas.",
         "Agrupar por cercanía y dejar una fila por emplazamiento con un campo `n_sectores`.",
-        "Contar cuántos emplazamientos 4G quedan dentro de El Valle. Anotar el número: de él depende que la Estrategia A de etiquetado sea viable (riesgo R2)."
+        "Contar cuántos emplazamientos 4G quedan dentro de El Valle. Anotar el número: con esos emplazamientos se calibran los umbrales del etiquetado (riesgo R2)."
        ],
        "entregable": "`radiobases_4g.gpkg` depurado + conteo de emplazamientos dentro de la parroquia.",
        "hecho": "No quedan dos puntos a menos de 25 m y el número de emplazamientos dentro de El Valle está escrito en la bitácora.",
@@ -360,7 +360,7 @@
        "titulo": "Reunión 1 con el director",
        "pasos": [
         "Presentar este cronograma y pedir que valide el plazo del 6 de noviembre.",
-        "Validar el alcance completo: 3 mallas x 2 estrategias = 6 combinaciones.",
+        "Validar el alcance completo: las 3 mallas de celdas, un modelo por malla.",
         "Plantear la decisión pendiente: qué significa exactamente 'buen sitio' (criterio de etiquetado). Pedir que la respuesta llegue antes del 14 de octubre.",
         "Acordar que en cada reunión se enseña un producto, no un avance verbal."
        ],
@@ -1098,8 +1098,8 @@
    "n": 4,
    "desde": "2026-10-12",
    "hasta": "2026-10-17",
-   "titulo": "Explorar, etiquetar y construir las seis tablas de entrenamiento",
-   "objetivo": "Llegar al sábado con el Producto 2 cerrado: seis tablas (3 mallas x 2 estrategias) balanceadas y divididas, listas para entrenar.",
+   "titulo": "Explorar, etiquetar y construir las tres tablas de entrenamiento",
+   "objetivo": "Llegar al sábado con el Producto 2 cerrado: tres tablas (una por malla) balanceadas y divididas, listas para entrenar.",
    "freddy": [
     {
      "titulo": "Cargar los tres escenarios base en Radio Mobile",
@@ -1220,7 +1220,7 @@
     },
     {
      "fecha": "2026-10-14",
-     "foco": "Etiquetar, estrategia A",
+     "foco": "Etiquetar con la regla calibrada",
      "actividades": [
       {
        "h": "1.0 h",
@@ -1245,16 +1245,17 @@
        "quien": "Tyrone",
        "carril": "2",
        "bloques": [
-        "n-estrategia-a"
+        "n-regla"
        ],
-       "titulo": "2.7 Estrategia A: aprender de las operadoras",
+       "titulo": "2.7 Calibrar la regla con las radiobases existentes y etiquetar",
        "pasos": [
-        "Etiquetar con 1 las celdas que contienen un emplazamiento 4G (o están a menos de r metros de uno; fijar r por malla).",
-        "Muestrear aleatoriamente celdas sin radiobase como 0, fijando el ratio de negativos.",
-        "CONTROL DE RIESGO R2: contar los positivos. Si salen menos de 30, la Estrategia A no es entrenable solo con El Valle; aplicar el plan B (ampliar el área de entrenamiento al cantón Cuenca y predecir solo sobre El Valle)."
+        "Medir sobre cada emplazamiento 4G existente la pendiente, la distancia a la vía más cercana y la población de su entorno: ese conjunto de valores es el perfil de sitio viable que las operadoras ya validaron construyendo.",
+        "Sacar los umbrales de esas distribuciones: percentil 90 para la pendiente y la distancia a la vía, percentil 10 para la población. Los fija la realidad, no tú.",
+        "Etiquetar con 1 las celdas con déficit 4G alto que caen dentro del perfil, y con 0 el resto, en las tres mallas.",
+        "CONTROL DE RIESGO R2: contar los positivos de cada malla. Si bajan del 5 % de las celdas, ampliar los percentiles (95 y 5) y documentar el cambio."
        ],
-       "entregable": "`datos/etiquetas_A_{malla}.csv` + conteo de positivos por malla.",
-       "hecho": "Cada malla tiene su conteo de 1 y 0 anotado, y si alguno baja de 30 positivos esta escrito que plan B se aplicó.",
+       "entregable": "`datos/etiquetas_{malla}.csv` + tabla de umbrales con el percentil que los origina.",
+       "hecho": "Cada malla tiene su conteo de 1 y 0 anotado, cada umbral dice de qué percentil salió y el porcentaje de positivos está entre el 5 % y el 30 %.",
        "cmd": null,
        "recurso": null
       }
@@ -1268,23 +1269,24 @@
     },
     {
      "fecha": "2026-10-15",
-     "foco": "Etiquetar, estrategia B, y cerrar el Producto 2",
+     "foco": "Probar los umbrales y cerrar el Producto 2",
      "actividades": [
       {
        "h": "2.0 h",
        "quien": "Tyrone",
        "carril": "2",
        "bloques": [
-        "n-estrategia-b"
+        "n-regla"
        ],
-       "titulo": "2.7 Estrategia B: reglas multicriterio",
+       "titulo": "2.7 Sensibilidad de los umbrales del etiquetado",
        "pasos": [
-        "Programar las cuatro condiciones: déficit alto Y pendiente por debajo del umbral Y vía cerca Y población por encima del umbral.",
-        "Fijar cada umbral con un percentil de la propia distribución y justificarlo; no poner números redondos porque si.",
-        "Contar los positivos: si salen menos del 5 % de las celdas, relajar el percentil y documentar el cambio."
+        "Repetir el etiquetado con percentiles más anchos (95 y 5) y más estrechos (85 y 15).",
+        "Anotar cuántas celdas cambian de etiqueta en cada caso: si el mapa de positivos aguanta, la regla es robusta, y eso se defiende en la memoria.",
+        "Elegir el juego de percentiles definitivo y dejar escrito por qué.",
+        "Esta prueba ocupa el lugar de la vieja comparación entre dos estrategias: ahora hay una sola regla, pero calibrada y con su análisis de sensibilidad."
        ],
-       "entregable": "`datos/etiquetas_B_{malla}.csv` + tabla de umbrales justificados.",
-       "hecho": "Cada una de las cuatro condiciones tiene su umbral con el percentil que lo origino, y el porcentaje de positivos esta entre el 5 % y el 30 %.",
+       "entregable": "`salidas/sensibilidad_umbrales.csv` + un párrafo de conclusión en la bitácora.",
+       "hecho": "Para cada juego de percentiles está el número de positivos por malla y el porcentaje de celdas que cambian de etiqueta frente al caso base.",
        "cmd": null,
        "recurso": null
       },
@@ -1295,14 +1297,14 @@
        "bloques": [
         "n-tablas"
        ],
-       "titulo": "PRODUCTO 2: las seis tablas de entrenamiento",
+       "titulo": "PRODUCTO 2: las tres tablas de entrenamiento",
        "pasos": [
-        "Cruzar las 3 mallas con las 2 estrategias: seis tablas con variables + etiqueta.",
-        "Nombrarlas con una convención fija: `entrenamiento_{malla}_{estrategia}.csv`.",
+        "Unir variables y etiqueta en una tabla por malla: tres tablas en total.",
+        "Nombrarlas con una convención fija: `entrenamiento_{malla}.csv`.",
         "Tabla resumen con filas, positivos, negativos y porcentaje de positivos de cada una."
        ],
-       "entregable": "Las seis tablas + `salidas/resumen_tablas.csv`. Segundo producto cerrado.",
-       "hecho": "Existen exactamente seis archivos, todos con la columna `y` binaria y sin nulos.",
+       "entregable": "Las tres tablas + `salidas/resumen_tablas.csv`. Segundo producto cerrado.",
+       "hecho": "Existen exactamente tres archivos, todos con la columna `y` binaria y sin nulos.",
        "cmd": null,
        "recurso": null
       }
@@ -1326,7 +1328,7 @@
        "titulo": "Reunión 4 con el director",
        "pasos": [
         "Enseñar el Producto 2 y el balance de clases de cada tabla.",
-        "Discutir el riesgo R2 si la Estrategia A quedó con pocos positivos.",
+        "Discutir el riesgo R2 si alguna malla quedó con pocos positivos, y enseñar la prueba de sensibilidad de los umbrales.",
         "Avisar de que la semana que viene es la del modelo: si hace falta una consulta extra, pedirla ahora."
        ],
        "entregable": "Acta en `Documentos/actas/2026-10-16.md`.",
@@ -1341,15 +1343,15 @@
        "bloques": [
         "n-balanceo"
        ],
-       "titulo": "2.8 Balancear y dividir las seis tablas",
+       "titulo": "2.8 Balancear y dividir las tres tablas",
        "pasos": [
         "Compensar el desbalance con `class_weight='balanced'` (y dejar anotado por qué no se usa sobremuestreo).",
         "Apartar el 30 % de prueba de forma estratificada y con semilla fija.",
         "Construir los grupos espaciales: bloques de 1 km que serviran de `groups` en la validación cruzada.",
-        "Guardar los índices del split en disco: el examen final debe ser el mismo para las seis combinaciones."
+        "Guardar los índices del split en disco: el examen final debe ser el mismo para las tres mallas."
        ],
-       "entregable": "`datos/splits/{malla}_{estrategia}_train.csv` y `_test.csv` + bloques de 1 km.",
-       "hecho": "Las seis combinaciones usan el mismo procedimiento y la misma semilla, y ninguna celda aparece a la vez en train y en test.",
+       "entregable": "`datos/splits/{malla}_train.csv` y `_test.csv` + bloques de 1 km.",
+       "hecho": "Las tres mallas usan el mismo procedimiento y la misma semilla, y ninguna celda aparece a la vez en train y en test.",
        "cmd": "from sklearn.model_selection import train_test_split  # stratify=y, random_state=42",
        "recurso": null
       }
@@ -1388,7 +1390,7 @@
        "bloques": [],
        "titulo": "Sesión RF 7 - Del DataFrame al mapa",
        "pasos": [
-        "Entrenar un Random Forest rápido sobre `entrenamiento_250_B.csv` (sin ajustar nada).",
+        "Entrenar un Random Forest rápido sobre `entrenamiento_250.csv` (sin ajustar nada).",
         "Usar `predict_proba` para sacar la probabilidad de clase 1 de cada celda.",
         "Unir esa probabilidad a la malla y pintarla en QGIS con una rampa de color.",
         "Mirar el mapa: ¿tiene sentido físico? ¿Las zonas altas del ranking coinciden con donde intuyes que falta cobertura?"
@@ -1414,8 +1416,8 @@
    "n": 5,
    "desde": "2026-10-19",
    "hasta": "2026-10-24",
-   "titulo": "Random Forest: las seis combinaciones y los Productos 3 y 4",
-   "objetivo": "Cerrar la Etapa 3 completa: seis combinaciones entrenadas y comparadas, modelo ganador elegido, mapa de idoneidad y ubicaciones recomendadas.",
+   "titulo": "Random Forest: las tres mallas y los Productos 3 y 4",
+   "objetivo": "Cerrar la Etapa 3 completa: tres modelos entrenados y comparados, uno por malla, modelo ganador elegido, mapa de idoneidad y ubicaciones recomendadas.",
    "nota": "Los datos son pequenos (la malla más grande ronda las 4200 filas), así que el cuello de botella NO es el computo: es entender e interpretar. Todo se entrena en la PC de 16 GB, nunca en el VPS.",
    "freddy": [
     {
@@ -1435,38 +1437,39 @@
      "foco": "Montar el experimento y la línea de partida",
      "actividades": [
       {
-       "h": "1.5 h",
+       "h": "2.0 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
         "n-configuracion"
        ],
-       "titulo": "3.1 Escribir el bucle de las seis combinaciones",
+       "titulo": "3.1 Escribir el bucle de las tres mallas",
        "pasos": [
-        "`04_experimento.py`: un bucle sobre las seis combinaciones (malla x estrategia) que para cada una entrena, evalua y añade una fila a un registro CSV.",
-        "Que el script sea reanudable: si ya existe la fila de una combinación, la salta.",
-        "Que guarde el modelo de cada combinación en `salidas/modelos/`."
+        "`04_experimento.py`: un bucle sobre las tres mallas que para cada una entrena, evalua y añade una fila a un registro CSV.",
+        "Que el script sea reanudable: si ya existe la fila de una malla, la salta.",
+        "Que guarde el modelo de cada malla en `salidas/modelos/`.",
+        "Con una sola regla de etiquetado el registro tiene tres filas, así que deja la cabecera lista para copiarla tal cual a la tabla de la memoria."
        ],
-       "entregable": "`scripts/04_experimento.py` + `salidas/registro_combinaciones.csv` vacio con cabecera.",
-       "hecho": "El script corre de principio a fin sobre una sola combinación de prueba sin errores.",
-       "cmd": "python scripts/04_experimento.py --solo 250_B",
+       "entregable": "`scripts/04_experimento.py` + `salidas/registro_mallas.csv` vacio con cabecera.",
+       "hecho": "El script corre de principio a fin sobre una sola malla de prueba sin errores.",
+       "cmd": "python scripts/04_experimento.py --solo 250",
        "recurso": null
       },
       {
-       "h": "2.0 h",
+       "h": "1.5 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
         "n-modelo-base"
        ],
-       "titulo": "3.2 Entrenar el modelo base de las seis",
+       "titulo": "3.2 Entrenar el modelo base de las tres mallas",
        "pasos": [
         "Bosque con B = 100 árboles, m = raíz(p) y criterio de Gini. Sin tocar nada más.",
         "Evaluar con la misma validación espacial que usará el 3.3: esa es la 'ronda 0'.",
-        "Anotar el F1 base de cada combinación: es el número contra el que se mide todo lo que venga después."
+        "Anotar el F1 base de cada malla: es el número contra el que se mide todo lo que venga después."
        ],
-       "entregable": "Seis filas de 'ronda 0' en `registro_combinaciones.csv`.",
-       "hecho": "Las seis combinaciones tienen su F1 base anotado, y ninguno es sospechosamente perfecto (un F1 de 0.99 casi siempre significa fuga de información).",
+       "entregable": "Tres filas de 'ronda 0' en `registro_mallas.csv`.",
+       "hecho": "Las tres mallas tienen su F1 base anotado, y ninguno es sospechosamente perfecto (un F1 de 0.99 casi siempre significa fuga de información).",
        "cmd": "RandomForestClassifier(n_estimators=100, max_features='sqrt', class_weight='balanced', random_state=42)",
        "recurso": null
       }
@@ -1483,7 +1486,7 @@
      "foco": "Ajustar las perillas",
      "actividades": [
       {
-       "h": "3.5 h",
+       "h": "2.5 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
@@ -1496,9 +1499,25 @@
         "Métrica de selección: F1 de la clase 1. No exactitud.",
         "Mientras corre, ir escribiendo en la memoria la descripción del procedimiento: el tiempo de computo no es tiempo perdido."
        ],
-       "entregable": "`salidas/mejores_hiperparámetros.csv` con una fila por combinación.",
-       "hecho": "Las seis combinaciones tienen sus mejores hiperparámetros guardados, y para cada una está anotado cuánto subió el F1 frente a la ronda 0.",
+       "entregable": "`salidas/mejores_hiperparámetros.csv` con una fila por malla.",
+       "hecho": "Las tres mallas tienen sus mejores hiperparámetros guardados, y para cada una está anotado cuánto subió el F1 frente a la ronda 0.",
        "cmd": "GridSearchCV(rf, grid, cv=GroupKFold(5), scoring='f1', n_jobs=-1)",
+       "recurso": null
+      },
+      {
+       "h": "1.0 h",
+       "quien": "Tyrone",
+       "carril": "memoria",
+       "bloques": [],
+       "titulo": "Memoria 4.3: el procedimiento de ajuste, escrito mientras corre la búsqueda",
+       "pasos": [
+        "Describir la rejilla de hiperparámetros, la validación cruzada espacial y la métrica de selección.",
+        "Dejar la tabla de hiperparámetros con su cabecera lista para rellenar.",
+        "Es la hora que libera pasar de seis modelos a tres: se gasta en escribir."
+       ],
+       "entregable": "Subsección 4.3 del capítulo 4 con el procedimiento descrito.",
+       "hecho": "El texto explica la rejilla y por qué la validación es espacial, y compila.",
+       "cmd": null,
        "recurso": null
       }
      ],
@@ -1514,25 +1533,25 @@
      "foco": "El examen final",
      "actividades": [
       {
-       "h": "1.5 h",
+       "h": "1.0 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
         "n-entrenamiento"
        ],
-       "titulo": "3.4 Entrenar el bosque final de cada combinación",
+       "titulo": "3.4 Entrenar el bosque final de cada malla",
        "pasos": [
         "Reentrenar con el 70 % completo usando los mejores hiperparámetros.",
         "Guardar cada modelo con `joblib` y su ficha: hiperparámetros, p, m, semilla, fecha.",
         "Comprobar que el modelo cargado de disco predice igual que el recien entrenado."
        ],
-       "entregable": "Seis modelos en `salidas/modelos/` con su ficha.",
+       "entregable": "Tres modelos en `salidas/modelos/` con su ficha.",
        "hecho": "Cada modelo carga y reproduce la misma predicción, y su ficha esta completa.",
        "cmd": null,
        "recurso": null
       },
       {
-       "h": "1.5 h",
+       "h": "2.0 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
@@ -1540,12 +1559,13 @@
        ],
        "titulo": "3.5 Evaluar con el 30 % que el modelo nunca vio",
        "pasos": [
-        "Calcular exactitud, precisión, recall, F1 y AUC de cada combinación.",
+        "Calcular exactitud, precisión, recall, F1 y AUC de cada malla.",
         "Dibujar la matriz de confusión de cada una.",
-        "Interpretar, no solo reportar: ¿qué tipo de error comete cada modelo?"
+        "Interpretar, no solo reportar: ¿qué tipo de error comete cada modelo?",
+        "Con tres modelos en vez de seis da tiempo a mirar los fallos uno a uno: anotar en qué zonas de El Valle se equivoca cada uno."
        ],
-       "entregable": "`salidas/evaluacion_test.csv` + seis matrices de confusión.",
-       "hecho": "Cada combinación tiene las cinco métricas y puedes explicar su matriz de confusión con las palabras de la sesión RF 2.",
+       "entregable": "`salidas/evaluacion_test.csv` + tres matrices de confusión.",
+       "hecho": "Cada malla tiene las cinco métricas y puedes explicar su matriz de confusión con las palabras de la sesión RF 2.",
        "cmd": null,
        "recurso": null
       },
@@ -1558,12 +1578,12 @@
        ],
        "titulo": "Decisión: ¿el F1 subió al menos 0.01?",
        "pasos": [
-        "Comparar el F1 ajustado con el de la ronda 0 de cada combinación.",
+        "Comparar el F1 ajustado con el de la ronda 0 de cada malla.",
         "Si subió más de 0.01, se puede intentar otra ronda de ajuste; si no, se cierra.",
-        "Anotar la decisión por combinación: el diagrama tiene ese bucle y hay que justificar cuántas vueltas se dieron."
+        "Anotar la decisión por malla: el diagrama tiene ese bucle y hay que justificar cuántas vueltas se dieron."
        ],
        "entregable": "Columna `rondas` completada en el registro.",
-       "hecho": "Las seis filas dicen cuántas rondas se hicieron y por qué se paro.",
+       "hecho": "Las tres filas dicen cuántas rondas se hicieron y por qué se paro.",
        "cmd": null,
        "recurso": null
       }
@@ -1580,7 +1600,7 @@
      "foco": "Que variables mandan de verdad",
      "actividades": [
       {
-       "h": "1.5 h",
+       "h": "2.0 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
@@ -1589,16 +1609,17 @@
        "titulo": "3.6 Importancia de las variables por permutación",
        "pasos": [
         "Calcular la importancia por permutación sobre el conjunto de prueba (no la de Gini: esa favorece a las variables con muchos valores distintos).",
+        "Hacerlo en las tres mallas: al bajar de seis modelos a tres, la permutación cabe en el plan y deja de ser un recorte probable.",
         "Comparar las dos para el modelo ganador y comentar la diferencia: es un buen párrafo de discusión para la memoria.",
         "Graficar el ranking de variables."
        ],
-       "entregable": "`figuras/importancia_{combinacion}.png` + tabla de importancias.",
+       "entregable": "`figuras/importancia_{malla}.png` + tabla de importancias.",
        "hecho": "El ranking está calculado por permutación y tienes escrita una frase explicando la diferencia con la importancia de Gini.",
        "cmd": "from sklearn.inspection import permutation_importance",
        "recurso": null
       },
       {
-       "h": "2.0 h",
+       "h": "1.5 h",
        "quien": "Tyrone",
        "carril": "3",
        "bloques": [
@@ -1609,10 +1630,10 @@
         "Reentrenar usando solo las k variables más importantes (probar k = 5 y k = 10).",
         "Comparar el F1 del modelo simplificado con el completo.",
         "Si el simplificado empata, gana el simplificado: es más fácil de defender y de explicar a una operadora.",
-        "SACRIFICABLE: si vas justo de tiempo, hacer esto solo para la mejor combinación (ahorra unas 2 h)."
+        "SACRIFICABLE: si vas justo de tiempo, hacer esto solo para la malla ganadora (ahorra 1 h)."
        ],
        "entregable": "`salidas/comparacion_reduccion.csv`.",
-       "hecho": "Para cada combinación evaluada esta el F1 con todas las variables y con las k mejores.",
+       "hecho": "Para cada malla evaluada esta el F1 con todas las variables y con las k mejores.",
        "cmd": null,
        "recurso": null
       }
@@ -1635,7 +1656,7 @@
        "bloques": [],
        "titulo": "Reunión 5 con el director",
        "pasos": [
-        "Enseñar la tabla comparativa de las seis combinaciones.",
+        "Enseñar la tabla comparativa de las tres mallas.",
         "Discutir cuál gana y con qué criterio; que la elección quede respaldada.",
         "Avisar del calendario de la Etapa 4: la semana que viene se simula."
        ],
@@ -1652,14 +1673,14 @@
         "n-registro",
         "d-configuraciones"
        ],
-       "titulo": "3.8 y decisión: ¿ya están las seis combinaciones?",
+       "titulo": "3.8 y decisión: ¿ya están las tres mallas?",
        "pasos": [
-        "Completar el registro: malla, estrategia, p, hiperparámetros, F1 base, F1 final, AUC, variables más importantes.",
-        "Comprobar que las seis filas están y ninguna quedó a medias.",
+        "Completar el registro: malla, p, hiperparámetros, F1 base, F1 final, AUC, variables más importantes.",
+        "Comprobar que las tres filas están y ninguna quedó a medias.",
         "Esta tabla va integra a la memoria: es el corazon del capítulo de resultados."
        ],
-       "entregable": "`salidas/registro_combinaciones.csv` completo, seis filas.",
-       "hecho": "Las seis filas tienen todas las columnas llenas.",
+       "entregable": "`salidas/registro_mallas.csv` completo, tres filas.",
+       "hecho": "Las tres filas tienen todas las columnas llenas.",
        "cmd": null,
        "recurso": null
       },
@@ -2004,7 +2025,7 @@
        "titulo": "Memoria 4.3 a 4.5 y arranque del capítulo 5",
        "pasos": [
         "Redactar el modelo predictivo y la simulación comparativa en el capítulo 4.",
-        "Volcar al capítulo 5 las tablas que ya existen: registro de combinaciones, evaluación, métricas de escenarios.",
+        "Volcar al capítulo 5 las tablas que ya existen: registro de las tres mallas, evaluación, métricas de escenarios.",
         "Dejar los huecos de discusión marcados con TODO para el miércoles."
        ],
        "entregable": "Capítulo 4 cerrado y esqueleto del capítulo 5 con sus tablas.",
@@ -2197,8 +2218,8 @@
        ],
        "titulo": "Memoria capítulo 5 completo",
        "pasos": [
-        "Resultados del diagnóstico, de las seis combinaciones, del modelo ganador y de la comparación de escenarios.",
-        "Discusión: por qué ganó esa malla, por qué esa estrategia de etiquetado, que variables pesaron y que dice eso sobre la planificación de radiobases.",
+        "Resultados del diagnóstico, de las tres mallas, del modelo ganador y de la comparación de escenarios.",
+        "Discusión: por qué ganó esa malla, qué variables pesaron, cómo aguantó la regla de etiquetado la prueba de sensibilidad y que dice eso sobre la planificación de radiobases.",
         "Comparar con lo que reportan los articulos del estado del arte: es lo que convierte un informe técnico en una tesis."
        ],
        "entregable": "`Memoria/sections/05_Resultados.tex` completo.",
@@ -2762,38 +2783,24 @@
    ]
   },
   {
-   "id": "n-estrategia-a",
-   "titulo": "Estrategia A: aprender de las operadoras",
-   "tipo": "Alternativa",
+   "id": "n-regla",
+   "titulo": "Regla de etiquetado calibrada con las radiobases existentes",
+   "tipo": "Proceso",
    "etapa": "2",
    "desde": "2026-10-14",
-   "hasta": "2026-10-14",
-   "dias": [
-    "2026-10-14"
-   ],
-   "cierre": "Cada malla tiene su conteo de 1 y 0 anotado, y si alguno baja de 30 positivos esta escrito que plan B se aplicó.",
-   "depende": [
-    "n-etiquetas"
-   ]
-  },
-  {
-   "id": "n-estrategia-b",
-   "titulo": "Estrategia B: reglas multicriterio",
-   "tipo": "Alternativa",
-   "etapa": "2",
-   "desde": "2026-10-15",
    "hasta": "2026-10-15",
    "dias": [
+    "2026-10-14",
     "2026-10-15"
    ],
-   "cierre": "Cada una de las cuatro condiciones tiene su umbral con el percentil que lo origino, y el porcentaje de positivos esta entre el 5 % y el 30 %.",
+   "cierre": "Para cada juego de percentiles está el número de positivos por malla y el porcentaje de celdas que cambian de etiqueta frente al caso base.",
    "depende": [
     "n-etiquetas"
    ]
   },
   {
    "id": "n-tablas",
-   "titulo": "Producto 2: seis tablas de entrenamiento",
+   "titulo": "Producto 2: tres tablas de entrenamiento",
    "tipo": "Producto",
    "etapa": "2",
    "desde": "2026-10-15",
@@ -2801,10 +2808,9 @@
    "dias": [
     "2026-10-15"
    ],
-   "cierre": "Existen exactamente seis archivos, todos con la columna `y` binaria y sin nulos.",
+   "cierre": "Existen exactamente tres archivos, todos con la columna `y` binaria y sin nulos.",
    "depende": [
-    "n-estrategia-a",
-    "n-estrategia-b"
+    "n-regla"
    ]
   },
   {
@@ -2817,7 +2823,7 @@
    "dias": [
     "2026-10-16"
    ],
-   "cierre": "Las seis combinaciones usan el mismo procedimiento y la misma semilla, y ninguna celda aparece a la vez en train y en test.",
+   "cierre": "Las tres mallas usan el mismo procedimiento y la misma semilla, y ninguna celda aparece a la vez en train y en test.",
    "depende": [
     "n-tablas"
    ]
@@ -2835,7 +2841,7 @@
   },
   {
    "id": "n-configuracion",
-   "titulo": "3.1 Tomar la siguiente combinación",
+   "titulo": "3.1 Tomar la siguiente malla",
    "tipo": "Proceso",
    "etapa": "3",
    "desde": "2026-10-19",
@@ -2843,7 +2849,7 @@
    "dias": [
     "2026-10-19"
    ],
-   "cierre": "El script corre de principio a fin sobre una sola combinación de prueba sin errores.",
+   "cierre": "El script corre de principio a fin sobre una sola malla de prueba sin errores.",
    "depende": [
     "n-balanceo"
    ]
@@ -2858,7 +2864,7 @@
    "dias": [
     "2026-10-19"
    ],
-   "cierre": "Las seis combinaciones tienen su F1 base anotado, y ninguno es sospechosamente perfecto (un F1 de 0.99 casi siempre significa fuga de información).",
+   "cierre": "Las tres mallas tienen su F1 base anotado, y ninguno es sospechosamente perfecto (un F1 de 0.99 casi siempre significa fuga de información).",
    "depende": [
     "n-configuracion"
    ]
@@ -2873,7 +2879,7 @@
    "dias": [
     "2026-10-20"
    ],
-   "cierre": "Las seis combinaciones tienen sus mejores hiperparámetros guardados, y para cada una está anotado cuánto subió el F1 frente a la ronda 0.",
+   "cierre": "Las tres mallas tienen sus mejores hiperparámetros guardados, y para cada una está anotado cuánto subió el F1 frente a la ronda 0.",
    "depende": [
     "n-modelo-base"
    ]
@@ -2903,7 +2909,7 @@
    "dias": [
     "2026-10-21"
    ],
-   "cierre": "Cada combinación tiene las cinco métricas y puedes explicar su matriz de confusión con las palabras de la sesión RF 2.",
+   "cierre": "Cada malla tiene las cinco métricas y puedes explicar su matriz de confusión con las palabras de la sesión RF 2.",
    "depende": [
     "n-entrenamiento"
    ]
@@ -2918,7 +2924,7 @@
    "dias": [
     "2026-10-21"
    ],
-   "cierre": "Las seis filas dicen cuántas rondas se hicieron y por qué se paro.",
+   "cierre": "Las tres filas dicen cuántas rondas se hicieron y por qué se paro.",
    "depende": [
     "n-evaluacion"
    ]
@@ -2948,14 +2954,14 @@
    "dias": [
     "2026-10-22"
    ],
-   "cierre": "Para cada combinación evaluada esta el F1 con todas las variables y con las k mejores.",
+   "cierre": "Para cada malla evaluada esta el F1 con todas las variables y con las k mejores.",
    "depende": [
     "n-importancia"
    ]
   },
   {
    "id": "n-registro",
-   "titulo": "3.8 Registrar la combinación",
+   "titulo": "3.8 Registrar los resultados",
    "tipo": "Proceso",
    "etapa": "3",
    "desde": "2026-10-23",
@@ -2963,14 +2969,14 @@
    "dias": [
     "2026-10-23"
    ],
-   "cierre": "Las seis filas tienen todas las columnas llenas.",
+   "cierre": "Las tres filas tienen todas las columnas llenas.",
    "depende": [
     "n-reduccion"
    ]
   },
   {
    "id": "d-configuraciones",
-   "titulo": "¿Ya se evaluaron las 6 combinaciones?",
+   "titulo": "¿Ya se evaluaron las 3 mallas?",
    "tipo": "Decisión",
    "etapa": "3",
    "desde": "2026-10-23",
@@ -2978,7 +2984,7 @@
    "dias": [
     "2026-10-23"
    ],
-   "cierre": "Las seis filas tienen todas las columnas llenas.",
+   "cierre": "Las tres filas tienen todas las columnas llenas.",
    "depende": [
     "n-registro"
    ]
@@ -3392,16 +3398,16 @@
    "titulo": "La malla de 500 m se queda sin datos suficientes",
    "cuando": "2026-10-02",
    "senal": "Menos de 200 celdas en total o menos de 20 celdas positivas al etiquetar.",
-   "impacto": "Alto: dos de las seis combinaciones dejan de ser entrenables.",
+   "impacto": "Alto: uno de los tres modelos deja de ser entrenable.",
    "plan_b": "Reportar la malla de 500 m solo como comparación descriptiva, no como candidata a modelo final, y sustituirla por una malla de 150 m si hay tiempo. Documentarlo como hallazgo metodológico: el tamaño de celda tiene un límite inferior de información."
   },
   {
    "id": "R2",
-   "titulo": "La Estrategia A se queda con muy pocos positivos",
+   "titulo": "El perfil de sitio viable deja casi sin positivos alguna malla",
    "cuando": "2026-10-14",
-   "senal": "Menos de 30 celdas con radiobase 4G dentro de El Valle.",
-   "impacto": "Alto: es el riesgo más probable de todo el plan. El Valle es una parroquia rural y puede tener muy pocas estaciones.",
-   "plan_b": "Ampliar el área de ENTRENAMIENTO al cantón Cuenca (cientos de radiobases) y usar El Valle solo como área de Predicción. Es metodológicamente más sólido y además da un argumento de transferibilidad para la discusión. Coste: ~4 h de recálculo de variables sobre el área ampliada."
+   "senal": "Menos del 5 % de celdas positivas (o menos de 30) en alguna malla al aplicar la regla, o tan pocas radiobases 4G dentro de El Valle que el perfil no es fiable.",
+   "impacto": "Alto: es el riesgo más probable de todo el plan. El Valle es una parroquia rural y puede tener muy pocas estaciones con las que calibrar.",
+   "plan_b": "Primero ampliar los percentiles del perfil (95 y 5) y volver a contar. Si sigue sin haber positivos, calibrar el perfil con las radiobases 4G de todo el cantón Cuenca (cientos de sitios) y seguir etiquetando y prediciendo solo sobre El Valle. Es metodológicamente más sólido y además da un argumento de transferibilidad para la discusión. Coste: ~2 h de recálculo."
   },
   {
    "id": "R3",
@@ -3417,7 +3423,7 @@
    "cuando": "2026-10-27",
    "senal": "Ocho iteraciones de calibración sin superar el umbral de concordancia fijado.",
    "impacto": "Medio: no invalida la tesis, cambia cómo se presenta.",
-   "plan_b": "Dejar de perseguir la concordancia absoluta y declararlo: la comparación entre escenarios es RELATIVA, y todos comparten los mismos parámetros, así que la conclusión sobre cuál estrategia cubre más sigue siendo válida. Documentar la discrepancia como limitación en el capítulo 6."
+   "plan_b": "Dejar de perseguir la concordancia absoluta y declararlo: la comparación entre escenarios es RELATIVA, y todos comparten los mismos parámetros, así que la conclusión sobre cuál escenario cubre más sigue siendo válida. Documentar la discrepancia como limitación en el capítulo 6."
   },
   {
    "id": "R5",
@@ -3455,9 +3461,9 @@
  "sacrificables": [
   {
    "orden": 1,
-   "que": "3.7 Simplificar y comparar en las seis combinaciones",
-   "en_su_lugar": "Hacerlo solo para la combinación ganadora.",
-   "ahorro": "2.0 h",
+   "que": "3.7 Simplificar y comparar en las tres mallas",
+   "en_su_lugar": "Hacerlo solo para la malla ganadora.",
+   "ahorro": "1.0 h",
    "cuesta": "Menos material para la discusión de variables."
   },
   {
@@ -3469,9 +3475,9 @@
   },
   {
    "orden": 3,
-   "que": "Importancia por permutación en las seis combinaciones",
+   "que": "Importancia por permutación en las tres mallas",
    "en_su_lugar": "Solo en la ganadora; en las demás, importancia de Gini.",
-   "ahorro": "1.5 h",
+   "ahorro": "1.0 h",
    "cuesta": "Poco: la de Gini basta para comparar entre si."
   },
   {
@@ -3490,9 +3496,9 @@
   },
   {
    "orden": 6,
-   "que": "La malla de 500 m completa (2 de las 6 combinaciones)",
+   "que": "La malla de 500 m completa (1 de los 3 modelos)",
    "en_su_lugar": "Reportarla como nota descriptiva.",
-   "ahorro": "3.0 h",
+   "ahorro": "1.5 h",
    "cuesta": "El barrido de tamaño de celda queda con dos puntos en vez de tres. Es el recorte que más duele en la defensa: dejarlo para el final."
   },
   {
@@ -3508,7 +3514,7 @@
    "fecha": "2026-09-25",
    "tipo": "reunion",
    "titulo": "Reunión 1",
-   "que": "Cronograma, alcance de las 6 combinaciones y encargo de la definición de 'buen sitio'."
+   "que": "Cronograma, alcance de las 3 mallas y encargo de la definición de 'buen sitio'."
   },
   {
    "fecha": "2026-09-29",
@@ -3538,7 +3544,7 @@
    "fecha": "2026-10-15",
    "tipo": "producto",
    "titulo": "Producto 2",
-   "que": "Seis tablas de entrenamiento (3 mallas x 2 estrategias)."
+   "que": "Tres tablas de entrenamiento, una por malla."
   },
   {
    "fecha": "2026-10-16",
@@ -3550,7 +3556,7 @@
    "fecha": "2026-10-23",
    "tipo": "reunion",
    "titulo": "Reunión 5",
-   "que": "Comparación de las seis combinaciones y elección del modelo."
+   "que": "Comparación de las tres mallas y elección del modelo."
   },
   {
    "fecha": "2026-10-24",

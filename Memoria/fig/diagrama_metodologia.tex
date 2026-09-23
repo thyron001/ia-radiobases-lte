@@ -1,0 +1,237 @@
+% ==========================================================================================
+% Diagrama metodológico para la memoria (Capítulo 4), con nivel de detalle intermedio.
+%
+% Versión resumida del plan de trabajo, hecha según la revisión del tutor del 21-sep-2026:
+% cada recuadro agrupa en una lista los subpasos de una etapa. Los umbrales, formatos y demás
+% valores concretos se explican en la redacción del capítulo, no en el diagrama.
+% El diagrama detallado (Documentos/Diagrama metodologia/) NO se modifica: lo usa la web.
+%
+% Compilar:              pdflatex diagrama_metodologia.tex
+% Incluir en la memoria: \includegraphics[width=\textwidth]{fig/diagrama_metodologia.pdf}
+% Ancho total: 15.8 cm, apenas menor que el ancho útil de la memoria (15.92 cm), así que el
+% texto queda a su tamaño real (7 pt).
+% ==========================================================================================
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\frenchspacing
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,backgrounds}
+
+% Paleta de Memoria/ESTILO_FIGURAS.md: un color por etapa
+\definecolor{cDatos}{HTML}{2E75B6}   % Etapa 1
+\definecolor{cCapas}{HTML}{278642}   % Etapa 2
+\definecolor{cModelo}{HTML}{7D3C98}  % Etapa 3
+\definecolor{cEval}{HTML}{D68910}    % Etapa 4
+\definecolor{cWeb}{HTML}{C0392B}     % Etapa 5
+\definecolor{cGris}{HTML}{666666}    % notas
+
+% Centros de las tres columnas de la retícula (cm); cada recuadro mide 4.45 cm de ancho
+\newcommand{\colA}{3.525}
+\newcommand{\colB}{8.425}
+\newcommand{\colC}{13.325}
+
+% ---- Contenido de los recuadros ------------------------------------------------------------
+\colorlet{cVineta}{black}
+\newcommand{\vi}{\textcolor{cVineta}{\textbullet}\enspace}
+% \lista{título}{elementos}: título y lista de viñetas en una columna
+\newcommand{\lista}[2]{\textbf{#1}\\[1.5pt]\begin{tabular}{@{}l@{}}#2\end{tabular}}
+% \listados{título}{columna izquierda}{columna derecha}: lista de viñetas en dos columnas
+\newcommand{\listados}[3]{\textbf{#1}\\[1.5pt]%
+  \begin{tabular}[t]{@{}l@{}}#2\end{tabular}\hspace{10pt}\begin{tabular}[t]{@{}l@{}}#3\end{tabular}}
+% \producto{título}{descripción}
+\newcommand{\producto}[2]{\textbf{#1}\\[1pt]#2}
+
+% ---- Franja de etapa ------------------------------------------------------------------------
+% \etapa{color}{color de la barra}{y superior}{y inferior}{título}{subtítulo}
+\newcommand{\etapa}[6]{%
+  \begin{scope}[on background layer]
+    \fill[#1!4, draw=#1!55, line width=0.7pt, rounded corners=4pt] (0,#3) rectangle (15.8,#4);
+    \begin{scope}
+      \clip[rounded corners=4pt] (0,#3) rectangle (15.8,#4);
+      \fill[#2] (0,#3) rectangle (1.05,#4);
+    \end{scope}
+  \end{scope}
+  \node[rotate=90, text=white, align=center, font=\scriptsize] at (0.525,{(#3+#4)/2})
+       {\textbf{#5}\\ #6};%
+  \colorlet{cVineta}{#1}%
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+    caja/.style={draw=#1, line width=0.6pt, fill=white, rounded corners=2pt, align=center,
+                 font=\scriptsize, inner xsep=2.5pt, inner ysep=2.5pt, text width=4.27cm,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    prod/.style={caja=#1, fill=#1!14},
+    dec/.style={diamond, draw=#1, line width=0.6pt, fill=#1!9, aspect=2.4, inner sep=0.5pt,
+                align=center, font=\scriptsize},
+    term/.style={draw=black!55, line width=0.6pt, fill=black!8, rounded corners=7pt,
+                 font=\scriptsize\bfseries, minimum width=2.0cm, minimum height=0.55cm},
+    con/.style={circle, draw=black!65, line width=0.6pt, fill=white, font=\scriptsize\bfseries,
+                inner sep=1.2pt},
+    flecha/.style={-{Stealth[length=1.8mm,width=1.4mm]}, line width=0.6pt, black!65},
+    linea/.style={line width=0.6pt, black!65},
+    lbl/.style={font=\scriptsize\bfseries, text=black!70, inner sep=1.5pt},
+    nota/.style={font=\scriptsize, text=cGris, inner sep=1.5pt}]
+
+\node[term] (inicio) at (4.613,0.62) {INICIO};
+
+% ==========================================================================================
+% ETAPA 1 · RECOPILACIÓN Y ESTRUCTURACIÓN DE DATOS (OE1)
+% ==========================================================================================
+\etapa{cDatos}{cDatos}{0}{-3.85}{Etapa 1 (OE1)}{Recopilación y estructuración\\ de datos}
+
+% Anchos medidos: las dos columnas de viñetas ocupan 6.39 cm y 6.93 cm
+\node[prod=cDatos, text width=6.45cm, minimum height=1.4cm] (fuentes) at (4.613,-0.95)
+  {\listados{Fuentes de información}
+    {\vi Mapas de cobertura 4G\\ \vi Radiobases 4G existentes\\ \vi Topografía}
+    {\vi Población por comunidad\\ \vi Infraestructura clave\\ \vi Suelo y límite parroquial}};
+\node[caja=cDatos, text width=7.0cm, minimum height=1.4cm] (proc) at (11.964,-0.95)
+  {\listados{Procesamiento geoespacial}
+    {\vi Inventario de fuentes\\ \vi Digitalización de la población\\ \vi Extracción de radiobases 4G}
+    {\vi Corrección de geometrías\\ \vi Recorte al área de estudio\\ \vi Reproyección y remuestreo}};
+\draw[flecha] (inicio) -- (fuentes);
+\draw[flecha] (fuentes) -- (proc);
+
+\node[dec=cDatos] (d1) at (11.964,-2.85) {¿Capas consistentes\\ y completas?};
+\draw[flecha] (proc) -- (d1);
+\node[prod=cDatos, minimum height=1.1cm] (bd) at (\colA,-2.85)
+  {\producto{Base de datos geoespacial}{Capas limpias del área de estudio}};
+\draw[flecha] (d1) -- (bd) node[lbl, midway, above] {Sí};
+\draw[flecha] (d1.east) -- (14.6,-2.85) -- (14.6,0 |- proc.south);
+\node[lbl, anchor=south] at (14.3,-2.85) {No};
+
+% ==========================================================================================
+% ETAPA 2 · DIAGNÓSTICO 4G Y CONSTRUCCIÓN DE VARIABLES (OE1 y OE2)
+% ==========================================================================================
+\etapa{cCapas}{cCapas}{-4.15}{-8.0}{Etapa 2 (OE1 y OE2)}{Diagnóstico 4G y\\ construcción de variables}
+
+\node[caja=cCapas, minimum height=1.64cm] (diag) at (\colA,-5.22)
+  {\lista{Diagnóstico de la cobertura 4G}
+    {\vi Niveles de señal por operadora\\ \vi Zonas con déficit de cobertura\\ \vi Población afectada}};
+\node[caja=cCapas, minimum height=1.64cm] (disc) at (\colB,-5.22)
+  {\lista{Discretización y variables}
+    {\vi Mallas de celdas de tres tamaños\\ \vi Cada celda es un sitio candidato\\
+     \vi Cobertura 4G y topografía\\ \vi Beneficio social y viabilidad}};
+\node[caja=cCapas, minimum height=1.64cm] (dep) at (\colC,-5.22)
+  {\lista{Depuración de variables}
+    {\vi Análisis exploratorio\\ \vi Eliminación de redundancias}};
+\draw[flecha] (bd) -- (diag);
+\draw[flecha] (diag) -- (disc);
+\draw[flecha] (disc) -- (dep);
+
+\node[caja=cCapas, minimum height=1.36cm] (etq) at (\colB,-7.12)
+  {\lista{Etiquetado y partición}
+    {\vi Etiquetado con una regla calibrada\\ \vi Balanceo de clases\\ \vi División en entrenamiento y prueba}};
+\node[prod=cCapas, minimum height=1.36cm] (tablas) at (\colA,-7.12)
+  {\producto{Tablas de entrenamiento}{Una por cada malla de celdas}};
+\draw[flecha] (dep.south) -- (\colC,-7.12) -- (etq.east);
+\draw[flecha] (etq) -- (tablas);
+
+% ==========================================================================================
+% ETAPA 3 · MODELO PREDICTIVO RANDOM FOREST (OE2)
+% ==========================================================================================
+\etapa{cModelo}{cModelo}{-8.3}{-12.6}{Etapa 3 (OE2)}{Modelo predictivo\\ \textit{Random Forest}}
+
+\node[caja=cModelo, minimum height=1.64cm] (entr) at (\colA,-9.82)
+  {\lista{Entrenamiento y ajuste}
+    {\vi Modelo base de \textit{Random Forest}\\ \vi Ajuste de hiperparámetros\\
+     \vi Validación cruzada espacial\\ \vi Entrenamiento del bosque final}};
+\node[caja=cModelo, minimum height=1.64cm] (eval) at (\colB,-9.82)
+  {\lista{Evaluación del modelo}
+    {\vi Métricas de clasificación\\ \vi Importancia de las variables\\ \vi Comparación con un árbol CART}};
+\node[dec=cModelo] (d3) at (\colC,-9.82) {¿Se evaluaron\\ las tres mallas?};
+\draw[flecha] (tablas) -- (entr);
+\draw[flecha] (entr) -- (eval);
+\draw[flecha] (eval) -- (d3);
+
+% Vuelta a la siguiente malla, y conector A desde la Etapa 4 (entra por la esquina superior
+% izquierda del bloque de entrenamiento, por separado del bucle)
+\draw[linea] (d3.north) -- (\colC,-8.68) -- (5.1,-8.68);
+\draw[flecha] (5.1,-8.68) -- (5.1,0 |- entr.north);
+\node[con] (conA3) at (1.75,-8.68) {A};
+\draw[flecha] (conA3) -- (1.75,0 |- entr.north);
+\node[lbl, anchor=west] at (\colC,-8.86) {No};
+\node[nota, anchor=south] at (9.6,-8.68) {siguiente malla};
+
+\node[prod=cModelo, minimum height=1.36cm] (ido) at (\colC,-11.72)
+  {\producto{Mapa de idoneidad}{Puntuación de cada celda\\ con el mejor modelo}};
+\node[caja=cModelo, minimum height=1.36cm] (sel) at (\colB,-11.72)
+  {\lista{Selección de sitios}
+    {\vi Filtrado de celdas candidatas\\ \vi Ordenamiento por puntuación\\ \vi Separación mínima entre sitios}};
+\node[prod=cModelo, minimum height=1.36cm] (ubi) at (\colA,-11.72)
+  {\producto{Ubicaciones recomendadas}{Sitios propuestos para\\ nuevas radiobases 4G}};
+\draw[flecha] (d3) -- (ido) node[lbl, midway, right] {Sí};
+\draw[flecha] (ido) -- (sel);
+\draw[flecha] (sel) -- (ubi);
+
+% ==========================================================================================
+% ETAPA 4 · EVALUACIÓN FRENTE A LA PLANIFICACIÓN TRADICIONAL (OE3)
+% ==========================================================================================
+\etapa{cEval}{cEval!85!black}{-12.9}{-17.4}{Etapa 4 (OE3)}{Evaluación frente a la\\ planificación tradicional}
+
+\node[caja=cEval, minimum height=1.36cm] (rm) at (\colA,-13.83)
+  {\lista{Configuración de Radio Mobile}
+    {\vi Modelo de Longley-Rice\\ \vi Parámetros de las radiobases\\ \vi Características del suelo}};
+\node[caja=cEval, minimum height=1.36cm] (cal) at (\colB,-13.83)
+  {\lista{Calibración de la simulación}
+    {\vi Simulación de la red actual\\ \vi Ajuste al mapa de la operadora}};
+\node[caja=cEval, minimum height=1.36cm] (esc) at (\colC,-13.83)
+  {\lista{Simulación de escenarios}
+    {\vi Modelo propuesto\\ \vi Planificación tradicional\\ \vi Ubicaciones aleatorias (control)}};
+\draw[flecha] (ubi) -- (rm);
+\draw[flecha] (rm) -- (cal);
+\draw[flecha] (cal) -- (esc);
+
+\node[caja=cEval, minimum height=1.36cm] (comp) at (\colC,-15.73)
+  {\lista{Comparación de escenarios}
+    {\vi Área con cobertura 4G\\ \vi Población y servicios cubiertos\\ \vi Nivel de señal por comunidad}};
+\node[dec=cEval] (d4) at (\colB,-15.73) {¿El modelo supera a\\ los otros escenarios?};
+\node[prod=cEval, minimum height=1.36cm] (res) at (\colA,-15.73)
+  {\producto{Resultados de la evaluación}{Mapas y métricas de cobertura\\ de cada escenario}};
+\draw[flecha] (esc) -- (comp);
+\draw[flecha] (comp) -- (d4);
+\draw[flecha] (d4) -- (res) node[lbl, midway, above] {Sí};
+
+\node[con] (conA4) at (\colB,-17.07) {A};
+\draw[flecha] (d4) -- (conA4) node[lbl, midway, right] {No};
+\node[nota, anchor=west] at (8.75,-17.07) {reajustar el modelo (Etapa 3)};
+
+% ==========================================================================================
+% ETAPA 5 · PLATAFORMA WEB INTERACTIVA (OE4)
+% ==========================================================================================
+\etapa{cWeb}{cWeb}{-17.7}{-19.74}{Etapa 5 (OE4)}{Plataforma web\\ interactiva}
+
+\node[caja=cWeb, minimum height=1.64cm] (web) at (\colA,-18.72)
+  {\lista{Desarrollo de la plataforma}
+    {\vi Exportación de resultados\\ \vi Servidor de datos y mapas\\
+     \vi Interfaz de mapas interactivos\\ \vi Despliegue en un servidor privado}};
+\node[prod=cWeb, minimum height=1.64cm] (plat) at (\colB,-18.72)
+  {\producto{Plataforma web interactiva}{Mapas de resultados\\ en tesisucuenca.com}};
+\node[term] (fin) at (\colC,-18.72) {FIN};
+\draw[flecha] (res) -- (web);
+\draw[flecha] (web) -- (plat);
+\draw[flecha] (plat) -- (fin);
+
+% ==========================================================================================
+% SIMBOLOGÍA
+% ==========================================================================================
+\begin{scope}[shift={(0,-20.2)}]
+  \node[font=\scriptsize\bfseries, anchor=west] at (2.2,0) {Simbología};
+  \node[draw=black!55, fill=white, line width=0.6pt, rounded corners=2pt,
+        minimum width=0.8cm, minimum height=0.38cm] at (4.25,0) {};
+  \node[font=\scriptsize, anchor=west] at (4.75,0) {actividad};
+  \node[draw=black!55, fill=black!12, line width=0.6pt, rounded corners=2pt,
+        minimum width=0.8cm, minimum height=0.38cm] at (6.45,0) {};
+  \node[font=\scriptsize, anchor=west] at (6.95,0) {producto o fuente de datos};
+  \node[diamond, draw=black!55, fill=black!8, line width=0.6pt, aspect=1.8,
+        minimum width=0.62cm, minimum height=0.38cm, inner sep=0pt] at (10.75,0) {};
+  \node[font=\scriptsize, anchor=west] at (11.15,0) {decisión};
+  \node[con] at (12.7,0) {A};
+  \node[font=\scriptsize, anchor=west] at (13.0,0) {conector};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

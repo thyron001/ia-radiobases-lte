@@ -320,8 +320,9 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> las radiobases 4G cumplen tres papeles: (1) dan las
-    variables <code>dist_rb4g_km</code> y <code>n_rb4g_2km</code>; (2) son los ejemplos positivos de la
-    Estrategia A (celdas con una radiobase 4G existente); y (3) en el caso de Claro (RFE-1A) aportan los
+    variables <code>dist_rb4g_km</code> y <code>n_rb4g_2km</code>; (2) calibran la regla de etiquetado de
+    la Etapa 2, porque sus valores de pendiente, distancia a la vía y población fijan los umbrales de lo
+    que se considera un sitio viable; y (3) en el caso de Claro (RFE-1A) aportan los
     parámetros de cada antena (banda, PIRE, azimut, ganancia y altura) para simular en Radio Mobile en la
     Etapa 4. Los formularios de Movistar solo dan la ubicación, la altura de la estructura, la banda y la
     tecnología, así que en la Etapa 4 sus parámetros de antena se suponen (valores de partida) y se
@@ -1531,7 +1532,7 @@ print("Sí: capas consistentes y completas")   # si algún assert falla, la resp
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
     <div><dt>Producto 1</dt><dd>El primero de los cuatro productos del diagrama: 1, la base de datos; 2, las
-      seis tablas de entrenamiento; 3, el mapa de idoneidad; y 4, las ubicaciones recomendadas.</dd></div>
+      tres tablas de entrenamiento; 3, el mapa de idoneidad; y 4, las ubicaciones recomendadas.</dd></div>
     <div><dt>Base de datos geoespacial</dt><dd>Un conjunto organizado de capas con geometría y atributos, que
       se puede consultar por ubicación: qué hay dentro de una celda, qué está más cerca de un punto.</dd></div>
     <div><dt>GeoPackage (<code>.gpkg</code>)</dt><dd>Un formato abierto del OGC (Open Geospatial
@@ -1562,7 +1563,7 @@ print("Sí: capas consistentes y completas")   # si algún assert falla, la resp
       <tr><td><code>zona_1500m</code></td><td>polígono</td><td>límite + 1.5 km (95.04 km²)</td><td>variables del borde</td></tr>
       <tr><td><code>cobertura4g_movistar</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
       <tr><td><code>cobertura4g_claro</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
-      <tr><td><code>radiobases_lte</code></td><td>puntos</td><td>sectores LTE de Claro y Movistar, El Valle + 5 km</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>, Estrategia A</td></tr>
+      <tr><td><code>radiobases_lte</code></td><td>puntos</td><td>sectores LTE de Claro y Movistar, El Valle + 5 km</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>, calibración del etiquetado</td></tr>
       <tr><td><code>comunidades_pdot</code></td><td>puntos</td><td>49 comunidades con habitantes y área</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code></td></tr>
       <tr><td><code>escuelas</code>, <code>salud</code></td><td>puntos</td><td>equipamientos de OSM y el PDOT</td><td><code>n_escuelas</code>, <code>n_salud</code></td></tr>
       <tr><td><code>urbanizaciones</code></td><td>polígonos</td><td>conjuntos de viviendas</td><td><code>n_urbanizaciones</code></td></tr>

@@ -44,12 +44,12 @@
   <h3>Las tres partes de la etapa</h3>
   <div class="rm-pasos">
     <div class="rm-paso"><span>1</span><div><strong>Encontrar el mejor modelo de cada
-      combinación.</strong> 3.1 Tomar la siguiente combinación → 3.2 Entrenar un modelo base → 3.3
+      malla.</strong> 3.1 Tomar la siguiente malla → 3.2 Entrenar un modelo base → 3.3
       Ajustar los hiperparámetros → 3.4 Entrenar el bosque final → 3.5 Evaluar con el 30 % de prueba.
       Si el F1 no sube al menos 0.01, se vuelve a 3.3.</div></div>
     <div class="rm-paso"><span>2</span><div><strong>Entender el modelo y guardarlo.</strong> 3.6 Medir
-      la importancia de las variables → 3.7 Simplificar y comparar → 3.8 Registrar la combinación.
-      Las partes 1 y 2 se repiten hasta completar las 6 combinaciones.</div></div>
+      la importancia de las variables → 3.7 Simplificar y comparar → 3.8 Registrar los resultados.
+      Las partes 1 y 2 se repiten hasta completar las 3 mallas.</div></div>
     <div class="rm-paso"><span>3</span><div><strong>Usarlo para recomendar.</strong> 3.9 Elegir el
       mejor modelo → Producto 3: mapa de idoneidad → 3.10 Filtrar candidatas → 3.11 Elegir los sitios
       → Producto 4: ubicaciones recomendadas.</div></div>
@@ -59,8 +59,9 @@
     modelo se vuelve a ajustar.</p>
 
   <h3>Cómo se ven los datos que recibe</h3>
-  <p>La Etapa 2 entrega seis <strong>tablas de entrenamiento</strong> (Producto 2): una fila por celda,
-    una columna por variable y, al final, la etiqueta (1 = celda adecuada, 0 = no adecuada).</p>
+  <p>La Etapa 2 entrega tres <strong>tablas de entrenamiento</strong> (Producto 2), una por malla: una
+    fila por celda, una columna por variable y, al final, la etiqueta (1 = celda adecuada, 0 = no
+    adecuada) que puso la regla única de etiquetado del paso 2.7.</p>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>id_celda</th><th>deficit_4g</th><th>dist_rb4g_km</th><th>alt_media_m</th><th>pendiente_deg</th><th>poblacion</th><th>…</th><th>exclusion</th><th>etiqueta</th></tr></thead>
     <tbody>
@@ -73,13 +74,15 @@
     El "…" esconde las otras 13 variables.</p>
 
   <h3>El esqueleto en Python</h3>
-<pre><code class="language-python">registro = []
-for tamano, estrategia in combinaciones:                    # 3.1: 6 vueltas
-    X, y, bloques = cargar_tabla(tamano, estrategia)        # Producto 2 + partición de 2.8
+<pre><code class="language-python">mallas = [100, 250, 500]                                    # lado de la celda, en metros
+
+registro = []
+for tamano in mallas:                                       # 3.1: 3 vueltas
+    X, y, bloques = cargar_tabla(tamano)                    # Producto 2 + partición de 2.8
     f1_ref = entrenar_modelo_base(X, y, bloques)            # 3.2
     modelo = ajustar_y_entrenar(X, y, bloques, f1_ref)      # 3.3 a 3.5 + rombo del F1
     variables = simplificar(modelo, X, y)                   # 3.6 y 3.7
-    registro.append(resumen(tamano, estrategia, modelo, variables))   # 3.8
+    registro.append(resumen(tamano, modelo, variables))     # 3.8
 
 mejor, variables = elegir_mejor(registro)                   # 3.9: mayor F1 (AUC si empatan)
 malla["idoneidad"] = mejor.predict_proba(malla[variables])[:, 1]      # Producto 3
@@ -88,85 +91,84 @@ sitios = elegir_sitios(candidatas, N=3, d_min=1500)         # 3.11: Producto 4</
   <p class="rm-nota">Es un esqueleto: cada función se desarrolla en el bloque correspondiente.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Producto 2: las 6 tablas de entrenamiento de la Etapa 2 (celdas × 19 variables + etiqueta), ya divididas en 70 % y 30 % y con su bloque de 1 km (valor de partida, paso 2.8).</div>
+    <div><span>Entra</span>Producto 2: las 3 tablas de entrenamiento de la Etapa 2, una por malla (celdas × 19 variables + etiqueta), ya divididas en 70 % y 30 % y con su bloque de 1 km (valor de partida, paso 2.8).</div>
     <div><span>Sale</span>Producto 3 (mapa de idoneidad) y Producto 4 (1, 2 y 3 ubicaciones recomendadas), que se simulan en la Etapa 4 con Radio Mobile.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- 3.1 TOMAR LA SIGUIENTE COMBINACIÓN                                                    -->
+<!-- 3.1 TOMAR LA SIGUIENTE MALLA                                                          -->
 <!-- ===================================================================================== -->
-<template data-info="n-configuracion" data-titulo="3.1 Tomar la siguiente combinación" data-tipo="Proceso">
-  <p class="rm-lema">Es el inicio del ciclo de la etapa: se toma una de las seis combinaciones de malla y
-    estrategia de etiquetado que todavía no se ha evaluado y, con su tabla, se entrena y se evalúa un
-    modelo. Hay 3 mallas y 2 formas de etiquetar: 6 combinaciones, y se prueban todas.</p>
+<template data-info="n-configuracion" data-titulo="3.1 Tomar la siguiente malla" data-tipo="Proceso">
+  <p class="rm-lema">Es el inicio del ciclo de la etapa: se toma una de las tres mallas de celdas
+    (100, 250 o 500 m) que todavía no se ha evaluado y, con su tabla, se entrena y se evalúa un
+    modelo. Son tres mallas y se prueban todas: un modelo por malla.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <div class="rm-pasos">
-    <div class="rm-paso"><span>1</span><div>Se revisa la lista de las 6 combinaciones y se toma la
-      primera que falte. La primera vez es C1 (malla de 100 m con la estrategia A).</div></div>
+    <div class="rm-paso"><span>1</span><div>Se revisa la lista de las 3 mallas y se toma la primera
+      que falte. La primera vez es la malla de 100 m.</div></div>
     <div class="rm-paso"><span>2</span><div>Se carga su tabla de entrenamiento (Producto 2). Ya viene
       dividida en 70 % de entrenamiento y 30 % de prueba y trae el bloque de 1 km de cada celda
       (paso 2.8).</div></div>
-    <div class="rm-paso"><span>3</span><div>La tabla pasa a 3.2. Cuando esta combinación queda
-      registrada (3.8), el rombo "¿Ya se evaluaron las 6 combinaciones?" devuelve el flujo aquí con la
-      siguiente: es la flecha "tomar la siguiente combinación".</div></div>
+    <div class="rm-paso"><span>3</span><div>La tabla pasa a 3.2. Cuando esta malla queda registrada
+      (3.8), el rombo "¿Ya se evaluaron las 3 mallas?" devuelve el flujo aquí con la siguiente: es la
+      flecha "tomar la siguiente malla".</div></div>
   </div>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Combinación</dt><dd>Un par formado por una malla y una estrategia de etiquetado. Cada
-      combinación tiene su propia tabla y su propio modelo, y al final (3.9) se comparan. Es como
-      probar la misma receta con distintos ingredientes para ver cuál sale mejor.</dd></div>
-    <div><dt>Siguiente</dt><dd>La próxima combinación de la lista que aún no pasó por los pasos 3.2 a
-      3.8. El orden no cambia el resultado, porque al final se comparan todas.</dd></div>
     <div><dt>Malla (100, 250 o 500 m)</dt><dd>La cuadrícula que cubre El Valle; cada cuadrado (celda)
       es un posible sitio. Una celda pequeña ubica el sitio con más precisión, pero tiene menos
       información dentro y más "ruido". Una celda grande es más estable, pero señala una zona
       demasiado amplia (es la limitación que reportan Zhang et al. con celdas de 500 m).</dd></div>
-    <div><dt>Estrategia de etiquetado</dt><dd>La regla que decide qué celdas se le muestran al modelo
-      como ejemplos <strong>adecuados (1)</strong> y cuáles como <strong>no adecuados
-      (0)</strong>. Sin etiquetas el modelo no tiene de qué aprender.</dd></div>
-    <div><dt>Estrategia A</dt><dd>Aprender de lo que ya decidieron las operadoras: las celdas donde hoy
-      hay una radiobase 4G son positivas (1); una muestra al azar de celdas sin radiobase son negativas
-      (0). Es la idea de Niu et al. (estaciones de metro) y Sakti et al. (radiobases en
-      Indonesia).</dd></div>
-    <div><dt>Estrategia B</dt><dd>Reglas multicriterio: una celda es positiva (1) si a la vez tiene
-      déficit 4G ≥ 50 %, pendiente menor de 15°, está a menos de 500 m de una vía y tiene población;
-      el resto es 0. Son valores de partida.</dd></div>
-    <div><dt>6 combinaciones en total</dt><dd>3 mallas × 2 estrategias = 6 modelos a comparar.</dd></div>
+    <div><dt>Siguiente</dt><dd>La próxima malla de la lista que aún no pasó por los pasos 3.2 a 3.8.
+      El orden no cambia el resultado, porque al final se comparan las tres.</dd></div>
+    <div><dt>Qué cambia de una malla a otra</dt><dd>Solo el tamaño de la celda. Las 19 variables son
+      las mismas y la etiqueta la pone la misma regla de 2.7; lo que cambia es sobre qué cuadrado se
+      midió cada variable. Al achicar la celda hay muchas más filas, pero cada una describe un pedazo
+      diminuto del terreno; al agrandarla hay pocas filas y cada valor es un promedio de una zona
+      grande, donde se mezclan la ladera y el fondo del valle.</dd></div>
+    <div><dt>Por qué tres tamaños</dt><dd>Porque no se sabe de antemano cuál funciona mejor: el
+      tamaño de celda es una decisión que se resuelve probando y comparando, no discutiendo. Se
+      entrena un modelo con cada malla y en 3.9 gana el que mejor predice en zonas que no vio.</dd></div>
+    <div><dt>Una tabla por malla</dt><dd>Cada malla tiene su propia tabla de entrenamiento (Producto 2)
+      y dará su propio modelo. Es como probar la misma receta con tres tamaños de molde para ver cuál
+      sale mejor.</dd></div>
+    <div><dt>Etiqueta</dt><dd>La columna que el modelo tiene que aprender a predecir: 1 = celda
+      adecuada, 0 = no adecuada. La pone una sola regla (paso 2.7), calibrada con las radiobases 4G
+      que ya existen, así que es la misma en las tres mallas.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> los tres tamaños no son arbitrarios: son los que
     usan los trabajos del estado del arte que ubican infraestructura con Random Forest (100 m en Niu et
-    al., 250 m en Sakti et al. y 500 m en Zhang et al.). Con la estrategia A las celdas positivas son
-    pocas (solo donde ya hay una radiobase 4G) y la tabla es corta: lleva 5 celdas sin radiobase
-    sorteadas por cada positiva (valor de partida del paso 2.7), así que alrededor del 17 % son
-    positivas. Con la estrategia B se etiquetan todas las celdas y suele haber muchas más positivas en
-    número absoluto.</div>
+    al., 250 m en Sakti et al. y 500 m en Zhang et al.). Como la regla de etiquetado es la misma en las
+    tres, el F1 de las tres mallas sí se puede comparar: lo único que cambia es el tamaño de la celda.
+    Ese tamaño también cambia cuántas celdas caen dentro del perfil de sitio viable. Las positivas
+    siempre son una minoría —por eso el paso 2.8 compensa con pesos por clase—, y si el perfil sale
+    muy estrecho pueden quedar demasiado pocas para aprender algo: en ese caso se amplían los
+    percentiles de la regla (2.7) y se vuelven a generar las tablas.</div>
 
   <h3>La fórmula</h3>
-  $$N_{\text{comb}} = \underbrace{3}_{\text{mallas}} \times \underbrace{2}_{\text{estrategias}} = 6$$
+  $$N_{\text{modelos}} = \underbrace{3}_{\text{mallas}} \times \underbrace{1}_{\text{regla de etiquetado}} = 3$$
   $$n_{\text{celdas}} \approx \frac{A_{\text{El Valle}}}{\ell^{2}} = \frac{43.03\ \text{km}^2}{\ell^{2}}$$
   <p>donde \(\ell\) es el lado de la celda en km.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Combinación</th><th>Malla</th><th>Estrategia</th><th>Celdas de la malla (aprox.)</th></tr></thead>
+    <thead><tr><th>Vuelta</th><th>Malla</th><th>Área de cada celda</th><th>Celdas de la malla (aprox.)</th></tr></thead>
     <tbody>
-      <tr><td>C1</td><td>100 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 4 303</td></tr>
-      <tr><td>C2</td><td>100 m</td><td>B · reglas multicriterio</td><td class="num">≈ 4 303</td></tr>
-      <tr><td>C3</td><td>250 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 688</td></tr>
-      <tr><td>C4</td><td>250 m</td><td>B · reglas multicriterio</td><td class="num">≈ 688</td></tr>
-      <tr><td>C5</td><td>500 m</td><td>A · aprender de las operadoras</td><td class="num">≈ 172</td></tr>
-      <tr><td>C6</td><td>500 m</td><td>B · reglas multicriterio</td><td class="num">≈ 172</td></tr>
+      <tr><td class="num">1</td><td>100 m</td><td class="num">0.01 km²</td><td class="num">≈ 4 303</td></tr>
+      <tr><td class="num">2</td><td>250 m</td><td class="num">0.0625 km²</td><td class="num">≈ 688</td></tr>
+      <tr><td class="num">3</td><td>500 m</td><td class="num">0.25 km²</td><td class="num">≈ 172</td></tr>
     </tbody>
   </table></div>
   <p class="rm-nota">Por ejemplo, con celdas de 250 m: \(43.03 / 0.25^2 = 43.03 / 0.0625 \approx 688\) celdas.
-    Con la estrategia A la tabla de entrenamiento usa solo una parte de ellas.</p>
+    Como la regla de 2.7 etiqueta todas las celdas de la malla, la tabla de entrenamiento tiene esas
+    688 filas.</p>
 
-  <h3>Cómo se ve la tabla de una combinación</h3>
+  <h3>Cómo se ve la tabla de una malla</h3>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>id_celda</th><th>x_utm</th><th>y_utm</th><th>deficit_4g</th><th>…</th><th>exclusion</th><th>etiqueta</th><th>particion</th><th>bloque</th></tr></thead>
     <tbody>
@@ -179,24 +181,19 @@ sitios = elegir_sitios(candidatas, N=3, d_min=1500)         # 3.11: Producto 4</
     <code>particion</code> y <code>bloque</code> no las ve el modelo: solo sirven para dividir y validar.</p>
 
   <h3>Así se ve en Python</h3>
-<pre><code class="language-python">from itertools import product
-import pandas as pd
+<pre><code class="language-python">import pandas as pd
 
 mallas = [100, 250, 500]         # lado de la celda, en metros
-estrategias = ["A", "B"]         # A: aprender de las operadoras · B: reglas multicriterio
 
-combinaciones = list(product(mallas, estrategias))
-# [(100, 'A'), (100, 'B'), (250, 'A'), (250, 'B'), (500, 'A'), (500, 'B')]
-
-for i, (tamano, estrategia) in enumerate(combinaciones, start=1):
-    nombre = f"C{i}"                                            # C1 ... C6
-    tabla = pd.read_parquet(f"tabla_{tamano}m_{estrategia}.parquet")    # Producto 2 (Etapa 2)
-    print(nombre, tamano, estrategia, tabla.shape, round(tabla["etiqueta"].mean(), 3))
+for vuelta, tamano in enumerate(mallas, start=1):
+    tabla = pd.read_parquet(f"tabla_{tamano}m.parquet")      # Producto 2 (Etapa 2)
+    print(vuelta, tamano, tabla.shape, round(tabla["etiqueta"].mean(), 3))
+    # tabla.shape: (celdas, columnas) · la media de "etiqueta" es la fracción de celdas adecuadas
     # ... pasos 3.2 a 3.8 con esta tabla ...</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las 6 tablas de entrenamiento de la Etapa 2 y la lista de combinaciones ya evaluadas.</div>
-    <div><span>Sale</span>La tabla de la combinación que toca en esta vuelta del ciclo, lista para 3.2.</div>
+    <div><span>Entra</span>Las 3 tablas de entrenamiento de la Etapa 2 y la lista de mallas ya evaluadas.</div>
+    <div><span>Sale</span>La tabla de la malla que toca en esta vuelta del ciclo, lista para 3.2.</div>
   </div>
 </template>
 
@@ -313,7 +310,7 @@ print("F1 del modelo base:", round(f1_base, 3))</code></pre>
     <code>bloque</code> de las celdas de entrenamiento: indica a qué cuadro de 1 km pertenece cada una.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla de la combinación elegida en 3.1, ya dividida en entrenamiento y prueba.</div>
+    <div><span>Entra</span>La tabla de la malla elegida en 3.1, ya dividida en entrenamiento y prueba.</div>
     <div><span>Sale</span>Un primer modelo y su F1 de referencia (la "ronda 0" del rombo del F1).</div>
   </div>
 </template>
@@ -388,7 +385,7 @@ print("F1 del modelo base:", round(f1_base, 3))</code></pre>
   $$\overline{F1}(\theta) = \frac{1}{k}\sum_{j=1}^{k} F1_j(\theta)
     \qquad \theta^{*} = \arg\max_{\theta}\ \overline{F1}(\theta)$$
   <p>Probar todo tiene un costo de cómputo alto (180 bosques de hasta 500 árboles por cada una de las
-    6 combinaciones); es la misma limitación que señalan Yuliana et al.</p>
+    3 mallas); es la misma limitación que señalan Yuliana et al.</p>
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -425,9 +422,11 @@ busqueda = GridSearchCV(
 )
 busqueda.fit(X_ent, y_ent, groups=bloque_ent)      # 18 × 10 = 180 entrenamientos
 print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
-  <p class="rm-nota">Con la estrategia A hay pocas celdas adecuadas y algún grupo podría quedarse sin
-    ninguna. En ese caso se puede usar <code>StratifiedGroupKFold</code>, que respeta los bloques y
-    además reparte las celdas adecuadas entre los 10 grupos.</p>
+  <p class="rm-nota">Las celdas adecuadas son pocas —y si el perfil de sitio viable de 2.7 sale muy
+    estrecho, todavía menos—, así que algún grupo podría quedarse sin ninguna. En ese caso se puede
+    usar <code>StratifiedGroupKFold</code>, que respeta los bloques y además reparte las celdas
+    adecuadas entre los 10 grupos; y si siguen siendo demasiado pocas, se amplían los percentiles de
+    la regla de etiquetado.</p>
 
   <div class="rm-io">
     <div><span>Entra</span>El modelo base (3.2) y la tabla de entrenamiento. También llegan aquí la flecha "No" del rombo del F1 y el conector A desde la Etapa 4.</div>
@@ -450,7 +449,7 @@ print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Bosque final</dt><dd>El Random Forest definitivo de esta combinación (hasta que un nuevo
+    <div><dt>Bosque final</dt><dd>El Random Forest definitivo de esta malla (hasta que un nuevo
       ajuste lo supere): el algoritmo construye sus \(B\) árboles, es decir, decide qué preguntas
       hacer y con qué umbrales.</dd></div>
     <div><dt>70 % de las celdas</dt><dd>El conjunto de entrenamiento. El 30 % restante se guarda sin
@@ -470,10 +469,10 @@ print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis:</strong> en el entrenamiento, las muestras OOB son las
-    celdas de El Valle que cada árbol dejó fuera. Con la estrategia A, entre ellas hay celdas donde
-    existe una radiobase 4G real, así que el error OOB mide si el bosque reconoce como adecuados
-    sitios donde las operadoras sí instalaron una radiobase, <strong>sin haberlos visto</strong>. Es
-    una prueba a ciegas sobre las radiobases existentes.</div>
+    celdas de El Valle que cada árbol dejó fuera. Entre ellas hay celdas adecuadas, es decir, celdas
+    con déficit 4G que encajan en el perfil de sitio viable que salió de las radiobases 4G reales
+    (2.7). Así que el error OOB mide si el bosque reconoce ese perfil <strong>sin haberlo
+    visto</strong>: es una prueba a ciegas contra el criterio que ya aplicaron las operadoras.</div>
 
   <h3>Las fórmulas</h3>
   <p>Probabilidad de que una celda quede fuera de la bolsa de un árbol, con \(n\) celdas de
@@ -485,10 +484,9 @@ print(busqueda.best_params_, round(busqueda.best_score_, 3))</code></pre>
 
   <h3>Un ejemplo con números</h3>
   <div class="rm-ejemplo">
-    <p>Con celdas de 250 m hay unas 688 celdas (si la tabla las incluye todas, como en la
-      estrategia B): 481 para entrenar (70 %) y 207 para la prueba (30 %; scikit-learn redondea la
-      prueba hacia arriba, como en 2.8). Cada árbol deja fuera unas
-      \(481 \times 0.368 \approx 177\) celdas.</p>
+    <p>Con celdas de 250 m hay unas 688 celdas y la tabla las incluye todas: 481 para entrenar
+      (70 %) y 207 para la prueba (30 %; scikit-learn redondea la prueba hacia arriba, como en 2.8).
+      Cada árbol deja fuera unas \(481 \times 0.368 \approx 177\) celdas.</p>
     <p>La bolsa del árbol 1 podría ser: C0012, C0012, C0045, C0101, C0101, C0101, C0233… (C0012
       entra dos veces, C0101 tres veces). Las que nunca aparecen, como C0421, son OOB para ese
       árbol.</p>
@@ -813,7 +811,7 @@ print(imp_perm.sort_values(ascending=False).head(10))</code></pre>
       hiperparámetros.</div></div>
     <div class="rm-paso"><span>3</span><div>Se entrena un árbol CART con esas mismas variables.</div></div>
     <div class="rm-paso"><span>4</span><div>Se comparan los tres (bosque completo, bosque reducido y
-      árbol) y se decide con cuál se queda esta combinación.</div></div>
+      árbol) y se decide con cuál se queda esta malla.</div></div>
   </div>
 
   <h3>Qué significa cada término del bloque</h3>
@@ -887,17 +885,17 @@ else:                                           # se queda el modelo completo
 
   <div class="rm-io">
     <div><span>Entra</span>El ranking de importancia (3.6) y el modelo aceptado.</div>
-    <div><span>Sale</span>El modelo final de esta combinación, completo o reducido, y su comparación con CART.</div>
+    <div><span>Sale</span>El modelo final de esta malla, completo o reducido, y su comparación con CART.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- 3.8 REGISTRAR LA COMBINACIÓN                                                          -->
+<!-- 3.8 REGISTRAR LOS RESULTADOS                                                          -->
 <!-- ===================================================================================== -->
-<template data-info="n-registro" data-titulo="3.8 Registrar la combinación" data-tipo="Proceso">
-  <p class="rm-lema">Se anota todo lo que dio esta combinación en una tabla común, para compararla
-    después con las otras cinco y para poder repetir el experimento más adelante.</p>
+<template data-info="n-registro" data-titulo="3.8 Registrar los resultados" data-tipo="Proceso">
+  <p class="rm-lema">Se anota todo lo que dio esta malla en una tabla común, para compararla después
+    con las otras dos y para poder repetir el experimento más adelante.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <p>Se agrega una fila a la tabla de resultados y se guarda en disco el modelo final junto con la lista
@@ -907,16 +905,16 @@ else:                                           # se queda el modelo completo
   <dl class="rm-terminos">
     <div><dt>Registrar</dt><dd>Dejar constancia escrita de un resultado para no depender de la memoria
       ni de volver a ejecutar el código.</dd></div>
-    <div><dt>La combinación</dt><dd>La malla y la estrategia de esta vuelta (por ejemplo, C3: 250 m con
-      la estrategia A).</dd></div>
+    <div><dt>Los resultados</dt><dd>Todo lo que produjo la malla de esta vuelta (por ejemplo, la de
+      250 m): sus métricas, sus hiperparámetros y sus variables.</dd></div>
     <div><dt>Métricas</dt><dd>F1 y AUC-ROC de la validación cruzada espacial, F1 y AUC-ROC de la prueba
       y error OOB.</dd></div>
     <div><dt>Hiperparámetros</dt><dd>Los valores ganadores de <code>n_estimators</code>,
       <code>max_depth</code> y <code>max_features</code> (3.3).</dd></div>
     <div><dt>Variables</dt><dd>Cuántas y cuáles quedaron en el modelo final después de simplificar
       (3.7).</dd></div>
-    <div><dt>Tabla de resultados</dt><dd>Un DataFrame, <code>registro</code>, con una fila por
-      combinación. Al terminar el ciclo tiene 6 filas y se guarda como CSV.</dd></div>
+    <div><dt>Tabla de resultados</dt><dd>Un DataFrame, <code>registro</code>, con una fila por malla.
+      Al terminar el ciclo tiene 3 filas y se guarda como CSV.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, esta tabla es la materia prima del capítulo de
@@ -925,14 +923,15 @@ else:                                           # se queda el modelo completo
 
   <h3>Cómo se ven los datos: el DataFrame <code>registro</code></h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>combinacion</th><th>celda_m</th><th>estrategia</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>n_var</th><th>f1_cv</th><th>auc_cv</th><th>f1_prueba</th><th>auc_prueba</th><th>err_oob</th></tr></thead>
+    <thead><tr><th>celda_m</th><th>n_celdas</th><th>n_estimators</th><th>max_depth</th><th>max_features</th><th>n_var</th><th>f1_cv</th><th>auc_cv</th><th>f1_prueba</th><th>auc_prueba</th><th>err_oob</th></tr></thead>
     <tbody>
-      <tr><td>C3</td><td class="num">250</td><td>A</td><td class="num">300</td><td class="num">20</td><td>sqrt</td><td class="num">8</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.054</td></tr>
-      <tr><td>C4</td><td class="num">250</td><td>B</td><td class="num">500</td><td>None</td><td>1/3</td><td class="num">11</td><td class="num">0.71</td><td class="num">0.88</td><td class="num">0.69</td><td class="num">0.87</td><td class="num">0.071</td></tr>
+      <tr><td class="num">100</td><td class="num">4 303</td><td class="num">500</td><td>None</td><td>1/3</td><td class="num">11</td><td class="num">0.58</td><td class="num">0.80</td><td class="num">0.57</td><td class="num">0.79</td><td class="num">0.081</td></tr>
+      <tr><td class="num">250</td><td class="num">688</td><td class="num">300</td><td class="num">20</td><td>sqrt</td><td class="num">8</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.66</td><td class="num">0.85</td><td class="num">0.054</td></tr>
+      <tr><td class="num">500</td><td class="num">172</td><td class="num">300</td><td class="num">10</td><td>sqrt</td><td class="num">6</td><td class="num">0.61</td><td class="num">0.82</td><td class="num">0.59</td><td class="num">0.81</td><td class="num">0.062</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Dos filas ilustrativas. Al final del ciclo la tabla tiene 6 filas, una por
-    combinación.</p>
+  <p class="rm-nota">Valores ilustrativos. Al final del ciclo la tabla tiene exactamente estas 3
+    filas, una por malla, y con ellas se decide en 3.9.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import joblib
@@ -940,12 +939,12 @@ import pandas as pd
 from sklearn.metrics import f1_score, roc_auc_score
 from sklearn.model_selection import GroupKFold, cross_validate
 
-registro = []          # se crea una vez, antes del ciclo de combinaciones
+registro = []          # se crea una vez, antes del ciclo de las mallas
 
 cv = cross_validate(modelo_final, X_ent[variables_finales], y_ent, groups=bloque_ent,
                     cv=GroupKFold(n_splits=10), scoring=["f1", "roc_auc"])
 registro.append({
-    "combinacion": nombre, "celda_m": tamano, "estrategia": estrategia,
+    "celda_m": tamano, "n_celdas": len(tabla),
     **busqueda.best_params_,
     "n_var": len(variables_finales),
     "variables": ", ".join(variables_finales),
@@ -957,80 +956,77 @@ registro.append({
     "err_oob": 1 - modelo_final.oob_score_,
 })
 joblib.dump({"modelo": modelo_final, "variables": variables_finales},
-            f"modelos/rf_{tamano}m_{estrategia}.joblib")        # modelo + sus variables
+            f"modelos/rf_{tamano}m.joblib")                      # modelo + sus variables
 
 pd.DataFrame(registro).to_csv("resultados_etapa3.csv", index=False)</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Todo lo calculado para la combinación actual (3.3 a 3.7).</div>
+    <div><span>Entra</span>Todo lo calculado para la malla actual (3.3 a 3.7).</div>
     <div><span>Sale</span>Una fila más en la tabla <code>registro</code> y el modelo guardado en disco.</div>
   </div>
 </template>
 
 
 <!-- ===================================================================================== -->
-<!-- DECISIÓN: ¿YA SE EVALUARON LAS 6 COMBINACIONES?                                       -->
+<!-- DECISIÓN: ¿YA SE EVALUARON LAS 3 MALLAS?                                              -->
 <!-- ===================================================================================== -->
-<template data-info="d-configuraciones" data-titulo="¿Ya se evaluaron las 6 combinaciones?" data-tipo="Decisión">
-  <p class="rm-lema">Es el contador del ciclo: mientras falte alguna de las 6 combinaciones, se vuelve
-    al inicio de la etapa con la siguiente. Cuando ya están las seis, se pasa a elegir la mejor.</p>
+<template data-info="d-configuraciones" data-titulo="¿Ya se evaluaron las 3 mallas?" data-tipo="Decisión">
+  <p class="rm-lema">Es el contador del ciclo: mientras falte alguna de las 3 mallas, se vuelve al
+    inicio de la etapa con la siguiente. Cuando ya están las tres, se pasa a elegir la mejor.</p>
 
   <h3>Cómo se lee el rombo</h3>
   <ul>
     <li><strong>No</strong> → la flecha baja, recorre el borde izquierdo y entra en <em>3.1 Tomar la
-      siguiente combinación</em>: es la nota "tomar la siguiente combinación" del diagrama.</li>
+      siguiente malla</em>: es la nota "tomar la siguiente malla" del diagrama.</li>
     <li><strong>Sí</strong> → la flecha sigue a la derecha, hacia <em>3.9 Elegir el mejor
       modelo</em>.</li>
   </ul>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Ya se evaluaron</dt><dd>Que la combinación pasó por todo el ciclo: modelo base, ajuste,
+    <div><dt>Ya se evaluaron</dt><dd>Que la malla pasó por todo el ciclo: modelo base, ajuste,
       entrenamiento, evaluación, importancia, simplificación y registro (3.2 a 3.8). La prueba es que
       tiene su fila en la tabla de resultados.</dd></div>
-    <div><dt>Las 6 combinaciones</dt><dd>Las tres mallas (100, 250 y 500 m) cruzadas con las dos
-      estrategias de etiquetado (A y B): C1 a C6.</dd></div>
+    <div><dt>Las 3 mallas</dt><dd>Las tres cuadrículas de celdas que se crearon en el paso 2.3: 100,
+      250 y 500 m de lado. Cada una tiene su tabla de entrenamiento (Producto 2) y su modelo.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> el ciclo da exactamente 6 vueltas, una por cada
-    tabla del Producto 2 (C1 a C6). Solo la búsqueda de 3.3 ya cuesta 18 × 10 = 180 entrenamientos por
-    vuelta: al menos 6 × 180 = 1 080 en total si cada combinación necesita una sola ronda de ajuste,
-    sin contar el modelo base ni la simplificación. Las vueltas no dependen entre sí, así que el orden
-    no cambia el resultado. Lo que importa es que las seis terminen con su fila en
-    <code>registro</code>, porque 3.9 solo compara filas completas.</div>
+  <div class="rm-tesis"><strong>En esta tesis</strong> el ciclo da exactamente 3 vueltas, una por cada
+    tabla del Producto 2. Solo la búsqueda de 3.3 ya cuesta 18 × 10 = 180 entrenamientos por vuelta:
+    al menos 3 × 180 = 540 en total si cada malla necesita una sola ronda de ajuste, sin contar el
+    modelo base ni la simplificación. Las vueltas no dependen entre sí, así que el orden no cambia el
+    resultado. Lo que importa es que las tres terminen con su fila en <code>registro</code>, porque
+    3.9 solo compara filas completas.</div>
 
   <h3>Un ejemplo: la lista de control</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Vuelta</th><th>Combinación</th><th>Estado</th></tr></thead>
+    <thead><tr><th>Vuelta</th><th>Malla</th><th>Estado</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>C1 · 100 m · A</td><td>✔ registrada</td></tr>
-      <tr><td class="num">2</td><td>C2 · 100 m · B</td><td>✔ registrada</td></tr>
-      <tr><td class="num">3</td><td>C3 · 250 m · A</td><td>✔ registrada</td></tr>
-      <tr><td class="num">4</td><td>C4 · 250 m · B</td><td>✔ registrada (recién)</td></tr>
-      <tr><td class="num">5</td><td>C5 · 500 m · A</td><td>pendiente</td></tr>
-      <tr><td class="num">6</td><td>C6 · 500 m · B</td><td>pendiente</td></tr>
+      <tr><td class="num">1</td><td>100 m</td><td>✔ registrada</td></tr>
+      <tr><td class="num">2</td><td>250 m</td><td>✔ registrada (recién)</td></tr>
+      <tr><td class="num">3</td><td>500 m</td><td>pendiente</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">En esta situación la respuesta es "No": quedan C5 y C6, así que el flujo vuelve a
-    3.1 y toma C5.</p>
+  <p class="rm-nota">En esta situación la respuesta es "No": queda la malla de 500 m, así que el flujo
+    vuelve a 3.1 y la toma.</p>
 
   <h3>La regla</h3>
-  $$\text{¿} \;\lvert \text{registro} \rvert = 6 \;\text{?}$$
-  <p>Es decir: ¿la tabla de resultados ya tiene 6 filas?</p>
+  $$\text{¿} \;\lvert \text{registro} \rvert = 3 \;\text{?}$$
+  <p>Es decir: ¿la tabla de resultados ya tiene 3 filas?</p>
 
   <h3>Así se ve en Python</h3>
   <p>En código, el rombo es simplemente el final del ciclo <code>for</code>: Python pasa a la
-    siguiente combinación ("No") hasta que se acaban ("Sí").</p>
-<pre><code class="language-python">for tamano, estrategia in combinaciones:        # 6 vueltas
+    siguiente malla ("No") hasta que se acaban ("Sí").</p>
+<pre><code class="language-python">for tamano in mallas:                           # 3 vueltas: 100, 250 y 500 m
     ...                                         # pasos 3.2 a 3.8
     registro.append(fila)
 
-assert len(registro) == 6                       # "Sí": todas evaluadas
+assert len(registro) == 3                       # "Sí": todas evaluadas
 tabla = pd.DataFrame(registro)                  # pasa a 3.9</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla <code>registro</code> con las combinaciones ya evaluadas.</div>
-    <div><span>Sale</span>"No": la siguiente combinación (vuelta a 3.1). "Sí": las 6 filas completas, hacia 3.9.</div>
+    <div><span>Entra</span>La tabla <code>registro</code> con las mallas ya evaluadas.</div>
+    <div><span>Sale</span>"No": la siguiente malla (vuelta a 3.1). "Sí": las 3 filas completas, hacia 3.9.</div>
   </div>
 </template>
 
@@ -1039,56 +1035,58 @@ tabla = pd.DataFrame(registro)                  # pasa a 3.9</code></pre>
 <!-- 3.9 ELEGIR EL MEJOR MODELO                                                            -->
 <!-- ===================================================================================== -->
 <template data-info="n-mejor-modelo" data-titulo="3.9 Elegir el mejor modelo" data-tipo="Proceso">
-  <p class="rm-lema">De los 6 modelos se elige el que mejor encuentra celdas adecuadas en zonas que no
-    vio: el de mayor F1 en la validación espacial y, si hay empate, el de mayor AUC-ROC.</p>
+  <p class="rm-lema">De los 3 modelos —uno por malla— se elige el que mejor encuentra celdas adecuadas
+    en zonas que no vio: el de mayor F1 en la validación espacial y, si hay empate, el de mayor
+    AUC-ROC.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <p>Se ordena la tabla de resultados por F1 de la validación espacial, de mayor a menor, y se toma la
-    primera fila. Luego se carga desde el disco el modelo guardado de esa combinación, con su lista de
+    primera fila. Luego se carga desde el disco el modelo guardado de esa malla, con su lista de
     variables.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
-    <div><dt>Mejor modelo</dt><dd>La combinación de malla, estrategia, hiperparámetros y variables que
-      se usará para puntuar todo El Valle.</dd></div>
+    <div><dt>Mejor modelo</dt><dd>La malla, los hiperparámetros y las variables con los que se puntuará
+      todo El Valle. Elegir el modelo es, sobre todo, elegir el tamaño de celda con el que se va a
+      trabajar de aquí en adelante.</dd></div>
     <div><dt>Mayor F1</dt><dd>El criterio principal (ver 3.5): equilibra no recomendar sitios malos con
       no dejar pasar sitios buenos.</dd></div>
     <div><dt>Validación espacial</dt><dd>Se compara el F1 medio de los 10 grupos de bloques de 1 km
       (columna <code>f1_cv</code>) y no el de una sola partición, porque es más estable y representa
       mejor lo que pasará en zonas nuevas.</dd></div>
-    <div><dt>Empate</dt><dd>Dos combinaciones con el mismo F1 al redondearlo a dos decimales (diferencia
+    <div><dt>Empate</dt><dd>Dos mallas con el mismo F1 al redondearlo a dos decimales (diferencia
       menor que 0.01, el mismo margen del rombo del F1). Es un valor de partida.</dd></div>
     <div><dt>AUC-ROC</dt><dd>El criterio de desempate: mide qué tan bien ordena las celdas de mejor a
       peor, sin depender de un umbral. Justo eso es lo que se usa después, porque el mapa de idoneidad
       ordena las celdas por su nota.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>Una advertencia honesta:</strong> las estrategias A y B definen
-    "adecuada" de maneras distintas, así que su F1 no mide exactamente lo mismo. Además, en la
-    estrategia B la etiqueta sale de una regla sobre cuatro de las 19 variables (déficit 4G, pendiente,
-    distancia a la vía y población), así que el bosque puede aprender a reproducir esa regla: un F1 alto
-    en B dice que el modelo imitó bien la regla, no necesariamente que los sitios sean mejores. Por eso
-    la comparación final no termina aquí: en la Etapa 4, Radio Mobile simula cuánta cobertura 4G
-    agregan realmente las ubicaciones recomendadas. Esa es la prueba definitiva.</div>
+  <div class="rm-tesis"><strong>Una advertencia honesta:</strong> los tres modelos aprenden de la misma
+    regla de etiquetado, así que sus F1 sí son comparables; pero hay dos cuidados. Primero, la etiqueta
+    sale de una regla sobre cuatro de las 19 variables (déficit 4G, pendiente, distancia a la vía y
+    población), así que el bosque puede aprender sobre todo a reproducir esa regla: un F1 alto dice que
+    el modelo la imitó bien, no necesariamente que los sitios sean mejores. Segundo, acertar una celda
+    de 500 m es acertar una zona 25 veces más grande que una de 100 m, así que un F1 alto en la malla
+    gruesa señala una zona, no un punto. Por eso la comparación final no termina aquí: en la Etapa 4,
+    Radio Mobile simula cuánta cobertura 4G agregan realmente las ubicaciones recomendadas. Esa es la
+    prueba definitiva.</div>
 
   <h3>La regla</h3>
-  $$c^{*} = \arg\max_{c\, \in\, \{C1, \dots, C6\}} \overline{F1}_{CV}(c)
+  $$\ell^{*} = \arg\max_{\ell\, \in\, \{100,\ 250,\ 500\ \text{m}\}} \overline{F1}_{CV}(\ell)
     \qquad \text{empate} \Rightarrow \text{mayor AUC-ROC}$$
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Combinación</th><th>Malla</th><th>Estrategia</th><th>F1 (VC espacial)</th><th>AUC-ROC (VC espacial)</th></tr></thead>
+    <thead><tr><th>Malla</th><th>Celdas (aprox.)</th><th>Variables</th><th>F1 (VC espacial)</th><th>AUC-ROC (VC espacial)</th></tr></thead>
     <tbody>
-      <tr><td>C1</td><td>100 m</td><td>A</td><td class="num">0.52</td><td class="num">0.80</td></tr>
-      <tr><td>C2</td><td>100 m</td><td>B</td><td class="num">0.63</td><td class="num">0.84</td></tr>
-      <tr><td>C3</td><td>250 m</td><td>A</td><td class="num">0.66</td><td class="num">0.85</td></tr>
-      <tr class="rm-fila-ganadora"><td><b>C4</b></td><td>250 m</td><td>B</td><td class="num"><b>0.71</b></td><td class="num">0.88</td></tr>
-      <tr><td>C5</td><td>500 m</td><td>A</td><td class="num">0.58</td><td class="num">0.79</td></tr>
-      <tr><td>C6</td><td>500 m</td><td>B</td><td class="num">0.64</td><td class="num">0.82</td></tr>
+      <tr><td>100 m</td><td class="num">≈ 4 303</td><td class="num">11</td><td class="num">0.58</td><td class="num">0.80</td></tr>
+      <tr class="rm-fila-ganadora"><td><b>250 m</b></td><td class="num">≈ 688</td><td class="num">8</td><td class="num"><b>0.66</b></td><td class="num">0.85</td></tr>
+      <tr><td>500 m</td><td class="num">≈ 172</td><td class="num">6</td><td class="num">0.61</td><td class="num">0.82</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Valores ilustrativos; en este caso ganaría C4. Si C4 y C6 hubieran tenido ambos
-    0.71, habría ganado C4 por su AUC-ROC (0.88 frente a 0.82).</p>
+  <p class="rm-nota">Valores ilustrativos; en este caso ganaría la malla de 250 m. Si la de 250 m y la
+    de 500 m hubieran tenido ambas 0.66, habría ganado la de 250 m por su AUC-ROC (0.85 frente a
+    0.82).</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import joblib
@@ -1097,13 +1095,13 @@ import pandas as pd
 tabla = pd.DataFrame(registro)
 tabla["f1_redondeado"] = tabla["f1_cv"].round(2)     # empate = mismo F1 con dos decimales
 ganadora = tabla.sort_values(["f1_redondeado", "auc_cv"], ascending=False).iloc[0]
-print(ganadora[["combinacion", "celda_m", "estrategia", "f1_cv", "auc_cv"]])
+print(ganadora[["celda_m", "n_var", "f1_cv", "auc_cv"]])
 
-paquete = joblib.load(f"modelos/rf_{ganadora.celda_m}m_{ganadora.estrategia}.joblib")
+paquete = joblib.load(f"modelos/rf_{ganadora.celda_m}m.joblib")
 mejor, variables = paquete["modelo"], paquete["variables"]</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>La tabla <code>registro</code> con las 6 combinaciones.</div>
+    <div><span>Entra</span>La tabla <code>registro</code> con las 3 mallas.</div>
     <div><span>Sale</span>El modelo ganador, su malla y su lista de variables.</div>
   </div>
 </template>
@@ -1118,15 +1116,15 @@ mejor, variables = paquete["modelo"], paquete["variables"]</code></pre>
     idoneidad, el tercer producto de la metodología.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
-  <p>Se toma la malla completa de la combinación ganadora (todas sus celdas, no solo las de
-    entrenamiento), se le pasan sus variables al modelo y se guarda, para cada celda, la fracción de
-    árboles que votan "adecuada". El resultado se exporta como capa geográfica.</p>
+  <p>Se toma la malla ganadora completa (todas sus celdas, no solo las de entrenamiento), se le pasan
+    sus variables al modelo y se guarda, para cada celda, la fracción de árboles que votan "adecuada".
+    El resultado se exporta como capa geográfica.</p>
 
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
     <div><dt>Producto 3</dt><dd>El tercer resultado entregable del plan (el 1 es la base de datos
-      geoespacial y el 2 las seis tablas de entrenamiento). Es la base del filtrado (3.10) y se
-      publica en la plataforma web (Etapa 5).</dd></div>
+      geoespacial y el 2 las tres tablas de entrenamiento, una por malla). Es la base del filtrado
+      (3.10) y se publica en la plataforma web (Etapa 5).</dd></div>
     <div><dt>Mapa de idoneidad</dt><dd>Idoneidad es aptitud o conveniencia (en inglés,
       <em>suitability</em>): qué tan buena es una celda para instalar la radiobase. Es la misma idea
       del análisis de idoneidad con capas GIS del marco teórico (Malczewski), pero aquí los pesos los
@@ -1140,8 +1138,8 @@ mejor, variables = paquete["modelo"], paquete["variables"]</code></pre>
       árboles, harían falta 365 votos.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> el mapa se calcula sobre toda la malla de la
-    combinación ganadora (≈ 4 303, 688 o 172 celdas) y cubre los 43.03 km² de El Valle. Incluye también
+  <div class="rm-tesis"><strong>En esta tesis</strong> el mapa se calcula sobre toda la malla ganadora
+    (≈ 4 303, 688 o 172 celdas) y cubre los 43.03 km² de El Valle. Incluye también
     las celdas que ya tienen cobertura 4G o están en zona de exclusión, porque el filtro viene después
     (3.10). Se publica en la plataforma web (Etapa 5): así se ven zonas enteras con nota alta y no solo
     los 3 puntos finales.</div>
@@ -1223,10 +1221,11 @@ malla.to_crs(4326).to_file(f"idoneidad_{ganadora.celda_m}m.geojson",
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, el objetivo es cubrir <em>donde falta</em>
-    4G. El modelo mide qué tan parecida es una celda a un buen sitio, pero no garantiza que ahí falte
-    cobertura (sobre todo con la estrategia A, que aprende de dónde están hoy las radiobases). Por eso
-    este filtro va después del modelo: asegura que cada recomendación ataque un hueco real de
-    cobertura 4G.</div>
+    4G. El modelo mide qué tan parecida es una celda a un buen sitio, pero su nota no garantiza que
+    ahí falte cobertura: el perfil de sitio viable se calibró con las radiobases existentes, que están
+    justamente donde hoy sí hay señal, y el bosque puede darle una nota alta a una celda parecida a
+    ellas aunque ya esté bien servida. Por eso este filtro va después del modelo: asegura que cada
+    recomendación ataque un hueco real de cobertura 4G.</div>
 
   <h3>Las fórmulas</h3>
   $$\text{déficit}_{4G}(c) = \frac{A\big(\{\text{RSRP} \lt -120\ \text{dBm o sin servicio}\} \cap c\big)}{A(c)}$$
