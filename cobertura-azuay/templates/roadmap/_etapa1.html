@@ -49,7 +49,7 @@
     (OE1): obtener y estructurar los datos. La zona de estudio es la parroquia <strong>El Valle</strong>
     (cantón Cuenca, Azuay): 43.03 km², entre 2 482 y 3 103 m s. n. m., con 49 comunidades y 24 314
     habitantes según su PDOT (Plan de Desarrollo y Ordenamiento Territorial de la parroquia). Solo se
-    trabaja con la red <strong>4G (LTE)</strong> de Movistar y Claro.</div>
+    trabaja con la red <strong>4G (LTE)</strong> de las tres operadoras: Movistar, Claro y CNT.</div>
 
   <h3>Las seis fuentes y para qué sirven</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -135,9 +135,10 @@ guardar_geopackage(capas, "el_valle_etapa1.gpkg")            # "Sí": Producto 1
       polígonos). No es un solo archivo, sino un grupo con el mismo nombre: <code>.shp</code> (las
       geometrías), <code>.shx</code> (un índice), <code>.dbf</code> (la tabla de atributos) y
       <code>.prj</code> (el sistema de coordenadas).</dd></div>
-    <div><dt>Movistar y Claro</dt><dd>Las marcas comerciales de dos operadoras. En los registros de la
-      ARCOTEL constan con su razón social: <strong>OTECEL S.A.</strong> (Movistar) y
-      <strong>CONECEL S.A.</strong> (Claro). Por eso las carpetas de datos llevan esos nombres.</dd></div>
+    <div><dt>Movistar, Claro y CNT</dt><dd>Las tres operadoras móviles del país. En los registros de la
+      ARCOTEL constan con su razón social: <strong>OTECEL S.A.</strong> (Movistar),
+      <strong>CONECEL S.A.</strong> (Claro) y <strong>CNT EP</strong> (Corporación Nacional de
+      Telecomunicaciones, la operadora pública). Por eso las carpetas de datos llevan esos nombres.</dd></div>
     <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>, potencia recibida de la señal de
       referencia. Es la medida del nivel de señal en LTE, definida por el 3GPP en la norma TS 36.214:
       la potencia con que llega al teléfono una señal "piloto" que la radiobase emite siempre, para que
@@ -159,11 +160,14 @@ guardar_geopackage(capas, "el_valle_etapa1.gpkg")            # "Sí": Producto 1
       predictivos de cobertura.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> se usan dos capas del Azuay, ambas en EPSG:32717:
-    <code>Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp</code>
-    (Movistar) y <code>Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp</code>
-    (Claro). Las carpetas también traen mapas de 2G y 3G y datos de CNT, pero <strong>no se usan</strong>:
-    el diagrama trabaja solo con la red 4G de Movistar y Claro. De estos mapas salen las variables
+  <div class="rm-tesis"><strong>En esta tesis</strong> se usan tres capas del Azuay, todas en EPSG:32717:
+    <code>Metodologia/Cobertura/OTECEL/3. LTE/1. Azuay/1. Azuay Cobertura LTE Semestre I 2026.shp</code>
+    (Movistar, Semestre I de 2026),
+    <code>Metodologia/Cobertura/CONECEL/LTE JULIO 2026/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2026_region.shp</code>
+    (Claro, junio de 2026) y <code>Metodologia/Cobertura/CNT/4G/PROVINCIAS/1. AZUAY/SHP/01.shp</code>
+    (CNT, 2025). El mapa de CNT es un año más antiguo que los otros dos: es el último que tiene el
+    proyecto, y la diferencia se declara en la memoria. Las carpetas también traen mapas de 2G y 3G, pero
+    <strong>no se usan</strong>: el diagrama trabaja solo con la red 4G. De estos mapas salen las variables
     <code>deficit_4g</code> y <code>clase_4g</code> (0 sin servicio, 1 baja, 2 media, 3 alta). Además,
     fijan el umbral de −120 dBm que define el déficit 4G y que, en la Etapa 4, marca la cobertura en
     Radio Mobile.</div>
@@ -213,18 +217,28 @@ guardar_geopackage(capas, "el_valle_etapa1.gpkg")            # "Sí": Producto 1
     <thead><tr><th colspan="5">Movistar (OTECEL)</th></tr>
       <tr><th>LEGEND</th><th>THRESHOLD</th><th>COLOR</th><th>Prediction</th><th>Área (km²)</th></tr></thead>
     <tbody>
-      <tr><td>RSRP Level (DL) (dBm) &gt;=-140</td><td class="num">−140</td><td>255 0 0</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">556.6</td></tr>
-      <tr><td>RSRP Level (DL) (dBm) &gt;=-120</td><td class="num">−120</td><td>0 0 255</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">456.5</td></tr>
-      <tr><td>RSRP Level (DL) (dBm) &gt;=-100</td><td class="num">−100</td><td>0 255 0</td><td>1. Azuay Cobertura LTE Semestre I 2025</td><td class="num">97.7</td></tr>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-140</td><td class="num">−140</td><td>255 0 0</td><td>1. Azuay Cobertura LTE Semestre I 2026</td><td class="num">1 639.8</td></tr>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-120</td><td class="num">−120</td><td>0 0 255</td><td>1. Azuay Cobertura LTE Semestre I 2026</td><td class="num">1 281.5</td></tr>
+      <tr><td>RSRP Level (DL) (dBm) &gt;=-100</td><td class="num">−100</td><td>0 255 0</td><td>1. Azuay Cobertura LTE Semestre I 2026</td><td class="num">175.2</td></tr>
     </tbody>
   </table></div>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th colspan="3">Claro (CONECEL)</th></tr>
       <tr><th>Float</th><th>String</th><th>Área (km²)</th></tr></thead>
     <tbody>
-      <tr><td class="num">−140</td><td>(vacía)</td><td class="num">600.7</td></tr>
-      <tr><td class="num">−120</td><td>(vacía)</td><td class="num">217.7</td></tr>
-      <tr><td class="num">−100</td><td>(vacía)</td><td class="num">77.5</td></tr>
+      <tr><td class="num">−140</td><td>(vacía)</td><td class="num">622.8</td></tr>
+      <tr><td class="num">−120</td><td>(vacía)</td><td class="num">251.0</td></tr>
+      <tr><td class="num">−100</td><td>(vacía)</td><td class="num">91.6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tabla-wrap"><table class="datos">
+    <thead><tr><th colspan="3">CNT</th></tr>
+      <tr><th>LEYENDA</th><th>NIV_SE</th><th>Área (km²)</th></tr></thead>
+    <tbody>
+      <tr><td>Nivel de señal bajo</td><td>−140 dBm ≤ Cobertura con niveles &lt; −120 dBm</td><td class="num">553.5</td></tr>
+      <tr><td>Nivel de señal medio</td><td>−120 dBm ≤ Cobertura con niveles &lt; −100 dBm</td><td class="num">250.4</td></tr>
+      <tr><td>Nivel de señal alto</td><td>Cobertura con niveles ≥ −100 dBm</td><td class="num">95.2</td></tr>
+      <tr><td>Sin cobertura 4G</td><td>Sin cobertura 4G</td><td class="num">7 619.2</td></tr>
     </tbody>
   </table></div>
   <div class="rm-ejemplo">
@@ -232,30 +246,39 @@ guardar_geopackage(capas, "el_valle_etapa1.gpkg")            # "Sí": Producto 1
       zona con señal igual o mayor que −140 dBm, así que <em>contiene</em> a los de −120 y −100 (polígonos
       <strong>anidados</strong>). Los polígonos de Claro, en cambio, no se solapan: cada uno es solo su
       franja (<strong>bandas disjuntas</strong>). Si se sumaran las áreas de Movistar tal cual, la misma
-      zona se contaría dos o tres veces. Por eso en el paso 1.5 los dos mapas se convierten a bandas
+      zona se contaría dos o tres veces. Por eso en el paso 1.5 los tres mapas se convierten a bandas
       disjuntas.</p>
+    <p><strong>CNT engaña.</strong> Su columna <code>NIV_SE</code> describe rangos que no se solapan
+      ("−140 dBm ≤ … &lt; −120 dBm"), pero las geometrías están <strong>anidadas</strong>, como las de
+      Movistar: el polígono "bajo" contiene por completo al medio y al alto. Además trae un cuarto
+      polígono, "Sin cobertura 4G", que no es un nivel de señal y se descarta, y 4 geometrías inválidas
+      que hay que reparar. El umbral no viene como número: se deduce del texto de <code>LEYENDA</code>.</p>
     <p class="rm-nota">Áreas reales de los archivos completos del Azuay (no solo de El Valle).</p>
   </div>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import geopandas as gpd
 
-MV = "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp"
-CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
+MV = "Metodologia/Cobertura/OTECEL/3. LTE/1. Azuay/1. Azuay Cobertura LTE Semestre I 2026.shp"
+CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2026/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2026_region.shp"
+CN = "Metodologia/Cobertura/CNT/4G/PROVINCIAS/1. AZUAY/SHP/01.shp"
 
 movistar = gpd.read_file(MV)
 claro = gpd.read_file(CL)
+cnt = gpd.read_file(CN)
 
 print(movistar.crs)                          # EPSG:32717 (UTM 17 Sur, en metros)
 print(movistar.drop(columns="geometry"))     # LEGEND, THRESHOLD, COLOR, Prediction
 print(claro.drop(columns="geometry"))        # Float (umbral en dBm) y String (vacía)
+print(cnt[["LEYENDA", "NIV_SE"]])            # el nivel solo como texto (4 filas)
+print((~cnt.is_valid).sum())                 # 4 geometrías inválidas
 
 movistar["area_km2"] = (movistar.area / 1e6).round(1)   # m² → km²
-print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
+print(movistar["area_km2"].tolist())         # [1639.8, 1281.5, 175.2]</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Los shapefiles 4G que Movistar y Claro entregaron a la ARCOTEL (Semestre I y junio de 2025).</div>
-    <div><span>Sale</span>Dos capas de polígonos 4G que pasan al inventario (1.1), se revisan en QGIS (1.4) y se convierten en bandas disjuntas (1.5).</div>
+    <div><span>Entra</span>Los shapefiles 4G que Movistar (Semestre I de 2026), Claro (junio de 2026) y CNT (2025) entregaron a la ARCOTEL.</div>
+    <div><span>Sale</span>Tres capas de polígonos 4G que pasan al inventario (1.1), se revisan en QGIS (1.4) y se convierten en bandas disjuntas (1.5).</div>
   </div>
 </template>
 
@@ -280,6 +303,8 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
       <tr><td>Claro</td><td>RNE-1A (estructuras)</td><td>estructura</td><td>parroquia, dirección, latitud y longitud, altura</td></tr>
       <tr><td>Movistar</td><td>SMA-RT-008.1 (hoja "Estructuras")</td><td>sitio</td><td>parroquia, dirección, latitud y longitud, altura</td></tr>
       <tr><td>Movistar</td><td>SMA-RT-008.2</td><td>sector y banda</td><td>banda, tecnología, sector, Cell ID y código de la estructura (sin azimut, ganancia ni potencia)</td></tr>
+      <tr><td>CNT</td><td>SMA-RT-008.1 (hoja "Hoja2")</td><td>estructura</td><td>parroquia, dirección, latitud y longitud, altura</td></tr>
+      <tr><td>CNT</td><td>SMA-RT-008.2</td><td>sector y banda</td><td>banda, tecnología (solo LTE), sector, Cell ID y código de la estructura (sin azimut, ganancia ni potencia)</td></tr>
     </tbody>
   </table></div>
 
@@ -299,17 +324,20 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
       RNI son las radiaciones no ionizantes. Como sirve para comprobar que la potencia emitida respete los
       límites, trae todo lo que define la emisión de cada sector: banda, potencia, ganancia, altura,
       azimut y el cálculo de la PIRE.</dd></div>
-    <div><dt>SMA-RT-008 (Movistar)</dt><dd>Formulario de la infraestructura del SMA en operación. La parte
-      .1 describe los sitios (código, parroquia, coordenadas, altura de la estructura) y la parte .2 trae
-      una fila por sector con su banda, tecnología y Cell ID (el número que identifica a cada sector),
-      pero sin azimut, ganancia ni potencia.</dd></div>
+    <div><dt>SMA-RT-008 (Movistar y CNT)</dt><dd>Formulario de la infraestructura del SMA en operación. La
+      parte .1 describe los sitios (código, parroquia, coordenadas, altura de la estructura) y la parte .2
+      trae una fila por sector con su banda, tecnología y Cell ID (el número que identifica a cada sector),
+      pero sin azimut, ganancia ni potencia. Movistar y CNT usan el mismo formulario; el de CNT viene solo
+      con filas LTE.</dd></div>
     <div><dt>SMA</dt><dd>Servicio Móvil Avanzado: el nombre legal del servicio de telefonía móvil en
       Ecuador.</dd></div>
     <div><dt>Sector y azimut</dt><dd>Una radiobase suele dividir su alrededor en sectores (por ejemplo,
       tres de 120°), cada uno con su antena. El azimut es hacia dónde apunta la antena, en grados desde el
       norte: 0° norte, 90° este, 180° sur.</dd></div>
     <div><dt>Banda de operación</dt><dd>El rango de frecuencias en que transmite, en MHz. En las filas LTE
-      del formulario de Claro aparecen 700, 850, 1900 y AWS (1700/2100 MHz).</dd></div>
+      aparecen 700, 850, 1900 y AWS (1700/2100 MHz) en Claro; 700 y 1900 en Movistar; y 700 y 1700/2100
+      en CNT. Cada operadora escribe la banda a su manera (Claro pone "AWS-18312"; CNT, "1700/2100"), así
+      que hay que unificar los nombres.</dd></div>
     <div><dt>Ganancia (dBi)</dt><dd>Cuánto concentra la antena la energía hacia su dirección principal,
       comparada con una antena ideal que radia igual hacia todos lados (isotrópica).</dd></div>
     <div><dt>Altura base-antena (m)</dt><dd>A qué altura está la antena sobre la base de la estructura.
@@ -324,9 +352,9 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
     la Etapa 2, porque sus valores de pendiente, distancia a la vía y población fijan los umbrales de lo
     que se considera un sitio viable; y (3) en el caso de Claro (RFE-1A) aportan los
     parámetros de cada antena (banda, PIRE, azimut, ganancia y altura) para simular en Radio Mobile en la
-    Etapa 4. Los formularios de Movistar solo dan la ubicación, la altura de la estructura, la banda y la
-    tecnología, así que en la Etapa 4 sus parámetros de antena se suponen (valores de partida) y se
-    declara que son supuestos. Un detalle práctico: en los formularios la parroquia figura como
+    Etapa 4. Los formularios de Movistar y de CNT solo dan la ubicación, la altura de la estructura, la
+    banda y la tecnología, así que en la Etapa 4 sus parámetros de antena se suponen (valores de partida)
+    y se declara que son supuestos. Un detalle práctico: en los formularios la parroquia figura como
     <strong>"VALLE"</strong>, no como "EL VALLE", y en otras provincias hay parroquias como "VALLE
     HERMOSO". Buscar por nombre falla: por eso en 1.3 se selecciona por distancia.</div>
 
@@ -357,7 +385,7 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
       <tr><td>SITIO_EJEMPLO</td><td>850</td><td>LTE</td><td>Z</td><td>S0001</td><td class="num">240</td><td class="num">15.4</td><td class="num">28</td><td class="num">43</td></tr>
     </tbody>
   </table></div>
-  <p>RNE-1A de Claro (y de forma parecida la hoja "Estructuras" de Movistar): una fila por estructura.</p>
+  <p>RNE-1A de Claro (y de forma parecida el SMA-RT-008.1 de Movistar y de CNT): una fila por estructura.</p>
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>1) Código</th><th>2) Sitio</th><th>5) Parroquia</th><th>Lat (°)</th><th>(′)</th><th>(″)</th><th></th><th>dec.</th><th>S/N</th><th>Lon (°)</th><th>(′)</th><th>(″)</th><th></th><th>dec.</th><th>W</th><th>S.N.M. [m]</th><th>Base-cima [m]</th></tr></thead>
     <tbody>
@@ -369,7 +397,9 @@ print(movistar["area_km2"].tolist())         # [556.6, 456.5, 97.7]</code></pre>
     decimal), separadas por una columna que solo contiene un punto. La parte decimal viene como texto con
     ceros a la izquierda: "020" = 0.020″ en el RNE-1A de Claro (3 cifras) y "01" = 0.01″ en el
     SMA-RT-008.1 de Movistar (2 cifras). Hay que leerla como texto: si se convierte en número, "020" pasa
-    a ser 20 y la estructura se corre de sitio.</p>
+    a ser 20 y la estructura se corre de sitio. CNT es la excepción: trae los segundos completos en una
+    sola columna ("23.84"). Además, el RNE-1A de Claro empieza con una columna A vacía, que desplaza en uno
+    todos los índices de columna.</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import pandas as pd
@@ -390,7 +420,7 @@ por_estructura = lte.groupby("cod_estructura").agg(
 )</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Los formularios de junio de 2026: RFE-1A y RNE-1A (Claro), SMA-RT-008.1 y .2 (Movistar).</div>
+    <div><span>Entra</span>Los formularios de junio de 2026: RFE-1A y RNE-1A (Claro), SMA-RT-008.1 y .2 (Movistar y CNT).</div>
     <div><span>Sale</span>Tablas de radiobases con su ubicación y sus datos de radio (los parámetros de antena, solo de Claro), que se inventarían (1.1) y se filtran en 1.3.</div>
   </div>
 </template>
@@ -839,10 +869,12 @@ print(round(zona_15.area.sum() / 1e6, 2))                       # 95.04 km²
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Capa</th><th>Fuente</th><th>Formato</th><th>Sistema de referencia</th><th>Resolución o detalle</th><th>Fecha</th></tr></thead>
     <tbody>
-      <tr><td>Cobertura 4G Movistar</td><td>OTECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos anidados</td><td>EPSG:32717</td><td>predicción vectorial</td><td>Semestre I 2025</td></tr>
-      <tr><td>Cobertura 4G Claro</td><td>CONECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos disjuntos</td><td>EPSG:32717</td><td>predicción vectorial</td><td>Junio 2025</td></tr>
+      <tr><td>Cobertura 4G Movistar</td><td>OTECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos anidados</td><td>EPSG:32717</td><td>predicción en malla de 20 m</td><td>Semestre I 2026</td></tr>
+      <tr><td>Cobertura 4G Claro</td><td>CONECEL, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos disjuntos</td><td>EPSG:32717</td><td>predicción en malla de 30 m</td><td>Junio 2026</td></tr>
+      <tr><td>Cobertura 4G CNT</td><td>CNT, entregada a la ARCOTEL</td><td>Shapefile, 3 polígonos anidados + "Sin cobertura 4G"; 4 geometrías inválidas</td><td>EPSG:32717</td><td>predicción vectorial, escala 1:250 000</td><td>Enero 2025 (metadatos de julio 2025)</td></tr>
       <tr><td>Radiobases Claro</td><td>RFE-1A y RNE-1A</td><td>Excel (.xlsx)</td><td>WGS 84, grados-minutos-segundos</td><td>un punto por estructura</td><td>Junio 2026</td></tr>
       <tr><td>Radiobases Movistar</td><td>SMA-RT-008.1 y .2</td><td>Excel (.xlsx y .xlsb)</td><td>WGS 84, grados-minutos-segundos</td><td>un punto por sitio</td><td>Junio 2026</td></tr>
+      <tr><td>Radiobases CNT</td><td>SMA-RT-008.1 y .2</td><td>Excel (.xlsx)</td><td>WGS 84, grados-minutos-segundos</td><td>un punto por estructura</td><td>Abril-junio 2026</td></tr>
       <tr><td>DEM</td><td>Copernicus GLO-30</td><td>GeoTIFF (float32)</td><td>EPSG:32717</td><td>30 m (379 × 413 píxeles)</td><td>Descarga: julio 2026</td></tr>
       <tr><td>Curvas de nivel</td><td>Trazadas del DEM</td><td>Shapefile y GeoJSON (líneas)</td><td>EPSG:32717</td><td>cada 10 y 25 m</td><td>Julio 2026</td></tr>
       <tr><td>Población</td><td>PDOT El Valle</td><td>PDF (Tablas 4-50 y 4-51)</td><td>UTM, X e Y en metros</td><td>un punto por comunidad (49)</td><td>Datos 2015, actualización 2020</td></tr>
@@ -880,8 +912,9 @@ import rasterio
 
 TOPO = "Metodologia/Topografia El Valle/"
 vectores = {
-    "Cobertura 4G Movistar": "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp",
-    "Cobertura 4G Claro": "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp",
+    "Cobertura 4G Movistar": "Metodologia/Cobertura/OTECEL/3. LTE/1. Azuay/1. Azuay Cobertura LTE Semestre I 2026.shp",
+    "Cobertura 4G Claro": "Metodologia/Cobertura/CONECEL/LTE JULIO 2026/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2026_region.shp",
+    "Cobertura 4G CNT": "Metodologia/Cobertura/CNT/4G/PROVINCIAS/1. AZUAY/SHP/01.shp",
     "Curvas de nivel 10 m": TOPO + "curvas_nivel_10m_el_valle.shp",
     "Hidrografía (líneas)": TOPO + "hidrografia_lineas_el_valle_utm17s.shp",
     "Límite El Valle": TOPO + "limite_el_valle_osm.geojson",
@@ -900,7 +933,8 @@ with rasterio.open(TOPO + "dem_el_valle_utm17s_30m.tif") as dem:
 
 inventario = pd.DataFrame(filas)
 inventario.to_csv("inventario_fuentes.csv", index=False)
-# Movistar y Claro: shp, EPSG:32717, MultiPolygon, 3 · Curvas: LineString, 616
+# Movistar y Claro: shp, EPSG:32717, MultiPolygon, 3 · CNT: shp, EPSG:32717, MultiPolygon, 4
+# Curvas: LineString, 616
 # Hidrografía: shp, EPSG:32717, LineString, 29 · Límite: geojson, EPSG:4326, 1
 # DEM: tif, EPSG:32717, 30.0 m</code></pre>
 
@@ -1039,8 +1073,9 @@ comunidades.to_file("comunidades_pdot.gpkg", driver="GPKG")</code></pre>
     <div class="rm-paso"><span>1</span><div><strong>Filtrar la tecnología:</strong> conservar las filas cuya
       tecnología es LTE.</div></div>
     <div class="rm-paso"><span>2</span><div><strong>Unir con las coordenadas:</strong> en Claro, el RFE-1A
-      con el RNE-1A por el código de la estructura; en Movistar, el SMA-RT-008.2 con el SMA-RT-008.1 por el
-      código del sitio.</div></div>
+      con el RNE-1A por el código de la estructura; en Movistar y en CNT, el SMA-RT-008.2 con el SMA-RT-008.1
+      por el código del sitio. Cada operadora numera sus estructuras por su cuenta (el "S1" de Claro no es el
+      "S1" de CNT), así que la clave es la pareja operadora + código.</div></div>
     <div class="rm-paso"><span>3</span><div><strong>Convertir las coordenadas</strong> de grados, minutos y
       segundos a grados decimales.</div></div>
     <div class="rm-paso"><span>4</span><div><strong>Pasar a UTM</strong> (EPSG:32717), para medir en
@@ -1058,9 +1093,9 @@ comunidades.to_file("comunidades_pdot.gpkg", driver="GPKG")</code></pre>
     <div><dt>Filtrar</dt><dd>Conservar solo las filas que cumplen una condición, por ejemplo
       <code>tecnologia == "LTE"</code>.</dd></div>
     <div><dt>Tecnología LTE</dt><dd>La columna "4) TECNOLOGÍA" del RFE-1A de Claro, o la de cada
-      sector en el SMA-RT-008.2 de Movistar. Las filas de otras tecnologías se descartan.</dd></div>
-    <div><dt>Formularios</dt><dd>RFE-1A y RNE-1A (Claro); SMA-RT-008.1 y .2 (Movistar). Se describen en
-      la fuente "Radiobases 4G existentes".</dd></div>
+      sector en el SMA-RT-008.2 de Movistar y de CNT. Las filas de otras tecnologías se descartan.</dd></div>
+    <div><dt>Formularios</dt><dd>RFE-1A y RNE-1A (Claro); SMA-RT-008.1 y .2 (Movistar y CNT). Se
+      describen en la fuente "Radiobases 4G existentes".</dd></div>
     <div><dt>5 km a la redonda</dt><dd>Una <strong>zona de influencia</strong> (<em>buffer</em>): todos los
       puntos que están a 5 km o menos del límite de El Valle. Es un valor de partida: una radiobase 4G
       situada fuera de la parroquia puede dar señal dentro de ella.</dd></div>
@@ -1069,10 +1104,11 @@ comunidades.to_file("comunidades_pdot.gpkg", driver="GPKG")</code></pre>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong>, la zona de El Valle más 5 km mide 263.27 km² y
-    abarca buena parte de la ciudad de Cuenca y zonas de Turi, Ricaurte, Santa Ana y Quingeo. En el
-    formulario de Claro solo 3 estructuras con LTE caen dentro de la parroquia. En toda la zona, un conteo
-    preliminar da 72 estructuras con LTE, 60 de ellas registradas en la parroquia "CUENCA", es decir, en
-    la ciudad. Por eso importan las de fuera: de ellas dependen <code>dist_rb4g_km</code> y
+    abarca buena parte de la ciudad de Cuenca y zonas de Turi, Ricaurte, Santa Ana y Quingeo. Dentro de
+    la parroquia caen solo 9 estructuras con LTE: 3 de Claro, 4 de Movistar y 2 de CNT. En toda la zona,
+    un conteo preliminar da <strong>198 estructuras con LTE</strong> (72 de Claro, 91 de Movistar y 35 de
+    CNT), con 1 983 filas de sector y banda; en Claro, 60 de sus 72 están registradas en la parroquia
+    "CUENCA", es decir, en la ciudad. Por eso importan las de fuera: de ellas dependen <code>dist_rb4g_km</code> y
     <code>n_rb4g_2km</code> en las celdas del borde, y también dan señal en El Valle cuando se simula en
     Radio Mobile.</div>
 
@@ -1106,11 +1142,12 @@ comunidades.to_file("comunidades_pdot.gpkg", driver="GPKG")</code></pre>
       <tr><td>Claro</td><td>S0001</td><td>AWS-18312</td><td>X</td><td class="num">0</td><td class="num">17.5</td><td class="num">30</td><td class="num">43</td><td class="num">725643.1</td><td class="num">9676492.8</td><td>True</td></tr>
       <tr><td>Claro</td><td>S0001</td><td>850</td><td>Z</td><td class="num">240</td><td class="num">15.4</td><td class="num">28</td><td class="num">43</td><td class="num">725643.1</td><td class="num">9676492.8</td><td>True</td></tr>
       <tr><td>Movistar</td><td>S0002</td><td>1900</td><td>A</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">722410.0</td><td class="num">9679950.0</td><td>False</td></tr>
+      <tr><td>CNT</td><td>S0003</td><td>700</td><td>1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">724180.0</td><td class="num">9675310.0</td><td>True</td></tr>
     </tbody>
   </table></div>
   <p class="rm-nota">Filas ilustrativas: una fila por sector y banda, con la ubicación de su estructura.
-    Movistar no reporta azimut, ganancia, altura de la antena ni potencia en el SMA-RT-008: esas columnas
-    quedan vacías (de la altura solo se conoce la de la estructura, en el SMA-RT-008.1).</p>
+    Movistar y CNT no reportan azimut, ganancia, altura de la antena ni potencia en el SMA-RT-008: esas
+    columnas quedan vacías (de la altura solo se conoce la de la estructura, en el SMA-RT-008.1).</p>
 
   <h3>Así se ve en Python</h3>
 <pre><code class="language-python">import pandas as pd
@@ -1156,10 +1193,13 @@ sitios["dentro_el_valle"] = sitios.within(limite.union_all())
 rb_claro = sitios.merge(lte, on="cod_estructura")      # una fila por sector y banda, con su punto
 # Movistar: coordenadas en "SMA-RT-008 1 Junio 2026.xlsx" (hoja "Estructuras"; decimales de los
 # segundos con 2 cifras, también como texto) y tecnología en "SMA-RT-008 2 Junio 2026.xlsb"
-# (se lee con engine="pyxlsb"); se unen por el código del sitio.</code></pre>
+# (se lee con engine="pyxlsb"); se unen por el código del sitio.
+# CNT: coordenadas en "CNT/SMA-RT-008 1 4G Abr-Jun2026.xlsx" (hoja "Hoja2"; segundos completos en una
+# sola columna) y celdas LTE en "CNT/SMA-RT-008.2 4G Abr-Jun2026.xlsx"; se unen por el código.
+# Al juntar las tres, la clave es (operadora, cod_estructura): los códigos "S###" se repiten entre ellas.</code></pre>
 
   <div class="rm-io">
-    <div><span>Entra</span>Los formularios de radiobases (Claro y Movistar) y el límite de El Valle.</div>
+    <div><span>Entra</span>Los formularios de radiobases (Claro, Movistar y CNT) y el límite de El Valle.</div>
     <div><span>Sale</span>Una capa de puntos con las radiobases 4G de El Valle y 5 km a la redonda, con sus parámetros de antena (solo Claro, del RFE-1A).</div>
   </div>
 </template>
@@ -1210,8 +1250,11 @@ rb_claro = sitios.merge(lte, on="cod_estructura")      # una fila por sector y b
     cuenca visual (<code>visibilidad_km2</code>) se extiende hacia afuera y la vía o la radiobase más
     cercana pueden estar fuera de la parroquia. El DEM ya viene recortado a esa misma zona. Con el margen,
     los 43.03 km² de El Valle pasan a 95.04 km² de zona de trabajo. Los mapas 4G necesitan esta revisión:
-    el polígono de −140 dBm de Claro tiene 15 251 partes y los de Movistar unas 3 000 cada uno, casi todas
-    diminutas. Además, a este paso vuelve la flecha "No" del rombo de decisión.</div>
+    el polígono de −140 dBm de Claro tiene 12 880 partes y los de Movistar entre 5 600 y 7 300 cada uno,
+    casi todas diminutas. Los cuatro polígonos de CNT son inválidos (bordes que se cruzan), aunque los
+    defectos caen fuera de la zona de trabajo: tras el recorte ninguno queda inválido. Igual se reparan
+    antes de recortar, para no depender de esa suerte. Además, a este paso vuelve la flecha "No" del rombo
+    de decisión.</div>
 
   <h3>Las fórmulas</h3>
   <p>Zona de trabajo y recorte de una capa \(C\):</p>
@@ -1236,7 +1279,7 @@ rb_claro = sitios.merge(lte, on="cod_estructura")      # una fila por sector y b
 <pre><code class="language-python">import processing          # consola de Python de QGIS
 
 TOPO = "Metodologia/Topografia El Valle/"
-CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
+CN = "Metodologia/Cobertura/CNT/4G/PROVINCIAS/1. AZUAY/SHP/01.shp"   # la capa con 4 polígonos inválidos
 
 zona = processing.run("native:buffer", {
     "INPUT": TOPO + "limite_el_valle_osm_utm17s.shp",
@@ -1244,10 +1287,11 @@ zona = processing.run("native:buffer", {
     "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
 
 reparada = processing.run("native:fixgeometries", {
-    "INPUT": CL, "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
+    "INPUT": CN, "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
 
 processing.run("native:clip", {
-    "INPUT": reparada, "OVERLAY": zona, "OUTPUT": "claro_lte_el_valle.gpkg"})</code></pre>
+    "INPUT": reparada, "OVERLAY": zona, "OUTPUT": "cnt_lte_el_valle.gpkg"})
+# Claro y Movistar pasan por las mismas dos herramientas, aunque sus polígonos ya son válidos.</code></pre>
   <p>Y el ejemplo del lazo, con Shapely:</p>
 <pre><code class="language-python">from shapely.geometry import Polygon
 from shapely.validation import explain_validity, make_valid
@@ -1278,7 +1322,8 @@ print(make_valid(lazo).area)                   # 2.0   (dos triángulos de 1 m²
       otro sistema: radiobases, OpenStreetMap, límite en GeoJSON y suelo de la SUPERTEL. Los mapas 4G y el
       DEM ya vienen en EPSG:32717.</div></div>
     <div class="rm-paso"><span>2</span><div><strong>Convertir los niveles 4G en bandas disjuntas</strong>,
-      para Movistar y para Claro, con un mismo algoritmo.</div></div>
+      para Movistar, Claro y CNT, con un mismo algoritmo. Antes, las tres capas pasan a un esquema común
+      (una columna numérica <code>umbral_dbm</code>) y a CNT se le quita el polígono "Sin cobertura 4G".</div></div>
     <div class="rm-paso"><span>3</span><div><strong>Remuestrear</strong> el suelo (60 m) a la malla de 30 m
       del DEM, para que píxel a píxel coincidan.</div></div>
     <div class="rm-paso"><span>4</span><div>Recortar todo a la zona de trabajo (El Valle más 1.5 km), salvo
@@ -1314,11 +1359,15 @@ print(make_valid(lazo).area)                   # 2.0   (dos triángulos de 1 m²
       continuos, como la altura, se puede interpolar (<strong>bilineal</strong>).</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> las dos operadoras codifican sus mapas de forma
-    distinta. Movistar entrega polígonos <strong>anidados</strong> (el de −140 dBm contiene a los demás) y
-    Claro, <strong>bandas disjuntas</strong>. Un mismo algoritmo sirve para las dos: ordenar los polígonos
-    del más fuerte al más débil y a cada uno restarle la unión de los anteriores. Con Claro no cambia
-    nada; con Movistar, sí, y mucho, como muestran las barras de abajo.</div>
+  <div class="rm-tesis"><strong>En esta tesis</strong> las tres operadoras codifican sus mapas de forma
+    distinta. Movistar entrega polígonos <strong>anidados</strong> (el de −140 dBm contiene a los demás);
+    Claro, <strong>bandas disjuntas</strong>; y CNT, polígonos anidados aunque su leyenda los describa
+    como rangos, más un polígono "Sin cobertura 4G" que se descarta. El umbral también viene distinto:
+    en la columna <code>THRESHOLD</code> (Movistar), en <code>Float</code> (Claro) o solo como texto en
+    <code>LEYENDA</code> (CNT). Una vez que las tres tienen la misma columna <code>umbral_dbm</code>, un
+    mismo algoritmo sirve para todas: ordenar los polígonos del más fuerte al más débil y a cada uno
+    restarle la unión de los anteriores. Con Claro no cambia nada; con Movistar y CNT, sí, y mucho, como
+    muestran las barras de abajo.</div>
 
   <h3>Las fórmulas</h3>
   <p>Con \(P_{-100}\), \(P_{-120}\) y \(P_{-140}\) los polígonos originales y \(Z\) la zona de trabajo:</p>
@@ -1331,22 +1380,26 @@ print(make_valid(lazo).area)                   # 2.0   (dos triángulos de 1 m²
 
   <h3>Un ejemplo con números: Movistar antes y después</h3>
   <div class="rm-barras">
-    <div><span>polígono ≥ −140</span><i style="--v:100%" class="resto"></i><b>556.6</b></div>
-    <div><span>polígono ≥ −120</span><i style="--v:82%" class="resto"></i><b>456.5</b></div>
-    <div><span>polígono ≥ −100</span><i style="--v:18%" class="resto"></i><b>97.7</b></div>
-    <div><span>banda baja</span><i style="--v:18%"></i><b>100.2</b></div>
-    <div><span>banda media</span><i style="--v:64%"></i><b>358.7</b></div>
-    <div><span>banda alta</span><i style="--v:18%"></i><b>97.7</b></div>
+    <div><span>polígono ≥ −140</span><i style="--v:100%" class="resto"></i><b>1 639.8</b></div>
+    <div><span>polígono ≥ −120</span><i style="--v:78%" class="resto"></i><b>1 281.5</b></div>
+    <div><span>polígono ≥ −100</span><i style="--v:11%" class="resto"></i><b>175.2</b></div>
+    <div><span>banda baja</span><i style="--v:22%"></i><b>358.3</b></div>
+    <div><span>banda media</span><i style="--v:67%"></i><b>1 106.3</b></div>
+    <div><span>banda alta</span><i style="--v:11%"></i><b>175.2</b></div>
   </div>
   <p class="rm-nota">En gris, los polígonos originales de Movistar; en color, las bandas disjuntas que
     resultan (km²).</p>
   <div class="rm-ejemplo">
     <p>Áreas en km² de todo el archivo del Azuay. Sumar los polígonos originales de Movistar daría
-      \(556.6 + 456.5 + 97.7 = 1\,110.8\) km², pero la huella real es de solo 556.6 km²: la mitad se
-      contaría dos veces. Las bandas disjuntas suman \(97.7 + 358.7 + 100.2 = 556.6\) km², justo la huella.</p>
-    <p>En Claro, las bandas quedan igual que los polígonos (77.5, 217.7 y 600.7 km²), porque ya eran
-      disjuntos. Su huella es de 895.9 km².</p>
-    <p class="rm-nota">Datos reales, calculados con el código de abajo.</p>
+      \(1\,639.8 + 1\,281.5 + 175.2 = 3\,096.5\) km², pero la huella real es de solo 1 639.8 km²: casi la
+      mitad se contaría dos veces. Las bandas disjuntas suman \(175.2 + 1\,106.3 + 358.3 = 1\,639.8\) km²,
+      justo la huella.</p>
+    <p>Con CNT pasa lo mismo: sus polígonos suman \(553.5 + 250.4 + 95.2 = 899.1\) km², pero las bandas
+      (95.2, 155.2 y 303.0 km²) cubren justo su huella real de 553.5 km² (la décima que falta es
+      redondeo). En Claro, las bandas quedan igual que los
+      polígonos (91.6, 251.0 y 622.8 km²), porque ya eran disjuntos. Su huella es de 965.4 km².</p>
+    <p class="rm-nota">Datos reales, calculados con el código de abajo
+      (<code>Metodologia/pipeline/scripts/normalizar_cobertura_4g.py</code>).</p>
   </div>
   <div class="rm-ejemplo">
     <p><strong>¿Por qué el suelo se remuestrea con el vecino más cercano?</strong> Si un píxel de 60 m es
@@ -1359,41 +1412,59 @@ print(make_valid(lazo).area)                   # 2.0   (dos triángulos de 1 m²
   <h3>Así se ve en Python</h3>
   <p>El código parte a propósito de los archivos originales: así todo el proceso se puede repetir desde
     cero. Las correcciones que se detectaron en la revisión de QGIS (1.4) se aplican aquí (por ejemplo,
-    <code>buffer(0)</code> repara los polígonos inválidos) y el recorte a la zona de trabajo se repite al
-    final.</p>
+    <code>make_valid</code> repara los polígonos inválidos de CNT) y el recorte a la zona de trabajo se
+    repite al final.</p>
 <pre><code class="language-python">import geopandas as gpd
 from shapely.ops import unary_union
 
-MV = "Metodologia/Cobertura/OTECEL/3. LTE_4G/1. Azuay/1. Azuay Cobertura LTE Semestre I 2025.shp"
-CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2025/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2025_region.shp"
-NIVEL = {-100: "alta", -120: "media", -140: "baja"}
+from shapely import force_2d
+from shapely.validation import make_valid
 
-def a_bandas(capa, col_umbral):
+MV = "Metodologia/Cobertura/OTECEL/3. LTE/1. Azuay/1. Azuay Cobertura LTE Semestre I 2026.shp"
+CL = "Metodologia/Cobertura/CONECEL/LTE JULIO 2026/AZUAY LTE/AZUAY SHAPE/AZUAY LTE JUNIO 2026_region.shp"
+CN = "Metodologia/Cobertura/CNT/4G/PROVINCIAS/1. AZUAY/SHP/01.shp"
+NIVEL = {-100: "alta", -120: "media", -140: "baja"}
+LEYENDA_CNT = {"Nivel de señal alto": -100, "Nivel de señal medio": -120, "Nivel de señal bajo": -140}
+
+# 1) Esquema común: una columna numérica umbral_dbm en las tres capas
+mv = gpd.read_file(MV).assign(umbral_dbm=lambda g: g["THRESHOLD"].astype(int))   # Movistar
+cl = gpd.read_file(CL).assign(umbral_dbm=lambda g: g["Float"].astype(int))       # Claro
+cn = gpd.read_file(CN)
+cn = cn[cn["LEYENDA"] != "Sin cobertura 4G"]                                      # CNT: fuera el 4.º
+cn = cn.assign(umbral_dbm=cn["LEYENDA"].map(LEYENDA_CNT))                         # el umbral, del texto
+
+def a_bandas(capa):
     """Polígonos anidados o disjuntos → bandas disjuntas (alta, media, baja)."""
-    capa = capa.to_crs(32717).sort_values(col_umbral, ascending=False)   # del más fuerte al más débil
+    capa = capa.to_crs(32717).sort_values("umbral_dbm", ascending=False)   # del más fuerte al más débil
     filas, mas_fuertes = [], None
     for _, fila in capa.iterrows():
-        poligono = fila.geometry.buffer(0)                                  # repara si hace falta
+        poligono = force_2d(make_valid(fila.geometry))     # repara (CNT) y quita la Z que trae Claro
         banda = poligono if mas_fuertes is None else poligono.difference(mas_fuertes)
         mas_fuertes = poligono if mas_fuertes is None else unary_union([mas_fuertes, poligono])
-        umbral = int(fila[col_umbral])
+        umbral = int(fila["umbral_dbm"])
         filas.append({"nivel": NIVEL[umbral], "umbral_dbm": umbral, "geometry": banda})
     return gpd.GeoDataFrame(filas, geometry="geometry", crs=32717)
 
-bandas_mv = a_bandas(gpd.read_file(MV), "THRESHOLD")    # Movistar: columna THRESHOLD
-bandas_cl = a_bandas(gpd.read_file(CL), "Float")        # Claro: columna Float
-print((bandas_mv.area / 1e6).round(1).tolist())         # [97.7, 358.7, 100.2]
-print((bandas_cl.area / 1e6).round(1).tolist())         # [77.5, 217.7, 600.7]
+bandas_mv, bandas_cl, bandas_cn = a_bandas(mv), a_bandas(cl), a_bandas(cn)
+print((bandas_mv.area / 1e6).round(1).tolist())         # [175.2, 1106.3, 358.3]
+print((bandas_cl.area / 1e6).round(1).tolist())         # [91.6, 251.0, 622.8]
+print((bandas_cn.area / 1e6).round(1).tolist())         # [95.2, 155.2, 303.0]
 
 limite = gpd.read_file("Metodologia/Topografia El Valle/limite_el_valle_osm_utm17s.shp")
 zona = limite.buffer(1500)
 bandas_mv = gpd.clip(bandas_mv, zona)                   # solo la zona de trabajo
 bandas_cl = gpd.clip(bandas_cl, zona)
+bandas_cn = gpd.clip(bandas_cn, zona)
 
 # Borrador que revisa el rombo (el resto de capas se escribe igual; ver Producto 1)
 BORRADOR = "el_valle_etapa1_borrador.gpkg"
 bandas_mv.to_file(BORRADOR, layer="cobertura4g_movistar", driver="GPKG")
-bandas_cl.to_file(BORRADOR, layer="cobertura4g_claro", driver="GPKG")</code></pre>
+bandas_cl.to_file(BORRADOR, layer="cobertura4g_claro", driver="GPKG")
+bandas_cn.to_file(BORRADOR, layer="cobertura4g_cnt", driver="GPKG")</code></pre>
+  <p class="rm-nota">Este bloque ya existe como script completo, con los controles del rombo incluidos:
+    <code>Metodologia/pipeline/scripts/normalizar_cobertura_4g.py</code>. Deja las tres capas en
+    <code>Metodologia/pipeline/datos/normalizado/cobertura4g_el_valle.gpkg</code>, con las columnas
+    <code>operadora</code>, <code>fecha_corte</code>, <code>nivel</code> y <code>umbral_dbm</code>.</p>
   <p>Remuestreo del suelo a la malla del DEM:</p>
 <pre><code class="language-python">import numpy as np
 import rasterio
@@ -1486,7 +1557,7 @@ with rasterio.open("suelo_clutter_30m.tif", "w", **malla) as dst:   # lo lee la 
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Ronda</th><th>Qué falló</th><th>Corrección en QGIS</th><th>Respuesta</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>Regla 2: 4 polígonos inválidos en la banda baja de Claro tras el recorte</td><td>"Corregir geometrías" y recortar otra vez</td><td>No</td></tr>
+      <tr><td class="num">1</td><td>Regla 2: 4 polígonos inválidos en la capa de CNT (se recortó sin reparar antes)</td><td>"Corregir geometrías" y recortar otra vez</td><td>No</td></tr>
       <tr><td class="num">2</td><td>Regla 6: la suma da 24 134 (se copió 1 556 en lugar de 1 736)</td><td>corregir el valor en la tabla de atributos</td><td>No</td></tr>
       <tr class="rm-fila-ganadora"><td class="num">3</td><td>Nada: las 8 comprobaciones pasan</td><td>—</td><td><b>Sí</b></td></tr>
     </tbody>
@@ -1504,7 +1575,7 @@ assert all(c.crs.to_epsg() == 32717 for c in capas.values())
 assert all(c.is_valid.all() for c in capas.values())
 
 # 3) Bandas 4G disjuntas: el solape entre cada par debe ser nulo
-for operadora in ["movistar", "claro"]:
+for operadora in ["movistar", "claro", "cnt"]:
     g = capas[f"cobertura4g_{operadora}"].geometry.tolist()
     solape = sum(g[i].intersection(g[j]).area for i in range(len(g)) for j in range(i + 1, len(g)))
     assert solape &lt; 1.0, f"{operadora}: {solape:.1f} m² de solape"
@@ -1563,7 +1634,8 @@ print("Sí: capas consistentes y completas")   # si algún assert falla, la resp
       <tr><td><code>zona_1500m</code></td><td>polígono</td><td>límite + 1.5 km (95.04 km²)</td><td>variables del borde</td></tr>
       <tr><td><code>cobertura4g_movistar</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
       <tr><td><code>cobertura4g_claro</code></td><td>polígonos</td><td>3 bandas disjuntas</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
-      <tr><td><code>radiobases_lte</code></td><td>puntos</td><td>sectores LTE de Claro y Movistar, El Valle + 5 km</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>, calibración del etiquetado</td></tr>
+      <tr><td><code>cobertura4g_cnt</code></td><td>polígonos</td><td>3 bandas disjuntas (mapa de 2025)</td><td><code>deficit_4g</code>, <code>clase_4g</code></td></tr>
+      <tr><td><code>radiobases_lte</code></td><td>puntos</td><td>sectores LTE de Claro, Movistar y CNT, El Valle + 5 km (198 estructuras)</td><td><code>dist_rb4g_km</code>, <code>n_rb4g_2km</code>, calibración del etiquetado</td></tr>
       <tr><td><code>comunidades_pdot</code></td><td>puntos</td><td>49 comunidades con habitantes y área</td><td><code>poblacion</code>, <code>densidad_hab_km2</code>, <code>pob_sin_4g</code></td></tr>
       <tr><td><code>escuelas</code>, <code>salud</code></td><td>puntos</td><td>equipamientos de OSM y el PDOT</td><td><code>n_escuelas</code>, <code>n_salud</code></td></tr>
       <tr><td><code>urbanizaciones</code></td><td>polígonos</td><td>conjuntos de viviendas</td><td><code>n_urbanizaciones</code></td></tr>
@@ -1594,11 +1666,12 @@ BORRADOR = "el_valle_etapa1_borrador.gpkg"   # lo escribe 1.5 y lo revisa el rom
 GPKG = "el_valle_etapa1.gpkg"                # Producto 1
 
 # Al final de 1.5, cada capa se escribe en el borrador: una llamada por capa, todas en el
-# mismo archivo. bandas_mv y bandas_cl vienen del código de 1.5 y comunidades, de 1.2.
+# mismo archivo. bandas_mv, bandas_cl y bandas_cn vienen del código de 1.5 y comunidades, de 1.2.
 limite = gpd.read_file(TOPO + "limite_el_valle_osm_utm17s.shp")         # EPSG:32717
 limite.to_file(BORRADOR, layer="limite_el_valle", driver="GPKG")
 bandas_mv.to_file(BORRADOR, layer="cobertura4g_movistar", driver="GPKG")
 bandas_cl.to_file(BORRADOR, layer="cobertura4g_claro", driver="GPKG")
+bandas_cn.to_file(BORRADOR, layer="cobertura4g_cnt", driver="GPKG")
 comunidades.to_file(BORRADOR, layer="comunidades_pdot", driver="GPKG")
 hidro = pd.concat([gpd.read_file(TOPO + "hidrografia_lineas_el_valle_utm17s.shp"),
                    gpd.read_file(TOPO + "hidrografia_poligonos_el_valle_utm17s.shp")],

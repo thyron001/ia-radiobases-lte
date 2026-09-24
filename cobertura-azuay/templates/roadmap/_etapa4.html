@@ -28,9 +28,9 @@
 
   <div class="rm-tesis"><strong>En esta tesis</strong> la Etapa 4 responde al tercer objetivo
     específico (OE3): evaluar el modelo comparándolo con las simulaciones de una herramienta
-    tradicional. Todo es <strong>solo 4G (LTE)</strong>: las radiobases 4G que Claro (RFE-1A) y
-    Movistar (SMA-RT-008) reportan a la ARCOTEL, y los mapas predictivos 4G que las operadoras
-    entregan a la ARCOTEL. El Valle es un buen caso de prueba porque su relieve va de 2 482 a
+    tradicional. Todo es <strong>solo 4G (LTE)</strong>: las radiobases 4G que Claro (RFE-1A),
+    Movistar y CNT (SMA-RT-008) reportan a ARCOTEL, y los mapas predictivos 4G que las tres
+    operadoras entregan a ARCOTEL. El Valle es un buen caso de prueba porque su relieve va de 2 482 a
     3 103 m s. n. m.: aquí el terreno decide hasta dónde llega la señal.</div>
 
   <h3>Las tres partes de la etapa</h3>
@@ -51,16 +51,16 @@
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Simulación</th><th>Radiobases que incluye</th><th>Para qué sirve</th></tr></thead>
     <tbody>
-      <tr><td>Escenario 0</td><td>Solo las 4G existentes: Claro, Movistar y las dos juntas</td><td>Calibrar y servir de "antes"</td></tr>
+      <tr><td>Escenario 0</td><td>Solo las 4G existentes: Claro, Movistar, CNT y las tres juntas</td><td>Calibrar y servir de "antes"</td></tr>
       <tr><td>Escenario 1 (N = 1, 2, 3)</td><td>Existentes + sitios del Random Forest</td><td>Probar el modelo</td></tr>
       <tr><td>Escenario 2 (N = 1, 2, 3)</td><td>Existentes + los puntos más altos con déficit</td><td>Compararlo con el criterio tradicional</td></tr>
       <tr><td>Escenario 3 (N = 1, 2, 3)</td><td>Existentes + sitios al azar con déficit (5 sorteos)</td><td>Control: lo que se logra sin criterio</td></tr>
     </tbody>
   </table></div>
-  $$\underbrace{3}_{\text{Escenario 0}} + \underbrace{2 \times 3}_{\text{Esc. 1 y 2},\ N = 1,\,2,\,3} + \underbrace{5 \times 3}_{\text{Esc. 3: 5 sorteos}} = 24 \text{ simulaciones}$$
+  $$\underbrace{4}_{\text{Escenario 0}} + \underbrace{2 \times 3}_{\text{Esc. 1 y 2},\ N = 1,\,2,\,3} + \underbrace{5 \times 3}_{\text{Esc. 3: 5 sorteos}} = 25 \text{ simulaciones}$$
   <p class="rm-nota">Son 3 escenarios × 3 valores de \(N\) = 9 combinaciones; como el Escenario 3 se
-    sortea 5 veces, dan 21 simulaciones. El Escenario 0 son 3 (una por operadora y una con las dos
-    juntas). A estas 24 se suman las vueltas de calibración.</p>
+    sortea 5 veces, dan 21 simulaciones. El Escenario 0 son 4 (una por operadora y una con las tres
+    juntas). A estas 25 se suman las vueltas de calibración.</p>
 
   <h3>El esqueleto en Python</h3>
   <p>Radio Mobile se maneja desde su propia ventana. Python prepara lo que entra y analiza lo que
@@ -72,7 +72,7 @@ unidades = preparar_radiobases("el_valle_etapa1.gpkg")   # parámetros del RFE-1
 unidades.to_csv("unidades_radio_mobile.csv", index=False)
 
 # 4.2 – 4.3  Lazo de calibración, por operadora (cada simulación se corre en Radio Mobile)
-for op in ("claro", "movistar"):
+for op in ("claro", "movistar", "cnt"):
     for vuelta in range(1, 6):                            # máximo 5 vueltas (valor de partida)
         rsrp0, t = leer_simulacion(f"rsrp_esc0_{op}.tif")            # ráster de RSRP exportado
         C, sesgo, matriz, _ = concordancia(rsrp0, t, malla_op[op])   # rombo "¿coincide?"
@@ -82,7 +82,7 @@ for op in ("claro", "movistar"):
 
 # 4.4 – 4.6  Escenarios, métricas y comparación
 sitios = elegir_por_escenario(candidatas)                 # modelo, más altos y azar
-metricas = medir_todos(sitios, base="rsrp_esc0.tif")      # base: las dos operadoras juntas
+metricas = medir_todos(sitios, base="rsrp_esc0.tif")      # base: las tres operadoras juntas
 tabla = comparar(metricas)                                # ¿gana el Escenario 1?</code></pre>
 
   <div class="rm-io">
@@ -155,7 +155,7 @@ tabla = comparar(metricas)                                # ¿gana el Escenario 
       antena real en su dirección principal. Se calcula sumando, en dB, la potencia del transmisor y
       la ganancia de la antena, y restando las pérdidas de cables y conectores.</dd></div>
     <div><dt>Altura</dt><dd>Altura de la antena sobre el suelo: la "altura base-antena" del RFE-1A
-      (Claro) o la altura de la estructura del SMA-RT-008.1 (Movistar). Radio Mobile le suma la cota
+      (Claro) o la altura de la estructura del SMA-RT-008.1 (Movistar y CNT). Radio Mobile le suma la cota
       del terreno del DEM. Unos metros más pueden bastar para asomarse sobre un cerro
       cercano.</dd></div>
     <div><dt>Ganancia (dBi)</dt><dd>Cuánto concentra la antena la potencia en su dirección principal,
@@ -204,11 +204,12 @@ tabla = comparar(metricas)                                # ¿gana el Escenario 
     formularios reales. En el RFE-1A de Claro (junio de 2026), casi todos los sectores LTE declaran
     43 dBm de potencia y la ganancia más frecuente es 17 dBi. Como el RFE-1A es el formulario para el
     estudio de emisiones de radiaciones no ionizantes, trae calculada la PIRE: potencia (en W) por
-    ganancia (en veces). El SMA-RT-008.1 de Movistar solo trae la estructura: código del sitio,
-    coordenadas, altitud, tipo y altura. No trae sectores, azimut, banda, potencia ni ganancia. Por
-    eso cada sitio de Movistar se modela con 3 sectores a 0°, 120° y 240°, una banda LTE de partida
-    (1900 MHz, salvo que el SMA-RT-008.2 indique otra), 43 dBm y 17 dBi (los valores más frecuentes
-    del RFE-1A). Son valores de partida que se afinan en la calibración (4.3).</div>
+    ganancia (en veces). El SMA-RT-008.1 de Movistar y de CNT solo trae la estructura: código del
+    sitio, coordenadas, altitud, tipo y altura. No trae sectores, azimut, banda, potencia ni
+    ganancia. Por eso cada sitio de Movistar y de CNT se modela con 3 sectores a 0°, 120° y 240°,
+    una banda LTE de partida (1900 MHz, salvo que el SMA-RT-008.2 indique otra; en CNT indica 700 y
+    1700/2100 MHz), 43 dBm y 17 dBi (los valores más frecuentes del RFE-1A). Son valores de partida
+    que se afinan en la calibración (4.3).</div>
 
   <h3>Cómo "piensa" Longley-Rice</h3>
   <p>Para cada punto del mapa, el modelo repite los mismos pasos:</p>
@@ -317,11 +318,11 @@ tabla = comparar(metricas)                                # ¿gana el Escenario 
     <tbody>
       <tr><td>Relieve</td><td>SRTM de 1 segundo de arco (≈ 30 m)</td><td>Radio Mobile</td></tr>
       <tr><td>Modelo de propagación</td><td>Longley-Rice (ITM)</td><td>Radio Mobile</td></tr>
-      <tr><td>Frecuencia</td><td>La de bajada de la banda LTE de cada sector</td><td>RFE-1A (banda de operación) · Movistar: valor de partida</td></tr>
-      <tr><td>Potencia del transmisor</td><td>La de un elemento de recurso: \(P_{TX} - 10\log_{10}(12\,N_{RB})\) = 43 − 27.8 = 15.2 dBm (43 dBm por sector en casi todos los sectores LTE de Claro; canal de 10 MHz, supuesto). Así el mapa sale directamente en RSRP</td><td>RFE-1A · Movistar: valor de partida</td></tr>
-      <tr><td>Ganancia y diagrama</td><td>Por sector (17 dBi la más común)</td><td>RFE-1A y RNE-2A · Movistar: valor de partida</td></tr>
-      <tr><td>Azimut</td><td>Por sector (Movistar: 0°, 120° y 240°, supuesto)</td><td>RFE-1A · Movistar: valor de partida</td></tr>
-      <tr><td>Altura de la antena</td><td>Base-antena (Claro) o de la estructura (Movistar)</td><td>RFE-1A · SMA-RT-008.1</td></tr>
+      <tr><td>Frecuencia</td><td>La de bajada de la banda LTE de cada sector</td><td>RFE-1A (banda de operación) · Movistar y CNT: valor de partida</td></tr>
+      <tr><td>Potencia del transmisor</td><td>La de un elemento de recurso: \(P_{TX} - 10\log_{10}(12\,N_{RB})\) = 43 − 27.8 = 15.2 dBm (43 dBm por sector en casi todos los sectores LTE de Claro; canal de 10 MHz, supuesto). Así el mapa sale directamente en RSRP</td><td>RFE-1A · Movistar y CNT: valor de partida</td></tr>
+      <tr><td>Ganancia y diagrama</td><td>Por sector (17 dBi la más común)</td><td>RFE-1A y RNE-2A · Movistar y CNT: valor de partida</td></tr>
+      <tr><td>Azimut</td><td>Por sector (Movistar y CNT: 0°, 120° y 240°, supuesto)</td><td>RFE-1A · Movistar y CNT: valor de partida</td></tr>
+      <tr><td>Altura de la antena</td><td>Base-antena (Claro) o de la estructura (Movistar y CNT)</td><td>RFE-1A · SMA-RT-008.1</td></tr>
       <tr><td>Conductividad · permitividad</td><td>0.005 S/m · 15, o el valor de la clase de suelo predominante</td><td>Radio Mobile · SUPERTEL "Ecuador 60 m"</td></tr>
       <tr><td>Refractividad del aire</td><td>301 unidades N (valor por defecto)</td><td>Radio Mobile</td></tr>
       <tr><td>Variabilidad</td><td>50 % del tiempo y de las ubicaciones (la mediana)</td><td>Valor de partida</td></tr>
@@ -344,11 +345,11 @@ rb = gpd.read_file("el_valle_etapa1.gpkg", layer="radiobases_lte")   # 1.3 (EPSG
 rb = rb.rename(columns={"cod_estructura": "sitio", "azimut": "azimut_deg",
                         "potencia_dbm": "potencia_dBm", "ganancia_dbi": "ganancia_dBi"})
 
-# Movistar: el SMA-RT-008.1 no trae sectores, azimut, banda, potencia ni ganancia
-mv = rb["operadora"] == "Movistar"
+# Movistar y CNT: el SMA-RT-008.1 no trae sectores, azimut, banda, potencia ni ganancia
+mv = rb["operadora"].isin(["Movistar", "CNT"])
 tres = [rb[mv].assign(sector=s, azimut_deg=a) for s, a in ((1, 0), (2, 120), (3, 240))]
 rb = pd.concat([rb[~mv]] + tres, ignore_index=True)    # 3 sectores por sitio (supuesto)
-rb["banda"] = rb["banda"].fillna("1900")                 # valores de partida para Movistar,
+rb["banda"] = rb["banda"].fillna("1900")                 # valores de partida para Movistar y CNT,
 rb["potencia_dBm"] = rb["potencia_dBm"].fillna(43.0)    # los más frecuentes del RFE-1A;
 rb["ganancia_dBi"] = rb["ganancia_dBi"].fillna(17.0)    # se afinan en la calibración (4.3)
 
@@ -379,8 +380,8 @@ print(rb.groupby("operadora")["sitio"].nunique())         # radiobases por opera
       <tr><td>Movistar</td><td>RB-12</td><td>1*</td><td>1900*</td><td class="num">−2.9492</td><td class="num">−78.9834</td><td class="num">24</td><td class="num">0*</td><td class="num">17*</td><td class="num">15.2*</td><td class="num">60.0*</td><td class="num">32.2*</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">Filas ilustrativas. * Valores de partida para Movistar, que su formulario no
-    reporta (3 sectores a 0°, 120° y 240°; banda, potencia y ganancia típicas); se afinan en la
+  <p class="rm-nota">Filas ilustrativas. * Valores de partida para Movistar y CNT, que sus formularios no
+    reportan (3 sectores a 0°, 120° y 240°; banda, potencia y ganancia típicas); se afinan en la
     calibración. <code>potencia_re_dBm</code> es la potencia que se escribe en Radio Mobile.</p>
 
   <div class="rm-io">
@@ -397,13 +398,13 @@ print(rb.groupby("operadora")["sitio"].nunique())         # radiobases por opera
 <!-- ===================================================================================== -->
 <template data-info="n-escenario0" data-titulo="4.2 Simular el Escenario 0" data-tipo="Proceso">
   <p class="rm-lema">Antes de agregar radiobases imaginarias se simula lo que ya existe: la cobertura
-    4G que dan hoy las radiobases de Claro y Movistar. Es el "antes" de toda la comparación y, a la
+    4G que dan hoy las radiobases de Claro, Movistar y CNT. Es el "antes" de toda la comparación y, a la
     vez, la prueba de que el simulador está bien configurado.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <p>Con el proyecto de 4.1, Radio Mobile calcula la señal que llega a cada punto desde cada sector y
     se queda con la más fuerte. Se hace una simulación por operadora, para compararla con su propio
-    mapa 4G, y una con las dos juntas, que es la línea base de los escenarios. Cada resultado se
+    mapa 4G, y una con las tres juntas, que es la línea base de los escenarios. Cada resultado se
     exporta como imagen y Python lo convierte en un ráster de RSRP.</p>
 
   <h3>Qué significa cada término del bloque</h3>
@@ -416,7 +417,8 @@ print(rb.groupby("operadora")["sitio"].nunique())         # radiobases por opera
       dBm para cada píxel del territorio.</dd></div>
     <div><dt>Radiobases que ya existen</dt><dd>Las radiobases 4G extraídas en 1.3: las de El Valle y
       las de hasta 5 km a la redonda, porque las vecinas también cubren parte de la
-      parroquia.</dd></div>
+      parroquia. A junio de 2026 son 198 estructuras con 1 983 celdas LTE: Claro 72 (960 celdas),
+      Movistar 91 (892) y CNT 35 (131).</dd></div>
     <div><dt>Sin agregar ninguna</dt><dd>No se toca la red: solo se reproducen las antenas que las
       operadoras reportaron.</dd></div>
     <div><dt>Mejor servidor</dt><dd>En cada punto, el teléfono se engancha al sector que le llega con
@@ -427,10 +429,11 @@ print(rb.groupby("operadora")["sitio"].nunique())         # radiobases por opera
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> el Escenario 0 cumple dos papeles. Primero, es
-    la prueba de calibración: se compara con los mapas predictivos que Movistar y Claro entregan a la
-    ARCOTEL (rombo siguiente). Segundo, es el "antes" de las métricas de 4.5: cada escenario se mide
+    la prueba de calibración: se compara con los mapas predictivos que Claro, Movistar y CNT
+    entregan a ARCOTEL (rombo siguiente). Segundo, es el "antes" de las métricas de 4.5: cada escenario se mide
     por lo que <strong>gana</strong> frente a él. En esta etapa se toma que un punto de El Valle tiene
-    cobertura 4G si al menos una de las dos operadoras le llega con RSRP ≥ −120 dBm.</div>
+    cobertura 4G si al menos una de las tres operadoras le llega con RSRP ≥ −120 dBm. Como
+    referencia, los mapas predictivos de las tres juntas cubren así el 63.3 % de El Valle.</div>
 
   <h3>Las fórmulas</h3>
   <p>El RSRP de un punto \(p\) es el del mejor sector \(k\) entre todos los existentes:</p>
@@ -479,7 +482,7 @@ from rasterio.transform import from_bounds
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 
 # 1) Imagen que exporta Radio Mobile y bordes de su KML (grados, WGS 84)
-#    Se repite con las tres imágenes: Claro, Movistar y las dos juntas
+#    Se repite con las cuatro imágenes: Claro, Movistar, CNT y las tres juntas
 oeste, sur, este, norte = -79.06, -3.04, -78.88, -2.85       # del LatLonBox del KML
 with rasterio.open("esc0_movistar.png") as src:                # la imagen no trae georreferencia
     rgba = src.read()                                          # bandas: rojo, verde, azul, alfa
@@ -508,7 +511,7 @@ reproject(rsrp, utm, src_transform=t_geo, src_crs="EPSG:4326", src_nodata=-9999,
           resampling=Resampling.nearest)
 with rasterio.open("rsrp_esc0_movistar.tif", "w", driver="GTiff", height=h, width=w, count=1,
                    dtype="float32", crs="EPSG:32717", transform=t_utm, nodata=-9999) as dst:
-    dst.write(utm, 1)          # igual: rsrp_esc0_claro.tif y rsrp_esc0.tif (las dos juntas)</code></pre>
+    dst.write(utm, 1)          # igual: rsrp_esc0_claro.tif, rsrp_esc0_cnt.tif y rsrp_esc0.tif (las tres juntas)</code></pre>
 
   <h3>Cómo se ven los datos: el ráster como tabla</h3>
   <div class="tabla-wrap"><table class="datos">
@@ -525,9 +528,10 @@ with rasterio.open("rsrp_esc0_movistar.tif", "w", driver="GTiff", height=h, widt
 
   <div class="rm-io">
     <div><span>Entra</span>El proyecto de Radio Mobile configurado en 4.1 (o corregido en 4.3).</div>
-    <div><span>Sale</span>Tres rásters con el RSRP por píxel de las radiobases existentes:
-      <code>rsrp_esc0_claro.tif</code> y <code>rsrp_esc0_movistar.tif</code> (uno por operadora, para
-      el rombo) y <code>rsrp_esc0.tif</code> (las dos juntas: la línea base de los escenarios).</div>
+    <div><span>Sale</span>Cuatro rásters con el RSRP por píxel de las radiobases existentes:
+      <code>rsrp_esc0_claro.tif</code>, <code>rsrp_esc0_movistar.tif</code> y
+      <code>rsrp_esc0_cnt.tif</code> (uno por operadora, para el rombo) y <code>rsrp_esc0.tif</code>
+      (las tres juntas: la línea base de los escenarios).</div>
   </div>
 </template>
 
@@ -552,7 +556,7 @@ with rasterio.open("rsrp_esc0_movistar.tif", "w", driver="GTiff", height=h, widt
   <dl class="rm-terminos">
     <div><dt>Coincidir</dt><dd>Que la simulación y el mapa asignen el mismo nivel de RSRP a la misma
       celda. Se mide con un porcentaje, no a ojo.</dd></div>
-    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que Movistar o Claro entregan a la
+    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que Claro, Movistar o CNT entregan a
       ARCOTEL, ya convertido en bandas disjuntas en la Etapa 1. También es una predicción, hecha con
       las herramientas de cada operadora, pero es la mejor referencia disponible sin mediciones de
       campo.</dd></div>
@@ -574,8 +578,8 @@ with rasterio.open("rsrp_esc0_movistar.tif", "w", driver="GTiff", height=h, widt
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> la comparación se hace por separado para cada
-    operadora: la simulación de las radiobases de Claro contra el mapa 4G de Claro, y la de Movistar
-    contra el de Movistar. Solo se comparan las celdas dentro de El Valle (43.03 km²). La meta
+    operadora: la simulación de las radiobases de Claro contra el mapa 4G de Claro, la de Movistar
+    contra el de Movistar y la de CNT contra el de CNT. Solo se comparan las celdas dentro de El Valle (43.03 km²). La meta
     propuesta, un <strong>valor de partida</strong>, es que al menos el 80 % de las celdas tengan el
     mismo nivel.</div>
 
@@ -697,7 +701,7 @@ coincide = C &gt;= 0.80                  # "Sí" → simulación calibrada · "N
     <div><dt>Ajustar la PIRE</dt><dd>Subir o bajar la potencia radiada de los sectores. Como la pérdida
       del trayecto no depende de la potencia, sumar 3 dB a la PIRE sube 3 dB el RSRP en todos los
       puntos que ese sector cubre.</dd></div>
-    <div><dt>Ajustar las alturas</dt><dd>Corregir la altura de las antenas. Con Movistar se conoce la
+    <div><dt>Ajustar las alturas</dt><dd>Corregir la altura de las antenas. Con Movistar y CNT se conoce la
       altura de la estructura, que no siempre es la de la antena. Y si la cota del SRTM en el sitio
       difiere mucho de la altitud reportada, la antena queda "enterrada" o "flotando".</dd></div>
     <div><dt>Pérdidas adicionales</dt><dd>Lo que el modelo de terreno no ve: cables y conectores, y el
@@ -714,10 +718,11 @@ coincide = C &gt;= 0.80                  # "Sí" → simulación calibrada · "N
     conocidas: (1) Longley-Rice tiende a sobrestimar la atenuación sin línea de vista en UHF, que es
     donde están las bandas LTE (Mlinar et al., 2023), y en El Valle hay muchos puntos detrás de
     cerros; (2) el SRTM tiene errores de altura de 5 a 9 m (Rodriguez et al., 2006) y en zonas con
-    árboles mide cerca de la copa (Farr et al., 2007); (3) Movistar no reporta sectores, azimut,
-    banda, potencia ni ganancia, que se simulan con valores de partida;
+    árboles mide cerca de la copa (Farr et al., 2007); (3) Movistar y CNT no reportan sectores,
+    azimut, banda, potencia ni ganancia, que se simulan con valores de partida;
     (4) el mapa de la operadora es también una predicción, con sus propias herramientas y
-    márgenes.</div>
+    márgenes. Además, las fechas no coinciden del todo: las radiobases son de junio de 2026 y los
+    mapas de Claro y Movistar de 2026 (junio y semestre I), pero el de CNT es de enero de 2025.</div>
 
   <h3>Las reglas</h3>
   <p>Un cambio de PIRE o de pérdidas adicionales desplaza el RSRP de todos los puntos que cubre el
@@ -791,8 +796,8 @@ registro_cal.append({"vuelta": 3, "cambio": "+3 dB PIRE", "concordancia": C, "se
     <div><dt>Escenario 0</dt><dd>La red 4G actual, sin radiobases nuevas: la línea base.</dd></div>
     <div><dt>Reproduce</dt><dd>Asigna a las celdas el mismo nivel de RSRP (alta, media, baja o sin
       servicio) que el mapa de la operadora.</dd></div>
-    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que cada operadora entrega a la
-      ARCOTEL; se compara Claro con Claro y Movistar con Movistar.</dd></div>
+    <div><dt>Mapa 4G de la operadora</dt><dd>El mapa predictivo que cada operadora entrega a
+      ARCOTEL; se compara Claro con Claro, Movistar con Movistar y CNT con CNT.</dd></div>
     <div><dt>Al menos el 80 % de las celdas</dt><dd>La meta propuesta (valor de partida):
       \(C \geq 0.80\) en las celdas de 100 m de El Valle, para cada operadora.</dd></div>
   </dl>

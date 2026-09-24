@@ -571,7 +571,7 @@ for tamano in (100, 250, 500):
 <!-- REGLA DE ETIQUETADO CALIBRADA CON LAS RADIOBASES EXISTENTES                           -->
 <!-- ===================================================================================== -->
 <template data-info="n-regla" data-titulo="Regla de etiquetado calibrada con las radiobases existentes" data-tipo="Proceso">
-  <p class="rm-lema">Claro y Movistar ya eligieron, con sus propios estudios, dónde poner cada
+  <p class="rm-lema">Claro, Movistar y CNT ya eligieron, con sus propios estudios, dónde poner cada
     radiobase 4G. Esta regla no copia esos sitios: los <strong>mide</strong>, para averiguar qué
     condiciones acepta una radiobase de verdad. Después marca con 1 las celdas que cumplen esas
     condiciones <em>y</em> además se quedaron sin cobertura.</p>
@@ -588,10 +588,10 @@ for tamano in (100, 250, 500):
   <h3>¿Qué se hace en este paso?</h3>
   <div class="rm-pasos">
     <div class="rm-paso"><span>1</span><div><strong>Tomar las radiobases 4G del paso 1.3:</strong> las
-      de Claro (formulario RFE-1A, con las coordenadas de las estructuras del RNE-1A) y las de
-      Movistar (SMA-RT-008.1, con la tecnología del SMA-RT-008.2), ya filtradas por LTE, en
-      coordenadas UTM y con una sola fila por estructura. Son las de El Valle y 5 km a la
-      redonda.</div></div>
+      de Claro (formulario RFE-1A, con las coordenadas de las estructuras del RNE-1A), las de
+      Movistar (SMA-RT-008.1, con la tecnología del SMA-RT-008.2) y las de CNT, ya filtradas por
+      LTE, en coordenadas UTM y con una sola fila por estructura. Son las de El Valle y 5 km a la
+      redonda: 198 estructuras (72 de Claro, 91 de Movistar y 35 de CNT).</div></div>
     <div class="rm-paso"><span>2</span><div><strong>Medir cada radiobase como si fuera una
       celda.</strong> Alrededor de cada una se dibuja un cuadrado del mismo lado que la malla y se le
       calculan, con las mismas recetas del paso 2.4, tres variables: <code>pendiente_deg</code>,
@@ -611,7 +611,7 @@ for tamano in (100, 250, 500):
   <h3>Qué significa cada término del bloque</h3>
   <dl class="rm-terminos">
     <div><dt>Calibrada con las radiobases existentes</dt><dd>Que los números de la regla no se eligen
-      a ojo: se leen de los sitios que Claro y Movistar ya construyeron. Calibrar es ajustar un
+      a ojo: se leen de los sitios que Claro, Movistar y CNT ya construyeron. Calibrar es ajustar un
       instrumento contra algo cuyo valor se conoce; aquí el "patrón" son decisiones reales de
       ingeniería.</dd></div>
     <div><dt>Radiobase 4G existente</dt><dd>Una estación base LTE ya en operación (en LTE se llama
@@ -633,9 +633,9 @@ for tamano in (100, 250, 500):
       inútil, y una en pleno páramo pondría la población mínima en 0. Los percentiles 90 y 10 dejan
       fuera ese 10 % extremo de cada lado y se quedan con el comportamiento habitual. Son valores de
       partida: se pueden ampliar a 95 y 5.</dd></div>
-    <div><dt>Déficit 4G ≥ 50 %</dt><dd><code>deficit_4g</code> ≥ 0.5: al menos la mitad del área de la
-      celda tiene señal 4G débil (RSRP menor que −120 dBm) o no tiene servicio, según los mapas
-      predictivos que las operadoras entregan a la ARCOTEL. Es la condición "aquí hace falta
+    <div><dt>Déficit 4G ≥ 50 %</dt><dd><code>deficit_4g</code> ≥ 0.5: en al menos la mitad del área de
+      la celda, ninguna de las tres operadoras (Claro, Movistar y CNT) llega con RSRP ≥ −120 dBm,
+      según los mapas predictivos que entregan a la ARCOTEL. Es la condición "aquí hace falta
       cobertura", y es la que impide que la regla señale sitios donde ya hay buena señal.</dd></div>
     <div><dt>RSRP</dt><dd><em>Reference Signal Received Power</em>: la potencia con la que el teléfono
       recibe las señales de referencia de la celda LTE, en dBm. En los mapas 4G: alta ≥ −100 dBm,
@@ -830,7 +830,7 @@ for p_alto, p_bajo, u in ((0.90, 0.10, 0.5), (0.95, 0.05, 0.5), (0.90, 0.10, 0.4
     <tbody>
       <tr><td>RB-0147</td><td>Claro</td><td class="num">6.2</td><td class="num">35</td><td class="num">412</td></tr>
       <tr><td>RB-0219</td><td>Movistar</td><td class="num">18.4</td><td class="num">190</td><td class="num">64</td></tr>
-      <tr><td>RB-0355</td><td>Claro</td><td class="num">19.3</td><td class="num">910</td><td class="num">9</td></tr>
+      <tr><td>RB-0355</td><td>CNT</td><td class="num">19.3</td><td class="num">910</td><td class="num">9</td></tr>
     </tbody>
   </table></div>
   <p class="rm-nota">Filas ilustrativas: 38 en total, una por estructura. De esta tabla salen los tres
