@@ -54,6 +54,8 @@ datos = pd.DataFrame({
 # Aquí usamos una regla de referencia: una celda es ADECUADA (1) si tiene
 # mala señal actual (hay déficit que cubrir), terreno viable y población
 # que se beneficie. Se agrega un poco de ruido para que sea realista.
+
+#Logica para generar la etiqueta "adecuada" basada en las condiciones de las celdas
 puntaje_oculto = (
       2.0 * (datos["senal_actual_dbm"] < -105)          # hay déficit de cobertura
     + 1.5 * (datos["poblacion_servida"] > 600)          # beneficio social alto
@@ -98,10 +100,10 @@ print(f"Entrenamiento: {len(X_ent)} celdas | Prueba: {len(X_pru)} celdas")
 # aleatorios de variables; la predicción final es la votación de todos.
 modelo = RandomForestClassifier(
     n_estimators=200,   # 200 árboles
-    max_depth=None,     # los árboles crecen hasta separar bien los datos
-    random_state=42,
+    max_depth=None,     # los árboles crecen sin limite
+    random_state=42,    # semilla de aleatoriedad para reproducibilidad 
 )
-modelo.fit(X_ent, y_ent)
+modelo.fit(X_ent, y_ent)    # entrenamiento del modelo con los datos de entrenamiento con las entradas y las respuestas
 print("\n" + "=" * 70)
 print("PASO 4: Modelo entrenado")
 print("=" * 70)
@@ -110,7 +112,7 @@ print(f"Bosque con {modelo.n_estimators} árboles de decisión.")
 # ---------------------------------------------------------------------------
 # PASO 5. Evaluar con el conjunto de prueba
 # ---------------------------------------------------------------------------
-y_pred = modelo.predict(X_pru)
+y_pred = modelo.predict(X_pru)  # evaluación sobre celdas que el modelo nunca vio
 
 print("\n" + "=" * 70)
 print("PASO 5: Evaluación sobre celdas que el modelo nunca vio")
@@ -118,7 +120,7 @@ print("=" * 70)
 print(f"Exactitud (accuracy): {accuracy_score(y_pru, y_pred):.3f}")
 print("\nMatriz de confusión (filas = real, columnas = predicho):")
 print(pd.DataFrame(
-    confusion_matrix(y_pru, y_pred),
+    confusion_matrix(y_pru, y_pred), # creacion de la matriz de confusión
     index=["Real: no adecuada", "Real: adecuada"],
     columns=["Pred: no adecuada", "Pred: adecuada"],
 ).to_string())
