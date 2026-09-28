@@ -45,8 +45,8 @@
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> el territorio es la parroquia El Valle
-    (43.03 km², entre 2 482 y 3 103 m s. n. m.). Entran los mapas de cobertura 4G (LTE) de Movistar y
-    Claro, que son mapas predictivos que las operadoras entregan a la ARCOTEL; las radiobases 4G que
+    (43.03 km², entre 2 482 y 3 103 m s. n. m.). Entran los mapas de cobertura 4G (LTE) de Claro,
+    Movistar y CNT, que son mapas predictivos que las operadoras entregan a la ARCOTEL; las radiobases 4G que
     ya existen; el DEM Copernicus de 30 m; la población de las 49 comunidades del PDOT de El Valle
     (24 314 habitantes); la infraestructura clave y el suelo. Todo en coordenadas UTM zona 17 Sur
     (EPSG:32717), es decir, en metros.</div>
@@ -132,7 +132,7 @@
 <template data-info="n-diagnostico" data-titulo="2.1 Diagnosticar la cobertura 4G" data-tipo="Proceso">
   <p class="rm-lema">Antes de proponer radiobases nuevas hay que saber cómo está El Valle hoy. Este paso
     responde con números: de los 43.03 km² de la parroquia, ¿cuántos tienen señal 4G alta, media o
-    baja, y cuántos no tienen servicio? Se calcula por separado para Movistar y para Claro.</p>
+    baja, y cuántos no tienen servicio? Se calcula por separado para Claro, Movistar y CNT.</p>
 
   <h3>¿Qué se hace en este paso?</h3>
   <div class="rm-pasos">
@@ -178,16 +178,20 @@
       forma directa.</dd></div>
     <div><dt>Porcentaje de El Valle</dt><dd>El área del nivel dividida para los 43.03 km² de la
       parroquia, por 100. Permite comparar operadoras (o parroquias) de distinto tamaño.</dd></div>
-    <div><dt>Por operadora</dt><dd>Movistar (OTECEL) y Claro (CONECEL) tienen redes propias y cada una
+    <div><dt>Por operadora</dt><dd>Claro (CONECEL), Movistar (OTECEL) y CNT tienen redes propias y cada una
       entrega su mapa. Se diagnostican por separado porque el celular se conecta a la red de su
       operadora.</dd></div>
   </dl>
 
-  <div class="rm-tesis"><strong>En esta tesis</strong> las dos operadoras codifican distinto sus
+  <div class="rm-tesis"><strong>En esta tesis</strong> las tres operadoras codifican distinto sus
     shapefiles. Movistar entrega polígonos <strong>anidados</strong> (columna <code>THRESHOLD</code>:
-    −140, −120 y −100; el de −140 contiene a los otros dos) y Claro entrega <strong>bandas
-    disjuntas</strong> (columna <code>Float</code>). Si se midiera sin normalizar, el área de Movistar
-    se contaría dos o tres veces. Por eso este paso usa las bandas del paso 1.5. El mapa 4G de Movistar
+    −140, −120 y −100; el de −140 contiene a los otros dos), Claro entrega <strong>bandas
+    disjuntas</strong> (columna <code>Float</code>) y CNT entrega cuatro polígonos
+    <strong>anidados</strong>: alto, medio, bajo y uno de "Sin cobertura 4G", que se descarta. Su
+    columna <code>NIV_SE</code> habla de rangos exclusivos, pero las geometrías se contienen unas a
+    otras. Si se midiera sin normalizar, el área de Movistar y de CNT se contaría dos o tres veces.
+    Por eso este paso usa las bandas del paso 1.5. Los mapas no tienen la misma fecha: Claro es de
+    junio de 2026 y Movistar del semestre I de 2026, pero el de CNT es de enero de 2025. El mapa 4G de Movistar
     ya sugiere (Introducción de la memoria) que la señal alta se concentra en el norte y el centro de
     El Valle, y que el sur, el este y la periferia tienen señal baja o media y amplias zonas sin
     servicio. Este paso le pone cifras a esa observación.</div>
@@ -215,13 +219,13 @@
 
   <h3>Un ejemplo con números</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Nivel</th><th>Movistar (km²)</th><th>Movistar (%)</th><th>Claro (km²)</th><th>Claro (%)</th></tr></thead>
+    <thead><tr><th>Nivel</th><th>Movistar (km²)</th><th>Movistar (%)</th><th>Claro (km²)</th><th>Claro (%)</th><th>CNT (km²)</th><th>CNT (%)</th></tr></thead>
     <tbody>
-      <tr><td>Alta</td><td class="num">6.45</td><td class="num">15.0</td><td class="num">2.15</td><td class="num">5.0</td></tr>
-      <tr><td>Media</td><td class="num">12.91</td><td class="num">30.0</td><td class="num">4.30</td><td class="num">10.0</td></tr>
-      <tr><td>Baja</td><td class="num">4.30</td><td class="num">10.0</td><td class="num">9.47</td><td class="num">22.0</td></tr>
-      <tr><td>Sin servicio</td><td class="num">19.37</td><td class="num">45.0</td><td class="num">27.11</td><td class="num">63.0</td></tr>
-      <tr><td><b>Total</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td></tr>
+      <tr><td>Alta</td><td class="num">6.45</td><td class="num">15.0</td><td class="num">2.15</td><td class="num">5.0</td><td class="num">5.16</td><td class="num">12.0</td></tr>
+      <tr><td>Media</td><td class="num">12.91</td><td class="num">30.0</td><td class="num">4.30</td><td class="num">10.0</td><td class="num">13.77</td><td class="num">32.0</td></tr>
+      <tr><td>Baja</td><td class="num">4.30</td><td class="num">10.0</td><td class="num">9.47</td><td class="num">22.0</td><td class="num">14.20</td><td class="num">33.0</td></tr>
+      <tr><td>Sin servicio</td><td class="num">19.37</td><td class="num">45.0</td><td class="num">27.11</td><td class="num">63.0</td><td class="num">9.90</td><td class="num">23.0</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td><td class="num"><b>43.03</b></td><td class="num"><b>100.0</b></td></tr>
     </tbody>
   </table></div>
   <div class="rm-barras">
@@ -233,6 +237,10 @@
     <div><span>Claro · media</span><i style="--v:10%"></i><b>10 %</b></div>
     <div><span>Claro · baja</span><i style="--v:22%"></i><b>22 %</b></div>
     <div><span>Claro · sin</span><i style="--v:63%" class="resto"></i><b>63 %</b></div>
+    <div><span>CNT · alta</span><i style="--v:12%"></i><b>12 %</b></div>
+    <div><span>CNT · media</span><i style="--v:32%"></i><b>32 %</b></div>
+    <div><span>CNT · baja</span><i style="--v:33%"></i><b>33 %</b></div>
+    <div><span>CNT · sin</span><i style="--v:23%" class="resto"></i><b>23 %</b></div>
   </div>
   <p class="rm-nota">Valores ilustrativos: muestran la forma del resultado. Las cifras reales salen de
     este paso. La barra gris es la parte sin servicio.</p>
@@ -246,7 +254,7 @@ valle = gpd.read_file(GPKG, layer="limite_el_valle")
 A_VALLE = valle.area.sum() / 1e6                         # 43.03 km²
 
 filas = []
-for op in ["movistar", "claro"]:
+for op in ["movistar", "claro", "cnt"]:
     bandas = gpd.read_file(GPKG, layer=f"cobertura4g_{op}")   # 3 filas: nivel = alta, media, baja
     dentro = gpd.overlay(bandas, valle[["geometry"]], how="intersection")
     area = dentro.dissolve(by="nivel").area / 1e6        # km² por nivel
@@ -265,13 +273,13 @@ print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code
       <tr><td>movistar</td><td>alta</td><td class="num">6.45</td><td class="num">15.0</td></tr>
       <tr><td>movistar</td><td>media</td><td class="num">12.91</td><td class="num">30.0</td></tr>
       <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-      <tr><td>claro</td><td>sin servicio</td><td class="num">27.11</td><td class="num">63.0</td></tr>
+      <tr><td>cnt</td><td>sin servicio</td><td class="num">9.90</td><td class="num">23.0</td></tr>
     </tbody>
   </table></div>
-  <p class="rm-nota">8 filas: 2 operadoras × 4 niveles. Valores ilustrativos.</p>
+  <p class="rm-nota">12 filas: 3 operadoras × 4 niveles. Valores ilustrativos.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las capas 4G de Movistar y Claro en bandas disjuntas y el límite de El Valle
+    <div><span>Entra</span>Las capas 4G de Claro, Movistar y CNT en bandas disjuntas y el límite de El Valle
       (Producto 1).</div>
     <div><span>Sale</span>La tabla de áreas y porcentajes por operadora y un mapa de cada una. Pasa a
       2.2.</div>
@@ -294,7 +302,7 @@ print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code
     <div class="rm-paso"><span>2</span><div><strong>Déficit de cada operadora:</strong> El Valle menos
       su zona suficiente. Es lo mismo que su banda baja más la parte sin servicio.</div></div>
     <div class="rm-paso"><span>3</span><div><strong>Déficit 4G de la parroquia:</strong> la parte donde
-      <em>ninguna</em> de las dos operadoras llega con RSRP ≥ −120 dBm. Es la zona peor atendida y la
+      <em>ninguna</em> de las tres operadoras llega con RSRP ≥ −120 dBm. Es la zona peor atendida y la
       que usan las variables de 2.4 (criterio propuesto).</div></div>
     <div class="rm-paso"><span>4</span><div><strong>Población afectada:</strong> cada comunidad del
       PDOT se representa con su círculo de área equivalente (ver "Beneficio social") y se calcula qué
@@ -312,7 +320,7 @@ print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code
       servicio.</dd></div>
     <div><dt>RSRP &lt; −120 dBm</dt><dd>La banda <strong>baja</strong> del mapa (de −140 a −120 dBm):
       el celular aún puede conectarse, pero con señal débil, sobre todo dentro de las viviendas.
-      −120 dBm es la frontera media/baja de los mapas de ambas operadoras.</dd></div>
+      −120 dBm es la frontera media/baja de los mapas de las tres operadoras.</dd></div>
     <div><dt>Sin servicio</dt><dd>Todo lo que queda fuera de los polígonos del mapa predictivo: la
       operadora predice menos de −140 dBm.</dd></div>
     <div><dt>Población afectada</dt><dd>Las personas que viven dentro de la zona de déficit. Convierte
@@ -329,25 +337,27 @@ print(diagnostico.pivot(index="nivel", columns="operadora", values="pct"))</code
     cada celda dentro de esta zona; la regla de etiquetado (2.7) y el filtro 3.10 piden déficit ≥ 50 %; y la
     Etapa 4 mide con Radio Mobile cuánta área pasa a tener RSRP ≥ −120 dBm. Tomar como déficit la zona
     donde <em>ninguna</em> operadora llega bien es una propuesta de partida: también podría trabajarse
-    con el déficit de una sola operadora.</div>
+    con el déficit de una sola operadora. Con los mapas actuales, esa zona ocupa el 36.7 % de El Valle
+    (con solo Claro y Movistar sería el 39.2 %).</div>
 
   <h3>Las fórmulas</h3>
   <p>Zona suficiente \(S_o\) y déficit \(D_o\) de la operadora \(o\), y déficit 4G de la parroquia
     \(D\), con \(V\) = El Valle:</p>
   $$S_o = B_{o,\text{alta}} \cup B_{o,\text{media}} \qquad (\text{RSRP} \geq -120\ \text{dBm})$$
-  $$D_o = V \setminus S_o \qquad D = V \setminus \big(S_{\text{Movistar}} \cup S_{\text{Claro}}\big) = D_{\text{Movistar}} \cap D_{\text{Claro}}$$
+  $$D_o = V \setminus S_o \qquad D = V \setminus \big(S_{\text{Movistar}} \cup S_{\text{Claro}} \cup S_{\text{CNT}}\big) = D_{\text{Movistar}} \cap D_{\text{Claro}} \cap D_{\text{CNT}}$$
   <p>Población afectada de la comunidad \(k\), con \(P_k\) su población (PDOT) y \(C_k\) su círculo de
     área equivalente:</p>
   $$P^{\,\text{déficit}}_k = P_k \cdot \frac{A(C_k \cap D)}{A(C_k \cap V)}$$
 
   <h3>Un ejemplo: ¿hay déficit en este punto?</h3>
   <div class="tabla-wrap"><table class="datos">
-    <thead><tr><th>Punto</th><th>Movistar</th><th>Claro</th><th>¿Déficit 4G?</th></tr></thead>
+    <thead><tr><th>Punto</th><th>Movistar</th><th>Claro</th><th>CNT</th><th>¿Déficit 4G?</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>media</td><td>baja</td><td>No: Movistar llega con ≥ −120 dBm</td></tr>
-      <tr><td>2</td><td>baja</td><td>sin servicio</td><td><b>Sí</b></td></tr>
-      <tr><td>3</td><td>sin servicio</td><td>alta</td><td>No: Claro llega con ≥ −100 dBm</td></tr>
-      <tr><td>4</td><td>sin servicio</td><td>sin servicio</td><td><b>Sí</b></td></tr>
+      <tr><td>1</td><td>media</td><td>baja</td><td>baja</td><td>No: Movistar llega con ≥ −120 dBm</td></tr>
+      <tr><td>2</td><td>baja</td><td>sin servicio</td><td>baja</td><td><b>Sí</b></td></tr>
+      <tr><td>3</td><td>sin servicio</td><td>alta</td><td>sin servicio</td><td>No: Claro llega con ≥ −100 dBm</td></tr>
+      <tr><td>4</td><td>sin servicio</td><td>baja</td><td>media</td><td>No: CNT llega con ≥ −120 dBm</td></tr>
+      <tr><td>5</td><td>sin servicio</td><td>sin servicio</td><td>sin servicio</td><td><b>Sí</b></td></tr>
     </tbody>
   </table></div>
 
@@ -382,12 +392,12 @@ V = gpd.read_file(GPKG, layer="limite_el_valle").union_all()
 
 # 1) Zona con señal suficiente de cada operadora (alta + media: RSRP ≥ −120 dBm)
 suficiente = []
-for op in ["movistar", "claro"]:
+for op in ["movistar", "claro", "cnt"]:
     b = gpd.read_file(GPKG, layer=f"cobertura4g_{op}")
     suficiente.append(b[b["nivel"].isin(["alta", "media"])].union_all())
 
-# 2) Déficit 4G de la parroquia: donde ninguna de las dos llega bien
-deficit = V.difference(suficiente[0].union(suficiente[1]))
+# 2) Déficit 4G de la parroquia: donde ninguna de las tres llega bien
+deficit = V.difference(gpd.GeoSeries(suficiente).union_all())
 print(f"Déficit 4G: {deficit.area / 1e6:.2f} km² ({100 * deficit.area / V.area:.1f} %)")
 gpd.GeoDataFrame(geometry=[deficit], crs=32717).to_file(GPKG, layer="deficit_4g")
 
@@ -411,7 +421,7 @@ print(com.sort_values("hab_sin_4g", ascending=False).head(10))</code></pre>
     columna <code>hab_sin_4g</code> es ilustrativa.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las bandas 4G de las dos operadoras, el límite de El Valle y la tabla de 49
+    <div><span>Entra</span>Las bandas 4G de las tres operadoras, el límite de El Valle y la tabla de 49
       comunidades del paso 1.2.</div>
     <div><span>Sale</span>La capa <code>deficit_4g</code> (zona con RSRP &lt; −120 dBm o sin servicio) y
       la población afectada de cada comunidad. Pasa a 2.3.</div>
@@ -882,8 +892,8 @@ for lado in (100, 250, 500):
 
   <h3>¿Qué se hace en este paso?</h3>
   <div class="rm-pasos">
-    <div class="rm-paso"><span>1</span><div>Se combinan los mapas de las dos operadoras en uno solo:
-      en cada punto se queda el <strong>mejor nivel</strong> de los dos (criterio propuesto, el mismo
+    <div class="rm-paso"><span>1</span><div>Se combinan los mapas de las tres operadoras en uno solo:
+      en cada punto se queda el <strong>mejor nivel</strong> de los tres (criterio propuesto, el mismo
       del déficit de 2.2).</div></div>
     <div class="rm-paso"><span>2</span><div>Se cruza ese mapa con las celdas y se mide cuánta área de
       cada celda cae en cada nivel: alta, media, baja o sin servicio.</div></div>
@@ -901,7 +911,7 @@ for lado in (100, 250, 500):
     <div><dt>Nivel de RSRP predominante → <code>clase_4g</code></dt><dd>El nivel que ocupa más área
       dentro de la celda, con un código: 0 sin servicio, 1 baja, 2 media, 3 alta. Es una variable
       <em>ordinal</em>: el orden importa (3 es mejor que 2), pero no es una medida en dBm.</dd></div>
-    <div><dt>Radiobase 4G</dt><dd>Un sitio con antenas LTE (<em>eNodeB</em>) de Movistar o Claro. Un
+    <div><dt>Radiobase 4G</dt><dd>Un sitio con antenas LTE (<em>eNodeB</em>) de Claro, Movistar o CNT. Un
       mismo sitio suele tener varios sectores (antenas apuntando a distintos azimuts): se cuenta como
       <strong>una</strong> radiobase, no como tres.</dd></div>
     <div><dt>Distancia a la radiobase 4G más cercana → <code>dist_rb4g_km</code></dt><dd>La distancia
@@ -912,16 +922,18 @@ for lado in (100, 250, 500):
       hay dentro de un círculo de 2 km de radio alrededor del centro de la celda. Mide qué tan
       "servida" está la zona: 0 indica una zona aislada de la red. El radio de 2 km es un valor de
       partida.</dd></div>
-    <div><dt>Mejor nivel entre operadoras</dt><dd>Si en un punto Movistar llega con señal baja y Claro
-      con media, el punto cuenta como "media". Así el déficit marca las zonas donde nadie da buen
+    <div><dt>Mejor nivel entre operadoras</dt><dd>Si en un punto Movistar llega con señal baja, Claro
+      con media y CNT no llega, el punto cuenta como "media". Así el déficit marca las zonas donde nadie da buen
       servicio.</dd></div>
   </dl>
 
   <div class="rm-tesis"><strong>En esta tesis</strong> las radiobases salen del paso 1.3: los
     formularios que las operadoras reportan a la ARCOTEL (RFE-1A de Claro, con las coordenadas de cada
-    estructura en el RNE-1A, y SMA-RT-008 de Movistar), filtrados a tecnología LTE. Se conservan las de
-    El Valle y 5 km a la redonda porque una celda del borde puede tener su radiobase más cercana fuera
-    de la parroquia. La capa del paso 1.3 trae una fila por sector y banda (como el RFE-1A), por lo
+    estructura en el RNE-1A, y SMA-RT-008 de Movistar y de CNT), filtrados a tecnología LTE. Se
+    conservan las de El Valle y 5 km a la redonda porque una celda del borde puede tener su radiobase
+    más cercana fuera de la parroquia. Con los formularios de abril a junio de 2026 son 198 estructuras
+    (Claro 72, Movistar 91 y CNT 35); solo 9 están dentro de la parroquia (Claro 3, Movistar 4 y
+    CNT 2). La capa del paso 1.3 trae una fila por sector y banda (como el RFE-1A), por lo
     que antes se deja una sola fila por código de estructura para contar sitios. Sakti et al. también
     usaron la distancia a las radiobases actuales como variable, aunque sin mapas de cobertura; aquí
     se usan las dos cosas.</div>
@@ -960,12 +972,15 @@ NIVEL = {"alta": 3, "media": 2, "baja": 1}               # 0 = sin servicio
 
 mov = gpd.read_file(GPKG, layer="cobertura4g_movistar")
 cla = gpd.read_file(GPKG, layer="cobertura4g_claro")
+cnt = gpd.read_file(GPKG, layer="cobertura4g_cnt")
 mov["n_mov"] = mov["nivel"].map(NIVEL)
 cla["n_cla"] = cla["nivel"].map(NIVEL)
+cnt["n_cnt"] = cnt["nivel"].map(NIVEL)
 
-# 1) Mejor nivel de las dos operadoras en cada punto
+# 1) Mejor nivel de las tres operadoras en cada punto
 mejor = gpd.overlay(mov[["n_mov", "geometry"]], cla[["n_cla", "geometry"]], how="union")
-mejor["n"] = mejor[["n_mov", "n_cla"]].fillna(0).max(axis=1).astype(int)
+mejor = gpd.overlay(mejor, cnt[["n_cnt", "geometry"]], how="union")
+mejor["n"] = mejor[["n_mov", "n_cla", "n_cnt"]].fillna(0).max(axis=1).astype(int)
 
 # 2) Área de cada nivel dentro de cada celda
 m = malla.set_index("id_celda")
@@ -1003,7 +1018,7 @@ malla = m.reset_index()</code></pre>
     resultan casi iguales, el paso 2.5 lo detectará.</p>
 
   <div class="rm-io">
-    <div><span>Entra</span>Las bandas 4G de Movistar y Claro, la zona de déficit (2.2), las radiobases 4G
+    <div><span>Entra</span>Las bandas 4G de Claro, Movistar y CNT, la zona de déficit (2.2), las radiobases 4G
       del paso 1.3 y las celdas.</div>
     <div><span>Sale</span>4 columnas nuevas en cada malla: <code>deficit_4g</code>,
       <code>clase_4g</code>, <code>dist_rb4g_km</code> y <code>n_rb4g_2km</code>.</div>

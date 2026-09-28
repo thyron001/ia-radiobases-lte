@@ -46,7 +46,8 @@
     (Producto 3), las ubicaciones recomendadas (Producto 4) y la cobertura de cada escenario
     simulado en la Etapa 4. La tesis solo usa las capas 4G (LTE): las capas 2G y 3G que hoy tiene el
     sitio no se usan y se retiran en esta etapa (<code>preprocess.py</code> se limita a las capas
-    LTE). La idea tiene antecedente en el estado del arte: Fauzi et al. publicaron
+    LTE). También se agrega CNT, la tercera operadora de la tesis, que hoy el sitio no
+    tiene. La idea tiene antecedente en el estado del arte: Fauzi et al. publicaron
     su modelo Random Forest como una herramienta web que el planificador consulta en línea.</div>
 
   <h3>Los pasos de la etapa</h3>
@@ -79,7 +80,7 @@
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Archivo</th><th>Qué contiene</th><th>Formato</th><th>De dónde sale</th><th>Estado</th></tr></thead>
     <tbody>
-      <tr><td><code>cobertura.pmtiles</code></td><td>Bandas alta, media y baja de Claro y Movistar (hoy de todas las tecnologías; en la Etapa 5, solo las bandas de RSRP 4G)</td><td>PMTiles</td><td>Mapas predictivos que las operadoras entregan a la ARCOTEL (Etapa 1)</td><td>Existe (Azuay, 1.67 MB con todas las tecnologías; se regenera solo con 4G)</td></tr>
+      <tr><td><code>cobertura.pmtiles</code></td><td>Bandas alta, media y baja de las operadoras (hoy, Claro y Movistar con todas las tecnologías; en la Etapa 5, solo las bandas de RSRP 4G de Claro, Movistar y CNT)</td><td>PMTiles</td><td>Mapas predictivos que las operadoras entregan a la ARCOTEL (Etapa 1)</td><td>Existe (Azuay, 1.67 MB, Claro y Movistar con todas las tecnologías; se regenera solo con 4G y con CNT)</td></tr>
       <tr><td><code>idoneidad_250m.geojson</code></td><td>Nota de 0 a 1 de cada celda</td><td>GeoJSON</td><td>Producto 3 (Etapa 3)</td><td>Propuesto</td></tr>
       <tr><td><code>ubicaciones.geojson</code></td><td>Sitios de \(N = 1, 2\) y \(3\) radiobases nuevas</td><td>GeoJSON</td><td>Producto 4 (Etapa 3)</td><td>Propuesto</td></tr>
       <tr><td><code>escenarios.pmtiles</code></td><td>Cobertura 4G simulada de cada escenario</td><td>PMTiles</td><td>Etapa 4 (Radio Mobile)</td><td>Propuesto</td></tr>
@@ -679,8 +680,9 @@ def celda_de(lat, lon):
       lenguaje de programación que ejecutan todos los navegadores: por eso la interfaz se escribe en
       JavaScript y no en Python. <code>clip-path</code> es una orden de CSS que muestra solo una
       parte de un elemento.</dd></div>
-    <div><dt>Capas 4G</dt><dd>Las bandas de RSRP de Claro y de Movistar, tomadas de los mapas
-      predictivos que las operadoras entregan a la ARCOTEL, con colores de semáforo (ver la leyenda
+    <div><dt>Capas 4G</dt><dd>Las bandas de RSRP de Claro, Movistar y CNT, tomadas de los mapas
+      predictivos que las operadoras entregan a la ARCOTEL (Claro, junio 2026; Movistar, Semestre I
+      2026; CNT, 2025), con colores de semáforo (ver la leyenda
       de abajo). El déficit 4G de la tesis es la zona roja (baja) más la zona sin servicio.</dd></div>
     <div><dt>Mapa de idoneidad</dt><dd>La malla de El Valle pintada de claro a oscuro según su nota de
       0 a 1. Al tocar una celda se ve su nota y su déficit 4G.</dd></div>
@@ -720,7 +722,7 @@ def celda_de(lat, lon):
   <div class="tabla-wrap"><table class="datos">
     <thead><tr><th>Capa</th><th>Fuente</th><th>Tipo en MapLibre</th><th>Color</th><th>Al tocarla</th></tr></thead>
     <tbody>
-      <tr><td>Claro 4G / Movistar 4G</td><td><code>cobertura.pmtiles</code></td><td><code>fill</code></td><td>Semáforo por nivel</td><td>Nivel de RSRP de cada operadora</td></tr>
+      <tr><td>Claro 4G / Movistar 4G / CNT 4G</td><td><code>cobertura.pmtiles</code></td><td><code>fill</code></td><td>Semáforo por nivel</td><td>Nivel de RSRP de cada operadora</td></tr>
       <tr><td>Idoneidad</td><td><code>idoneidad_250m.geojson</code></td><td><code>fill</code></td><td>Morado según la nota</td><td>Nota y déficit 4G de la celda</td></tr>
       <tr><td>Ubicaciones</td><td><code>ubicaciones.geojson</code></td><td><code>circle</code></td><td>Rojo de la Etapa 5</td><td>Sitio, celda y nota</td></tr>
       <tr><td>Escenarios</td><td><code>escenarios.pmtiles</code></td><td><code>fill</code></td><td>Semáforo por nivel</td><td>Nivel simulado</td></tr>
@@ -953,10 +955,11 @@ import urllib.request
 
 with urllib.request.urlopen("https://tesisucuenca.com/health", timeout=10) as r:
     print(r.status, json.load(r))
-# 200 {'bandas': 6, 'capas': 2, 'ok': True}</code></pre>
+# 200 {'bandas': 9, 'capas': 3, 'ok': True}</code></pre>
   <p class="rm-nota">La última línea es la respuesta esperada cuando la plataforma tenga solo las
-    capas 4G: 2 capas (Claro y Movistar) × 3 niveles = 6 bandas. Hoy responde 18 bandas y 6 capas,
-    porque el sitio aún incluye las capas 2G y 3G, que la tesis no usa.</p>
+    capas 4G: 3 capas (Claro, Movistar y CNT) × 3 niveles = 9 bandas. Hoy responde 18 bandas y 6
+    capas, porque el sitio aún incluye las capas 2G y 3G, que la tesis no usa, y todavía no tiene
+    CNT.</p>
 
   <div class="rm-io">
     <div><span>Entra</span>El servidor (5.2) y la interfaz (5.3), con los datos del paso 5.1, en el repositorio Git.</div>
@@ -1247,7 +1250,8 @@ ax = malla.plot(column="idoneidad", cmap="Purples", legend=True, figsize=(6, 6))
 ax.set_axis_off()                                # sin ejes ni marco, como pide la guía
 plt.savefig("Memoria/fig/idoneidad_el_valle.pdf", bbox_inches="tight")</code></pre>
   <p class="rm-nota">Las figuras siguen <code>Memoria/ESTILO_FIGURAS.md</code>: por ejemplo, Claro
-    siempre en rojo ladrillo (<code>#C0392B</code>) y Movistar en verde bosque (<code>#278642</code>).</p>
+    siempre en rojo ladrillo (<code>#C0392B</code>), Movistar en verde bosque (<code>#278642</code>) y
+    CNT en azul acero (<code>#2E75B6</code>).</p>
 
   <div class="rm-io">
     <div><span>Entra</span>El "Sí" del rombo de pruebas, y las tablas, mapas y capturas de las Etapas 2 a 5.</div>
