@@ -2,14 +2,26 @@
 /Cobertura
 
 Bibliografía/Fundamentos de propgacion de senal en redes moviles/Rabanos.pdf
-*.acn
-*.acn
+# Archivos generados al compilar LaTeX (solo locales)
 *.aux
+*.bbl
+*.blg
 *.log
 *.out
+*.toc
+*.lof
+*.lot
+*.acn
+*.acr
+*.alg
+*.glo
+*.gls
+*.glg
+*.ist
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 Memoria/TFG.pdf
-Memoria/TFG.synctex.gz
-Memoria/TFG.toc
 /Poligonos
 /Sandboxes
 /Sandboxes/Sandbox Tyrone
@@ -19,10 +31,5 @@ Memoria/TFG.toc
 Marco teorico/Fundamentos de propgacion de senal en redes moviles/Rabanos.pdf
 /.claude
 /Metodologia/.venv
-Memoria/TFG.toc
 Memoria/TFG.tex
-Memoria/TFG.pdf
-Memoria/TFG.out
-Memoria/TFG.log
-Memoria/TFG.ist
 /Metodologia/pipeline/.venv
