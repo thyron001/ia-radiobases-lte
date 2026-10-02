@@ -1,0 +1,151 @@
+﻿element,id,name,amenity,healthcare,leisure,shop,place,landuse,building,lat,lon
+node,940968330,,dentist,dentist,,,,,,-2.9254368,-78.9753143
+node,1684747477,La Consolación,school,,,,,,,-2.93856129999999,-78.9646199
+node,2533772334,Paseo Desarrollo,,,,,neighbourhood,,,-2.944145,-78.9672394
+node,3816110328,,place_of_worship,,,,,,,-2.95956970000001,-78.987439
+node,4183936720,Guncay,,,,,hamlet,,,-2.91889029999999,-78.9608073
+node,4184065267,Los Geranios,,,,,hamlet,,,-2.9159294,-78.9687261
+node,4320533590,Iglesia del Despacho del Valle,place_of_worship,,,,,,,-2.9268358,-78.9616207
+node,4320626189,San Antonio de Gapal,community_centre,,,,,,,-2.9362304,-78.9874906
+node,4459685139,Urbanización Santa Sofia,,,,,neighbourhood,,,-2.92305599999999,-78.958745
+node,4459687393,El Despacho,,,,,neighbourhood,,,-2.92684889999999,-78.9621417
+node,4459694371,Primero de Enero,,,,,neighbourhood,,,-2.9252236,-78.9730608
+node,5365902103,Complejo Deportivo Full sport,,,sports_centre,,,,yes,-2.9191214,-78.9698435
+node,5649661471,El bosque de Chilcapamba,,,,,neighbourhood,,,-2.92809669999999,-78.9728004
+node,5649665346,San Juan Loma,,,,,neighbourhood,,,-2.9289961,-78.9709199
+node,5732208621,Iglesia San José de la Playa,community_centre,,,,,,,-2.9321434,-78.9802687
+node,6285340290,Iglesia Matriz de El Valle,place_of_worship,,,,,,,-2.9383662,-78.9663761
+node,6290325285,Iglesia Virgen del Cisne de Quillopungo,place_of_worship,,,,,,,-2.9543247,-78.9772488
+node,6290360085,Iglesia Patrimonial de San Antonio de Maluay,place_of_worship,,,,,,,-2.95646829999999,-78.9580326
+node,6363122285,La Parada,,,,supermarket,,,,-2.92520890000001,-78.9763581
+node,6363122385,Iglesia Cristiana Monte Calvario,,,,,,,,-2.92439949999999,-78.9707756
+node,6479794285,info centro el valle,community_centre,,,,,,,-2.9386279,-78.9665366
+node,7020792285,Unidad de Policia Comunitaria Cochapamba,police,,,,,,,-2.94313990000001,-78.9932161
+node,7020828364,Iglesia,place_of_worship,,,,,,,-2.9402666,-78.9818371
+node,7027378685,Laguna del sol,,,,,quarter,,,-2.9415086,-78.958231
+node,7274726388,Capilla de Puca Cruz de El Valle,place_of_worship,,,,,,,-2.97959219999999,-78.9516405
+node,7275090485,Capilla de San Pedro,place_of_worship,,,,,,,-2.94019109999999,-78.9494304
+node,7275490285,Capilla Nuestra Señora de los Remedios,place_of_worship,,,,,,,-2.9563273,-78.9610825
+node,7836180285,Unidad de Policía Comunitaria El Valle,police,,,,,,,-2.94237379999999,-78.966254
+node,7891458597,Iglesia Santísimo Sacramento de Chilcapamba,place_of_worship,,,,,,,-2.92550130000001,-78.9758377
+node,8367460918,,,,,,,,,-2.95201709999999,-78.9961222
+node,9522765618,Los asados del viejo santi,restaurant,,,,,,,-2.91893359999999,-78.9821278
+node,9885635349,Carapungo,,,,,hamlet,,,-2.9119041,-78.9563942
+node,9888741053,Despacho del Valle,,,,,neighbourhood,,,-2.9263295,-78.9596753
+node,9897742360,Bellavista El valle,,,,,neighbourhood,,,-2.93520389999999,-78.9570888
+node,10739761773,Complejo Deportivo Copa Canarios,,,pitch,,,,,-2.9349686,-78.9658704
+node,10825113110,Cochapamba,,,,,hamlet,,,-2.9443143,-78.9596495
+node,10825143305,San Antonio de Gapal,,,,,hamlet,,,-2.93160769999999,-78.9905973
+node,10863672772,Rayoloma,,,,,hamlet,,,-2.9039638,-78.9609289
+node,10869239259,Corazon de Jesus,,,,,hamlet,,,-2.93081020000001,-78.9670847
+node,10869239268,Guncay,,,,,hamlet,,,-2.9235956,-78.9656634
+node,10869239269,Sarahuayco,,,,,hamlet,,,-2.926552,-78.9730416
+node,10869239272,Solispay,,,,,hamlet,,,-2.942364,-78.9882688
+node,10869239273,Morochoquigua,,,,,hamlet,,,-2.9468097,-78.9918682
+node,10869239274,La Playa,,,,,hamlet,,,-2.95087460000001,-78.9900853
+node,10869239275,La Victoria,,,,,hamlet,,,-2.9444693,-78.9767867
+node,10869239276,Quillopungo,,,,,hamlet,,,-2.95421160000001,-78.97654
+node,10869239277,Santa Martha,,,,,hamlet,,,-2.95387569999999,-78.9825053
+node,10869239278,Boquerón,,,,,hamlet,,,-2.95440199999999,-78.9904778
+node,10869239279,Totoracocha Baja,,,,,hamlet,,,-2.962319,-78.9952657
+node,10869239280,Gualalcay,,,,,hamlet,,,-2.96106489999999,-78.9882464
+node,10869239281,Tutapa,,,,,hamlet,,,-2.96529769999999,-78.9877755
+node,10869239282,Yanaturo,,,,,hamlet,,,-2.9696201,-78.9905563
+node,10869239283,Paredones,,,,,hamlet,,,-2.96174789999999,-78.9794666
+node,10869239284,Los Laureles,,,,,hamlet,,,-2.9685787,-78.9786929
+node,10869239285,Tibullo,,,,,hamlet,,,-2.98217289999999,-78.9548092
+node,10869239286,Tierra Blanca,,,,,hamlet,,,-2.9609081,-78.9627705
+node,10869239287,Maluay,,,,,hamlet,,,-2.95678719999999,-78.954428
+node,10869239288,Conchan,,,,,hamlet,,,-2.9523976,-78.9463771
+node,10869239291,El Salado,,,,,hamlet,,,-2.9418937,-78.9517817
+node,10869239292,Ayasana,,,,,hamlet,,,-2.93860140000001,-78.9563566
+node,10869239293,Santa Catalina del Valle,,,,,hamlet,,,-2.9358018,-78.9526564
+node,10869239294,Baguanchi El Valle,,,,,hamlet,,,-2.9296875,-78.9544056
+node,10869239295,Baguanchi Chico,,,,,hamlet,,,-2.93062820000001,-78.9439999
+node,10869239296,El Carmen,,,,,hamlet,,,-2.92348360000001,-78.9468704
+node,10869239297,Cruce de Monay,,,,,hamlet,,,-2.91405260000001,-78.9657692
+node,10869239298,La Libertad,,,,,hamlet,,,-2.92146879999999,-78.9722118
+node,10869239299,Castilla Cruz,,,,,hamlet,,,-2.9156413,-78.9742299
+node,10869239337,Virgen del Cisne,,,,,hamlet,,,-2.91888970000001,-78.9800692
+node,10869239339,Chicapamba,,,,,hamlet,,,-2.9266259,-78.9921391
+node,10871920216,Puca Cruz Alto,,,,,hamlet,,,-2.979337,-78.9515481
+node,11214392699,Agencia Cooperativa CREA,bank,,,,,,,-2.93689560000001,-78.966151
+node,11595713231,Ciudadela de las Enfermeras,,,,,neighbourhood,,,-2.92782559999999,-78.9763763
+node,12272053201,Hostería Baguanchi,,,,,,,,-2.9175187,-78.9504733
+node,13235900594,Hospital Básico Municipal de El Valle,hospital,hospital,,,,,,-2.918941,-78.962122
+node,14158783015,Cancha la Primavera,,,park,,,,,-2.9511852,-78.9801199
+way,61040806,Parque Centra del Valle,,,park,,,,,-2.93796258769934,-78.9665028094652
+way,306611043,,,,park,,,,,-2.92576197659436,-78.976168980433
+way,320839553,Urbanización Laguna del Sol,,,,,,residential,,-2.94136452178805,-78.9578323819467
+way,325095535,Urbanización Los Almendros,,,,,,residential,,-2.90975455759612,-78.9566776176718
+way,417923190,Colegio Julio Matovelle,,,,,,,school,-2.91802832049667,-78.9607678683251
+way,449003564,,,,pitch,,,,,-2.92225743212089,-78.9582653059151
+way,449003970,,,,pitch,,,,,-2.91905337141426,-78.969900497734
+way,449003971,,,,pitch,,,,,-2.9190695648229,-78.9698733649637
+way,538647516,,,,pitch,,,,,-2.9227982500014,-78.9739000999929
+way,539027995,,,,pitch,,,,,-2.92025880000138,-78.975252699989
+way,539027996,Iglesia de Castilla Cruz,,,,,,,church,-2.92014959793567,-78.9749032233559
+way,539549441,Full Sport,,,sports_centre,,,,yes,-2.91905337141428,-78.969900497734
+way,539549442,,,,pitch,,,,,-2.92480520000226,-78.9733422000011
+way,726574671,"Agencia El Valle, Cooperativa JEP",bank,,,,,,yes,-2.93554120421424,-78.9671277281998
+way,727408785,Condominio Balcones del Valle - Etapa 1,,,,,,residential,,-2.93656264342328,-78.9624662251854
+way,727429986,,,,pitch,,,,,-2.94135469999991,-78.9580602999961
+way,727429987,,,,pitch,,,,,-2.9414768999999,-78.9582232499961
+way,727430017,Mercado de El Valle,marketplace,,,,,,yes,-2.93843600694089,-78.9638749649972
+way,731793516,Iglesia Matriz San Juan Bautista de El Valle,place_of_worship,,,,,,yes,-2.938379318012,-78.9663745230558
+way,731793518,LOS PITUFOS,school,,,,,,,-2.938688937279,-78.9660628150002
+way,731793528,SUBCENTRO DE SALUD EL VALLE,hospital,hospital,,,,,yes,-2.93875067604333,-78.963554466708
+way,731793529,CONDOMINIO BALCONES DEL VALLE - ETAPA II,,,,,,residential,,-2.9368776625312,-78.9619369149049
+way,731793532,Escuela De Educación Básica José Tomás Rendón Solano,school,,,,,,,-2.93698805312723,-78.9655714149808
+way,731794062,Escuela de Educación Básica Manuel Guerrero,school,,,,,,,-2.93655094984467,-78.9666540294015
+way,731794063,Colegio Guillermo Mensi,school,,,,,,,-2.93714625809588,-78.9669877634296
+way,731794064,ESCUELA LA CONSOLACIÓN,school,,,,,,,-2.93857271501453,-78.964667509204
+way,747176719,Rayoloma,,,,,,residential,,-2.90377843803293,-78.961322070513
+way,760258176,Cooperativa Jardin Azuayo EL VAlle,bank,,,,,,yes,-2.93744799912521,-78.9656286477177
+way,1078684859,Rayoloma,,,,,neighbourhood,,,-2.90244658711223,-78.9611334319436
+way,1078686214,Santa Teresita de Monay,,,,,neighbourhood,,,-2.90928356447681,-78.9796019257088
+way,1078686288,Niño de Praga,,,,,neighbourhood,,,-2.911518835641,-78.9778061396322
+way,1078686512,Barrio El Aguacate,,,,,neighbourhood,,,-2.91059611862185,-78.9731257611972
+way,1078686569,Via a Rayoloma,,,,,neighbourhood,,,-2.90699510397251,-78.967762008633
+way,1078686642,Barrio Emilio Sarmiento,,,,,neighbourhood,,,-2.91599156819841,-78.9712446251095
+way,1078686745,Barrio Emilio Sarmiento,,,,,neighbourhood,,,-2.91574431034056,-78.9713107831901
+way,1078686879,Barrio El Coco,,,,,neighbourhood,,,-2.91950756645922,-78.9757067648868
+way,1078686931,Barrio Los Geranios,,,,,neighbourhood,,,-2.91914094751335,-78.9690378750041
+way,1078687162,Sub-Estación Celec (Baguanchi),,,,,neighbourhood,,,-2.91054980085601,-78.9600720808269
+way,1078687221,Los Almendros (Baguanchi),,,,,neighbourhood,,,-2.91134494723982,-78.9564680114613
+way,1078687602,Tablon de Monay,,,,,neighbourhood,,,-2.90839336829916,-78.9522146882818
+way,1078689783,Baguanchi Centro,,,,,neighbourhood,,,-2.91680393600979,-78.9400528976948
+way,1078689889,Baguanchi Bajo,,,,,neighbourhood,,,-2.91537979951667,-78.9499712795689
+way,1078690445,Despacho del Valle,,,,,neighbourhood,,,-2.92624634576167,-78.9597973952651
+way,1078691212,Baguanchi del Valle,,,,,neighbourhood,,,-2.93404894102892,-78.9530927472374
+way,1078692499,Castilla Cruz,,,,,neighbourhood,,,-2.92463900592433,-78.9713076943577
+way,1089351976,Ciudadela Chaguarchimbana,,,,,neighbourhood,,,-2.91433772994418,-78.9881142263757
+way,1089352433,Autopista Gapal - El Valle,,,,,neighbourhood,,,-2.9169206257886,-78.9876207219005
+way,1089352673,Subida a Ictocruz,,,,,neighbourhood,,,-2.92636868682252,-78.9910514218921
+way,1089353297,Bomba Via al Valle,,,,,neighbourhood,,,-2.9175647666065,-78.9825239743173
+way,1089358258,San Juan Loma,,,,,neighbourhood,,,-2.92882563978004,-78.9705983753716
+way,1089358487,Chilcapamba,,,,,neighbourhood,,,-2.92747049954753,-78.9762145706767
+way,1089360272,Corazon de Jesus del Valle,,,,,neighbourhood,,,-2.93104370092103,-78.9676736076353
+way,1168136360,Urbanización La Campania,,,,,,residential,,-2.91860518603754,-78.9505828491326
+way,1168800622,Escuela De Educación Básica General Eloy Alfaro,school,,,,,,,-2.92598601739492,-78.9746254756916
+way,1168800624,,,,,,,residential,,-2.94123058898674,-78.9525518841501
+way,1169164866,Escuela De Educación Básica Nicolás Sojos Jaramillo,school,,,,,,,-2.95613098597554,-78.9582008186935
+way,1169164867,Escuela De Educación Básica Hipolito Mora Espinoza,school,,,,,,,-2.9560136093047,-78.9767392444933
+way,1169164868,Escuela De Educación Básica Ramón Borrero,school,,,,,,,-2.95974425610521,-78.9877320689955
+way,1169164869,Escuela De Educación Básica Octavio Díaz León,school,,,,,,,-2.93983881432861,-78.9822130959211
+way,1169164870,Escuela De Educación Básica Bertha Vinueza De Vintimilla,school,,,,,,,-2.93071945753299,-78.9899217593263
+way,1169164871,Escuela De Educación Básica Mariscal Antonio José De Sucre,school,,,,,,,-2.94109450755306,-78.9486586678966
+way,1169164872,Escuela De Educación Básica Moisés Arteaga Valdivieso,school,,,,,,,-2.92760337388015,-78.9523731016792
+way,1169164874,Escuela De Educación Básica Catalina Guerrero,school,,,,,,,-2.91302514107352,-78.9676430595809
+way,1182052228,Cancha Don Chunchi,,,pitch,,,,,-2.9280240499977,-78.959366799997
+way,1182256093,Centro de Convenciones Baguanchi,,,,,,,yes,-2.91734406372488,-78.9504966008435
+way,1189238222,Casa Hacienda,,,,,,residential,,-2.92102293262202,-78.9661617591619
+way,1312325245,,,,pitch,,,,,-2.93900586862297,-78.9390507867146
+way,1330228118,Ecoparque El Valle,,,park,,,,,-2.93984174780635,-78.9538676358131
+way,1330231583,Parque Paraíso de El Valle,,,park,,,,,-2.94183482447259,-78.9658428897349
+way,1333494895,Iglesia Católica Santísimo Sacramento de Chilcapamba,,,,,,,church,-2.92547391948011,-78.9758222537522
+way,1442519715,Hospital Básico Municipal de El Valle,,,,,,,hospital,-2.91897595287366,-78.9621313738998
+way,1502736350,CENTRO MEDICO DEL BOSQUE Y CENTRO DE DIALISIS NEFRODIAL,hospital,hospital,,,,,,-2.90990078148664,-78.9520644078397
+way,1504762196,Iglesia de Guncay,place_of_worship,,,,,,yes,-2.91750952760429,-78.9589937903669
+way,1504762197,,,,pitch,,,,,-2.91737054485902,-78.9590957411288
+way,1504762198,Colegio Aleman Stiehle,school,,,,,,,-2.92130226141881,-78.9441026551086
