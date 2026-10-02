@@ -117,3 +117,100 @@ tribunal debe poder ejecutar el código y obtener las mismas cifras.
 `scripts/ejecutar_variantes.py`, `scripts/reporte_experimentos.py`,
 `salidas/experimentos_rf/` (cinco `.txt`, `comparativa.md` y
 `reporte_experimentos.pdf`).
+
+---
+
+## Sesión 2 — 02/10/2026
+
+**Objetivo:** entender por qué la exactitud engaña cuando las clases están
+desbalanceadas, como ocurrirá en el caso real.
+**Material:** `scripts/sesion2_metricas.py`; reporte completo en
+`salidas/sesion2_metricas/reporte_sesion2_metricas.pdf`.
+
+### Qué se hizo
+
+Sobre la misma malla sintética del ejemplo (600 celdas, semilla 42) se movió el corte
+del puntaje oculto para que exactamente el 10, 30, 50 y 70 % de las celdas quede como
+«adecuada» (en el ejemplo original el corte fijo de 3,0 deja el 46 %). Las variables,
+el reparto 75/25 estratificado y el bosque (200 árboles) no cambian. Cada escenario se
+contrasta con un **modelo trivial** que no mira las variables y responde siempre la
+clase mayoritaria (`DummyClassifier(strategy="most_frequent")`).
+
+### Resultados
+
+| Adecuadas | Prueba (adec. / total) | VN / FP / FN / VP | Exactitud | Exactitud trivial | Precisión | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| 10 % | 15 / 150 | 131 / 4 / 5 / 10 | 0,940 | 0,900 | 0,714 | 0,667 | 0,690 |
+| 30 % | 45 / 150 | 98 / 7 / 12 / 33 | 0,873 | 0,700 | 0,825 | 0,733 | 0,776 |
+| 50 % | 75 / 150 | 62 / 13 / 11 / 64 | 0,840 | 0,500 | 0,831 | 0,853 | 0,842 |
+| 70 % | 105 / 150 | 30 / 15 / 7 / 98 | 0,853 | 0,700 | 0,867 | 0,933 | 0,899 |
+
+Precisión, recall y F1 corresponden a la clase «adecuada».
+
+### Matriz y cálculo a mano (escenario del 10 %)
+
+|  | Pred: no adecuada | Pred: adecuada |
+|---|---|---|
+| **Real: no adecuada** | VN = 131 | FP = 4 |
+| **Real: adecuada** | FN = 5 | VP = 10 |
+
+- Exactitud = (VP + VN) / total = (10 + 131) / 150 = 141 / 150 = **0,940**
+- Precisión = VP / (VP + FP) = 10 / (10 + 4) = 10 / 14 = **0,714**
+- Recall = VP / (VP + FN) = 10 / (10 + 5) = 10 / 15 = **0,667**
+- F1 = 2 · P · R / (P + R) = 2 · 0,714 · 0,667 / (0,714 + 0,667) = **0,690**
+
+`classification_report` da 0,71 / 0,67 / 0,69 para la clase «adecuada» y 0,94 de
+exactitud: coincide. El cálculo de los otros tres escenarios está en el PDF y también
+coincide.
+
+### Qué se observó
+
+**La exactitud más alta está donde el modelo menos aporta.** Con el 10 % de adecuadas
+la exactitud es 0,940, la mayor de los cuatro escenarios, pero el recall (0,667) y el
+F1 (0,690) son los más bajos. Con clases equilibradas la exactitud baja a 0,840 y el
+modelo es mejor (F1 0,842).
+
+**El piso del modelo trivial.** Con el 10 %, responder siempre «no adecuada» ya da
+0,900 de exactitud sin detectar ninguna celda. El bosque solo añade 4 puntos sobre ese
+piso; con el 50 % añade 34. La exactitud hay que leerla como distancia al modelo
+trivial, no como valor absoluto.
+
+**Por qué la exactitud puede ser del 90 % con un modelo inservible.** Porque cuenta
+aciertos sin distinguir de qué clase son: si solo el 10 % de las celdas es adecuada,
+los verdaderos negativos son mayoría y tapan el fracaso en la clase que importa.
+
+**El falso negativo** es la casilla inferior izquierda de la matriz: fila «real:
+adecuada», columna «predicho: no adecuada».
+
+**El F1 tampoco es inmune.** Con el 70 % de adecuadas, decir «adecuada» a todo da
+F1 0,824. El F1 de una clase se infla cuando esa clase es mayoría; por eso se mira la
+clase minoritaria y se compara siempre con el modelo trivial.
+
+**Pocos positivos, medición inestable.** En el escenario del 10 % el conjunto de
+prueba solo tiene 15 celdas adecuadas: cada una vale 6,7 puntos de recall.
+
+### ¿Qué error duele más en esta tesis? (borrador, revisar)
+
+El falso negativo. El modelo no decide dónde se construye: entrega una lista ordenada
+de celdas candidatas que después revisa una persona con visita de campo y estudio de
+propagación. Un falso positivo se filtra en esa revisión y cuesta evaluar un sitio de
+más. Un falso negativo no llega a ninguna revisión: la celda adecuada desaparece de la
+lista y la zona con déficit de cobertura queda sin atender. Por eso la métrica a
+vigilar es el recall de la clase «adecuada», acompañado del F1 para que la precisión
+no se desplome y la lista no se llene de sitios malos.
+
+### Conclusiones para la tesis
+
+1. El caso real se parecerá al escenario del 10 %. Ahí la exactitud no sirve como
+   métrica principal.
+2. Se reportará siempre la matriz de confusión completa y, para la clase «adecuada»,
+   precisión, recall y F1, junto a la exactitud del modelo trivial como referencia.
+3. Con el 10 % el bosque omitió 5 de 15 celdas adecuadas con el umbral por defecto
+   (0,5). Queda por probar el ajuste del umbral sobre `predict_proba` y el efecto de
+   `class_weight`.
+4. Con pocas celdas adecuadas en prueba, una sola medición no basta: hará falta
+   validación cruzada (sesión 6).
+
+**Archivos de esta sesión:** `scripts/sesion2_metricas.py`,
+`salidas/sesion2_metricas/` (`reporte_sesion2_metricas.pdf`, `metricas_sesion2.csv` y
+`salida_sesion2.txt`).
