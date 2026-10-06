@@ -1291,24 +1291,16 @@ Respecto a los pesos de las variables, consiste en asignar pesos a los criterios
 	\item \textbf{CRITIC:} Estima los pesos con base en la variabilidad de cada criterio y su correlación con los demás. \cite{diakoulaki1995}.
 \end{itemize}
 
-los métodos de combinación aplican una regla para integrar los criterios ya ponderados.\\
+Ahora, tratando con los m\'etodos de combinaci\'on:
 
-Así considera tanto la capacidad de diferenciación como la información compartida entre criterios 
+\begin{itemize}
+	\item \textbf{Combinación Lineal Ponderada:} Multiplica cada criterio estandarizado por su peso y suma los resultados. Es compensatoria: un valor bajo en un criterio puede compensarse con valores altos en otros \cite{malczewski2004, malczewski2006}.
+	\item \textbf{Promedio Ponderado Ordenado:} Combina los valores de los criterios según su orden para cada alternativa espacial. Permite representar distintas reglas de agregación y utiliza pesos de orden además de los pesos de importancia de los criterios \cite{malczewski2006, yager1988}.
+	\item \textbf{Superposición Booleana:} Combina criterios mediante reglas lógicas, como intersección o unión \cite{malczewski2004}.
+\end{itemize}
 
-
-
-Métodos de combinación
-Suma ponderada o combinación lineal ponderada (WLC): multiplica cada criterio estandarizado por su peso y suma los resultados. Es compensatoria: un valor bajo en un criterio puede compensarse con valores altos en otros [1], [7].
-OWA (Ordered Weighted Averaging): combina los valores de los criterios según su orden para cada alternativa espacial. Permite representar distintas reglas de agregación y utiliza pesos de orden además de los pesos de importancia de los criterios [7], [8].
-Superposición booleana: combina criterios mediante reglas lógicas, como intersección o unión. A diferencia de la suma ponderada, no permite compensación gradual entre criterios [1].
-es el peso de ese criterio. La suma ponderada no calcula los pesos: combina los criterios usando los pesos que se hayan obtenido por otro método.
-
-Justificación de CRITIC y la suma ponderada
-Se selecciona CRITIC para asignar los pesos porque los calcula a partir de los datos de los criterios, sin depender directamente de comparaciones subjetivas entre ellos. Además, considera conjuntamente la variabilidad y la correlación, lo que permite tener en cuenta tanto la diferenciación espacial de los criterios como la información que comparten [6].
-
-Se selecciona la suma ponderada como regla de combinación porque permite integrar de forma explícita los valores estandarizados y sus pesos, y produce un puntaje espacial directo que puede utilizarse para ordenar o priorizar las unidades evaluadas [1], [7]. Su uso supone que los criterios pueden compensarse entre sí; esa suposición debe ser compatible con el objetivo del análisis.
-
-En esta tesis, CRITIC y la suma ponderada corresponden a una etapa de evaluación o priorización multicriterio, no al mecanismo predictivo de Random Forest. Si el objetivo es predecir la cobertura a partir de mediciones reales, Random Forest se entrena con la cobertura medida como variable objetivo. CRITIC y la suma ponderada solo serían pertinentes para una tarea distinta —por ejemplo, construir un índice de prioridad de sitios— cuyos criterios y finalidad estén definidos.
+Se selecciona el M\'etodo CRITIC para asignar los pesos porque los calcula a partir de los datos de los criterios, sin depender directamente de comparaciones subjetivas entre ellos. Se trabaja en conjunto con la Combinaci\'on Lineal Ponderada (tambi\'en llamada Suma Ponderada) porque permite agregar expl\'icitamente los pesos calculados por CRITIC. Con esta etapa de evaluaci\'on multicriterio, se produce un puntaje espacial que permite priorizar celdas \cite{malczewski2004, diakoulaki1995, malczewski2006}.\\
+La selección de variables permite identificar qué capas se incorporarán al análisis, mientras que la ponderación multicriterio establece cómo integrar sus valores para ordenar en base a un \'indice de priorizaci\'on. Esto ser\'a \'util cuando los datos se enfocan para modelar relaciones entre las características del territorio y la cobertura móvil, cuyo tema se resolver\'a a continuaci\'on.
 
 \subsection{Aprendizaje automático sobre datos geoespaciales}
 \label{subsec:ml_geoespacial}
