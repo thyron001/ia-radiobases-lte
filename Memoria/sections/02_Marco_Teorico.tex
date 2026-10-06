@@ -1205,6 +1205,8 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
 El algoritmo también reporta la importancia de cada característica (\textit{feature importance}) \cite{breiman2001}. Esta medida acumula la reducción de impureza que produce cada característica en todas sus divisiones, promediada sobre los árboles del bosque \cite{james2021}. Con ella es posible identificar qué variables pesan más en la decisión del modelo. Como contraparte, el bosque completo pierde la lectura directa de un árbol individual, pues la precisión del ensamble se obtiene a costa de interpretabilidad \cite{james2021}. Otra limitación es que el modelo no extrapola bien fuera del rango de valores con el que fue entrenado, ya que  sus predicciones provienen de promedios de los ejemplos de entrenamiento.
 
 \subsection{Evaluación de modelos de clasificación}
+
+
 \label{subsec:evaluacion_clasificacion}
 
 El desempeño de un clasificador se mide sobre datos que no participaron en su entrenamiento \cite{james2021}. La forma más simple es la partición fija en entrenamiento y prueba descrita en la Sección~\ref{subsec:aprendizaje_supervisado}. Una alternativa más robusta es la validación cruzada (\textit{cross-validation}) de $k$ particiones \cite{russell2010}. Los datos se dividen en $k$ partes iguales. El modelo se entrena $k$ veces, dejando fuera una parte distinta en cada ronda para medir el error, y los resultados se promedian \cite{russell2010, james2021}. En \gls{RF}, el error \gls{OOB} ofrece una estimación adicional sin costo extra, como se explicó en la Sección~\ref{subsec:ensamble_bagging}.
@@ -1260,6 +1262,53 @@ La medida F1 combina las dos métricas anteriores mediante su media armónica, c
     \label{eq:f1}
 \end{equation}
 La exactitud puede ser engañosa cuando una clase domina el conjunto de datos \cite{james2021}. En esos casos, la precisión, la exhaustividad y la medida F1 describen mejor el comportamiento del modelo.
+
+
+\subsection{Selección de variables y ponderación de criterios}
+
+La evaluación del desempeño de los modelos, del apartado anterior, permite determinar su capacidad para realizar predicciones. Pero al momento de realizar esto, surge un problema, cómo seleccionar las variables de entrada  cómo asignar pesos a los criterios empleados en la priorización de ubicaciones. Como se señaló en el apartado 2.4.4, los métodos tradicionales de planificación pueden depender del criterio del planificador para establecer dichos pesos, lo que introduce subjetividad y dificulta verificar que la ponderación represente adecuadamente el problema. El aprendizaje automático puede reducir este problema, si los pesos se obtienen mediante un procedimiento l\'ogico y fundamentado.\\
+La tabla de datos geoespaciales puede incluir numerosas variables, aunque no todas aporten información útil para predecir la respuesta. Incorporar variables irrelevantes o redundantes puede aumentar la complejidad del modelo y dificultar la interpretación de sus resultados \cite{guyon2003, kursa2010}. Por ello, se emplean métodos de selección de variables, cuyo propósito es evaluar la relación entre las características de entrada y la respuesta del modelo.\\
+Estos métodos se agrupan, de forma general, en tres familias \cite{guyon2003}:
+
+
+\begin{itemize}
+	\item \textbf{Filtro:} Evalúan las variables mediante criterios estadísticos independientes del algoritmo predictivo y seleccionan aquellas que satisfacen las condiciones establecidas.
+	\item \textbf{\textit{Wrapper:}} Utilizan un modelo de aprendizaje para evaluar subconjuntos de variables según su desempeño o relevancia para la respuesta.
+	\item \textbf{Embebidos:} Realizan la selección durante el propio proceso de ajuste del modelo, por lo que la elección de variables forma parte de su entrenamiento.
+\end{itemize}
+
+Para este trabajo se considera Boruta, un método \textit{wrapper} construido alrededor de Random Forest. Su procedimiento incorpora al conjunto de datos versiones permutadas de las variables originales, denominadas variables sombra. Al permutar sus valores, se rompe su relación con la respuesta, de modo que sirven como referencia para distinguir la importancia de una variable. En cada iteración, Boruta entrena un bosque con las variables originales y las sombras, y compara su desempe\~no. Las variables que resulten superiores a su sombra se confirman como relevantes; las que resultan inferiores se rechazan. El proceso se repite hasta asignar una decisión o alcanzar el límite de iteraciones definido \cite{kursa2010}.\\
+Cabe resaltar que una variable superior no necesariamente es la única necesaria para predecir ni se podr\'ia considerar responsable de la respuesta. Adem\'as, la selección debe realizarse únicamente con los datos de entrenamiento; al seleccionar variables antes de separar los datos puede introducir sesgo en la evaluación \cite{kursa2010}.\\
+La selección de variables no debe confundirse con la asignación de pesos a criterios para construir un índice de idoneidad. Boruta determina cuáles variables muestran relevancia respecto de la respuesta del modelo; no asigna pesos para una suma ponderada ni establece prioridades de planificación.\\
+En la Sección 2.5.2 se explicó cómo el índice de Gini cuantifica la impureza de un nodo y cómo su reducción permite escoger divisiones en un árbol de clasificación. A partir de ese criterio, Random Forest calcula una medida de importancia por impureza, también denominada importancia de Gini, que acumula las reducciones de impureza asociadas a cada variable en los árboles del bosque; es útil para describir cómo se construyen los árboles.\\
+Como alternativa, se emplea la importancia por permutación. Primero se calcula el desempeño del modelo con los datos de evaluación sin alterar. Luego, se permutan los valores de una variable (a la vez) y se vuelve a calcular el desempeño. Si empeora, la variable aportaba información predictiva al modelo; cuanto mayor sea el deterioro, mayor será su importancia bajo este criterio \cite{strobl2007}.\\
+Mientras la importancia por permutaci\'on eval\'ua el desempe\~no con cambios en las variables, una por una, el M\'etodo Boruta utiliza varias sombras en una misma ejecuci\'on.\\
+Respecto a los pesos de las variables, consiste en asignar pesos a los criterios y combinarlos para obtener un puntaje espacial \cite{malczewski2004}. Los métodos de ponderación pueden basarse en juicios expertos o en los datos.
+
+\begin{itemize}
+	\item \textbf{AHP (Analytic Hierarchy Process):} El Proceso Anal\'itico Jer\'arquico obtiene los pesos a partir de comparaciones por expertos. Su razón de consistencia permite detectar contradicciones en esos juicios, pero no elimina su carácter subjetivo \cite{saaty1980, saaty1987}.
+	\item \textbf{Entropía:} Calcula los pesos a partir de la distribución de los valores observados; refleja cuánto diferencian los datos a las alternativas \cite{odu2019, zeleny1982}.
+	\item \textbf{CRITIC:} Estima los pesos con base en la variabilidad de cada criterio y su correlación con los demás. \cite{diakoulaki1995}.
+\end{itemize}
+
+los métodos de combinación aplican una regla para integrar los criterios ya ponderados.\\
+
+Así considera tanto la capacidad de diferenciación como la información compartida entre criterios 
+
+
+
+Métodos de combinación
+Suma ponderada o combinación lineal ponderada (WLC): multiplica cada criterio estandarizado por su peso y suma los resultados. Es compensatoria: un valor bajo en un criterio puede compensarse con valores altos en otros [1], [7].
+OWA (Ordered Weighted Averaging): combina los valores de los criterios según su orden para cada alternativa espacial. Permite representar distintas reglas de agregación y utiliza pesos de orden además de los pesos de importancia de los criterios [7], [8].
+Superposición booleana: combina criterios mediante reglas lógicas, como intersección o unión. A diferencia de la suma ponderada, no permite compensación gradual entre criterios [1].
+es el peso de ese criterio. La suma ponderada no calcula los pesos: combina los criterios usando los pesos que se hayan obtenido por otro método.
+
+Justificación de CRITIC y la suma ponderada
+Se selecciona CRITIC para asignar los pesos porque los calcula a partir de los datos de los criterios, sin depender directamente de comparaciones subjetivas entre ellos. Además, considera conjuntamente la variabilidad y la correlación, lo que permite tener en cuenta tanto la diferenciación espacial de los criterios como la información que comparten [6].
+
+Se selecciona la suma ponderada como regla de combinación porque permite integrar de forma explícita los valores estandarizados y sus pesos, y produce un puntaje espacial directo que puede utilizarse para ordenar o priorizar las unidades evaluadas [1], [7]. Su uso supone que los criterios pueden compensarse entre sí; esa suposición debe ser compatible con el objetivo del análisis.
+
+En esta tesis, CRITIC y la suma ponderada corresponden a una etapa de evaluación o priorización multicriterio, no al mecanismo predictivo de Random Forest. Si el objetivo es predecir la cobertura a partir de mediciones reales, Random Forest se entrena con la cobertura medida como variable objetivo. CRITIC y la suma ponderada solo serían pertinentes para una tarea distinta —por ejemplo, construir un índice de prioridad de sitios— cuyos criterios y finalidad estén definidos.
 
 \subsection{Aprendizaje automático sobre datos geoespaciales}
 \label{subsec:ml_geoespacial}
