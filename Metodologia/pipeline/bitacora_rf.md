@@ -214,3 +214,110 @@ no se desplome y la lista no se llene de sitios malos.
 **Archivos de esta sesión:** `scripts/sesion2_metricas.py`,
 `salidas/sesion2_metricas/` (`reporte_sesion2_metricas.pdf`, `metricas_sesion2.csv` y
 `salida_sesion2.txt`).
+
+---
+
+## Sesión 3 — 13/10/2026
+
+**Objetivo:** ver qué hace cada perilla del bosque y distinguir la que controla el
+sobreajuste de la que solo cuesta tiempo.
+**Material:** `scripts/sesion3_hiperparametros.py`; figura en
+`figuras/rf_hiperparámetros_demo.png`.
+
+### Qué se hizo
+
+Sobre el ejemplo original (600 celdas, corte fijo en 3,0, 46 % de adecuadas) se movió
+una perilla cada vez y el resto quedó como en el ejemplo (200 árboles,
+`max_depth=None`, `min_samples_leaf=1`, semilla 42). Para cada valor se midió el F1 de
+la clase «adecuada» de tres formas:
+
+- **prueba:** el reparto 75/25 del ejemplo, que es lo que pide la sesión;
+- **entrenamiento:** sobre las mismas celdas con que aprendió. La brecha entre este y
+  el de prueba mide el sobreajuste;
+- **validación cruzada (VC) de 5 pliegues:** media y desviación sobre las 600 celdas.
+  Se añadió porque una sola partición de 150 celdas resultó demasiado ruidosa para
+  comparar valores.
+
+### Resultados
+
+| Perilla | Valor | F1 prueba | F1 entren. | Brecha | F1 VC (media ± desv.) | Tiempo* |
+|---|---|---|---|---|---|---|
+| `n_estimators` | 5 | 0,803 | 0,974 | 0,170 | 0,800 ± 0,045 | 0,01 s |
+| | 25 | 0,832 | 0,998 | 0,166 | 0,846 ± 0,024 | 0,02 s |
+| | 100 | 0,828 | 1,000 | 0,172 | 0,847 ± 0,012 | 0,10 s |
+| | 500 | 0,800 | 1,000 | 0,200 | 0,857 ± 0,017 | 0,47 s |
+| `max_depth` | 2 | 0,685 | 0,836 | 0,151 | 0,791 ± 0,039 | 0,17 s |
+| | 5 | 0,803 | 0,950 | 0,146 | 0,871 ± 0,034 | 0,18 s |
+| | 10 | 0,812 | 1,000 | 0,188 | 0,857 ± 0,023 | 0,17 s |
+| | None | 0,800 | 1,000 | 0,200 | 0,855 ± 0,018 | 0,17 s |
+| `min_samples_leaf` | 1 | 0,800 | 1,000 | 0,200 | 0,855 ± 0,018 | 0,18 s |
+| | 5 | 0,803 | 0,952 | 0,149 | 0,862 ± 0,025 | 0,17 s |
+| | 20 | 0,784 | 0,919 | 0,135 | 0,854 ± 0,034 | 0,15 s |
+
+\* Mínimo de tres entrenamientos; depende de la máquina. Los F1 son reproducibles.
+
+Rango del F1 de prueba al mover cada perilla: `max_depth` 0,127; `n_estimators` 0,032;
+`min_samples_leaf` 0,019. En VC: 0,079; 0,056; 0,007.
+
+### Qué se observó
+
+**`n_estimators`: más árboles, más estable y más lento, no más ajustado.** De 5 a 25
+árboles el F1 en VC sube de 0,800 a 0,846 y su desviación baja de 0,045 a 0,024: con
+pocos árboles la votación es inestable. A partir de 25–100 el F1 ya no se mueve
+(0,846 → 0,857) y lo único que crece, casi en proporción, es el tiempo: 500 árboles
+tardan unas cinco veces lo que 100. La brecha entrenamiento–prueba no se cierra al
+añadir árboles (0,17 → 0,20): esta perilla no controla el sobreajuste. La caída a
+0,800 en prueba con 500 árboles es ruido del reparto; la VC da 0,857.
+
+**`max_depth`: la que más movió el resultado.** Con profundidad 2 el bosque se queda
+corto (*subajuste*): ni siquiera acierta bien las celdas que ya vio (F1 entrenamiento
+0,836) y en prueba cae a 0,685. Con 5 obtiene el mejor F1 en VC (0,871) y una brecha
+menor (0,146 frente a 0,200). Con 10 y con None el resultado es casi igual, porque los
+árboles sin tope llegan solos a unos 11 niveles: el límite de 10 apenas los corta.
+
+**`min_samples_leaf`: casi nada en F1, pero sí en sobreajuste.** El F1 en VC apenas
+varía (0,854–0,862), pero el F1 de entrenamiento baja de 1,000 a 0,919 y la brecha de
+0,200 a 0,135; la profundidad media de los árboles pasa de 11,3 a 4,7 niveles. Al
+exigir varias celdas por hoja, el árbol ya no puede crear una hoja para cada celda
+rara del entrenamiento: deja de memorizar.
+
+**Una sola medición engaña.** Las diferencias de F1 en prueba entre valores
+razonables (0,80–0,83) caben dentro de la banda de ±1 desviación de la VC. Solo la
+caída de `max_depth=2` y la inestabilidad de 5 árboles destacan sobre ese ruido. Para
+elegir perillas con los datos reales se usará validación cruzada, no un solo reparto.
+
+**F1 de entrenamiento = 1,000 no es alarma en un bosque.** Cada árbol memoriza su
+muestra, pero el promedio de muchos árboles distintos compensa; por eso el F1 de
+prueba se mantiene en ≈0,80 aunque el de entrenamiento sea perfecto. Lo que se vigila
+es el desempeño fuera de la muestra, no la brecha sola.
+
+### Conclusión práctica
+
+- **La perilla que más movió el resultado fue `max_depth`**, sobre todo por el lado
+  bajo: un árbol demasiado corto no alcanza a aprender la regla.
+- **La que casi no movió el F1 fue `min_samples_leaf`**, aunque sí recortó el
+  sobreajuste. `n_estimators`, pasado el umbral de 25–100 árboles, tampoco cambia el F1.
+- **Controlan el sobreajuste `max_depth` y `min_samples_leaf`**: las dos limitan
+  cuánto puede crecer cada árbol, y con eso cuánto memoriza.
+- **`n_estimators` solo hace el cálculo más lento** una vez que hay árboles
+  suficientes. No causa sobreajuste: más árboles nunca empeoran el modelo, solo
+  cuestan tiempo. Su valor se elige como el mínimo a partir del cual el resultado deja
+  de cambiar (aquí, ≈100), y conviene que sea alto también por `predict_proba`: más
+  árboles dan una puntuación más fina para el ranking (sesión 1).
+
+### Para la tesis
+
+1. Punto de partida razonable: 100–200 árboles, `max_depth` entre 5 y None y
+   `min_samples_leaf` entre 1 y 5; el valor final se elegirá con validación cruzada
+   sobre los datos reales.
+2. El caso real tendrá ≈10 % de adecuadas (sesión 2). Con tan pocos positivos, un
+   bosque de árboles muy cortos o con hojas muy grandes puede no llegar a aislar la
+   clase minoritaria; este barrido hay que repetirlo con ese desbalance y con el
+   recall a la vista.
+3. Estos números salen de una regla sintética de solo cinco umbrales, que un árbol de
+   profundidad 5 ya puede representar. Con datos reales la profundidad útil puede ser
+   otra.
+
+**Archivos de esta sesión:** `scripts/sesion3_hiperparametros.py`,
+`figuras/rf_hiperparámetros_demo.png`, `salidas/sesion3_hiperparametros/`
+(`metricas_sesion3.csv` y `salida_sesion3.txt`).

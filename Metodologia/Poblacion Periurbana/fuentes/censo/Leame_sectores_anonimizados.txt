@@ -1,0 +1,6 @@
+Código		Variable / Indicador a nivel de sector censal
+serv_b		Viviendas particulares con acceso a servicios públicos básicos
+pob_serv_b	Número de la población que reside en viviendas particulares con acceso a servicios públicos básicos 
+pob_t		Poblacion total
+v_pres		Total viviendas particulares ocupadas
+p_hog		Tamaño promedio del hogar
