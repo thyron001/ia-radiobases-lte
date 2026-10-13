@@ -1,0 +1,274 @@
+﻿parroquia,N,barrio,dentro_osm,dentro_gad,dist_osm_m
+Baños,1,Minas,True,True,588.2
+Baños,2,Guadalupano,True,True,1016.1
+Baños,3,Nero,True,True,1247.6
+Baños,4,Huizhil,True,True,705.3
+Baños,5,Misicata,True,True,295.0
+Baños,6,La Unión,True,True,386.2
+Baños,7,Zhucay,True,True,97.1
+Baños,8,Baños Centro,True,True,587.3
+Baños,9,Narancay,True,True,159.1
+Baños,10,Ucholoma,True,True,339.8
+Llacao,1,La Dolorosa,True,True,761.8
+Llacao,2,La Union,True,True,1013.9
+Llacao,3,Centro Parroquial,True,True,285.2
+Llacao,4,Mirador,True,True,979.6
+Llacao,5,Santa Maria,True,True,369.1
+Llacao,6,Lourdes,True,True,220.6
+Llacao,7,San Pedro,True,True,486.1
+Llacao,8,Buena Esperanza,True,True,599.3
+Llacao,9,Reina Del Cisne,True,True,975.0
+Llacao,10,Voluntad De Dios,True,True,731.7
+Llacao,11,Zhiquir,True,True,864.8
+Llacao,12,Chaullabamba,True,True,71.7
+Llacao,13,Cruz Loma,True,True,457.9
+Llacao,14,San Martin,True,True,611.6
+Llacao,15,Reina De La Paz,True,True,456.1
+Llacao,16,Corazon De Jesus,True,True,166.2
+Llacao,17,Huairaloma,True,True,277.0
+Nulti,1,Chocarsi,True,True,918.8
+Nulti,2,Llatcón,True,True,873.0
+Nulti,3,San Juan Pamba,True,True,1342.5
+Nulti,4,Molle,True,True,83.0
+Nulti,5,Cofradía,True,True,91.9
+Nulti,6,Challuabamba,True,True,382.6
+Nulti,7,Calusarín,True,True,869.4
+Nulti,8,Puycay,True,True,935.5
+Nulti,9,Tablón Cashaloma,True,True,794.4
+Nulti,10,Allpayacu,True,True,391.2
+Nulti,11,Nulti Centro,True,True,461.0
+Nulti,12,Loma De Capilla,True,True,593.6
+Nulti,13,Arenal Aguacolla,True,True,337.7
+Nulti,14,Guaguazhumi,True,False,61.1
+Nulti,15,Virgen Pamba,True,True,34.0
+Paccha,1,Torreos,True,True,367.5
+Paccha,2,Guagualshumi,True,True,356.6
+Paccha,3,Quituiña,True,True,1473.9
+Paccha,4,Auzhungata,True,True,2097.4
+Paccha,5,La Playa,True,True,1878.7
+Paccha,6,San Miguel de Baguanchi,True,True,463.3
+Paccha,7,Cedillo,True,True,217.1
+Paccha,8,Tablon,True,True,588.2
+Paccha,9,Monay Chico,True,True,891.2
+Paccha,10,Playa del Rosario,True,True,958.2
+Paccha,11,Peñasol-Michica,True,True,1510.1
+Paccha,12,Cabullín,True,True,1176.7
+Paccha,13,Naranjos,True,True,1056.6
+Paccha,14,Tres Esquinas,True,True,1295.0
+Paccha,15,Betania,True,True,792.4
+Paccha,16,Viola,True,True,719.1
+Paccha,17,Cochas,True,True,779.4
+Paccha,18,San Vicente,True,True,212.2
+Paccha,19,Union Y Progreso,True,True,1841.9
+Paccha,20,La Dolorosa,True,True,744.4
+Paccha,21,Higospamba,True,True,228.9
+Paccha,22,Lancón,True,True,619.6
+Paccha,23,Reina Del Cisne,True,True,548.2
+Paccha,24,Centro Parroquial,True,True,1962.0
+Ricaurte,1,Huajibamba La Merced,True,True,600.8
+Ricaurte,2,Molinopamba Alto,True,True,448.9
+Ricaurte,3,La Florida,True,True,857.7
+Ricaurte,4,Simón Bolivar,True,True,358.1
+Ricaurte,5,Señor De Burgos,True,True,501.4
+Ricaurte,6,San Francisco,True,True,58.2
+Ricaurte,7,El Arenal,True,True,704.5
+Ricaurte,8,Isaac Chico,True,True,955.3
+Ricaurte,9,La Asunción,True,True,229.9
+Ricaurte,10,Centro Parroquial,True,True,738.9
+Ricaurte,11,Molinopamba Bajo,True,True,374.6
+Ricaurte,12,Corazón De Jesús,True,True,248.6
+Ricaurte,13,Santa Maria Reina,True,True,1061.7
+Ricaurte,14,Virgen De La Nube,True,True,641.5
+Ricaurte,15,La Dolorosa,True,True,672.9
+Ricaurte,16,El Progreso,True,True,311.3
+Ricaurte,17,Flor Del Camino,True,True,291.8
+Ricaurte,18,Maria Auxiliadora,True,True,336.8
+Ricaurte,19,Buena Esperanza,True,True,548.0
+Ricaurte,20,Miguel Cordero,True,True,1145.8
+Ricaurte,21,Los Angeles,True,True,269.0
+Ricaurte,22,El Cisne,True,True,956.6
+Ricaurte,23,El Quinche,True,True,454.5
+Ricaurte,24,La Paz,True,True,953.0
+Ricaurte,25,El Ejecutivo,True,True,89.4
+Ricaurte,26,Jesús Del Gran Poder,True,True,458.2
+Ricaurte,27,Perpetuo Socorro,True,True,491.3
+Ricaurte,28,San José De La Playa,True,True,159.6
+Ricaurte,29,Santa Marianita,True,True,27.6
+Ricaurte,30,San Martin,True,True,251.0
+Ricaurte,31,Huajibamba Chico,True,True,278.7
+Ricaurte,32,La Union,True,True,383.9
+Ricaurte,33,Dolorosa De Machangara,True,True,128.8
+Ricaurte,34,Los Cipreses,True,True,680.3
+Ricaurte,35,San Antonio,True,True,335.0
+Ricaurte,36,Los Pinos,True,True,837.7
+Ricaurte,37,La Y,True,True,290.4
+Ricaurte,38,San Miguel,True,True,198.1
+Ricaurte,39,Carmen Del Sidcay,True,True,65.7
+Ricaurte,40,San Jacinto,True,True,94.1
+San Joaquín,1,Balzay Alto,True,True,151.7
+San Joaquín,2,Balzay Bajo,True,True,219.6
+San Joaquín,3,Barabón Chico Alto,True,True,359.8
+San Joaquín,4,Barabón Chico Bajo,True,True,330.4
+San Joaquín,5,Cañaro,True,True,658.0
+San Joaquín,6,Centro Parroquial,True,True,526.4
+San Joaquín,7,Chacarrumi,True,True,205.3
+San Joaquín,8,Chugchuguzo,True,True,45.0
+San Joaquín,9,Cristo del Consuelo,True,True,20.0
+San Joaquín,10,Cruz Verde,True,True,48.5
+San Joaquín,11,Florida,True,True,5.2
+San Joaquín,12,Francisco Xavier,True,True,286.4
+San Joaquín,13,Juan Pablo,True,True,222.4
+San Joaquín,14,La Inmaculada,True,True,65.8
+San Joaquín,15,Las Palmeras,True,True,438.4
+San Joaquín,16,Liguiña,True,True,109.6
+San Joaquín,17,Medio Ejido,True,True,113.5
+San Joaquín,18,Pinchizana Alto,True,True,604.8
+San Joaquín,19,Pinchizana Bajo,True,True,174.0
+San Joaquín,20,San José,True,True,64.4
+San Joaquín,21,Santa Teresita,True,True,531.5
+San Joaquín,22,Soldados,True,True,77.9
+San Joaquín,23,Sustag,True,True,80.1
+San Joaquín,24,Turupamba,True,True,144.3
+Sayausí,1,Bellavista,True,True,1013.1
+Sayausí,2,Buenos Aires,True,True,771.2
+Sayausí,3,Corazón de Jesús,True,True,397.4
+Sayausí,4,La Libertad,True,True,54.1
+Sayausí,5,Llulluchas,True,True,5250.3
+Sayausí,6,Marianza,True,True,1576.2
+Sayausí,7,Los Ramales,True,True,76.7
+Sayausí,8,San Miguel de Putushí,True,True,295.3
+Sayausí,9,Gulag,True,True,277.6
+Sayausí,10,San Vicente,True,True,478.1
+Sayausí,11,Centro Parroquial,True,True,152.7
+Sidcay,1,Centro Parroquial,True,True,1429.9
+Sidcay,2,Pueblo Viejo,True,True,783.2
+Sidcay,3,El Guabo,True,True,1023.7
+Sidcay,4,El Balcón del Guabo,True,True,743.9
+Sidcay,5,San Vicente,True,True,554.3
+Sidcay,6,Cristo Rey,True,True,584.5
+Sidcay,7,Guabizhun,True,True,116.7
+Sidcay,8,Bibín,True,True,640.6
+Sidcay,9,Puyo-Zhumir,True,True,352.2
+Sidcay,10,San José,True,True,596.0
+Sidcay,11,Ochoa León,True,True,123.2
+Sidcay,12,San Antonio,True,True,417.5
+Sidcay,13,Altos de Machángara,True,True,207.2
+Sidcay,14,La Caldera,True,True,1019.9
+Sidcay,15,El Calvario,True,True,329.7
+Sidcay,16,Jesús del Gran Poder,True,True,226.3
+Sidcay,17,San Pedro,True,True,901.2
+Sidcay,18,Los Angeles,True,True,265.3
+Sinincay,1,Santa Cecilia,True,True,128.8
+Sinincay,2,San Jose de Balzay,True,True,20.0
+Sinincay,3,Racar,True,True,20.1
+Sinincay,4,San Mateo de la Ceramica,True,True,20.0
+Sinincay,5,La Dolorosa,True,True,20.0
+Sinincay,6,San Vicente,True,True,113.9
+Sinincay,7,Mayancela,True,True,624.8
+Sinincay,8,Chamana,True,True,1007.3
+Sinincay,9,Chico Patamarca,True,True,974.7
+Sinincay,10,Rosas Loma,True,True,539.5
+Sinincay,11,Tres Cruces,True,True,196.6
+Sinincay,12,Perlas Pamba,True,True,551.1
+Sinincay,13,Pampa De Rosas,True,True,1384.8
+Sinincay,14,El Salado,True,True,925.7
+Sinincay,15,Alisos - La Dolorosa,True,True,1484.8
+Sinincay,16,Galuay,True,True,1569.3
+Sinincay,17,Cruz Calle,True,True,2013.0
+Sinincay,18,El Chorro,True,True,1298.5
+Sinincay,19,Santa Isabel,True,True,824.2
+Sinincay,20,Cochas,True,True,573.4
+Sinincay,21,San Luis de las Lajas,True,True,1575.2
+Sinincay,22,Playas del Carmen,True,True,877.0
+Sinincay,23,Pan De Azucar,True,True,350.7
+Sinincay,24,El Carmen,True,True,1326.2
+Sinincay,25,San José del Carmen,True,True,1236.8
+Sinincay,26,María Auxiliadora,True,True,800.8
+Sinincay,27,Centro Parroquial,True,True,1158.7
+Sinincay,28,Pumayunga,True,True,698.3
+Sinincay,29,Corazón De Jesús,True,True,641.4
+Sinincay,30,Chictarrumi,True,True,288.3
+Sinincay,31,Nuevos Horizontes,True,True,357.5
+Sinincay,32,Bellavista,True,True,205.3
+Sinincay,33,Cruce Al Carmen,True,True,357.8
+Sinincay,34,Jesús del Gran Poder,True,True,913.0
+Sinincay,35,La Victoria,True,True,118.5
+Sinincay,36,Daniel Duran,True,True,400.3
+Sinincay,37,Sigcho,True,True,1440.1
+Sinincay,38,Los Andes,True,True,1339.7
+Sinincay,39,La Merced,True,True,1774.8
+Sinincay,40,Yanaturo,True,True,260.3
+Sinincay,41,Pumayunga Alto,True,True,421.0
+Sinincay,42,24 De Mayo,True,True,1064.6
+Sinincay,43,Patamarcachico,True,True,780.4
+Turi,1,Agua Santa,True,True,210.3
+Turi,2,Ascención,True,True,1186.2
+Turi,3,Asunción,True,True,397.2
+Turi,4,Bella Vista,True,True,1442.1
+Turi,5,Chaguarcorral,True,True,172.5
+Turi,6,Corazón de Jesús,True,True,1114.5
+Turi,7,El Calvario,True,True,97.9
+Turi,8,El Carmen del Guzho,True,True,72.4
+Turi,9,El Cisne,True,True,570.7
+Turi,10,El Recreo,True,True,252.5
+Turi,11,Guariviña,True,True,195.6
+Turi,12,Hierba Buena,True,True,472.6
+Turi,13,La Merced,True,True,814.4
+Turi,14,La Pradera,True,True,160.2
+Turi,15,Patapamba,True,True,1004.3
+Turi,16,Playa la Paz,True,True,887.9
+Turi,17,Punta Corral,True,True,2191.2
+Turi,18,Rumiloma,True,True,130.4
+Turi,19,Santa Anita,True,True,620.3
+Turi,20,Tres Claveles,True,True,570.2
+Turi,21,Trinidad,True,True,1642.1
+Turi,22,Turi Centro Parroquial,True,True,299.4
+El Valle,1,Baguanchi Cedillo,True,True,59.7
+El Valle,2,Baguanchi De El Valle,True,True,1302.2
+El Valle,3,Barrio Unido,True,True,1375.8
+El Valle,4,Castilla Cruz,True,True,439.5
+El Valle,5,Chilcapamba,True,True,1357.3
+El Valle,6,Cochapamba,True,True,1916.1
+El Valle,7,Conchan Del Carmen,True,True,511.5
+El Valle,8,Conchan Del Cisne,True,True,190.1
+El Valle,9,Conchan Del Milagro,True,True,975.3
+El Valle,10,Corazón de Jesús,True,True,2046.4
+El Valle,11,Cruce de Monay,True,True,263.3
+El Valle,12,Cruz Del Camino,True,True,751.7
+El Valle,13,El Cisne (Mal Paso),True,True,499.4
+El Valle,14,El Despacho,True,True,1739.1
+El Valle,15,El Salado,True,True,723.3
+El Valle,16,El Tablón,True,True,105.8
+El Valle,17,Emilio Sarmiento,True,True,291.2
+El Valle,18,Gualalcay,True,True,1222.3
+El Valle,19,Guncay,True,True,674.9
+El Valle,20,La Gloria Baja,True,True,2108.5
+El Valle,21,Morochoquigua – La Libertad,True,True,279.7
+El Valle,22,La Pradera,True,True,2222.4
+El Valle,23,Subida De San Juan Loma,True,True,2120.5
+El Valle,24,Los Cipreses,True,True,144.0
+El Valle,25,Los Geranios,True,True,694.1
+El Valle,26,Los Laureles,True,True,439.0
+El Valle,27,Maluay (San Antonio De Maluay),True,True,1809.6
+El Valle,28,Paraíso Alto,True,True,2501.5
+El Valle,29,Paraíso Bajo,True,True,2821.4
+El Valle,30,Paredones,True,True,1294.6
+El Valle,31,Poloma,True,True,2628.4
+El Valle,32,Primero de Enero – Castilla Cruz,True,True,1130.4
+El Valle,33,Pucacruz,True,True,95.6
+El Valle,34,Quillopungo,True,True,2064.0
+El Valle,35,San Antonio De Gapal,True,True,449.2
+El Valle,36,San Isidro,True,True,936.9
+El Valle,37,San José De La Playa,True,True,1470.5
+El Valle,38,San Juan Loma Alto,True,True,1602.1
+El Valle,39,San Miguel,True,True,1366.5
+El Valle,40,San Pedro,True,True,1120.7
+El Valle,41,Santa Catalina,True,True,2231.7
+El Valle,42,Santa Martha,True,True,1181.9
+El Valle,43,Tierras Coloradas,True,True,358.6
+El Valle,44,Totora cocha Alta,True,True,330.2
+El Valle,45,Totora cocha Baja,True,True,108.3
+El Valle,46,Urbano Parroquial - Valle Centro,True,True,2680.8
+El Valle,47,Victoria Baja,True,True,2441.6
+El Valle,48,Victoria Alta,True,True,1219.1
+El Valle,49,Victorio Centro,True,True,1924.8

@@ -1,0 +1,8130 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-13T18:01:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 249407679,
+  "lat": -2.9833330,
+  "lon": -79.3500000,
+  "tags": {
+    "gns_classification": "UPLD",
+    "gns_uni": "-1367905",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Páramo de Alpachaca",
+    "place": "locality",
+    "source": "GNS",
+    "wikidata": "Q23886425"
+  }
+},
+{
+  "type": "node",
+  "id": 249410783,
+  "lat": -2.7000000,
+  "lon": -79.3166670,
+  "tags": {
+    "gns_classification": "MTS",
+    "gns_uni": "-1376047",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Lenguaguaico",
+    "place": "region",
+    "source": "GNS",
+    "wikidata": "Q23878948"
+  }
+},
+{
+  "type": "node",
+  "id": 249412143,
+  "lat": -2.9868151,
+  "lon": -79.1137652,
+  "tags": {
+    "gns_classification": "PLN",
+    "gns_uni": "-1378380",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pampas de Pilco",
+    "place": "region",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249412390,
+  "lat": -3.0172474,
+  "lon": -79.2643456,
+  "tags": {
+    "gns_classification": "PLN",
+    "gns_uni": "-1379176",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pampas de Pusa",
+    "place": "locality",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249412620,
+  "lat": -3.0333330,
+  "lon": -79.3166670,
+  "tags": {
+    "gns_classification": "PLN",
+    "gns_uni": "-1378793",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pampas de la Procesión",
+    "place": "region",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249412997,
+  "lat": -3.0657756,
+  "lon": -79.1342244,
+  "tags": {
+    "gns_classification": "MTS",
+    "gns_uni": "-1378477",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Cordillera de Pinllo",
+    "place": "region",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249413002,
+  "lat": -2.9844937,
+  "lon": -79.2701491,
+  "tags": {
+    "gns_classification": "PLN",
+    "gns_uni": "-1378481",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pampas de Pino",
+    "place": "locality",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249414036,
+  "lat": -3.0574336,
+  "lon": -79.0764553,
+  "tags": {
+    "gns_classification": "PPL;STM",
+    "gns_uni": "-1379684;-1380291",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Virgen del Monte",
+    "place": "hamlet",
+    "source": "GNS",
+    "waterway": "river"
+  }
+},
+{
+  "type": "node",
+  "id": 249420637,
+  "lat": -2.9794822,
+  "lon": -78.9040340,
+  "tags": {
+    "name": "Santa Barbara",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249420814,
+  "lat": -2.8888280,
+  "lon": -78.8612265,
+  "tags": {
+    "name": "Pucamuro",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249420901,
+  "lat": -2.7726501,
+  "lon": -78.9282888,
+  "tags": {
+    "name": "Dubliay",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249421794,
+  "lat": -2.7672816,
+  "lon": -78.9156799,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1368542",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Barrio de Arriba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249421839,
+  "lat": -2.7101694,
+  "lon": -78.8908362,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_capital": "county",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Biblián",
+    "place": "town",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249421923,
+  "lat": -2.7267304,
+  "lon": -78.9005952,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1368877",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Buena Muerte",
+    "place": "neighbourhood",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422522,
+  "lat": -2.9000000,
+  "lon": -78.8500000,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1369830",
+    "name": "Chaquilcay",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422535,
+  "lat": -2.7706916,
+  "lon": -78.8603022,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1369913",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Chavay Alto",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422547,
+  "lat": -2.8532743,
+  "lon": -78.9103204,
+  "tags": {
+    "name": "Challuabamba",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422558,
+  "lat": -2.7508105,
+  "lon": -78.8594811,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1369725",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Bolivia",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422584,
+  "lat": -2.7667673,
+  "lon": -78.9182549,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1369783",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Plazuela",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422622,
+  "lat": -3.0000000,
+  "lon": -78.9833330,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1370201",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Chituca",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422647,
+  "lat": -2.7401693,
+  "lon": -78.8597421,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1369983",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "ZhiZhiquin",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422665,
+  "lat": -2.9524086,
+  "lon": -78.9112215,
+  "tags": {
+    "name": "Chilla",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422727,
+  "lat": -3.0536518,
+  "lon": -79.0616178,
+  "tags": {
+    "addr:country": "EC",
+    "addr:state": "Provincia del Azuay",
+    "gns_classification": "PPL",
+    "gns_uni": "-1370365",
+    "name": "Churuguzo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422827,
+  "lat": -2.7590122,
+  "lon": -78.8842079,
+  "tags": {
+    "name": "Cojitambo",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249422880,
+  "lat": -3.0528532,
+  "lon": -79.0904614,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1370926",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Milipamba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423031,
+  "lat": -3.0648781,
+  "lon": -79.0515064,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1371053",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Bellavista",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423214,
+  "lat": -2.7738905,
+  "lon": -78.9044371,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_capital": "county",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "San Nicolas",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423258,
+  "lat": -3.0590780,
+  "lon": -79.1775573,
+  "tags": {
+    "addr:country": "EC",
+    "addr:state": "Provincia del Azuay",
+    "gns_classification": "PPL",
+    "gns_uni": "-1371315",
+    "name": "Durazno",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423280,
+  "lat": -2.9461158,
+  "lon": -78.9259934,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1371350",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "San Antonio de los Laureles",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423283,
+  "lat": -2.8862813,
+  "lon": -78.8529121,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1371361",
+    "name": "Cebada Loma",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423396,
+  "lat": -2.7850690,
+  "lon": -78.9689844,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1371506",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "San Bartolo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423493,
+  "lat": -2.9081421,
+  "lon": -78.8909290,
+  "tags": {
+    "name": "Guayan",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423583,
+  "lat": -3.0420482,
+  "lon": -79.0560559,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1371923",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "San Pedro de Escaleras",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423634,
+  "lat": -2.8947653,
+  "lon": -78.8692205,
+  "tags": {
+    "name": "Uzhoc",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423699,
+  "lat": -3.0071285,
+  "lon": -78.9069169,
+  "tags": {
+    "name": "El Verde",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423734,
+  "lat": -2.8374610,
+  "lon": -78.8517759,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1372344",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pasto Pamba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423750,
+  "lat": -2.9373917,
+  "lon": -78.9080973,
+  "tags": {
+    "name": "Gordeleg",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423755,
+  "lat": -2.9871970,
+  "lon": -78.9063515,
+  "tags": {
+    "name": "San Pedro",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423796,
+  "lat": -2.7657385,
+  "lon": -78.9163666,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1372363",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Guagra Plaza",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249423819,
+  "lat": -2.9833330,
+  "lon": -79.0666670,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1372373",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Guagua Tarqui",
+    "place": "village",
+    "source": "GNS",
+    "wikidata": "Q106203360"
+  }
+},
+{
+  "type": "node",
+  "id": 249424123,
+  "lat": -2.7875201,
+  "lon": -78.8543538,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1372553",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Guarangos Chico",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249424140,
+  "lat": -2.8477228,
+  "lon": -78.8803382,
+  "tags": {
+    "name": "Guanguarcucho",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249426857,
+  "lat": -2.7108883,
+  "lon": -79.3734711,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1374569",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Arquillo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429417,
+  "lat": -2.9620919,
+  "lon": -78.8929031,
+  "tags": {
+    "name": "Monjas",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429447,
+  "lat": -2.8883194,
+  "lon": -78.8780899,
+  "tags": {
+    "gns_classification": "PPL",
+    "name": "Jadán",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429461,
+  "lat": -2.7285167,
+  "lon": -78.8836469,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1375013",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "San Javier La Esperanza",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429469,
+  "lat": -2.7913487,
+  "lon": -78.9911753,
+  "tags": {
+    "name": "Jatumpamba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429631,
+  "lat": -2.9225655,
+  "lon": -78.8818165,
+  "tags": {
+    "name": "Chico Lacolte",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249429879,
+  "lat": -2.9960903,
+  "lon": -79.0144382,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376618",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Morascalle",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249430547,
+  "lat": -3.0256667,
+  "lon": -79.0794987,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376515",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Tulapa",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596158,
+  "lat": -2.7982024,
+  "lon": -78.8678501,
+  "tags": {
+    "is_in:state": "Provincia del Cañar",
+    "name": "Javier Loyola",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596163,
+  "lat": -3.0813229,
+  "lon": -78.8925327,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Ludo",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596164,
+  "lat": -3.0198093,
+  "lon": -79.0873917,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376355",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Machay",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596275,
+  "lat": -2.9178312,
+  "lon": -78.8726912,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376076",
+    "name": "El Carmen de Jadán",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596296,
+  "lat": -2.7001707,
+  "lon": -78.8720422,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376029",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Aguilan",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596364,
+  "lat": -3.0448628,
+  "lon": -79.0881157,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1377726",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Papaloma",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596507,
+  "lat": -2.7057730,
+  "lon": -79.2276431,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1378132",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Patul",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596614,
+  "lat": -2.7338463,
+  "lon": -78.8902096,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1378314",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Pishumasa",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596630,
+  "lat": -2.7254336,
+  "lon": -78.8585799,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1378252",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Chacapamba",
+    "name:es": "Chacapamba. Familia Cuenca",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596635,
+  "lat": -2.9286116,
+  "lon": -78.9241919,
+  "tags": {
+    "name": "El Salado",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596660,
+  "lat": -2.9833330,
+  "lon": -78.9166670,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376795",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Membrillo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596702,
+  "lat": -2.9666670,
+  "lon": -78.9333330,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1376692",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Martínez",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596733,
+  "lat": -2.7661652,
+  "lon": -79.3968614,
+  "tags": {
+    "name": "Molleturo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 249596822,
+  "lat": -2.8929403,
+  "lon": -78.8822504,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1377272",
+    "name": "Hayaloma",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596831,
+  "lat": -2.7326781,
+  "lon": -78.8734286,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1377248",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Mururco Llimpi",
+    "place": "neighbourhood",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249596929,
+  "lat": -2.7027526,
+  "lon": -78.9099812,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Nazón",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249597046,
+  "lat": -3.0307203,
+  "lon": -78.9322648,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1379337",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Quingeo",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249597403,
+  "lat": -3.0094458,
+  "lon": -78.8737909,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1379741",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "La Libertad",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249597449,
+  "lat": -2.9602096,
+  "lon": -78.9332343,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1378396",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "El Chorro",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249597466,
+  "lat": -2.9983115,
+  "lon": -79.3495090,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1378418",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Pimo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598666,
+  "lat": -2.9371903,
+  "lon": -78.8710285,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1380470",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "San José del Lalcote",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598719,
+  "lat": -2.9364878,
+  "lon": -78.9200859,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Santa Ana",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598787,
+  "lat": -2.7560020,
+  "lon": -78.8512414,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1380734",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "San Pedro",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598814,
+  "lat": -2.7164109,
+  "lon": -78.8844544,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1380733",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "San Pedro",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598873,
+  "lat": -3.0684936,
+  "lon": -79.0167636,
+  "tags": {
+    "name": "San Antonio Alto",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249598919,
+  "lat": -3.0592863,
+  "lon": -79.1145754,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1379983",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Coralpamba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599024,
+  "lat": -2.7474877,
+  "lon": -78.8829842,
+  "tags": {
+    "name": "San Miguel de Cojitambo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599050,
+  "lat": -2.7563458,
+  "lon": -78.8738141,
+  "tags": {
+    "name": "San Jacinto de Cojitambo",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599124,
+  "lat": -2.7226055,
+  "lon": -78.8724305,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "San Francisco de Sageo",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599133,
+  "lat": -3.0837187,
+  "lon": -79.0768528,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1380299",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Irquis",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599186,
+  "lat": -2.9886258,
+  "lon": -78.8938324,
+  "tags": {
+    "name": "Sigsicocha",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599270,
+  "lat": -2.9254362,
+  "lon": -78.9157231,
+  "tags": {
+    "name": "Tepal",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599327,
+  "lat": -3.0000000,
+  "lon": -79.3333330,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1381878",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Tambo Siberia",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599426,
+  "lat": -2.8760322,
+  "lon": -78.8611151,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1382339",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Tocte",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599431,
+  "lat": -2.8248968,
+  "lon": -78.8643337,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1382471",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Guachun",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599594,
+  "lat": -3.0621849,
+  "lon": -79.1387740,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1382273",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Trancas",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599622,
+  "lat": -3.0529152,
+  "lon": -79.0147540,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1382257",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Totorillas",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599625,
+  "lat": -2.9037561,
+  "lon": -78.8761513,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1382250",
+    "name": "Granda",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599777,
+  "lat": -3.0339193,
+  "lon": -79.0826071,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1381169",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Sinin",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599838,
+  "lat": -3.0176139,
+  "lon": -78.8651062,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1381643",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Ruisho",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599848,
+  "lat": -2.7866257,
+  "lon": -78.8674356,
+  "tags": {
+    "is_in:state": "Provincia del Cañar",
+    "name": "Rumihurco",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599876,
+  "lat": -2.7906750,
+  "lon": -78.9438037,
+  "tags": {
+    "name": "Shinin",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599960,
+  "lat": -2.7885988,
+  "lon": -78.9259557,
+  "tags": {
+    "name": "Sigsipamba",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249599979,
+  "lat": -3.0962504,
+  "lon": -79.0726751,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1381535",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Fares",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249600527,
+  "lat": -2.9607267,
+  "lon": -79.0499308,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1383263",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Zhucay",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249600541,
+  "lat": -2.8288678,
+  "lon": -78.8993598,
+  "tags": {
+    "gns_classification": "PPL",
+    "gns_uni": "-1383252",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Zumbahuayco",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 249600550,
+  "lat": -2.9308509,
+  "lon": -78.8999895,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Zhidmad",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 470265856,
+  "lat": -3.0524451,
+  "lon": -79.2395135,
+  "tags": {
+    "ISO3166-2": "EC-A",
+    "gns_classification": "ADM1",
+    "name": "Azuay",
+    "name:ru": "Асуай",
+    "place": "state",
+    "ref": "AZ",
+    "source": "GNS",
+    "wikidata": "Q220451",
+    "wikipedia": "es:Provincia de Azuay"
+  }
+},
+{
+  "type": "node",
+  "id": 614402218,
+  "lat": -2.7309234,
+  "lon": -78.8566737,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Cañar",
+    "name": "Macas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 678602108,
+  "lat": -2.7799694,
+  "lon": -78.9767678,
+  "tags": {
+    "name": "El Cisne",
+    "place": "village",
+    "wpt_description": "Comunidad El Cisne"
+  }
+},
+{
+  "type": "node",
+  "id": 773997400,
+  "lat": -2.9378761,
+  "lon": -78.9664970,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "El Valle",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774008059,
+  "lat": -2.8507536,
+  "lon": -79.0148373,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Sinincay",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774008066,
+  "lat": -2.9224661,
+  "lon": -79.0100909,
+  "tags": {
+    "name": "Turi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 774008072,
+  "lat": -2.8214305,
+  "lon": -79.0075185,
+  "tags": {
+    "name": "San José",
+    "place": "hamlet",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774008079,
+  "lat": -2.8953432,
+  "lon": -79.0516977,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "San Joaquín",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774008109,
+  "lat": -2.8050122,
+  "lon": -78.9928202,
+  "tags": {
+    "alt_name": "Jidcay",
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Checa",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774008117,
+  "lat": -3.0136732,
+  "lon": -79.0343357,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Tarqui",
+    "place": "village",
+    "source": "bing"
+  }
+},
+{
+  "type": "node",
+  "id": 774008119,
+  "lat": -2.8628101,
+  "lon": -78.9649104,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Ricaurte",
+    "place": "village",
+    "source": "GNS",
+    "wikidata": "Q7322880",
+    "wikipedia": "es:Ricaurte (parroquia de Cuenca)"
+  }
+},
+{
+  "type": "node",
+  "id": 774008120,
+  "lat": -2.9232797,
+  "lon": -79.0659048,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Baños",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 774502743,
+  "lat": -2.8731780,
+  "lon": -79.0730992,
+  "tags": {
+    "gns_classification": "PPL",
+    "is_in:country": "Ecuador",
+    "is_in:country_code": "EC",
+    "is_in:state": "Provincia del Azuay",
+    "name": "Sayausi",
+    "place": "village",
+    "source": "GNS"
+  }
+},
+{
+  "type": "node",
+  "id": 874868421,
+  "lat": -3.0871161,
+  "lon": -79.0110913,
+  "tags": {
+    "ele": "2689.87",
+    "name": "Cumbe",
+    "place": "village",
+    "wpt_description": "Cumbe"
+  }
+},
+{
+  "type": "node",
+  "id": 940968335,
+  "lat": -3.0263286,
+  "lon": -78.9018270,
+  "tags": {
+    "name": "Punta Hacienda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 940968352,
+  "lat": -3.0433670,
+  "lon": -78.9232836,
+  "tags": {
+    "name": "Cochapamba Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 940968361,
+  "lat": -3.0490060,
+  "lon": -78.9082225,
+  "tags": {
+    "name": "Monjas",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1100398102,
+  "lat": -2.8342467,
+  "lon": -78.8758462,
+  "tags": {
+    "name": "El Descanso",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1237810871,
+  "lat": -2.7915987,
+  "lon": -78.9757151,
+  "tags": {
+    "name": "Parcoloma",
+    "place": "hamlet",
+    "wpt_description": "Comunidad San Luis de Parcoloma"
+  }
+},
+{
+  "type": "node",
+  "id": 1265698660,
+  "lat": -2.7909224,
+  "lon": -78.9697490,
+  "tags": {
+    "name": "San Luis",
+    "place": "hamlet",
+    "wpt_description": "Comunidad de San Luis"
+  }
+},
+{
+  "type": "node",
+  "id": 1325230546,
+  "lat": -2.7854128,
+  "lon": -78.9818620,
+  "tags": {
+    "alt_name": "Santa Marianita",
+    "designation": "Santa Marianita",
+    "name": "Santa Marianita",
+    "place": "hamlet",
+    "population": "500"
+  }
+},
+{
+  "type": "node",
+  "id": 1460174272,
+  "lat": -3.0312300,
+  "lon": -79.0660192,
+  "tags": {
+    "name": "San Agustin",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1569692641,
+  "lat": -2.8778770,
+  "lon": -79.0294906,
+  "tags": {
+    "name": "San Pedro del Cebollar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1569879211,
+  "lat": -2.8837283,
+  "lon": -79.0244247,
+  "tags": {
+    "name": "El Cebollar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1569879249,
+  "lat": -2.8552132,
+  "lon": -79.0386519,
+  "tags": {
+    "name": "Racar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1837760320,
+  "lat": -2.8727609,
+  "lon": -79.0217438,
+  "tags": {
+    "name": "Corazon de Jesus de Pumayunga",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1837898281,
+  "lat": -2.9511403,
+  "lon": -79.2345861,
+  "tags": {
+    "name": "Soldados",
+    "place": "hamlet",
+    "source": "GPS"
+  }
+},
+{
+  "type": "node",
+  "id": 1837910331,
+  "lat": -2.9159338,
+  "lon": -78.9387591,
+  "tags": {
+    "name": "San Miguel de Baguanchi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1847438256,
+  "lat": -2.8598544,
+  "lon": -79.0201341,
+  "tags": {
+    "name": "El Carmen de Sinincay",
+    "place": "village",
+    "wikidata": "Q7524402",
+    "wikipedia": "es:Sinincay (parroquia de Cuenca)"
+  }
+},
+{
+  "type": "node",
+  "id": 1849261610,
+  "lat": -2.8101924,
+  "lon": -78.9351003,
+  "tags": {
+    "name": "Solano",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1849278241,
+  "lat": -2.8439016,
+  "lon": -78.9252002,
+  "tags": {
+    "name": "Zhiquir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1853706492,
+  "lat": -3.0413623,
+  "lon": -79.1018473,
+  "tags": {
+    "addr:city": "Victoria del Portete",
+    "name": "Gualay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1853706510,
+  "lat": -2.9942709,
+  "lon": -79.0756052,
+  "tags": {
+    "name": "Tutupali Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1863791582,
+  "lat": -2.9890248,
+  "lon": -79.0534868,
+  "tags": {
+    "name": "Atucloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1917356741,
+  "lat": -3.0258306,
+  "lon": -79.0084415,
+  "tags": {
+    "name": "Chilca Chapar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2018594183,
+  "lat": -3.0676057,
+  "lon": -79.0751133,
+  "tags": {
+    "name": "Buena Esperanza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2177090473,
+  "lat": -2.7739900,
+  "lon": -78.8672915,
+  "tags": {
+    "name": "Macas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2177104365,
+  "lat": -2.7558979,
+  "lon": -78.8971612,
+  "tags": {
+    "name": "La Villa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2177868642,
+  "lat": -2.7473611,
+  "lon": -78.8913333,
+  "tags": {
+    "name": "Pizhumaza Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2318757452,
+  "lat": -2.7737785,
+  "lon": -78.8522583,
+  "tags": {
+    "name": "Chavay Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2468165427,
+  "lat": -2.8004881,
+  "lon": -78.8532714,
+  "tags": {
+    "name": "Comunidad Cisneros",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2509549293,
+  "lat": -2.8024838,
+  "lon": -78.8886710,
+  "tags": {
+    "name": "El Tablon",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2509549552,
+  "lat": -2.7975861,
+  "lon": -78.8854333,
+  "tags": {
+    "name": "El Cisne",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2533772334,
+  "lat": -2.9441450,
+  "lon": -78.9672394,
+  "tags": {
+    "name": "Paseo Desarrollo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2543917382,
+  "lat": -2.8337864,
+  "lon": -78.9849306,
+  "tags": {
+    "name": "Ochoa León",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2563831838,
+  "lat": -2.7064508,
+  "lon": -78.8618712,
+  "tags": {
+    "name": "Zhindilig",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2563834123,
+  "lat": -2.7084940,
+  "lon": -78.8546375,
+  "tags": {
+    "name": "Quinua",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2618183602,
+  "lat": -2.8695349,
+  "lon": -79.0247917,
+  "tags": {
+    "name": "Pumayunga",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2692169258,
+  "lat": -2.8800063,
+  "lon": -78.9536572,
+  "tags": {
+    "name": "Barrio Virgen de la Nube",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2843025944,
+  "lat": -2.7181640,
+  "lon": -78.8600965,
+  "tags": {
+    "name": "Buil Chacapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2843026201,
+  "lat": -2.7168458,
+  "lon": -78.8566954,
+  "tags": {
+    "name": "Buil Guapan Loma Blanca",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2846580093,
+  "lat": -2.7656830,
+  "lon": -78.8563233,
+  "tags": {
+    "name": "Bellavista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2869081199,
+  "lat": -2.7236897,
+  "lon": -78.8532190,
+  "tags": {
+    "name": "Buil Tabacay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2881842907,
+  "lat": -2.7566432,
+  "lon": -78.9179340,
+  "tags": {
+    "name": "El Rocio",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2899450103,
+  "lat": -2.8713131,
+  "lon": -78.9636168,
+  "tags": {
+    "name": "Barrio San Francisco",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3001651073,
+  "lat": -2.7165951,
+  "lon": -78.8640986,
+  "tags": {
+    "name": "Comunidad la Union",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3015502526,
+  "lat": -2.7521123,
+  "lon": -78.9436728,
+  "tags": {
+    "name": "San José de Bayandel",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3016793408,
+  "lat": -2.7734506,
+  "lon": -78.9191692,
+  "tags": {
+    "name": "Deleg",
+    "place": "town"
+  }
+},
+{
+  "type": "node",
+  "id": 3016858332,
+  "lat": -2.8156246,
+  "lon": -78.9258513,
+  "tags": {
+    "name": "Yolón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017351645,
+  "lat": -2.8144751,
+  "lon": -78.9147341,
+  "tags": {
+    "name": "Caldera",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017359560,
+  "lat": -2.8049298,
+  "lon": -78.9022873,
+  "tags": {
+    "name": "Mesaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017359941,
+  "lat": -2.8092933,
+  "lon": -78.9069081,
+  "tags": {
+    "name": "Corozapal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017360286,
+  "lat": -2.8157015,
+  "lon": -78.9064360,
+  "tags": {
+    "name": "Ayancay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017362647,
+  "lat": -2.7916944,
+  "lon": -78.9060715,
+  "tags": {
+    "name": "Gullancay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017363019,
+  "lat": -2.7755545,
+  "lon": -78.8777950,
+  "tags": {
+    "name": "Corralón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017364081,
+  "lat": -2.7767119,
+  "lon": -78.8864639,
+  "tags": {
+    "name": "San Jose",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017365871,
+  "lat": -2.7835541,
+  "lon": -78.8755219,
+  "tags": {
+    "name": "Pampa Crespo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3017366913,
+  "lat": -2.7537724,
+  "lon": -78.8814470,
+  "tags": {
+    "name": "Pillcomarca",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3017368274,
+  "lat": -2.7356025,
+  "lon": -78.8748349,
+  "tags": {
+    "name": "Mururco",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3017368444,
+  "lat": -2.7340723,
+  "lon": -78.8654760,
+  "tags": {
+    "name": "Quimandel",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3019282366,
+  "lat": -2.8046000,
+  "lon": -78.9447142,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3025049134,
+  "lat": -2.8445934,
+  "lon": -78.9997063,
+  "tags": {
+    "name": "Mayancela",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3095043937,
+  "lat": -2.7742285,
+  "lon": -78.9512907,
+  "tags": {
+    "name": "Patrón Santiago",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3134601092,
+  "lat": -2.8321629,
+  "lon": -78.8873918,
+  "tags": {
+    "name": "Rayoloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3179364285,
+  "lat": -2.7550071,
+  "lon": -78.8586987,
+  "tags": {
+    "name": "Virgen Pamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3251566777,
+  "lat": -2.7454166,
+  "lon": -78.9168518,
+  "tags": {
+    "name": "Gulaquin",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3387890992,
+  "lat": -2.7269848,
+  "lon": -78.9138327,
+  "tags": {
+    "name": "Turupamba",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3443960337,
+  "lat": -2.7280365,
+  "lon": -78.8923250,
+  "tags": {
+    "name": "San Luis Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3443961537,
+  "lat": -2.7288328,
+  "lon": -78.9076170,
+  "tags": {
+    "name": "Parco",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3443983943,
+  "lat": -2.7339768,
+  "lon": -78.9046343,
+  "tags": {
+    "name": "San Luis de Mangan",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3444102422,
+  "lat": -2.7233919,
+  "lon": -78.9067470,
+  "tags": {
+    "name": "Cochahuayco de Turupamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3444114493,
+  "lat": -2.7296377,
+  "lon": -78.9007026,
+  "tags": {
+    "name": "San Luis Alto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3444155740,
+  "lat": -2.7996718,
+  "lon": -78.8597166,
+  "tags": {
+    "name": "Guarangos Grande",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3474263447,
+  "lat": -2.9699934,
+  "lon": -78.9912182,
+  "tags": {
+    "name": "Totoracocha de El Valle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3604227515,
+  "lat": -2.7053484,
+  "lon": -78.8789579,
+  "tags": {
+    "name": "Llavazhi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3664447255,
+  "lat": -2.7623879,
+  "lon": -78.9125128,
+  "tags": {
+    "name": "Jerusalen",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3664465739,
+  "lat": -2.7834981,
+  "lon": -78.9407545,
+  "tags": {
+    "name": "Hornapala",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3664473437,
+  "lat": -2.8178198,
+  "lon": -78.9571998,
+  "tags": {
+    "name": "Cristo Rey",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3665270189,
+  "lat": -2.7786164,
+  "lon": -78.9607678,
+  "tags": {
+    "alt_name": "CORAZON DE JESUS",
+    "name": "Tablon",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3665274956,
+  "lat": -2.7723930,
+  "lon": -78.9576095,
+  "tags": {
+    "name": "San Jacinto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3665376102,
+  "lat": -2.7247923,
+  "lon": -78.9500370,
+  "tags": {
+    "name": "MATAQUILCANA",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665377864,
+  "lat": -2.7181359,
+  "lon": -78.9471026,
+  "tags": {
+    "name": "MANGAN DE LOS CALLES",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665378806,
+  "lat": -2.7364735,
+  "lon": -78.9416081,
+  "tags": {
+    "name": "TURA PANA",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665380825,
+  "lat": -2.7347374,
+  "lon": -78.9530625,
+  "tags": {
+    "name": "MATAQUILCANA",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665383866,
+  "lat": -2.7224400,
+  "lon": -78.9552270,
+  "tags": {
+    "name": "PUCHUE LOMA",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665387637,
+  "lat": -2.7220301,
+  "lon": -78.9491310,
+  "tags": {
+    "name": "Cruz Verde",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3665389004,
+  "lat": -2.7423891,
+  "lon": -78.9379067,
+  "tags": {
+    "name": "Bucte",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3665472301,
+  "lat": -2.7114866,
+  "lon": -78.9401827,
+  "tags": {
+    "name": "San José de Mangán",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3666653534,
+  "lat": -2.7046574,
+  "lon": -78.9372387,
+  "tags": {
+    "name": "SAN JOSE DE MANGAN BAJO",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3666653676,
+  "lat": -2.7010941,
+  "lon": -78.9355483,
+  "tags": {
+    "name": "LA Y DE PLAYA DE FATIMA",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3666654437,
+  "lat": -2.7028999,
+  "lon": -78.9430223,
+  "tags": {
+    "name": "La Ponderosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3666684903,
+  "lat": -2.7022446,
+  "lon": -78.9332723,
+  "tags": {
+    "name": "Playa de Fatima",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3716885209,
+  "lat": -2.7637389,
+  "lon": -78.9250081,
+  "tags": {
+    "name": "Chaguarpamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3716887858,
+  "lat": -2.7533338,
+  "lon": -78.9253273,
+  "tags": {
+    "name": "La Colina",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3717928246,
+  "lat": -2.7409476,
+  "lon": -78.9452728,
+  "tags": {
+    "name": "Lanzacay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3790319439,
+  "lat": -2.8707968,
+  "lon": -78.9961448,
+  "tags": {
+    "name": "Virgen de las Nieves",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3889592800,
+  "lat": -2.7676009,
+  "lon": -78.9375945,
+  "tags": {
+    "name": "CHANCHUN",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3919866654,
+  "lat": -2.7219021,
+  "lon": -78.9125280,
+  "tags": {
+    "name": "Cristo Rey",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3919922722,
+  "lat": -2.7552644,
+  "lon": -78.9547870,
+  "tags": {
+    "name": "Surampalti",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3919949282,
+  "lat": -2.7141120,
+  "lon": -78.8995901,
+  "tags": {
+    "name": "San Pedro El Rosario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3919951862,
+  "lat": -2.7117513,
+  "lon": -78.9082456,
+  "tags": {
+    "name": "Verdeloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3936683977,
+  "lat": -2.7936624,
+  "lon": -79.2755203,
+  "tags": {
+    "name": "Guagrahuma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3939818270,
+  "lat": -2.7249793,
+  "lon": -79.2322000,
+  "tags": {
+    "name": "Baute",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882403,
+  "lat": -2.9625139,
+  "lon": -79.2664750,
+  "tags": {
+    "name": "Galgal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882404,
+  "lat": -2.9456056,
+  "lon": -79.1794547,
+  "tags": {
+    "name": "Hacienda Pucan",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882405,
+  "lat": -2.9639325,
+  "lon": -79.2807395,
+  "tags": {
+    "name": "La Y",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882407,
+  "lat": -2.9315265,
+  "lon": -79.2086263,
+  "tags": {
+    "name": "Pumamaqui",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882408,
+  "lat": -2.9395983,
+  "lon": -79.2203003,
+  "tags": {
+    "name": "Soldados Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3941882409,
+  "lat": -2.9387820,
+  "lon": -79.1431282,
+  "tags": {
+    "name": "Sustag",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3957352076,
+  "lat": -2.9262558,
+  "lon": -78.9759014,
+  "tags": {
+    "name": "Chilcapamba",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3969458763,
+  "lat": -2.7014404,
+  "lon": -78.9003746,
+  "tags": {
+    "name": "El Empalme",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4042750076,
+  "lat": -2.8199222,
+  "lon": -78.8823834,
+  "tags": {
+    "name": "Zhullin Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4084335780,
+  "lat": -2.7058049,
+  "lon": -78.9135139,
+  "tags": {
+    "name": "La Colina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4183936720,
+  "lat": -2.9188903,
+  "lon": -78.9608073,
+  "tags": {
+    "name": "Guncay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4183940565,
+  "lat": -2.9114498,
+  "lon": -78.9701720,
+  "tags": {
+    "name": "El Aguacate",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4184020705,
+  "lat": -2.7452424,
+  "lon": -78.8595413,
+  "tags": {
+    "name": "Tres Aguas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4184065267,
+  "lat": -2.9159294,
+  "lon": -78.9687261,
+  "tags": {
+    "name": "Los Geranios",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4223032392,
+  "lat": -2.9084974,
+  "lon": -79.0766765,
+  "tags": {
+    "addr:street": "Vía a Soldados",
+    "amenity": "community_centre",
+    "name": "San José Barabon",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4273466338,
+  "lat": -2.8658518,
+  "lon": -79.0178399,
+  "tags": {
+    "name": "San José",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4328077714,
+  "lat": -3.0122062,
+  "lon": -79.3841609,
+  "tags": {
+    "name": "Tangeo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4353317495,
+  "lat": -2.9076208,
+  "lon": -79.0600921,
+  "tags": {
+    "description": "nueva",
+    "name": "Barrio Los Tilos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4426774594,
+  "lat": -2.8123469,
+  "lon": -78.9560858,
+  "tags": {
+    "addr:street": "Via Deleg Cuenca",
+    "name": "San Vicente de Sidcay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4459685139,
+  "lat": -2.9230560,
+  "lon": -78.9587450,
+  "tags": {
+    "name": "Urbanización Santa Sofia",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4459687393,
+  "lat": -2.9268489,
+  "lon": -78.9621417,
+  "tags": {
+    "name": "El Despacho",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4459694371,
+  "lat": -2.9252236,
+  "lon": -78.9730608,
+  "tags": {
+    "name": "Primero de Enero",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4475880085,
+  "lat": -2.8703561,
+  "lon": -78.9942416,
+  "tags": {
+    "name": "El Tablon de Miraflores",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4475887145,
+  "lat": -2.8633054,
+  "lon": -78.9949014,
+  "tags": {
+    "name": "El Tablon de las Orquideas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4475887146,
+  "lat": -2.8677135,
+  "lon": -78.9909559,
+  "tags": {
+    "name": "Los Trigales",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4510918762,
+  "lat": -2.7657513,
+  "lon": -78.8713533,
+  "tags": {
+    "name": "Chapte",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4510972139,
+  "lat": -2.7465640,
+  "lon": -78.9089932,
+  "tags": {
+    "name": "Chucurin",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4510985090,
+  "lat": -2.7396961,
+  "lon": -78.8837432,
+  "tags": {
+    "name": "Shunzhi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4510989868,
+  "lat": -2.7333602,
+  "lon": -78.8580645,
+  "tags": {
+    "name": "San Pablo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4511041277,
+  "lat": -2.8106405,
+  "lon": -78.8858616,
+  "tags": {
+    "name": "El Carmen de Javier Loyola",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4764313221,
+  "lat": -2.8671994,
+  "lon": -78.9772327,
+  "tags": {
+    "name": "Ciudadela de los Medicos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4992647822,
+  "lat": -2.8135720,
+  "lon": -78.9638451,
+  "tags": {
+    "addr:street": "Via Deleg Cuenca",
+    "amenity": "community_centre",
+    "name": "Pueblo Viejo",
+    "name:es": "Pueblo Viejo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5029898474,
+  "lat": -3.0024675,
+  "lon": -79.0219838,
+  "tags": {
+    "name": "Tañiloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5060780765,
+  "lat": -2.8430216,
+  "lon": -78.9811561,
+  "tags": {
+    "name": "San Miguel",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5060789525,
+  "lat": -2.8519693,
+  "lon": -78.9816287,
+  "tags": {
+    "name": "Los Angeles",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5108825915,
+  "lat": -2.9792226,
+  "lon": -78.9977279,
+  "tags": {
+    "name": "Gullanzhapa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5272990919,
+  "lat": -2.7060916,
+  "lon": -78.8945169,
+  "tags": {
+    "name": "El Tope",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5408168089,
+  "lat": -2.7878585,
+  "lon": -78.9621431,
+  "tags": {
+    "alt_name": "Santa Rosa",
+    "name": "Octavio Cordero Palacios (Santa Rosa)",
+    "place": "village",
+    "population": "1000"
+  }
+},
+{
+  "type": "node",
+  "id": 5470077924,
+  "lat": -2.9025598,
+  "lon": -78.9821503,
+  "tags": {
+    "name": "Ciudadela El Cisne",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5470077925,
+  "lat": -2.9007287,
+  "lon": -78.9834032,
+  "tags": {
+    "name": "Barrio La Policía",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096451,
+  "lat": -2.9210381,
+  "lon": -78.8613010,
+  "tags": {
+    "name": "El Tablon",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096452,
+  "lat": -2.9276063,
+  "lon": -78.8586670,
+  "tags": {
+    "name": "Yudo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096453,
+  "lat": -2.9082123,
+  "lon": -78.8643748,
+  "tags": {
+    "name": "Bayshun",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096454,
+  "lat": -2.8960453,
+  "lon": -78.8758278,
+  "tags": {
+    "name": "Soyala",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096455,
+  "lat": -2.8836264,
+  "lon": -78.8717616,
+  "tags": {
+    "name": "Lulcay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096456,
+  "lat": -2.8750434,
+  "lon": -78.8705170,
+  "tags": {
+    "name": "Vegaspamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494096460,
+  "lat": -2.8792224,
+  "lon": -78.8817823,
+  "tags": {
+    "name": "El Progreso",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494100520,
+  "lat": -2.9615129,
+  "lon": -78.8828874,
+  "tags": {
+    "name": "Huasirrupanga",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5494100521,
+  "lat": -2.9494590,
+  "lon": -78.8991952,
+  "tags": {
+    "name": "Bellavista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5649661471,
+  "lat": -2.9280967,
+  "lon": -78.9728004,
+  "tags": {
+    "name": "El bosque de Chilcapamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5649665346,
+  "lat": -2.9289961,
+  "lon": -78.9709199,
+  "tags": {
+    "name": "San Juan Loma",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5675750569,
+  "lat": -2.8693836,
+  "lon": -78.9655885,
+  "tags": {
+    "name": "Las Cuatro Esquinas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5711533106,
+  "lat": -2.7760005,
+  "lon": -78.8615660,
+  "tags": {
+    "name": "Chavay Alto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122609,
+  "lat": -2.8011696,
+  "lon": -78.9585042,
+  "tags": {
+    "name": "Adobepamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122610,
+  "lat": -2.7942147,
+  "lon": -78.9517582,
+  "tags": {
+    "name": "Azhapud",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122611,
+  "lat": -2.7793409,
+  "lon": -78.9671624,
+  "tags": {
+    "name": "San Vicente",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122612,
+  "lat": -2.7755152,
+  "lon": -78.9728701,
+  "tags": {
+    "name": "Virgen de la Nube",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122613,
+  "lat": -2.7724155,
+  "lon": -78.9700297,
+  "tags": {
+    "name": "Cristo del Consuelo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122614,
+  "lat": -2.7631539,
+  "lon": -78.9694986,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721122615,
+  "lat": -2.7631003,
+  "lon": -78.9640135,
+  "tags": {
+    "name": "Surampalti El Rocío",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721167419,
+  "lat": -2.7925592,
+  "lon": -78.8545257,
+  "tags": {
+    "name": "Cisneros",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5721167420,
+  "lat": -2.8205976,
+  "lon": -78.8591230,
+  "tags": {
+    "name": "Cristo Rey",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728585871,
+  "lat": -2.7140237,
+  "lon": -78.9294291,
+  "tags": {
+    "name": "Flor de Bosque",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728585872,
+  "lat": -2.7079580,
+  "lon": -78.9201808,
+  "tags": {
+    "name": "Ayaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728585873,
+  "lat": -2.7153901,
+  "lon": -78.9111257,
+  "tags": {
+    "name": "Jabaspamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728589477,
+  "lat": -2.7291718,
+  "lon": -78.8872218,
+  "tags": {
+    "name": "Monroy",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728589485,
+  "lat": -2.7383720,
+  "lon": -78.8947964,
+  "tags": {
+    "name": "Rayoloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728589512,
+  "lat": -2.7286199,
+  "lon": -78.8787568,
+  "tags": {
+    "name": "Jerez Calchur",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5728589557,
+  "lat": -2.7091583,
+  "lon": -78.8791537,
+  "tags": {
+    "name": "Gulanza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375567,
+  "lat": -2.8421469,
+  "lon": -78.8558776,
+  "tags": {
+    "name": "San Pablo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375568,
+  "lat": -2.8330439,
+  "lon": -78.8559312,
+  "tags": {
+    "name": "Zhuntahual",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375569,
+  "lat": -2.8329528,
+  "lon": -78.8711286,
+  "tags": {
+    "name": "Shinampungo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375570,
+  "lat": -2.8298238,
+  "lon": -78.8775444,
+  "tags": {
+    "name": "La Victoria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375571,
+  "lat": -2.8232551,
+  "lon": -78.8708711,
+  "tags": {
+    "name": "Chitahurco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375572,
+  "lat": -2.8291649,
+  "lon": -78.8738269,
+  "tags": {
+    "name": "Pampa Negra",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375573,
+  "lat": -2.8297167,
+  "lon": -78.8669336,
+  "tags": {
+    "name": "Tahual",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375574,
+  "lat": -2.8287308,
+  "lon": -78.8555503,
+  "tags": {
+    "name": "La Ramada",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5743375577,
+  "lat": -2.8260305,
+  "lon": -78.8505185,
+  "tags": {
+    "name": "Llacazhun",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5757014170,
+  "lat": -2.8678610,
+  "lon": -78.8857502,
+  "tags": {
+    "name": "Sector Las Minas",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 5946616713,
+  "lat": -3.0637137,
+  "lon": -79.0658531,
+  "tags": {
+    "name": "Callejón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5946616714,
+  "lat": -3.0866912,
+  "lon": -79.0453127,
+  "tags": {
+    "name": "San Vicente de Arrayán",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5946616715,
+  "lat": -3.0977901,
+  "lon": -79.0445617,
+  "tags": {
+    "name": "San Pedro de Arrayán",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5947190822,
+  "lat": -3.0382323,
+  "lon": -79.0531716,
+  "tags": {
+    "name": "Estación de Cumbe",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5947198437,
+  "lat": -3.0597918,
+  "lon": -79.0641145,
+  "tags": {
+    "name": "Victoria del Portete",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5947230554,
+  "lat": -3.0728914,
+  "lon": -79.0817293,
+  "tags": {
+    "name": "Irquis Ceraturo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5950069319,
+  "lat": -3.0720876,
+  "lon": -79.0429108,
+  "tags": {
+    "name": "Zhizho",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5950084319,
+  "lat": -3.0796861,
+  "lon": -79.0581564,
+  "tags": {
+    "name": "Colegio Álamos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5950180363,
+  "lat": -3.0877663,
+  "lon": -79.0870220,
+  "tags": {
+    "name": "Descanso de Sucre",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6003909759,
+  "lat": -2.9253486,
+  "lon": -79.0365472,
+  "tags": {
+    "name": "Carmen de Guzho",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6088215359,
+  "lat": -2.9058957,
+  "lon": -78.9112803,
+  "tags": {
+    "name": "Torreos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6088216135,
+  "lat": -2.8773231,
+  "lon": -78.9295579,
+  "tags": {
+    "name": "San Vicente",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6088285842,
+  "lat": -2.8666283,
+  "lon": -78.9300084,
+  "tags": {
+    "name": "Nulti",
+    "place": "village",
+    "wikidata": "Q7069016",
+    "wikipedia": "es:Nulti"
+  }
+},
+{
+  "type": "node",
+  "id": 6088286206,
+  "lat": -2.8626090,
+  "lon": -78.8657050,
+  "tags": {
+    "name": "Chocarsi Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6088286270,
+  "lat": -2.8949019,
+  "lon": -78.9240503,
+  "tags": {
+    "name": "Quituiña",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6088286271,
+  "lat": -2.8998459,
+  "lon": -78.9347227,
+  "tags": {
+    "name": "Paccha",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6121720965,
+  "lat": -2.8923322,
+  "lon": -78.9368559,
+  "tags": {
+    "name": "Union y Progreso",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6139429323,
+  "lat": -2.8915619,
+  "lon": -78.9322254,
+  "tags": {
+    "name": "Auzhangata",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6195388202,
+  "lat": -3.0690812,
+  "lon": -79.0608358,
+  "tags": {
+    "name": "Conferencia",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6195388203,
+  "lat": -3.0697240,
+  "lon": -79.0718866,
+  "tags": {
+    "name": "Mataquillcana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6196595890,
+  "lat": -3.0958645,
+  "lon": -79.3555033,
+  "tags": {
+    "ele": "3566",
+    "name": "Cuevas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203418535,
+  "lat": -2.8540626,
+  "lon": -79.3918419,
+  "tags": {
+    "name": "Llano Largo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203418536,
+  "lat": -2.8542287,
+  "lon": -79.3765640,
+  "tags": {
+    "name": "Canoas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203419749,
+  "lat": -2.9022869,
+  "lon": -79.3365133,
+  "tags": {
+    "name": "Angas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203419922,
+  "lat": -2.9356826,
+  "lon": -79.3834760,
+  "tags": {
+    "name": "Habas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203420290,
+  "lat": -2.9839568,
+  "lon": -79.3892951,
+  "tags": {
+    "name": "Cascajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770862,
+  "lat": -2.8215084,
+  "lon": -79.3657923,
+  "tags": {
+    "name": "Rio Blanco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770863,
+  "lat": -2.8027502,
+  "lon": -79.3029911,
+  "tags": {
+    "name": "Miguir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770864,
+  "lat": -2.8012071,
+  "lon": -79.3439269,
+  "tags": {
+    "name": "Nipalay",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770865,
+  "lat": -2.7959509,
+  "lon": -79.3518340,
+  "tags": {
+    "name": "Los Cabos del Carmen",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770866,
+  "lat": -2.7849668,
+  "lon": -79.3608678,
+  "tags": {
+    "name": "Santa Maria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770867,
+  "lat": -2.7366413,
+  "lon": -79.3815422,
+  "tags": {
+    "name": "San José de Huigra",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203770868,
+  "lat": -2.7419728,
+  "lon": -79.3944383,
+  "tags": {
+    "name": "San Felipe de Suru",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6203771386,
+  "lat": -2.7748400,
+  "lon": -79.3939233,
+  "tags": {
+    "name": "Castillo Loma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226421,
+  "lat": -3.0800946,
+  "lon": -78.8591767,
+  "tags": {
+    "name": "Buena Vista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226422,
+  "lat": -3.0847013,
+  "lon": -78.8708174,
+  "tags": {
+    "name": "Loma Larga",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226423,
+  "lat": -3.0946968,
+  "lon": -78.8819218,
+  "tags": {
+    "name": "Virgen Pamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226424,
+  "lat": -3.0960788,
+  "lon": -78.8902259,
+  "tags": {
+    "name": "Iguila",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226425,
+  "lat": -3.0893830,
+  "lon": -78.8953328,
+  "tags": {
+    "name": "Morocho Quigua",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226429,
+  "lat": -3.0979964,
+  "lon": -78.9087975,
+  "tags": {
+    "name": "Cazhapugro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226430,
+  "lat": -3.0924363,
+  "lon": -78.9045918,
+  "tags": {
+    "name": "Purana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226436,
+  "lat": -3.0848299,
+  "lon": -78.8988519,
+  "tags": {
+    "name": "Rumipamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226437,
+  "lat": -3.0745236,
+  "lon": -78.8880158,
+  "tags": {
+    "name": "Capizhapa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226438,
+  "lat": -3.0659529,
+  "lon": -78.8808489,
+  "tags": {
+    "name": "Collana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226439,
+  "lat": -3.0528235,
+  "lon": -78.8794220,
+  "tags": {
+    "name": "1 de Enero",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226440,
+  "lat": -3.0488540,
+  "lon": -78.8725019,
+  "tags": {
+    "name": "La Paz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6204226441,
+  "lat": -3.0439043,
+  "lon": -78.8726306,
+  "tags": {
+    "name": "Tucto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6205830707,
+  "lat": -3.0327406,
+  "lon": -78.8547564,
+  "tags": {
+    "name": "Iñazari",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6205830713,
+  "lat": -3.0272444,
+  "lon": -78.8647449,
+  "tags": {
+    "name": "Rumipamba Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6205830714,
+  "lat": -3.0231731,
+  "lon": -78.8535547,
+  "tags": {
+    "name": "Taguan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6217483688,
+  "lat": -2.8577893,
+  "lon": -78.8814976,
+  "tags": {
+    "name": "San Juanpamba",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6275727827,
+  "lat": -2.8767090,
+  "lon": -78.9054074,
+  "tags": {
+    "name": "Puicay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6308419587,
+  "lat": -3.0793174,
+  "lon": -78.9460177,
+  "tags": {
+    "name": "Jabaspamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6321997131,
+  "lat": -2.9053550,
+  "lon": -78.9348865,
+  "tags": {
+    "name": "Peñasol",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6341994193,
+  "lat": -2.8913616,
+  "lon": -78.9408552,
+  "tags": {
+    "name": "Los Naranjos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6341994194,
+  "lat": -2.8960562,
+  "lon": -78.9449587,
+  "tags": {
+    "name": "Cabullín",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6343616713,
+  "lat": -2.8876777,
+  "lon": -78.9278787,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6343616747,
+  "lat": -2.8769738,
+  "lon": -78.9230169,
+  "tags": {
+    "name": "El Arenal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6355667173,
+  "lat": -2.8521157,
+  "lon": -78.8943735,
+  "tags": {
+    "name": "El Molle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6356674806,
+  "lat": -2.8907298,
+  "lon": -78.9493138,
+  "tags": {
+    "name": "Higospamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6365984404,
+  "lat": -2.8808424,
+  "lon": -78.9400949,
+  "tags": {
+    "name": "Colinas de Ucubamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6365984405,
+  "lat": -2.8864681,
+  "lon": -78.9451007,
+  "tags": {
+    "name": "Ucubamba Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6365984406,
+  "lat": -2.8836299,
+  "lon": -78.9321596,
+  "tags": {
+    "name": "Viola",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6368576643,
+  "lat": -2.8686470,
+  "lon": -78.9204400,
+  "tags": {
+    "name": "Allpayacu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6382061953,
+  "lat": -2.8546890,
+  "lon": -78.8771972,
+  "tags": {
+    "name": "Yuquispamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6383930351,
+  "lat": -2.8756958,
+  "lon": -78.8937948,
+  "tags": {
+    "name": "Llatcón",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6383930366,
+  "lat": -2.8593938,
+  "lon": -78.8699177,
+  "tags": {
+    "name": "Chocarsi Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6388117745,
+  "lat": -2.8581736,
+  "lon": -78.9084964,
+  "tags": {
+    "name": "Barrio San Miguel",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6388117747,
+  "lat": -2.8655074,
+  "lon": -78.9047231,
+  "tags": {
+    "name": "Caluzarin",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6389669605,
+  "lat": -2.8684825,
+  "lon": -78.9115885,
+  "tags": {
+    "name": "El Tablón",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6389857987,
+  "lat": -2.8845779,
+  "lon": -78.9417992,
+  "tags": {
+    "name": "Cuatro Esquinas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6389857988,
+  "lat": -2.9019796,
+  "lon": -78.9332144,
+  "tags": {
+    "name": "Michica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6391380941,
+  "lat": -2.9028355,
+  "lon": -78.9561823,
+  "tags": {
+    "name": "Baguanchi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6391381438,
+  "lat": -2.8805479,
+  "lon": -78.9426033,
+  "tags": {
+    "name": "Poligono de Tiro",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402166895,
+  "lat": -2.8884958,
+  "lon": -78.9367127,
+  "tags": {
+    "name": "Naranjos Tres Esquinas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6402171572,
+  "lat": -2.9014538,
+  "lon": -78.9483845,
+  "tags": {
+    "name": "Pavos Reales",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402647919,
+  "lat": -2.8685196,
+  "lon": -78.8691365,
+  "tags": {
+    "name": "Huertas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402647920,
+  "lat": -2.8534269,
+  "lon": -78.8662621,
+  "tags": {
+    "name": "Tejado",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402647921,
+  "lat": -2.8578183,
+  "lon": -78.8584119,
+  "tags": {
+    "name": "Zhizhio",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402647922,
+  "lat": -2.8681130,
+  "lon": -78.8586363,
+  "tags": {
+    "name": "Chitapamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402647923,
+  "lat": -2.8666853,
+  "lon": -78.8804616,
+  "tags": {
+    "name": "Tunasloma",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6402650408,
+  "lat": -2.8789589,
+  "lon": -78.9178289,
+  "tags": {
+    "name": "Aguacolla",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215028,
+  "lat": -2.8749762,
+  "lon": -78.9155746,
+  "tags": {
+    "name": "Cashaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215486,
+  "lat": -2.8672411,
+  "lon": -78.9243964,
+  "tags": {
+    "name": "Samana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215487,
+  "lat": -2.8714814,
+  "lon": -78.9257426,
+  "tags": {
+    "name": "Comosloma",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215488,
+  "lat": -2.8638082,
+  "lon": -78.9228994,
+  "tags": {
+    "name": "Santa Cecilia",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215489,
+  "lat": -2.8665960,
+  "lon": -78.9269998,
+  "tags": {
+    "name": "Pucay",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6403215490,
+  "lat": -2.8627449,
+  "lon": -78.9280699,
+  "tags": {
+    "name": "Ventanillas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6417804484,
+  "lat": -2.8983695,
+  "lon": -78.9590414,
+  "tags": {
+    "name": "Reina del Cisne",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6417804885,
+  "lat": -2.8704190,
+  "lon": -78.9287018,
+  "tags": {
+    "name": "Loma De Nulti Alto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6417804889,
+  "lat": -2.8692604,
+  "lon": -78.9310811,
+  "tags": {
+    "name": "Halzhi",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6423337300,
+  "lat": -2.8846168,
+  "lon": -79.0182890,
+  "tags": {
+    "name": "Urbanización Del Molino del Arco",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6426776327,
+  "lat": -2.8602056,
+  "lon": -78.8773982,
+  "tags": {
+    "name": "Buriña",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6495596561,
+  "lat": -2.8773800,
+  "lon": -78.9452704,
+  "tags": {
+    "name": "Ucubamba",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 6577076191,
+  "lat": -2.8217804,
+  "lon": -78.9608239,
+  "tags": {
+    "name": "El Guabo de Sidcay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6595292540,
+  "lat": -2.8868511,
+  "lon": -78.9038165,
+  "tags": {
+    "name": "Guagualzhumi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6606671215,
+  "lat": -2.8593431,
+  "lon": -78.9018209,
+  "tags": {
+    "name": "Apangoras",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6659681549,
+  "lat": -2.8909711,
+  "lon": -78.8708911,
+  "tags": {
+    "name": "Bellavista de Jadan",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6723962196,
+  "lat": -2.7004455,
+  "lon": -79.2619157,
+  "tags": {
+    "name": "Huahualcay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6779792818,
+  "lat": -2.8855162,
+  "lon": -78.9012299,
+  "tags": {
+    "name": "Virgen del Rosario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6793262466,
+  "lat": -2.9693803,
+  "lon": -79.0228396,
+  "tags": {
+    "name": "Acchayacu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6815729310,
+  "lat": -2.8940875,
+  "lon": -78.9005440,
+  "tags": {
+    "name": "Shiran",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6815729330,
+  "lat": -2.8571664,
+  "lon": -78.9223859,
+  "tags": {
+    "name": "Colinas de Chaullabamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6980423451,
+  "lat": -2.8222960,
+  "lon": -78.9733610,
+  "tags": {
+    "name": "La Caldera",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6981456108,
+  "lat": -2.8372874,
+  "lon": -78.9417619,
+  "tags": {
+    "name": "Llacao",
+    "place": "village",
+    "wikidata": "Q6661027",
+    "wikipedia": "es:Llacao (parroquia de Cuenca)"
+  }
+},
+{
+  "type": "node",
+  "id": 7027378685,
+  "lat": -2.9415086,
+  "lon": -78.9582310,
+  "tags": {
+    "name": "Laguna del sol",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430336,
+  "lat": -2.8727289,
+  "lon": -79.0542484,
+  "tags": {
+    "name": "San Miguel de Putusí",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430337,
+  "lat": -2.8686999,
+  "lon": -79.0669728,
+  "tags": {
+    "name": "Buenos Aires",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430338,
+  "lat": -2.8650138,
+  "lon": -79.0726590,
+  "tags": {
+    "name": "Bellavista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430339,
+  "lat": -2.8756864,
+  "lon": -79.0633464,
+  "tags": {
+    "name": "La Libertad",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430340,
+  "lat": -2.8680356,
+  "lon": -79.0790963,
+  "tags": {
+    "name": "San Vicente",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430341,
+  "lat": -2.8709609,
+  "lon": -79.0788925,
+  "tags": {
+    "name": "Los Ramales",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430342,
+  "lat": -2.8241070,
+  "lon": -79.1413183,
+  "tags": {
+    "name": "Llulluchas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430343,
+  "lat": -2.8586703,
+  "lon": -79.0923357,
+  "tags": {
+    "name": "Corazón de Jesús",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430344,
+  "lat": -2.8537680,
+  "lon": -79.1034293,
+  "tags": {
+    "name": "Marianza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7052430345,
+  "lat": -2.8667283,
+  "lon": -79.0860701,
+  "tags": {
+    "name": "Gulag",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7132194961,
+  "lat": -2.9197487,
+  "lon": -78.8936023,
+  "tags": {
+    "name": "Cazhapata",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7132256443,
+  "lat": -2.9229141,
+  "lon": -78.8982820,
+  "tags": {
+    "name": "Guanduj",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7612824442,
+  "lat": -2.7726452,
+  "lon": -78.8735866,
+  "tags": {
+    "name": "San Agustin",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7695380094,
+  "lat": -2.8417912,
+  "lon": -78.9770505,
+  "tags": {
+    "name": "San Jacinto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8725892447,
+  "lat": -2.9592773,
+  "lon": -79.0141369,
+  "tags": {
+    "name": "Patapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8726229032,
+  "lat": -2.9619857,
+  "lon": -79.0228030,
+  "tags": {
+    "name": "Santa Anita",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8726229033,
+  "lat": -2.9567254,
+  "lon": -79.0255470,
+  "tags": {
+    "name": "Corazón de Jesús",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8891297851,
+  "lat": -2.8591040,
+  "lon": -78.9902353,
+  "tags": {
+    "name": "Ciudadela El Rosal",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9042294271,
+  "lat": -2.8701254,
+  "lon": -79.0740892,
+  "tags": {
+    "name": "Corazón de Jesús",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9629663027,
+  "lat": -2.8683279,
+  "lon": -79.0089038,
+  "tags": {
+    "name": "Chicta rrumi",
+    "place": "neighbourhood",
+    "population": "0"
+  }
+},
+{
+  "type": "node",
+  "id": 9629690391,
+  "lat": -2.8692903,
+  "lon": -79.0146674,
+  "tags": {
+    "name": "Yanaturo Alto",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9629702415,
+  "lat": -2.8820522,
+  "lon": -79.0085821,
+  "tags": {
+    "name": "Barrio Lazareto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9629704075,
+  "lat": -2.8759782,
+  "lon": -79.0102579,
+  "tags": {
+    "name": "Yanaturo Bajo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9629742104,
+  "lat": -2.8628312,
+  "lon": -79.0075016,
+  "tags": {
+    "name": "Cruce del Carmen",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9630132473,
+  "lat": -2.7812758,
+  "lon": -78.8577311,
+  "tags": {
+    "name": "Chavay Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9652874486,
+  "lat": -2.8056835,
+  "lon": -78.9781931,
+  "tags": {
+    "name": "Bibin",
+    "place": "hamlet",
+    "population": "1200",
+    "source": "https://en.m.wikipedia.org/wiki/Sidcay"
+  }
+},
+{
+  "type": "node",
+  "id": 9653200161,
+  "lat": -2.8199756,
+  "lon": -78.9790227,
+  "tags": {
+    "name": "San Jose",
+    "place": "hamlet",
+    "population": "1300"
+  }
+},
+{
+  "type": "node",
+  "id": 9738045240,
+  "lat": -2.8457978,
+  "lon": -78.9719837,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "neighbourhood",
+    "population": "4000"
+  }
+},
+{
+  "type": "node",
+  "id": 9872485915,
+  "lat": -2.9259611,
+  "lon": -79.0399670,
+  "tags": {
+    "name": "Condominio Galicia",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9885635349,
+  "lat": -2.9119041,
+  "lon": -78.9563942,
+  "tags": {
+    "name": "Carapungo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9888741053,
+  "lat": -2.9263295,
+  "lon": -78.9596753,
+  "tags": {
+    "name": "Despacho del Valle",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9897742360,
+  "lat": -2.9352039,
+  "lon": -78.9570888,
+  "tags": {
+    "name": "Bellavista El valle",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9911249241,
+  "lat": -2.8974072,
+  "lon": -79.0041726,
+  "tags": {
+    "capital": "4",
+    "ele": "2560",
+    "heritage": "1",
+    "heritage:operator": "whc",
+    "historic": "unesco_world_heritage",
+    "is_capital": "state",
+    "name": "Cuenca",
+    "name:ar": "كوينكا",
+    "name:be": "Куэнка",
+    "name:he": "קואנקה",
+    "name:ja": "クエンカ",
+    "name:ka": "კუენკა",
+    "name:ko": "쿠엥카",
+    "name:lt": "Kuenka",
+    "name:os": "Куэнкæ",
+    "name:qu": "Tumipampa",
+    "name:ru": "Куэнка",
+    "name:th": "เกวงกา",
+    "name:uk": "Куенка",
+    "name:zh": "昆卡",
+    "official_name": "Santa Ana de los cuatro ríos de Cuenca",
+    "place": "city",
+    "population": "495776",
+    "whc:inscription_date": "1999",
+    "wikidata": "Q54886",
+    "wikipedia": "es:Cuenca (Ecuador)"
+  }
+},
+{
+  "type": "node",
+  "id": 9913606761,
+  "lat": -3.0352346,
+  "lon": -78.9478740,
+  "tags": {
+    "addr:city": "Quingeo",
+    "name": "La Florida",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9913887923,
+  "lat": -3.0617857,
+  "lon": -79.0651722,
+  "tags": {
+    "addr:city": "Victoria del Portete",
+    "addr:street": "Pucaraloma",
+    "name": "Ingreso a Corralpamba",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9915021538,
+  "lat": -3.0052558,
+  "lon": -78.9233464,
+  "tags": {
+    "addr:city": "Quingeo",
+    "addr:street": "El Milenio",
+    "name": "Cochapamba Grande",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9915134030,
+  "lat": -3.0085406,
+  "lon": -78.9173658,
+  "tags": {
+    "addr:city": "Quingeo",
+    "name": "El Tablón",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9915162127,
+  "lat": -2.8505973,
+  "lon": -79.0249834,
+  "tags": {
+    "addr:city": "Sinincay",
+    "addr:street": "Camino Racar-Sinincay",
+    "name": "El Chorro",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9915185540,
+  "lat": -2.8374191,
+  "lon": -79.0317138,
+  "tags": {
+    "name": "Cabañas Caracol",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9916196200,
+  "lat": -2.8509306,
+  "lon": -79.0172572,
+  "tags": {
+    "name": "Fátima",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9917493908,
+  "lat": -2.9892446,
+  "lon": -78.9250425,
+  "tags": {
+    "name": "Los Laurerles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9945930684,
+  "lat": -3.0799246,
+  "lon": -79.0597395,
+  "tags": {
+    "name": "Desvío a Colegio Los Álamos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10003466795,
+  "lat": -2.8177499,
+  "lon": -78.9649540,
+  "tags": {
+    "name": "Sidcay",
+    "place": "village",
+    "population": "2000"
+  }
+},
+{
+  "type": "node",
+  "id": 10129161804,
+  "lat": -2.8614605,
+  "lon": -79.0129798,
+  "tags": {
+    "name": "San Miguel",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10136044994,
+  "lat": -2.8842000,
+  "lon": -79.0159731,
+  "tags": {
+    "name": "La Y del Cebollar",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10148104567,
+  "lat": -2.8797538,
+  "lon": -79.0042049,
+  "tags": {
+    "name": "Barrio La Floresta",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10148152870,
+  "lat": -2.8729883,
+  "lon": -78.9997042,
+  "tags": {
+    "name": "Barrio Central de Miraflores",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10148204610,
+  "lat": -2.8673238,
+  "lon": -79.0062897,
+  "tags": {
+    "name": "Entrada a Jesús del Gran Poder",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10167626443,
+  "lat": -2.9541165,
+  "lon": -78.9894894,
+  "tags": {
+    "name": "Cruz del camino",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10167646509,
+  "lat": -2.9446273,
+  "lon": -78.9368388,
+  "tags": {
+    "name": "Tacalzhapa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10167646511,
+  "lat": -2.9342986,
+  "lon": -79.0323659,
+  "tags": {
+    "name": "El Calvario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10167646513,
+  "lat": -2.9445735,
+  "lon": -79.0179395,
+  "tags": {
+    "name": "Punta Corral",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10253535186,
+  "lat": -2.8654113,
+  "lon": -79.0135251,
+  "tags": {
+    "name": "Jesús del Gran Poder",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10633244826,
+  "lat": -2.9788274,
+  "lon": -79.0861476,
+  "tags": {
+    "name": "Tutupali Grande",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10700885838,
+  "lat": -2.8828928,
+  "lon": -79.0522271,
+  "tags": {
+    "name": "Rio Amarillo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10702799559,
+  "lat": -2.7138844,
+  "lon": -78.8630390,
+  "tags": {
+    "name": "Santa Marianita de Jesús de Zhindilig",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10739743217,
+  "lat": -3.0741081,
+  "lon": -78.9583389,
+  "tags": {
+    "addr:city": "Cuenca",
+    "addr:street": "Via Cumbe-Quingeo",
+    "fixme": "add proper tags: Ocupacion del suelo = Ganaderia y agricultura; Parroquia = Quingeo; Zona = Zona rural",
+    "name": "El Tejar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10764177581,
+  "lat": -3.0215476,
+  "lon": -79.1013414,
+  "tags": {
+    "name": "San Pedro del Rodeo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10764183152,
+  "lat": -3.0120296,
+  "lon": -79.0869812,
+  "tags": {
+    "name": "Barrio Machay",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10805424097,
+  "lat": -2.8272842,
+  "lon": -78.9305771,
+  "tags": {
+    "name": "Borma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10805500760,
+  "lat": -2.7984531,
+  "lon": -78.9209533,
+  "tags": {
+    "name": "Sitincay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815359311,
+  "lat": -2.8184383,
+  "lon": -78.9429903,
+  "tags": {
+    "name": "Jacarín",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815359368,
+  "lat": -2.8243588,
+  "lon": -78.9345467,
+  "tags": {
+    "name": "Domay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360389,
+  "lat": -2.7497744,
+  "lon": -78.8677275,
+  "tags": {
+    "fixme": "position",
+    "name": "Toray",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360390,
+  "lat": -2.7473900,
+  "lon": -78.8706940,
+  "tags": {
+    "name": "Chacaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360391,
+  "lat": -2.7773974,
+  "lon": -78.8932688,
+  "tags": {
+    "name": "Carpinteria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360406,
+  "lat": -2.7631924,
+  "lon": -78.8986153,
+  "tags": {
+    "name": "Angaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360407,
+  "lat": -2.7408154,
+  "lon": -78.8710428,
+  "tags": {
+    "name": "Guablincay Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360411,
+  "lat": -2.7508193,
+  "lon": -78.8990504,
+  "tags": {
+    "name": "Pizhumaza Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360415,
+  "lat": -2.7313955,
+  "lon": -78.8692188,
+  "tags": {
+    "name": "Guablincay",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10815360601,
+  "lat": -2.7985522,
+  "lon": -78.9151570,
+  "tags": {
+    "name": "Animaspamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363546,
+  "lat": -2.7661813,
+  "lon": -78.9469439,
+  "tags": {
+    "name": "Purrín",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363756,
+  "lat": -2.7484027,
+  "lon": -78.9503718,
+  "tags": {
+    "name": "Mantapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363757,
+  "lat": -2.7338336,
+  "lon": -78.9504683,
+  "tags": {
+    "name": "Guagua Cruz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363758,
+  "lat": -2.7141952,
+  "lon": -78.9683211,
+  "tags": {
+    "name": "Cabo Pata",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363759,
+  "lat": -2.7286628,
+  "lon": -78.9618945,
+  "tags": {
+    "name": "Ñamurelte",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363760,
+  "lat": -2.7430338,
+  "lon": -78.9573455,
+  "tags": {
+    "name": "Redondo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363761,
+  "lat": -2.7521428,
+  "lon": -78.9647055,
+  "tags": {
+    "name": "Cebadapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363762,
+  "lat": -2.7569759,
+  "lon": -78.9608109,
+  "tags": {
+    "name": "San Pedro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363763,
+  "lat": -2.7453700,
+  "lon": -78.9311671,
+  "tags": {
+    "name": "Yabnay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363764,
+  "lat": -2.7470364,
+  "lon": -78.9238340,
+  "tags": {
+    "name": "Quillapungo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363770,
+  "lat": -2.7358429,
+  "lon": -78.9155889,
+  "tags": {
+    "name": "Huagra Plaza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363771,
+  "lat": -2.7714966,
+  "lon": -78.9376634,
+  "tags": {
+    "name": "Mesaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363772,
+  "lat": -2.7779906,
+  "lon": -78.9247835,
+  "tags": {
+    "name": "Pasavalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363773,
+  "lat": -2.8078992,
+  "lon": -78.9209426,
+  "tags": {
+    "name": "Sigsipamba Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363774,
+  "lat": -2.8026055,
+  "lon": -78.9136201,
+  "tags": {
+    "name": "Yanaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363775,
+  "lat": -2.8000551,
+  "lon": -78.9289355,
+  "tags": {
+    "name": "Cristo Rey",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363782,
+  "lat": -2.8190116,
+  "lon": -78.9185715,
+  "tags": {
+    "name": "El Calvario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363783,
+  "lat": -2.8240481,
+  "lon": -78.9411879,
+  "tags": {
+    "name": "Portete",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815363820,
+  "lat": -2.7835818,
+  "lon": -78.9085454,
+  "tags": {
+    "name": "Fatima",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10815364071,
+  "lat": -2.8020590,
+  "lon": -78.9379478,
+  "tags": {
+    "name": "Guabizhun",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816946826,
+  "lat": -2.8114301,
+  "lon": -78.8654584,
+  "tags": {
+    "name": "Santa Martha",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816947296,
+  "lat": -2.8335101,
+  "lon": -78.8963413,
+  "tags": {
+    "name": "Pedregal de Zumbahuayco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816947297,
+  "lat": -2.8335101,
+  "lon": -78.9030469,
+  "tags": {
+    "name": "El Portete de Zumbahuayco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816947407,
+  "lat": -2.7854009,
+  "lon": -78.9001823,
+  "tags": {
+    "name": "San Alfonso",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816947408,
+  "lat": -2.7883799,
+  "lon": -78.8865727,
+  "tags": {
+    "name": "Juan Pablo II",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10816947409,
+  "lat": -2.7936898,
+  "lon": -78.8795775,
+  "tags": {
+    "name": "Pampa Vintimilla",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10825113110,
+  "lat": -2.9443143,
+  "lon": -78.9596495,
+  "tags": {
+    "name": "Cochapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10825143305,
+  "lat": -2.9316077,
+  "lon": -78.9905973,
+  "tags": {
+    "name": "San Antonio de Gapal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10827230481,
+  "lat": -2.9361122,
+  "lon": -79.0455372,
+  "tags": {
+    "name": "Narancay Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10830718376,
+  "lat": -2.7842382,
+  "lon": -78.9543146,
+  "tags": {
+    "name": "El Calvario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762409,
+  "lat": -2.8130241,
+  "lon": -79.0022028,
+  "tags": {
+    "name": "Chiquintad",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762410,
+  "lat": -2.8000015,
+  "lon": -78.9915490,
+  "tags": {
+    "name": "Pampa Las Rosas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762411,
+  "lat": -2.7957901,
+  "lon": -78.9878583,
+  "tags": {
+    "name": "San Miguel",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762412,
+  "lat": -2.7831022,
+  "lon": -79.0050030,
+  "tags": {
+    "name": "Zhinglla",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762413,
+  "lat": -2.8020697,
+  "lon": -79.0018594,
+  "tags": {
+    "name": "Facte",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762414,
+  "lat": -2.7994014,
+  "lon": -78.9967525,
+  "tags": {
+    "name": "Cristo Rey",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762415,
+  "lat": -2.7968617,
+  "lon": -78.9998639,
+  "tags": {
+    "name": "Virgen de la Nube",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762416,
+  "lat": -2.7980941,
+  "lon": -79.0039194,
+  "tags": {
+    "name": "Rumichana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762417,
+  "lat": -2.7892051,
+  "lon": -78.9887971,
+  "tags": {
+    "name": "Tres de Mayo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762427,
+  "lat": -2.8079421,
+  "lon": -78.9883304,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762428,
+  "lat": -2.8125714,
+  "lon": -78.9925468,
+  "tags": {
+    "name": "La Playa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10832762434,
+  "lat": -2.7933683,
+  "lon": -78.9992953,
+  "tags": {
+    "name": "Corpanche",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076907,
+  "lat": -2.7900034,
+  "lon": -79.0119767,
+  "tags": {
+    "name": "Rumichana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076908,
+  "lat": -2.7825236,
+  "lon": -79.0112686,
+  "tags": {
+    "name": "Facte",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076909,
+  "lat": -2.7719574,
+  "lon": -79.0157318,
+  "tags": {
+    "name": "Corpanchi Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076910,
+  "lat": -2.7670814,
+  "lon": -79.0165258,
+  "tags": {
+    "name": "San Francisco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076911,
+  "lat": -2.7719788,
+  "lon": -79.0206885,
+  "tags": {
+    "name": "Aguarica",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076912,
+  "lat": -2.7556471,
+  "lon": -79.0169495,
+  "tags": {
+    "name": "Chacayacu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076913,
+  "lat": -2.7365074,
+  "lon": -79.0437341,
+  "tags": {
+    "name": "Chilihuaycu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076914,
+  "lat": -2.7530001,
+  "lon": -79.0309775,
+  "tags": {
+    "name": "Machay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076915,
+  "lat": -2.7467578,
+  "lon": -79.0292555,
+  "tags": {
+    "name": "Billi Potrero",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076916,
+  "lat": -2.7286199,
+  "lon": -79.0592587,
+  "tags": {
+    "name": "Toro Pamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076917,
+  "lat": -2.7611874,
+  "lon": -79.0144444,
+  "tags": {
+    "name": "Loma de la Esperanza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076944,
+  "lat": -2.8435828,
+  "lon": -78.9881051,
+  "tags": {
+    "name": "Patamarca Bellavista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076945,
+  "lat": -2.8220549,
+  "lon": -78.9907014,
+  "tags": {
+    "name": "San Andrés",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076946,
+  "lat": -2.8120355,
+  "lon": -79.0131516,
+  "tags": {
+    "name": "San Antonio",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076947,
+  "lat": -2.8337780,
+  "lon": -78.9951217,
+  "tags": {
+    "name": "San Francisco de Tixán",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10838076948,
+  "lat": -2.8075992,
+  "lon": -79.0068054,
+  "tags": {
+    "name": "Santa Teresita",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059747,
+  "lat": -2.8503979,
+  "lon": -78.9296866,
+  "tags": {
+    "name": "Reina de la Paz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059748,
+  "lat": -2.8407324,
+  "lon": -78.9279270,
+  "tags": {
+    "name": "Pachamama",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059749,
+  "lat": -2.8434113,
+  "lon": -78.9295149,
+  "tags": {
+    "name": "Voluntad de Dios",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059750,
+  "lat": -2.8468082,
+  "lon": -78.9334846,
+  "tags": {
+    "name": "El Cisne",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059751,
+  "lat": -2.8526696,
+  "lon": -78.9412523,
+  "tags": {
+    "name": "San Martin",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059752,
+  "lat": -2.8523481,
+  "lon": -78.9389348,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059753,
+  "lat": -2.8524553,
+  "lon": -78.9360702,
+  "tags": {
+    "name": "La Nueva Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059754,
+  "lat": -2.8567094,
+  "lon": -78.9372182,
+  "tags": {
+    "name": "Huayraloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059755,
+  "lat": -2.8568487,
+  "lon": -78.9413917,
+  "tags": {
+    "name": "Corazón de Jesus",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059756,
+  "lat": -2.8552735,
+  "lon": -78.9455813,
+  "tags": {
+    "name": "La Merced Dos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059762,
+  "lat": -2.8577140,
+  "lon": -78.9391413,
+  "tags": {
+    "name": "La Alborada",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059763,
+  "lat": -2.8538269,
+  "lon": -78.9299441,
+  "tags": {
+    "name": "Buena Esperanza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059764,
+  "lat": -2.8508480,
+  "lon": -78.9225197,
+  "tags": {
+    "name": "La Merced de Zhiquir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059765,
+  "lat": -2.8446651,
+  "lon": -78.9110613,
+  "tags": {
+    "name": "Llacao Bajo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059766,
+  "lat": -2.8383321,
+  "lon": -78.9025748,
+  "tags": {
+    "name": "La Gruta Zumbahuayco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059767,
+  "lat": -2.8425755,
+  "lon": -78.8915026,
+  "tags": {
+    "name": "Cruz Loma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059768,
+  "lat": -2.8450830,
+  "lon": -78.9379531,
+  "tags": {
+    "name": "La Unión",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059769,
+  "lat": -2.8428649,
+  "lon": -78.9423144,
+  "tags": {
+    "name": "La Playa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059770,
+  "lat": -2.8420290,
+  "lon": -78.9462948,
+  "tags": {
+    "name": "El Mirador",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059771,
+  "lat": -2.8524928,
+  "lon": -78.9478773,
+  "tags": {
+    "name": "San Pedro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059772,
+  "lat": -2.8465617,
+  "lon": -78.9537192,
+  "tags": {
+    "name": "Lourdes",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059773,
+  "lat": -2.8335315,
+  "lon": -78.9512569,
+  "tags": {
+    "name": "Santa Maria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059774,
+  "lat": -2.8347102,
+  "lon": -78.9455867,
+  "tags": {
+    "name": "Negas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845059775,
+  "lat": -2.8405074,
+  "lon": -78.9381302,
+  "tags": {
+    "name": "3 de Noviembre",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060565,
+  "lat": -2.8244017,
+  "lon": -78.9585471,
+  "tags": {
+    "name": "El Balcon del Guabo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060566,
+  "lat": -2.8266734,
+  "lon": -78.9544273,
+  "tags": {
+    "name": "Los Angeles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060567,
+  "lat": -2.8278093,
+  "lon": -78.9634609,
+  "tags": {
+    "name": "San Pedro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060568,
+  "lat": -2.8318384,
+  "lon": -78.9612293,
+  "tags": {
+    "name": "El Calvario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060569,
+  "lat": -2.8308954,
+  "lon": -78.9751983,
+  "tags": {
+    "name": "Jesus del Gran Poder",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060570,
+  "lat": -2.8195635,
+  "lon": -78.9814693,
+  "tags": {
+    "name": "San Antonio",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060571,
+  "lat": -2.8266091,
+  "lon": -78.9797795,
+  "tags": {
+    "name": "Altos de Machangara",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060594,
+  "lat": -2.8017161,
+  "lon": -78.9627099,
+  "tags": {
+    "name": "Puyo-Zhumir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10845060595,
+  "lat": -2.8024394,
+  "lon": -78.9526570,
+  "tags": {
+    "name": "Guabizhun",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10857358978,
+  "lat": -2.8428009,
+  "lon": -78.8845691,
+  "tags": {
+    "name": "Guangarcucho",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10863534976,
+  "lat": -2.8499161,
+  "lon": -78.9946891,
+  "tags": {
+    "name": "San Vicente de Sinincay",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672772,
+  "lat": -2.9039638,
+  "lon": -78.9609289,
+  "tags": {
+    "name": "Rayoloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672796,
+  "lat": -2.9092891,
+  "lon": -78.9500070,
+  "tags": {
+    "name": "El Tablón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672797,
+  "lat": -2.9163717,
+  "lon": -78.9256203,
+  "tags": {
+    "name": "Toctepamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672798,
+  "lat": -2.9128465,
+  "lon": -78.9473248,
+  "tags": {
+    "name": "El Cedillo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672799,
+  "lat": -2.9026565,
+  "lon": -78.9506185,
+  "tags": {
+    "name": "Monay Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672800,
+  "lat": -2.9237971,
+  "lon": -78.9331842,
+  "tags": {
+    "name": "Lancón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672801,
+  "lat": -2.8950488,
+  "lon": -78.9339459,
+  "tags": {
+    "name": "La Playa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672802,
+  "lat": -2.9051746,
+  "lon": -78.9424002,
+  "tags": {
+    "name": "El Rosario",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10863672803,
+  "lat": -2.9132430,
+  "lon": -78.9301264,
+  "tags": {
+    "name": "Cochas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10867649797,
+  "lat": -2.8578162,
+  "lon": -78.9778705,
+  "tags": {
+    "name": "Corazon de Jesus",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239259,
+  "lat": -2.9308102,
+  "lon": -78.9670847,
+  "tags": {
+    "name": "Corazon de Jesus",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239268,
+  "lat": -2.9235956,
+  "lon": -78.9656634,
+  "tags": {
+    "name": "Guncay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239269,
+  "lat": -2.9265520,
+  "lon": -78.9730416,
+  "tags": {
+    "name": "Sarahuayco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239270,
+  "lat": -2.9299787,
+  "lon": -78.9792087,
+  "tags": {
+    "name": "San José",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239271,
+  "lat": -2.9395196,
+  "lon": -78.9823035,
+  "tags": {
+    "name": "San Miguel",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239272,
+  "lat": -2.9423640,
+  "lon": -78.9882688,
+  "tags": {
+    "name": "Solispay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239273,
+  "lat": -2.9468097,
+  "lon": -78.9918682,
+  "tags": {
+    "name": "Morochoquigua",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239274,
+  "lat": -2.9508746,
+  "lon": -78.9900853,
+  "tags": {
+    "name": "La Playa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239275,
+  "lat": -2.9444693,
+  "lon": -78.9767867,
+  "tags": {
+    "name": "La Victoria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239276,
+  "lat": -2.9542116,
+  "lon": -78.9765400,
+  "tags": {
+    "name": "Quillopungo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239277,
+  "lat": -2.9538757,
+  "lon": -78.9825053,
+  "tags": {
+    "name": "Santa Martha",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239278,
+  "lat": -2.9544020,
+  "lon": -78.9904778,
+  "tags": {
+    "name": "Boquerón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239279,
+  "lat": -2.9623190,
+  "lon": -78.9952657,
+  "tags": {
+    "name": "Totoracocha Baja",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239280,
+  "lat": -2.9610649,
+  "lon": -78.9882464,
+  "tags": {
+    "name": "Gualalcay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239281,
+  "lat": -2.9652977,
+  "lon": -78.9877755,
+  "tags": {
+    "name": "Tutapa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239282,
+  "lat": -2.9696201,
+  "lon": -78.9905563,
+  "tags": {
+    "name": "Yanaturo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239283,
+  "lat": -2.9617479,
+  "lon": -78.9794666,
+  "tags": {
+    "name": "Paredones",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239284,
+  "lat": -2.9685787,
+  "lon": -78.9786929,
+  "tags": {
+    "name": "Los Laureles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239285,
+  "lat": -2.9821729,
+  "lon": -78.9548092,
+  "tags": {
+    "name": "Tibullo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239286,
+  "lat": -2.9609081,
+  "lon": -78.9627705,
+  "tags": {
+    "name": "Tierra Blanca",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239287,
+  "lat": -2.9567872,
+  "lon": -78.9544280,
+  "tags": {
+    "name": "Maluay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239288,
+  "lat": -2.9523976,
+  "lon": -78.9463771,
+  "tags": {
+    "name": "Conchan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239289,
+  "lat": -2.9265184,
+  "lon": -78.9292885,
+  "tags": {
+    "name": "Cauito",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239290,
+  "lat": -2.9376831,
+  "lon": -78.9349174,
+  "tags": {
+    "name": "Llanda Pata",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239291,
+  "lat": -2.9418937,
+  "lon": -78.9517817,
+  "tags": {
+    "name": "El Salado",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239292,
+  "lat": -2.9386014,
+  "lon": -78.9563566,
+  "tags": {
+    "name": "Ayasana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239293,
+  "lat": -2.9358018,
+  "lon": -78.9526564,
+  "tags": {
+    "name": "Santa Catalina del Valle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239294,
+  "lat": -2.9296875,
+  "lon": -78.9544056,
+  "tags": {
+    "name": "Baguanchi El Valle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239295,
+  "lat": -2.9306282,
+  "lon": -78.9439999,
+  "tags": {
+    "name": "Baguanchi Chico",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239296,
+  "lat": -2.9234836,
+  "lon": -78.9468704,
+  "tags": {
+    "name": "El Carmen",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239297,
+  "lat": -2.9140526,
+  "lon": -78.9657692,
+  "tags": {
+    "name": "Cruce de Monay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239298,
+  "lat": -2.9214688,
+  "lon": -78.9722118,
+  "tags": {
+    "name": "La Libertad",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239299,
+  "lat": -2.9156413,
+  "lon": -78.9742299,
+  "tags": {
+    "name": "Castilla Cruz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239337,
+  "lat": -2.9188897,
+  "lon": -78.9800692,
+  "tags": {
+    "name": "Virgen del Cisne",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239338,
+  "lat": -2.9171861,
+  "lon": -78.9888239,
+  "tags": {
+    "name": "Santa Maria del Vergel",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10869239339,
+  "lat": -2.9266259,
+  "lon": -78.9921391,
+  "tags": {
+    "name": "Chicapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10871880049,
+  "lat": -2.9122785,
+  "lon": -79.0626668,
+  "tags": {
+    "name": "Los Tilos Bajos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10871920216,
+  "lat": -2.9793370,
+  "lon": -78.9515481,
+  "tags": {
+    "name": "Puca Cruz Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233127,
+  "lat": -2.9346406,
+  "lon": -78.9319718,
+  "tags": {
+    "name": "Auquilula",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233128,
+  "lat": -2.9811363,
+  "lon": -78.8939327,
+  "tags": {
+    "name": "Ganancay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233129,
+  "lat": -2.9678130,
+  "lon": -78.9143980,
+  "tags": {
+    "name": "Ugshaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233130,
+  "lat": -2.9729773,
+  "lon": -78.9181960,
+  "tags": {
+    "name": "Pichacay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233131,
+  "lat": -2.9352192,
+  "lon": -78.9256847,
+  "tags": {
+    "name": "Laureles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233132,
+  "lat": -2.9326155,
+  "lon": -78.9307970,
+  "tags": {
+    "name": "San Pedro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233133,
+  "lat": -2.9116571,
+  "lon": -78.9058042,
+  "tags": {
+    "name": "San Antonio de Guabisay",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233726,
+  "lat": -2.9697791,
+  "lon": -78.9094573,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233811,
+  "lat": -2.9472625,
+  "lon": -78.9169300,
+  "tags": {
+    "name": "Ñariviña",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233812,
+  "lat": -2.9664308,
+  "lon": -78.9094842,
+  "tags": {
+    "name": "La Dolorosa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233813,
+  "lat": -2.9758059,
+  "lon": -78.9377332,
+  "tags": {
+    "name": "San Francisco de Mosquera",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233814,
+  "lat": -2.9753881,
+  "lon": -78.9225841,
+  "tags": {
+    "name": "Playa Los Angeles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233815,
+  "lat": -2.9708077,
+  "lon": -78.9164525,
+  "tags": {
+    "name": "Barzalitos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233816,
+  "lat": -2.9810345,
+  "lon": -78.9165866,
+  "tags": {
+    "name": "San Antonio de Trabana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233817,
+  "lat": -2.9810345,
+  "lon": -78.9420569,
+  "tags": {
+    "name": "San Miguel de Puca Cruz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233818,
+  "lat": -2.9731916,
+  "lon": -78.8999087,
+  "tags": {
+    "name": "Bella Unión",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233819,
+  "lat": -2.9585449,
+  "lon": -78.9177829,
+  "tags": {
+    "name": "Ingapirca",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10874233820,
+  "lat": -2.9203898,
+  "lon": -78.9234531,
+  "tags": {
+    "name": "Toctepamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556509,
+  "lat": -3.0399510,
+  "lon": -78.9467132,
+  "tags": {
+    "name": "Macas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556510,
+  "lat": -3.0230392,
+  "lon": -78.9458334,
+  "tags": {
+    "name": "Allpacruz",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556511,
+  "lat": -3.0239820,
+  "lon": -78.9247137,
+  "tags": {
+    "name": "Quingeo Loma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556512,
+  "lat": -3.0447507,
+  "lon": -78.9258000,
+  "tags": {
+    "name": "Turupamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556513,
+  "lat": -3.0391796,
+  "lon": -78.8861167,
+  "tags": {
+    "name": "Rumipamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556514,
+  "lat": -3.0263016,
+  "lon": -78.9152348,
+  "tags": {
+    "name": "Quinzhaloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556515,
+  "lat": -3.0099307,
+  "lon": -78.9496207,
+  "tags": {
+    "name": "Yanallpa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556516,
+  "lat": -2.9985791,
+  "lon": -78.9480168,
+  "tags": {
+    "name": "San Vicente",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876556517,
+  "lat": -2.9936559,
+  "lon": -78.9313495,
+  "tags": {
+    "name": "La Conferencia",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582135,
+  "lat": -3.0524110,
+  "lon": -78.9439881,
+  "tags": {
+    "name": "Nonadel Rosas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582136,
+  "lat": -3.0926291,
+  "lon": -78.9764857,
+  "tags": {
+    "name": "Pillachiquir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582137,
+  "lat": -3.0870797,
+  "lon": -78.9904547,
+  "tags": {
+    "name": "Guayrapungo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582138,
+  "lat": -3.0691027,
+  "lon": -78.9681065,
+  "tags": {
+    "name": "Caspicorral",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582139,
+  "lat": -3.0664243,
+  "lon": -78.9454365,
+  "tags": {
+    "name": "Yungapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582140,
+  "lat": -3.0388689,
+  "lon": -78.9334095,
+  "tags": {
+    "name": "Machay - Potrero",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582141,
+  "lat": -3.0576928,
+  "lon": -78.9390206,
+  "tags": {
+    "name": "Garaushi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582142,
+  "lat": -3.0536323,
+  "lon": -78.9593625,
+  "tags": {
+    "name": "Pirancho",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582143,
+  "lat": -3.0422544,
+  "lon": -78.9550388,
+  "tags": {
+    "name": "La Mora",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582144,
+  "lat": -3.0321621,
+  "lon": -78.9484191,
+  "tags": {
+    "name": "Runa Macas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10876582145,
+  "lat": -3.0371547,
+  "lon": -78.9533115,
+  "tags": {
+    "name": "Alto Macas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10878636404,
+  "lat": -2.8290161,
+  "lon": -78.8765806,
+  "tags": {
+    "name": "Bellavista",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10879582744,
+  "lat": -3.0498076,
+  "lon": -79.0039408,
+  "tags": {
+    "name": "Totorillas Monserrath",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10879582753,
+  "lat": -3.0767253,
+  "lon": -78.9984155,
+  "tags": {
+    "name": "Sancapac",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10882003242,
+  "lat": -3.0097699,
+  "lon": -79.0072239,
+  "tags": {
+    "name": "Chilcatotoras",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10882003247,
+  "lat": -3.0004701,
+  "lon": -79.0187466,
+  "tags": {
+    "name": "Tarquiloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10882003268,
+  "lat": -2.9661790,
+  "lon": -79.0031898,
+  "tags": {
+    "name": "El Verde",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10882003278,
+  "lat": -2.9864698,
+  "lon": -79.0319314,
+  "tags": {
+    "name": "Chaullayacu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10882003287,
+  "lat": -3.0025621,
+  "lon": -79.0463761,
+  "tags": {
+    "name": "Bellavista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717465,
+  "lat": -2.9443374,
+  "lon": -79.0343464,
+  "tags": {
+    "name": "La Merced",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717477,
+  "lat": -2.9375978,
+  "lon": -78.9963985,
+  "tags": {
+    "name": "Agua Santa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717478,
+  "lat": -2.9416265,
+  "lon": -79.0096164,
+  "tags": {
+    "name": "Trinidad",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717479,
+  "lat": -2.9475732,
+  "lon": -79.0050459,
+  "tags": {
+    "name": "Ascención",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717480,
+  "lat": -2.9651129,
+  "lon": -79.0141869,
+  "tags": {
+    "name": "Chaguacorral",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717481,
+  "lat": -2.9602914,
+  "lon": -79.0406227,
+  "tags": {
+    "name": "El Recreo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717482,
+  "lat": -2.9504554,
+  "lon": -79.0445924,
+  "tags": {
+    "name": "La Pradera",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717483,
+  "lat": -2.9463410,
+  "lon": -79.0400541,
+  "tags": {
+    "name": "Rumiloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717484,
+  "lat": -2.9383907,
+  "lon": -79.0403974,
+  "tags": {
+    "name": "Guarivina",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717485,
+  "lat": -2.9319297,
+  "lon": -79.0115154,
+  "tags": {
+    "name": "Bella Vista",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717486,
+  "lat": -2.9233686,
+  "lon": -79.0012479,
+  "tags": {
+    "name": "San Isidro",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717587,
+  "lat": -2.9454972,
+  "lon": -78.9989063,
+  "tags": {
+    "name": "San Pedro Hierbabuena",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717588,
+  "lat": -2.9241240,
+  "lon": -79.0288317,
+  "tags": {
+    "name": "Puerto de Palos",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10887717621,
+  "lat": -2.9601093,
+  "lon": -79.0312350,
+  "tags": {
+    "name": "Tres Claveles",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489442,
+  "lat": -2.9476107,
+  "lon": -79.0614635,
+  "tags": {
+    "name": "Manzanoloma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489445,
+  "lat": -2.9583521,
+  "lon": -79.0873736,
+  "tags": {
+    "name": "Sunsun",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489446,
+  "lat": -2.9276974,
+  "lon": -79.0645051,
+  "tags": {
+    "name": "Guadalupano Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489447,
+  "lat": -2.9258544,
+  "lon": -79.0689469,
+  "tags": {
+    "name": "Shinshín",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489448,
+  "lat": -2.9134894,
+  "lon": -79.0576601,
+  "tags": {
+    "name": "La Unión Alta",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489449,
+  "lat": -2.9261116,
+  "lon": -79.0750623,
+  "tags": {
+    "name": "Capillapamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489450,
+  "lat": -2.9207756,
+  "lon": -79.0750194,
+  "tags": {
+    "name": "Ensayana",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489451,
+  "lat": -2.9230150,
+  "lon": -79.0815264,
+  "tags": {
+    "name": "Callacsí",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489452,
+  "lat": -2.9273197,
+  "lon": -79.0996742,
+  "tags": {
+    "name": "Chugchuguzo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489453,
+  "lat": -2.9267545,
+  "lon": -79.0575099,
+  "tags": {
+    "name": "El Chorro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489454,
+  "lat": -2.9301832,
+  "lon": -79.0572363,
+  "tags": {
+    "name": "Ucholoma",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489455,
+  "lat": -2.9397836,
+  "lon": -79.0473068,
+  "tags": {
+    "name": "Narancay Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489456,
+  "lat": -2.9326369,
+  "lon": -79.0527785,
+  "tags": {
+    "name": "Narancay Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489458,
+  "lat": -2.9132430,
+  "lon": -79.0513516,
+  "tags": {
+    "name": "Las Antenas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489459,
+  "lat": -2.9115393,
+  "lon": -79.0655351,
+  "tags": {
+    "name": "San Jacinto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10897489460,
+  "lat": -2.9126965,
+  "lon": -79.0679062,
+  "tags": {
+    "name": "San José",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10897492794,
+  "lat": -2.9059353,
+  "lon": -79.0484011,
+  "tags": {
+    "name": "Misicata",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10897492806,
+  "lat": -2.9082926,
+  "lon": -79.0672517,
+  "tags": {
+    "name": "Huishil",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10897492982,
+  "lat": -2.9269259,
+  "lon": -79.0858018,
+  "tags": {
+    "name": "Minas",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10897493007,
+  "lat": -2.9522716,
+  "lon": -79.0664470,
+  "tags": {
+    "name": "Nero",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10900285024,
+  "lat": -2.8611425,
+  "lon": -78.9801172,
+  "tags": {
+    "name": "Playas del Machangara",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346692,
+  "lat": -2.8819120,
+  "lon": -79.0714628,
+  "tags": {
+    "name": "SantaTeresita",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346693,
+  "lat": -2.8717860,
+  "lon": -79.0979254,
+  "tags": {
+    "name": "Turupamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346694,
+  "lat": -2.9304189,
+  "lon": -79.1116691,
+  "tags": {
+    "name": "Liguiña",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346695,
+  "lat": -2.8984562,
+  "lon": -79.0495598,
+  "tags": {
+    "name": "Francisco Xavier",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346696,
+  "lat": -2.9002242,
+  "lon": -79.0412021,
+  "tags": {
+    "name": "La Florida",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346697,
+  "lat": -2.8956488,
+  "lon": -79.0403009,
+  "tags": {
+    "name": "Cristo del Consuelo",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346698,
+  "lat": -2.8911163,
+  "lon": -79.0543556,
+  "tags": {
+    "name": "Balzay Alto",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346699,
+  "lat": -2.8994741,
+  "lon": -79.0522421,
+  "tags": {
+    "name": "Juan Pablo",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346700,
+  "lat": -2.9018422,
+  "lon": -79.0434659,
+  "tags": {
+    "name": "Medio Ejido",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346701,
+  "lat": -2.8988312,
+  "lon": -79.0460944,
+  "tags": {
+    "name": "Chacarrumi",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346702,
+  "lat": -2.8922093,
+  "lon": -79.0771437,
+  "tags": {
+    "name": "El Cáñaro",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346703,
+  "lat": -2.8970847,
+  "lon": -79.0433478,
+  "tags": {
+    "name": "Cruz Verde",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346704,
+  "lat": -2.8947702,
+  "lon": -79.0451074,
+  "tags": {
+    "name": "Las Palmeras",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346705,
+  "lat": -2.8984776,
+  "lon": -79.0557718,
+  "tags": {
+    "name": "Barabón Chico Alto",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346706,
+  "lat": -2.8973954,
+  "lon": -79.0604067,
+  "tags": {
+    "name": "Barabón Chico Bajo",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346707,
+  "lat": -2.8915342,
+  "lon": -79.0491736,
+  "tags": {
+    "name": "Balzay Bajo",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346725,
+  "lat": -2.8770472,
+  "lon": -79.0805018,
+  "tags": {
+    "name": "Pinchizana Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346726,
+  "lat": -2.8863802,
+  "lon": -79.0823901,
+  "tags": {
+    "name": "Pinchizana Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10900346748,
+  "lat": -2.9231971,
+  "lon": -79.0915418,
+  "tags": {
+    "alt_name": "La Inmaculada",
+    "name": "Barabon",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10902530766,
+  "lat": -2.8695973,
+  "lon": -79.0560565,
+  "tags": {
+    "name": "Templo Chino",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10920021773,
+  "lat": -3.0197561,
+  "lon": -79.0409008,
+  "tags": {
+    "name": "Santa Teresita",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10922666629,
+  "lat": -2.7603516,
+  "lon": -79.3912035,
+  "tags": {
+    "name": "Pueblo Nuevo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10922666634,
+  "lat": -2.7694122,
+  "lon": -79.3969166,
+  "tags": {
+    "name": "Santa Maria",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10966370681,
+  "lat": -2.8414836,
+  "lon": -78.9518220,
+  "tags": {
+    "name": "Santa Cruz",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10977123140,
+  "lat": -2.8814371,
+  "lon": -79.0031137,
+  "tags": {
+    "name": "Colina de Cullca",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10977584079,
+  "lat": -2.8440248,
+  "lon": -78.9612203,
+  "tags": {
+    "name": "Pampa de Zamora",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10979049343,
+  "lat": -2.9046962,
+  "lon": -78.9710491,
+  "tags": {
+    "name": "Barrio la Alborada",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10981064858,
+  "lat": -2.8606573,
+  "lon": -78.9311761,
+  "tags": {
+    "name": "Capulispamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11010390091,
+  "lat": -2.8526027,
+  "lon": -78.9537599,
+  "tags": {
+    "name": "San Martin de Ricaute",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11012836307,
+  "lat": -2.8715355,
+  "lon": -79.0648130,
+  "tags": {
+    "name": "La Hermita",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11044691080,
+  "lat": -2.9272437,
+  "lon": -79.0010964,
+  "tags": {
+    "name": "Asunción",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11126038490,
+  "lat": -2.8406427,
+  "lon": -78.9668391,
+  "tags": {
+    "name": "María Auxiliadora de la Dolorosa",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11185909522,
+  "lat": -2.8687911,
+  "lon": -79.0061290,
+  "tags": {
+    "name": "Barrio Santa Fe",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11190692509,
+  "lat": -2.8877180,
+  "lon": -78.9917304,
+  "tags": {
+    "name": "Ciudadela Artesanal",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11205512239,
+  "lat": -2.8263354,
+  "lon": -79.0045162,
+  "tags": {
+    "name": "San Andres Alto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11205924553,
+  "lat": -2.9235291,
+  "lon": -79.0517454,
+  "tags": {
+    "name": "Ciudadela Corcho Cordero",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11277876581,
+  "lat": -2.8360176,
+  "lon": -78.8769112,
+  "tags": {
+    "name": "El Descanso",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11331203604,
+  "lat": -2.8358911,
+  "lon": -79.0055938,
+  "tags": {
+    "name": "El Salado",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11331639258,
+  "lat": -2.7793641,
+  "lon": -78.9419708,
+  "tags": {
+    "name": "Manzana Huayco",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11331639259,
+  "lat": -2.7802825,
+  "lon": -78.9392336,
+  "tags": {
+    "name": "Tuñi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11413412042,
+  "lat": -2.8706152,
+  "lon": -78.9544133,
+  "tags": {
+    "name": "Molino Pamba",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11414941252,
+  "lat": -2.8656344,
+  "lon": -78.9878435,
+  "tags": {
+    "name": "Urbanización Villa Dorada",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11414941253,
+  "lat": -2.8652097,
+  "lon": -78.9889065,
+  "tags": {
+    "name": "Ciudadela Las Orquideas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11415057483,
+  "lat": -2.8676577,
+  "lon": -78.9865376,
+  "tags": {
+    "name": "Ciudadela Barzallo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11492433010,
+  "lat": -2.8654992,
+  "lon": -79.0271818,
+  "tags": {
+    "name": "Pumayunga Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11510934511,
+  "lat": -2.8763719,
+  "lon": -78.9953930,
+  "tags": {
+    "name": "Primera División Cuenca",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11595713231,
+  "lat": -2.9278256,
+  "lon": -78.9763763,
+  "tags": {
+    "name": "Ciudadela de las Enfermeras",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11603286917,
+  "lat": -2.8385864,
+  "lon": -78.9841142,
+  "tags": {
+    "name": "Urbanización CICA Ochoa Leon",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11646725099,
+  "lat": -2.9410928,
+  "lon": -79.0542952,
+  "tags": {
+    "name": "Los Laureles",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11805735523,
+  "lat": -2.7302716,
+  "lon": -78.8735899,
+  "tags": {
+    "name": "Mururco Llimpi Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11809886273,
+  "lat": -2.7834629,
+  "lon": -78.8717997,
+  "tags": {
+    "name": "Ciudadela Empleados Municipio de Azogues",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11889363768,
+  "lat": -2.7028048,
+  "lon": -78.8753767,
+  "tags": {
+    "name": "Sageo Cunchincay",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11961171303,
+  "lat": -2.7896329,
+  "lon": -78.8748503,
+  "tags": {
+    "name": "La Merced",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11987864879,
+  "lat": -2.8009527,
+  "lon": -78.8687656,
+  "tags": {
+    "name": "La Florida",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11990411137,
+  "lat": -2.7300069,
+  "lon": -78.8539835,
+  "tags": {
+    "name": "Ciudadela Izquierdo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12013215916,
+  "lat": -2.7231364,
+  "lon": -78.8703348,
+  "tags": {
+    "name": "Cunchincay Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12033816580,
+  "lat": -2.7525743,
+  "lon": -78.8575505,
+  "tags": {
+    "name": "CONDOMINIO SANTA CLARA",
+    "place": "neighbourhood",
+    "population": "250",
+    "population:date": "04/07/2024"
+  }
+},
+{
+  "type": "node",
+  "id": 12043828343,
+  "lat": -2.7203445,
+  "lon": -78.8695987,
+  "tags": {
+    "name": "Aguilan Cuchincay",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12153884551,
+  "lat": -2.8156002,
+  "lon": -78.8725144,
+  "tags": {
+    "name": "Santa  Martha Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12236115799,
+  "lat": -2.7464967,
+  "lon": -78.8534711,
+  "tags": {
+    "name": "Bolivia Zhalao",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13141198728,
+  "lat": -2.7036051,
+  "lon": -78.8799216,
+  "tags": {
+    "name": "CruzPamba",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13191771286,
+  "lat": -2.7671993,
+  "lon": -78.8858152,
+  "tags": {
+    "name": "San Jose  Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13191771287,
+  "lat": -2.7837218,
+  "lon": -78.9184813,
+  "tags": {
+    "name": "Chulcay Bajo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13353079784,
+  "lat": -2.7275528,
+  "lon": -78.8661952,
+  "tags": {
+    "name": "Llimpi Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13353079785,
+  "lat": -2.7264999,
+  "lon": -78.8725332,
+  "tags": {
+    "name": "Mururco Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13354735905,
+  "lat": -2.7182820,
+  "lon": -78.8677710,
+  "tags": {
+    "name": "Aguilan Bajo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13406917340,
+  "lat": -2.8150879,
+  "lon": -78.8871958,
+  "tags": {
+    "name": "Atahuaico",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14110614803,
+  "lat": -2.8413551,
+  "lon": -79.1678223,
+  "tags": {
+    "name": "Bosque San Antonio",
+    "place": "locality"
+  }
+}
+
+  ]
+}
