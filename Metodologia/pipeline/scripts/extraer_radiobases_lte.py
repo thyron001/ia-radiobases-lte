@@ -1,23 +1,27 @@
-"""Extrae las radiobases LTE de Claro, Movistar y CNT en El Valle + 5 km (actividad 1.3).
+"""Extrae las radiobases LTE de Claro, Movistar y CNT en las 11 parroquias periurbanas + 5 km (actividad 1.3).
+
+Límites: Puntos de Interes/fuentes/limites/limites_parroquias.gpkg.
 
 Une, por operadora, las dos tablas de los formularios que se reportan a la ARCOTEL:
   - estructuras (1 fila = sitio): coordenadas en grados, minutos y segundos (WGS84),
     cota, altura y tipo de estructura.
       Claro    → CONECEL/Formulario_RNE-1A_ESTRUCTURAS_Junio_2026.xlsx
       Movistar → OTECEL/SMA-RT-008 1 Junio 2026.xlsx
-      CNT      → CNT/SMA-RT-008 1 4G Abr-Jun2026.xlsx
+      CNT      → CNT/Estructuras SMA-RT-008 1 4G Abr-Jun2026.xlsx
   - celdas (1 fila = sector × banda): banda, portadoras, MIMO y capacidad.
       Claro    → CONECEL/SMA_RT_008_2_..._2DO_TRIMESTRE_2026_v2.xlsx (hoja LTE)
       Movistar → OTECEL/SMA-RT-008 2 Junio 2026.xlsb
-      CNT      → CNT/SMA-RT-008.2 4G Abr-Jun2026.xlsx
+      CNT      → CNT/Radio estaciones base SMA-RT-008.2 4G Abr-Jun2026.xlsx
 Solo Claro reporta además azimut, ganancia, altura de antena y potencia por sector
 (CONECEL/Formato_RFE-1A Radiobases_Junio_2026_v2.xlsx); se agrega como columnas
 propias de Claro y queda vacío para las otras dos.
 
 Salidas (pipeline/datos/normalizado/):
-  radiobases_lte_el_valle.gpkg   capa ``sitios`` (1 fila = estructura con LTE, puntos EPSG:32717)
-                                 capa ``celdas`` (1 fila = sector LTE, sin geometría)
-  radiobases_lte_el_valle.csv    la capa ``sitios`` en tabla
+  radiobases_lte_periurbanas.gpkg   capa ``sitios`` (1 fila = estructura con LTE, puntos EPSG:32717)
+                                    capa ``celdas`` (1 fila = sector LTE, sin geometría)
+  radiobases_lte_periurbanas.csv    la capa ``sitios`` en tabla
+La columna ``parroquia_zona`` dice en cuál de las 11 parroquias cae el sitio ("fuera" si está en
+el margen de 5 km).
 
 Uso (desde la raíz del repositorio):
     Metodologia\\pipeline\\.venv\\Scripts\\python.exe Metodologia\\pipeline\\scripts\\extraer_radiobases_lte.py
@@ -34,9 +38,9 @@ warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 
 METODOLOGIA = Path(__file__).resolve().parents[2]
 RB = METODOLOGIA / "Ubicaciones de Radiobase"
-LIMITE = METODOLOGIA / "Topografia El Valle" / "limite_el_valle_osm_utm17s.shp"
-SALIDA = METODOLOGIA / "pipeline" / "datos" / "normalizado" / "radiobases_lte_el_valle"
-MARGEN_M = 5000  # El Valle + 5 km (actividad 1.3)
+LIMITES = METODOLOGIA / "Puntos de Interes" / "fuentes" / "limites" / "limites_parroquias.gpkg"
+SALIDA = METODOLOGIA / "pipeline" / "datos" / "normalizado" / "radiobases_lte_periurbanas"
+MARGEN_M = 5000  # parroquias + 5 km (actividad 1.3)
 
 
 def leer(ruta, hoja=0):
@@ -85,7 +89,7 @@ def estructuras_movistar():
 
 
 def estructuras_cnt():
-    d = leer(RB / "CNT" / "SMA-RT-008 1 4G Abr-Jun2026.xlsx").iloc[8:]
+    d = leer(RB / "CNT" / "Estructuras SMA-RT-008 1 4G Abr-Jun2026.xlsx").iloc[8:]
     d = d[d[0].astype(str).str.strip().str.match(r"^S\d+$")]
     return pd.DataFrame({
         "codigo": d[0].str.strip(), "nombre": d[1], "canton": d[3], "parroquia": d[4],
@@ -137,7 +141,7 @@ def rfe_claro():
 
 
 def main():
-    limite = gpd.read_file(LIMITE).to_crs(32717)
+    limite = gpd.read_file(LIMITES).to_crs(32717)
     zona = limite.buffer(MARGEN_M).union_all()
 
     fuentes = {
@@ -145,7 +149,7 @@ def main():
             RB / "CONECEL" / "SMA_RT_008_2_INFORMACION_DE_RADIOBASES_DEL_SMA_EN_OPERACION_2DO_TRIMESTRE_2026_v2.xlsx",
             "SMA-RT-008.2 LTE", 6)),
         "movistar": (estructuras_movistar(), celdas(RB / "OTECEL" / "SMA-RT-008 2 Junio 2026.xlsb", 0, 6)),
-        "cnt": (estructuras_cnt(), celdas(RB / "CNT" / "SMA-RT-008.2 4G Abr-Jun2026.xlsx", 0, 6)),
+        "cnt": (estructuras_cnt(), celdas(RB / "CNT" / "Radio estaciones base SMA-RT-008.2 4G Abr-Jun2026.xlsx", 0, 6)),
     }
     rfe = rfe_claro()
 
@@ -183,9 +187,11 @@ def main():
                 lambda a: "/".join(str(int(x)) for x in sorted(a.dropna().unique())))
         sitios = pts.merge(resumen, left_on="codigo", right_index=True, how="inner")  # solo sitios con LTE
         sitios.insert(0, "operadora", operadora)
-        sitios["dentro_el_valle"] = sitios.within(limite.union_all())
-        print(f"{operadora:<9} estructuras en la zona: {len(pts):>3}  con LTE: {len(sitios):>3}  "
-              f"dentro de El Valle: {sitios.dentro_el_valle.sum()}  celdas LTE: {len(cel)}")
+        union = gpd.sjoin(sitios[["geometry"]], limite[["parroquia", "geometry"]], predicate="within")
+        sitios["parroquia_zona"] = union.parroquia.reindex(sitios.index).fillna("fuera")
+        dentro = (sitios.parroquia_zona != "fuera").sum()
+        print(f"{operadora:<9} estructuras en la zona: {len(pts):>4}  con LTE: {len(sitios):>4}  "
+              f"dentro de las parroquias: {dentro:>3}  celdas LTE: {len(cel)}")
         todos_sitios.append(sitios)
         todas_celdas.append(cel)
 

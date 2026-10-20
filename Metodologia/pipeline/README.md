@@ -1,11 +1,12 @@
 # Pipeline de la metodología
 
-Flujo de datos del modelo Random Forest para ubicar radiobases LTE en El Valle.
+Flujo de datos del modelo Random Forest para ubicar radiobases LTE en las 11 parroquias periurbanas
+de Cuenca (hasta el 20-oct-2026 era solo El Valle).
 
 ```
 pipeline/
 ├── datos/              insumos crudos (cobertura, DEM, población, suelo…)
-│   └── normalizado/    insumos recortados a El Valle y reproyectados a EPSG:32717
+│   └── normalizado/    insumos recortados a las parroquias periurbanas y reproyectados a EPSG:32717
 ├── scripts/            scripts de Python del pipeline, numerados por etapa
 ├── salidas/            tablas y modelos generados (se regeneran con los scripts)
 ├── figuras/            figuras para la memoria

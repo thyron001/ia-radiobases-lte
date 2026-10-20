@@ -1,0 +1,34 @@
+﻿operadora,parroquia,pct_alta,pct_media,pct_baja,pct_huella
+claro,El Valle,7.4,26.1,38.8,72.3
+claro,Baños,0.6,1.0,1.5,3.1
+claro,Turi,5.6,18.7,33.8,58.2
+claro,Paccha,1.0,5.4,29.9,36.3
+claro,Nulti,4.1,23.8,41.1,68.9
+claro,Llacao,7.7,26.3,42.5,76.4
+claro,Ricaurte,14.8,36.8,40.0,91.7
+claro,Sidcay,5.6,12.1,57.6,75.3
+claro,Sinincay,8.5,29.1,43.7,81.2
+claro,Sayausí,0.6,1.5,5.2,7.3
+claro,San Joaquín,0.9,1.7,2.2,4.8
+movistar,El Valle,13.5,42.8,11.1,67.3
+movistar,Baños,0.7,1.6,0.7,2.9
+movistar,Turi,16.2,46.6,9.7,72.5
+movistar,Paccha,0.5,42.8,19.6,62.9
+movistar,Nulti,13.5,58.4,11.5,83.4
+movistar,Llacao,12.9,76.3,5.1,94.3
+movistar,Ricaurte,23.9,54.3,9.1,87.3
+movistar,Sidcay,5.7,75.6,11.5,92.7
+movistar,Sinincay,11.0,46.0,13.6,70.6
+movistar,Sayausí,0.7,4.6,0.9,6.3
+movistar,San Joaquín,1.9,2.2,0.3,4.4
+cnt,El Valle,11.9,31.8,32.7,76.4
+cnt,Baños,0.7,1.4,2.7,4.8
+cnt,Turi,0.4,9.9,28.7,38.9
+cnt,Paccha,1.4,7.0,52.9,61.4
+cnt,Nulti,0.4,5.2,47.0,52.7
+cnt,Llacao,14.8,30.6,45.5,90.9
+cnt,Ricaurte,16.6,53.2,30.2,100.0
+cnt,Sidcay,9.7,46.2,40.6,96.6
+cnt,Sinincay,16.2,48.6,33.7,98.5
+cnt,Sayausí,0.2,1.0,3.4,4.6
+cnt,San Joaquín,2.1,0.7,3.6,6.4

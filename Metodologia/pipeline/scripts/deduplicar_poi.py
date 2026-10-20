@@ -18,7 +18,7 @@ Fuentes:
   Metodologia/Puntos de Interes/<Parroquia>/poi_crudo.csv
   Metodologia/Puntos de Interes/fuentes/osm/<Parroquia>_osm.gpkg   (geometrías OSM)
   Metodologia/Puntos de Interes/fuentes/limites/limites_parroquias.gpkg
-  Metodologia/Puntos de Interes/poi_el_valle.csv                   (limpieza manual, no se toca)
+  Metodologia/Puntos de Interes/fuentes/manual_el_valle/poi_el_valle.csv  (limpieza manual, no se toca)
   Metodologia/Poblacion Periurbana/consolidado/poblacion_barrios_periurbanas.csv (comunidades)
   Nominatim (nominatim.openstreetmap.org); respuestas guardadas en
   fuentes/geocodificacion_nominatim.json para que el resultado sea reproducible.
@@ -844,7 +844,7 @@ def comparar_el_valle(crudos, final, motivos):
     poi_el_valle.csv solo tiene name, lat, lon. Sus filas se enlazan con el crudo OSM por la
     coordenada (el script original exportaba el centroide), y desde ahí se sigue a dónde fue a
     parar cada elemento en el resultado automático (en cualquiera de las 11 parroquias)."""
-    m = pd.read_csv(BASE / "poi_el_valle.csv", encoding="utf-8-sig")
+    m = pd.read_csv(BASE / "fuentes" / "manual_el_valle" / "poi_el_valle.csv", encoding="utf-8-sig")
     o = crudos[(crudos.parroquia == "El Valle") & (crudos.fuente == "osm")].copy()
     k = lambda a, b: (round(a, 6), round(b, 6))  # noqa: E731
     o["k"] = [k(a, b) for a, b in zip(o.lat, o.lon)]

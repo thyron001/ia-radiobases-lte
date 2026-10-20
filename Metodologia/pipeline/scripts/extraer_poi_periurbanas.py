@@ -1,6 +1,6 @@
 """Puntos de interés (PoI) crudos de las 11 parroquias periurbanas de Cuenca: OSM + AMIE + MSP.
 
-Amplía osm_poi.py (El Valle) a El Valle, Baños, Turi, Paccha, Nulti, Llacao, Ricaurte, Sidcay,
+Amplía fuentes/manual_el_valle/osm_poi.py (El Valle) a El Valle, Baños, Turi, Paccha, Nulti, Llacao, Ricaurte, Sidcay,
 Sinincay, Sayausí y San Joaquín, y le suma dos registros oficiales. Este script solo descarga y
 junta las tres fuentes por parroquia (poi_crudo.csv); la limpieza y la deduplicación las hace
 deduplicar_poi.py. El encargo está en Metodologia/Puntos de Interes/handoff_poi.md.

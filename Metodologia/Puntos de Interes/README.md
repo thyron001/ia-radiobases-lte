@@ -5,8 +5,9 @@ El Valle, Baños, Turi, Paccha, Nulti, Llacao, Ricaurte, Sidcay, Sinincay, Sayau
 Se juntan tres fuentes (OSM, AMIE y MSP), se limpian y se deduplican. El encargo está en
 [handoff_poi.md](handoff_poi.md).
 
-`osm_poi.py` y `poi_el_valle.csv` (la limpieza a mano de El Valle) quedan como estaban. Esta
-carpeta solo agrega archivos.
+`osm_poi.py` y `poi_el_valle.csv` (la limpieza a mano de El Valle) están en `fuentes/manual_el_valle/`
+sin cambios, con la caché de Overpass del script original. Antes estaban en la raíz de esta carpeta
+y en `Poblacion El Valle/PoI/`.
 
 Todo se genera con dos scripts. El primero descarga y el segundo limpia; las descargas quedan
 guardadas en `fuentes/`, así que el segundo se puede correr sin red:

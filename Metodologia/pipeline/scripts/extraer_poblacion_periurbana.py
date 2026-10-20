@@ -14,8 +14,8 @@ Fuentes (todas en Metodologia/Poblacion Periurbana/fuentes/, ver README.md de es
   ide_cuenca/ide_jerarquia_asentamientos.geojson  GAD Cuenca, puntos de centros poblados
   osm/osm_parroquias_admin8_cuenca.json, osm/osm_ricaurte_admin9_nominatim.geojson  límites OSM
   Tablas de los PDOT: transcritas abajo en TABLAS, con documento, página y tabla.
-  El Valle: Metodologia/Poblacion El Valle/poblacion_comunidades.csv y
-            pipeline/datos/normalizado/poblacion_comunidades_pdot.csv (no se modifican).
+  El_Valle/PDOT-EL-Valle_completo.pdf, El_Valle/poblacion_comunidades.csv (puntos) y
+  El_Valle/poblacion_comunidades_pdot.csv (Tabla 4-51 transcrita): El Valle, no se modifican.
 
 Método (detalle en README.md):
   1. Población base: tabla del PDOT (oficial). Si no hay tabla por comunidad (Llacao, Sinincay,
@@ -61,8 +61,8 @@ METODOLOGIA = Path(__file__).resolve().parents[2]
 BASE = METODOLOGIA / "Poblacion Periurbana"
 FUENTES = BASE / "fuentes"
 CONSOLIDADO = BASE / "consolidado"
-VALLE_PUNTOS = METODOLOGIA / "Poblacion El Valle" / "poblacion_comunidades.csv"
-VALLE_PDOT = METODOLOGIA / "pipeline" / "datos" / "normalizado" / "poblacion_comunidades_pdot.csv"
+VALLE_PUNTOS = FUENTES / "El_Valle" / "poblacion_comunidades.csv"
+VALLE_PDOT = FUENTES / "El_Valle" / "poblacion_comunidades_pdot.csv"
 
 CRS = "EPSG:32717"
 ANIOS_INTERCENSO = 12   # 28-nov-2010 → 30-nov-2022
@@ -426,9 +426,9 @@ def main():
             t = pdot.merge(pts[["N", "Latitud", "Longitud"]], on="N", suffixes=("_x", ""))
             base = pd.DataFrame(dict(
                 N=t.N, barrio=t.Nombre, lat=t.Latitud, lon=t.Longitud,
-                metodo_coord="existente: Metodologia/Poblacion El Valle/poblacion_comunidades.csv",
+                metodo_coord="existente: Poblacion Periurbana/fuentes/El_Valle/poblacion_comunidades.csv",
                 area_ha=t.area_ha, poblacion_fuente=t.poblacion, anio_fuente=2010,
-                fuente="PDOT El Valle 2019-2022 (Metodologia/Poblacion El Valle/PDOT-EL-Valle_completo.pdf)",
+                fuente="PDOT El Valle 2019-2022 (Poblacion Periurbana/fuentes/El_Valle/PDOT-EL-Valle_completo.pdf)",
                 pagina_tabla="pp. 191-192 del PDF, Tabla 4-51 'Densidad y peso poblacional por comunidades' (CNPV 2010)",
                 notas=""))
         elif carpeta in TABLAS:

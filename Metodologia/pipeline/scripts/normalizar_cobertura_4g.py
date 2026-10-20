@@ -10,8 +10,10 @@ Cada operadora entrega sus polígonos de forma distinta:
 Todas pasan al mismo esquema (operadora, fecha_corte, nivel, umbral_dbm, geometry)
 y al mismo algoritmo de bandas disjuntas del paso 1.5 del roadmap.
 
-Salida: pipeline/datos/normalizado/cobertura4g_el_valle.gpkg, una capa por operadora
-(cobertura4g_claro, cobertura4g_movistar, cobertura4g_cnt), recortada a El Valle + 1.5 km.
+Salida: pipeline/datos/normalizado/cobertura4g_periurbanas.gpkg, una capa por operadora
+(cobertura4g_claro, cobertura4g_movistar, cobertura4g_cnt), recortada a las 11 parroquias
+periurbanas + 1.5 km, y cobertura4g_periurbanas_por_parroquia.csv con el % de cada parroquia
+en cada banda.
 
 Uso (desde la raíz del repositorio):
     Metodologia\\pipeline\\.venv\\Scripts\\python.exe Metodologia\\pipeline\\scripts\\normalizar_cobertura_4g.py
@@ -20,15 +22,16 @@ from itertools import combinations
 from pathlib import Path
 
 import geopandas as gpd
+import pandas as pd
 from shapely import force_2d
 from shapely.ops import unary_union
 from shapely.validation import make_valid
 
 METODOLOGIA = Path(__file__).resolve().parents[2]
 COBERTURA = METODOLOGIA / "Cobertura"
-LIMITE = METODOLOGIA / "Topografia El Valle" / "limite_el_valle_osm_utm17s.shp"
-SALIDA = METODOLOGIA / "pipeline" / "datos" / "normalizado" / "cobertura4g_el_valle.gpkg"
-MARGEN_M = 1500  # zona de trabajo: El Valle + 1.5 km (paso 1.4 del roadmap)
+LIMITES = METODOLOGIA / "Puntos de Interes" / "fuentes" / "limites" / "limites_parroquias.gpkg"
+SALIDA = METODOLOGIA / "pipeline" / "datos" / "normalizado" / "cobertura4g_periurbanas.gpkg"
+MARGEN_M = 1500  # zona de trabajo: parroquias + 1.5 km (paso 1.4 del roadmap)
 
 NIVEL = {-100: "alta", -120: "media", -140: "baja"}
 LEYENDA_CNT = {  # CNT solo da el nivel como texto
@@ -97,12 +100,14 @@ def comprobar(nombre, bandas, huella):
 
 
 def main():
-    limite = gpd.read_file(LIMITE).to_crs(32717)
-    valle = limite.union_all()
+    SALIDA.unlink(missing_ok=True)
+    limite = gpd.read_file(LIMITES).to_crs(32717)
+    parroquias = limite.union_all()
     zona = limite.buffer(MARGEN_M).union_all()
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"{'operadora':<9} {'nivel':<6} {'Azuay km²':>10} {'% El Valle':>11}")
+    porcentajes = []
+    print(f"{'operadora':<9} {'nivel':<6} {'Azuay km²':>10} {'% zona':>11}")
     for operadora, fuente in FUENTES.items():
         original = gpd.read_file(fuente["ruta"])
         capa = leer_umbrales(operadora, original)
@@ -112,16 +117,27 @@ def main():
 
         for _, b in bandas.iterrows():
             print(f"{operadora:<9} {b['nivel']:<6} {b.geometry.area / 1e6:>10.1f} "
-                  f"{100 * b.geometry.intersection(valle).area / valle.area:>10.1f}%")
+                  f"{100 * b.geometry.intersection(parroquias).area / parroquias.area:>10.1f}%")
         print(f"{operadora:<9} {'huella':<6} {huella.area / 1e6:>10.1f} "
-              f"{100 * huella.intersection(valle).area / valle.area:>10.1f}%")
+              f"{100 * huella.intersection(parroquias).area / parroquias.area:>10.1f}%")
+
+        # % de cada parroquia cubierto por banda y por la huella.
+        for _, p in limite.iterrows():
+            fila = {"operadora": operadora, "parroquia": p.parroquia}
+            for _, b in bandas.iterrows():
+                fila[f"pct_{b['nivel']}"] = round(100 * b.geometry.intersection(p.geometry).area / p.geometry.area, 1)
+            fila["pct_huella"] = round(100 * huella.intersection(p.geometry).area / p.geometry.area, 1)
+            porcentajes.append(fila)
 
         recorte = solo_poligonos(gpd.clip(bandas, zona))
         recorte.insert(0, "operadora", operadora)
         recorte.insert(1, "fecha_corte", fuente["fecha_corte"])
         recorte.to_file(SALIDA, layer=f"cobertura4g_{operadora}", driver="GPKG")
 
-    print(f"\nGuardado en {SALIDA.relative_to(METODOLOGIA)}")
+    porcentajes = pd.DataFrame(porcentajes)
+    porcentajes.to_csv(SALIDA.with_name(SALIDA.stem + "_por_parroquia.csv"), index=False, encoding="utf-8-sig")
+    print(porcentajes.to_string(index=False))
+    print(f"\nGuardado en {SALIDA.relative_to(METODOLOGIA)} y {SALIDA.stem}_por_parroquia.csv")
 
 
 if __name__ == "__main__":

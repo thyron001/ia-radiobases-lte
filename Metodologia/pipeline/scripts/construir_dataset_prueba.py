@@ -1,5 +1,11 @@
 """Dataset de prueba con datos reales: malla de 100 m sobre El Valle (actividades 2.3 y 2.4).
 
+PENDIENTE (20-oct-2026): el trabajo pasó a las 11 parroquias periurbanas y se borraron los
+insumos de El Valle que se listan abajo. Este script ya no corre tal como está. Hay que
+adaptarlo a Topografia Periurbana/, a radiobases_lte_periurbanas.gpkg, a
+cobertura4g_periurbanas.gpkg y a Poblacion Periurbana/consolidado/. La versión de El Valle
+sigue en git (commit a345d6b y anteriores).
+
 Cada fila es una celda de 100 × 100 m cuyo centro cae dentro de la parroquia. Las
 columnas salen solo de los archivos que ya están en Metodologia/:
 
