@@ -1,0 +1,49 @@
+﻿parroquia,id_poi,nombre,nombre_norm,categoria,subcategoria,lat,lon,fuente,osm_element,osm_id,codigo_oficial,metodo_coord,fusionado_con,fecha_fuente,notas
+Llacao,Llacao-001,El Cumpa,el cumpa,comercio,amenity=restaurant,-2.8401355,-78.883609,osm,node,4408516504,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-002,MARISQUERIA CHOLA CUENCANA,marisqueria chola cuencana,comercio,amenity=restaurant,-2.8456544,-78.9114193,osm,node,6749577192,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-003,Picanteria El Sabor,picanteria el sabor,comercio,amenity=restaurant,-2.8371394,-78.9420554,osm,node,14095151701,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-004,Rancho El Descanso,rancho el descanso,comercio,amenity=restaurant,-2.8356868,-78.8768625,osm,node,9403639817,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-005,RESTAURANT AL PASO,restaurant al paso,comercio,amenity=restaurant,-2.8450558,-78.9100985,osm,node,6749576992,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-006,Gruta de La Inmaculada Concepción de Ripichala - Mirador Turístico,gruta de la inmaculada concepcion de ripichala mirador turistico,culto,amenity=place_of_worship,-2.8366033,-78.9431637,osm,node,7661517489,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-007,Iglesia de Lourdes,iglesia de lourdes,culto,amenity=place_of_worship,-2.851214,-78.9482367,osm,node,9312608319,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-008,Iglesia de Zhiquir,iglesia de zhiquir,culto,amenity=place_of_worship,-2.8440166,-78.9253857,osm,node,5135677923,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-009,Iglesia San Lucas,iglesia san lucas,culto,amenity=place_of_worship,-2.8374159,-78.9416361,osm,way,665091120,,osm_centroide,osm:node/7656973585,OSM descargado 2026-10-13,
+Llacao,Llacao-010,ESCUELA DE EDUCACION BASICA MANUELA MOGROVEJO,escuela de educacion basica manuela mogrovejo,educación,AMIE Educación Básica,-2.8429935,-78.925119,amie,way,1166019465,01H00599,osm_emparejado,osm:way/1166019465,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Escuela de Educación Básica Manuela Mogrovejo'
+Llacao,Llacao-011,ESCUELA DE EDUCACION BASICA XAVIER MUÑOZ CHAVEZ,escuela de educacion basica xavier munoz chavez,educación,AMIE Educación Básica,-2.8460221,-78.9542489,amie,way,1166019466,01H00595,osm_emparejado,osm:way/1166019466,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Escuela de Educación Básica Xavier Muñoz Chávez'
+Llacao,Llacao-012,UNIDAD EDUCATIVA GABRIEL ARSENIO ULLAURI,unidad educativa gabriel arsenio ullauri,educación,AMIE EGB y Bachillerato,-2.8416165,-78.9433311,amie,way,1166019467,01H00604,osm_emparejado,osm:way/1166019467;osm:node/6104419586,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Unidad Educativa Gabriel Arsenio Ullauri'
+Llacao,Llacao-013,UNIDAD EDUCATIVA GONZALO S CORDOVA,unidad educativa gonzalo s cordova,educación,AMIE Inicial y EGB,-2.8365165,-78.942649,amie,way,665090427,01H00594,osm_emparejado,osm:way/665090427,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Escuela de Educación Básica Gonzalo S. Córdova'
+Llacao,Llacao-014,UNIDAD EDUCATIVA JOSE MARIA PACURUCU ORTEGA,unidad educativa jose maria pacurucu ortega,educación,AMIE Inicial y EGB,-2.8477699,-78.9332914,amie,node,10845059663,01H00606,osm_emparejado,osm:node/10845059663,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Escuela de Educación Básica José María Pacurucu Ortega'
+Llacao,Llacao-015,UNIDAD EDUCATIVA MIGUEL DIAZ CUEVA,unidad educativa miguel diaz cueva,educación,"AMIE Inicial, Educación Básica y Bachillerato",-2.8403671,-78.90853,amie,way,1166019468,01H00605,osm_emparejado,osm:way/1166019468,AMIE 2025-2026 Inicio (corte 2026-04-08),similitud 100 con 'Unidad Educativa Miguel Díaz Cueva'
+Llacao,Llacao-016,Basket,basket,recreación/deporte,leisure=pitch,-2.8350725,-78.8770032,osm,way,1223354078,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-017,3 de Noviembre,3 de noviembre,residencial/barrio,place=hamlet,-2.8405074,-78.9381302,osm,node,10845059775,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-018,Buena Esperanza,buena esperanza,residencial/barrio,place=hamlet,-2.8538269,-78.9299441,osm,node,10845059763,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-019,Corazón de Jesus,corazon de jesus,residencial/barrio,place=hamlet,-2.8568487,-78.9413917,osm,node,10845059755,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-020,Cruz Loma,cruz loma,residencial/barrio,place=hamlet,-2.8425755,-78.8915026,osm,node,10845059767,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-021,El Mirador,el mirador,residencial/barrio,place=hamlet,-2.842029,-78.9462948,osm,node,10845059770,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-022,Huayraloma,huayraloma,residencial/barrio,place=hamlet,-2.8567094,-78.9372182,osm,node,10845059754,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-023,La Alborada,la alborada,residencial/barrio,place=hamlet,-2.857714,-78.9391413,osm,node,10845059762,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-024,La Dolorosa,la dolorosa,residencial/barrio,place=hamlet,-2.8523481,-78.9389348,osm,node,10845059752,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-025,La Gruta Zumbahuayco,la gruta zumbahuayco,residencial/barrio,place=hamlet,-2.8383321,-78.9025748,osm,node,10845059766,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-026,La Merced de Zhiquir,la merced de zhiquir,residencial/barrio,place=hamlet,-2.850848,-78.9225197,osm,node,10845059764,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-027,La Merced Dos,la merced dos,residencial/barrio,place=hamlet,-2.8552735,-78.9455813,osm,node,10845059756,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-028,La Nueva Dolorosa,la nueva dolorosa,residencial/barrio,place=hamlet,-2.8524553,-78.9360702,osm,node,10845059753,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-029,La Playa,la playa,residencial/barrio,place=hamlet,-2.8428649,-78.9423144,osm,node,10845059769,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-030,La Unión,la union,residencial/barrio,place=hamlet,-2.845083,-78.9379531,osm,node,10845059768,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-031,Lourdes,lourdes,residencial/barrio,place=hamlet,-2.8465617,-78.9537192,osm,node,10845059772,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-032,Negas,negas,residencial/barrio,place=hamlet,-2.8347102,-78.9455867,osm,node,10845059774,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-033,Pachamama,pachamama,residencial/barrio,place=hamlet,-2.8407324,-78.927927,osm,node,10845059748,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-034,Reina de la Paz,reina de la paz,residencial/barrio,place=hamlet,-2.8503979,-78.9296866,osm,node,10845059747,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-035,San Martin,san martin,residencial/barrio,place=hamlet,-2.8526696,-78.9412523,osm,node,10845059751,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-036,San Pedro,san pedro,residencial/barrio,place=hamlet,-2.8524928,-78.9478773,osm,node,10845059771,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-037,Santa Cruz,santa cruz,residencial/barrio,place=neighbourhood,-2.8414836,-78.951822,osm,node,10966370681,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-038,Santa Maria,santa maria,residencial/barrio,place=hamlet,-2.8335315,-78.9512569,osm,node,10845059773,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-039,Voluntad de Dios,voluntad de dios,residencial/barrio,place=hamlet,-2.8434113,-78.9295149,osm,node,10845059749,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-040,Zhiquir,zhiquir,residencial/barrio,place=hamlet,-2.8439016,-78.9252002,osm,node,1849278241,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-041,DISPENSARIO SSC LLACAO,dispensario ssc llacao,salud,MSP PUESTO DE SALUD,-2.8369387,-78.9416533,msp,way,665092525,2435,osm_emparejado,osm:way/665092525,GeoSalud consultado 2026-10-13,emparejado a mano
+Llacao,Llacao-042,LLACAO,llacao,salud,MSP CENTRO DE SALUD A,-2.8401599,-78.9423251,msp,node,8787702220,12,osm_emparejado,osm:node/8787702220;osm:node/4747541672,GeoSalud consultado 2026-10-13,similitud 100 con 'CENTRO DE SALUD LLACAO'
+Llacao,Llacao-043,GAD Llacao,gad llacao,servicios públicos,amenity=townhall,-2.8369693,-78.9417891,osm,way,665092673,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-044,El mirador de llacao,el mirador de llacao,turismo,tourism=viewpoint,-2.8391543,-78.94766,osm,node,6028789585,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-045,Las Vegas,las vegas,turismo,tourism=motel,-2.8357818,-78.8780833,osm,node,11229003237,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-046,MOTEL ANTHEA loft,motel anthea loft,turismo,tourism=motel,-2.8445917,-78.8910577,osm,node,6749514485,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-047,URB BALCONES DE CHALLUABAMBA,urb balcones de challuabamba,turismo,tourism=apartment,-2.8444964,-78.9001006,osm,node,6749487889,,osm_centroide,,OSM descargado 2026-10-13,
+Llacao,Llacao-048,VILLA MONTE VERDE,villa monte verde,turismo,tourism=apartment,-2.8443461,-78.9028072,osm,node,6749549085,,osm_centroide,,OSM descargado 2026-10-13,

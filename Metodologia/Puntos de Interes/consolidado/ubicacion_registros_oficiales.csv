@@ -1,0 +1,119 @@
+﻿parroquia,id_fuente,nombre,metodo_coord,detalle
+El Valle,amie:01B00036,CECIB DE EDUCACIÓN BÁSICA  JUAN PEÑAFIEL,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+El Valle,amie:01H00253,UNIDAD EDUCATIVA CATALINA GUERRERO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Catalina Guerrero'
+El Valle,amie:01H00701,UNIDAD EDUCATIVA PARTICULAR BINACIONAL COLEGIO ALEMAN STIEHLE DE CUENCA,osm_emparejado,similitud 100 con 'Colegio Aleman Stiehle'
+El Valle,amie:01H00888,ESCUELA DE EDUCACIÓN BÁSICA RAMÓN BORRERO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Ramón Borrero'
+El Valle,amie:01H00889,UNIDAD EDUCATIVA OCTAVIO DÍAZ LEÓN,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Octavio Díaz León'
+El Valle,amie:01H00892,ESCUELA DE EDUCACIÓN BÁSICA NICOLÁS SOJOS JARAMILLO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Nicolás Sojos Jaramillo'
+El Valle,amie:01H00894,UNIDAD EDUCATIVA GUILLERMO MENSI,osm_emparejado,similitud 100 con 'Colegio Guillermo Mensi'
+El Valle,amie:01H00895,ESCUELA DE EDUCACIÓN BÁSICA MARISCAL ANTONIO JOSÉ DE SUCRE,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Mariscal Antonio José De Sucre'
+El Valle,amie:01H00904,ESCUELA DE EDUCACIÓN BÁSICA ELOY ALFARO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica General Eloy Alfaro'
+El Valle,amie:01H00905,ESCUELA DE EDUCACIÓN BÁSICA FISCOMISIONAL LA CONSOLACIÓN,osm_emparejado,similitud 100 con 'ESCUELA LA CONSOLACIÓN'
+El Valle,amie:01H00906,ESCUELA DE EDUCACIÓN BÁSICA JOSÉ TOMÁS RENDÓN SOLANO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica José Tomás Rendón Solano'
+El Valle,amie:01H00907,ESCUELA DE EDUCACIÓN BÁSICA MANUEL GUERRERO,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Manuel Guerrero'
+El Valle,amie:01H00912,ESCUELA DE EDUCACIÓN BÁSICA BERTHA VINUEZA DE VINTIMILLA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Bertha Vinueza De Vintimilla'
+El Valle,amie:01H02025,CENTRO DE EDUCACIÓN INICIAL LOS DELFINES,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+El Valle,amie:01H02070,CENTRO DE EDUCACIÓN INICIAL EL VALLE,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+El Valle,amie:01H02071,CENTRO DE EDUCACIÓN INICIAL CINCO SENTIDOS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+El Valle,msp:2327,DISPENSARIO SSC GUALALCAY,comunidad,punto de la comunidad 'Gualalcay' (Poblacion Periurbana)
+El Valle,msp:29,EL VALLE,osm_emparejado,similitud 100 con 'SUBCENTRO DE SALUD EL VALLE'
+Baños,amie:01H00497,UNIDAD EDUCATIVA ALFONSO CARRIÓN HEREDIA,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Alfonso Carrión Heredia'
+Baños,amie:01H00503,ESCUELA DE EDUCACIÓN BÁSICA SEGUNDO ESPINOSA CALLE,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Segundo Espinosa Calle'
+Baños,amie:01H00509,ESCUELA DE EDUCACIÓN BÁSICA AGUSTÍN CARRIÓN HEREDIA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Agustín Carrión Heredia'
+Baños,amie:01H00511,ESCUELA DE EDUCACIÓN BÁSICA ENRIQUETA CORDERO DÁVILA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Enriqueta Cordero Dávila'
+Baños,amie:01H00514,UNIDAD EDUCATIVA AGUSTIN CUESTA VINTIMILLA,osm_emparejado,similitud 100 con 'Escuela de Educación Basica Agustin Cuesta Vintimilla'
+Baños,amie:01H00520,UNIDAD EDUCATIVA PARTICULAR CEDFI,osm_emparejado,similitud 100 con 'Unidad Educativa Particular CEDFI'
+Baños,amie:01H00523,UNIDAD EDUCATIVA MANUEL CORDOVA GALARZA,osm_emparejado,similitud 100 con 'Unidad Educativa Fiscal Dr Manuel Cordova Galarza'
+Baños,amie:01H00542,UNIDAD EDUCATIVA CORNELIO CRESPO TORAL,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Cornelio Crespo Toral'
+Baños,amie:01H02033,CENTRO DE EDUCACIÓN INICIAL PARTICULAR HOPESEED SCHOOL,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Baños,msp:2144,DISPENSARIO SSC BARABON,osm_emparejado,similitud 100 con 'Dispensario SSC Barabon'
+Baños,msp:2975,BAÑOS,osm_emparejado,similitud 100 con 'Centro de salud Baños'
+Turi,amie:01B00034,CECIB DE EDUCACIÓN BÁSICA CESAR VICTORIANO MARTINEZ VERDUGO,osm_emparejado,similitud 100 con 'CECIBEB Cesar Victoriano Martinez Verdugo'
+Turi,amie:01B00035,CECIB DE EDUCACIÓN BÁSICA MARCO MARTINEZ,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Marco Martinez'
+Turi,amie:01H00880,ESCUELA DE EDUCACIÓN BÁSICA ÁNGEL BENIGNO BARRETO TAPIA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Angel Benigno Barreto Tapia'
+Turi,amie:01H00884,ESCUELA DE EDUCACIÓN BÁSICA AURELIO OCHOA ALVEAR,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Aurelio Ochoa Alvear'
+Turi,amie:01H00886,ESCUELA DE EDUCACIÓN BÁSICA FRANCISCO ASTUDILLO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Francisco Astudillo'
+Turi,amie:01H00887,UNIDAD EDUCATIVA TURI,osm_emparejado,similitud 100 con 'Unidad Educativa Turi'
+Turi,msp:2542,DISPENSARIO SSC PUNTA CORRAL,osm_emparejado,"similitud 100 con 'Dispensario SSC Punta Corral'; AMBIGUO, otros candidatos: osm:way/634433487 'Punto de Salud Punta Corral'"
+Turi,msp:28,TURI,osm_emparejado,"similitud 100 con 'Centro de Salud ""Turi""'"
+Paccha,amie:01H00717,UNIDAD EDUCATIVA JOSE OCHOA SERRANO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Paccha,amie:01H00719,ESCUELA DE EDUCACIÓN BÁSICA MEDARDO LUIS TORRES,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Medardo Luis Torres'
+Paccha,amie:01H00721,UNIDAD EDUCATIVA PACCHA,osm_emparejado,similitud 100 con 'Unidad Educativa Paccha'
+Paccha,amie:01H00723,ESCUELA DE EDUCACION BASICA HUMBERTO MARIA ESQUIVEL,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Humberto Maria Esquivel'
+Paccha,amie:01H00725,UNIDAD EDUCATIVA ELIAS GALARZA ARTEAGA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Elias Galarza Arteaga'
+Paccha,msp:14,PACCHA,osm_emparejado,similitud 100 con 'Subcentro de Salud de Paccha'
+Paccha,msp:2631,DISPENSARIO SSC SAN VICENTE 2,osm_emparejado,similitud 100 con 'IESS Dispensario San Vicente 2'
+Nulti,amie:01H00692,ESCUELA DE EDUCACIÓN BÁSICA TERESA SEMERIA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Teresa Semeria'
+Nulti,amie:01H00694,UNIDAD EDUCATIVA VERBO,osm_emparejado,similitud 100 con 'Escuela Verbo'
+Nulti,amie:01H00700,UNIDAD EDUCATIVA NULTI,osm_emparejado,"similitud 100 con 'Unidad Educativa Nulti'; AMBIGUO, otros candidatos: osm:way/642304199 'Escuela Nulti'"
+Nulti,amie:01H00704,ESCUELA DE EDUCACIÓN BÁSICA MANUEL VEGA,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Manuel Vega'
+Nulti,amie:01H00705,ESCUELA DE EDUCACIÓN BÁSICA MIGUEL CHERREZ MALDONADO,osm_emparejado,emparejado a mano
+Nulti,amie:01H00706,UNIDAD EDUCATIVA FRANCISCO EUGENIO TAMARIZ,osm_emparejado,similitud 100 con 'Unidad Educativa Francisco Eugenio Tamariz'
+Nulti,amie:01H01686,UNIDAD EDUCATIVA PARTICULAR ASIAN AMERICAN SCHOOL,osm_emparejado,similitud 100 con 'Asian American School'
+Nulti,amie:01H02035,CENTRO DE EDUCACIÓN INICIAL PARTICULAR LE GOS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Nulti,msp:13,NULTI,osm_emparejado,similitud 100 con 'Subcentro de Salud Nulti'
+Llacao,amie:01H00594,UNIDAD EDUCATIVA GONZALO S CORDOVA,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Gonzalo S. Córdova'
+Llacao,amie:01H00595,ESCUELA DE EDUCACION BASICA XAVIER MUÑOZ CHAVEZ,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Xavier Muñoz Chávez'
+Llacao,amie:01H00599,ESCUELA DE EDUCACION BASICA MANUELA MOGROVEJO,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Manuela Mogrovejo'
+Llacao,amie:01H00604,UNIDAD EDUCATIVA GABRIEL ARSENIO ULLAURI,osm_emparejado,similitud 100 con 'Unidad Educativa Gabriel Arsenio Ullauri'
+Llacao,amie:01H00605,UNIDAD EDUCATIVA MIGUEL DIAZ CUEVA,osm_emparejado,similitud 100 con 'Unidad Educativa Miguel Díaz Cueva'
+Llacao,amie:01H00606,UNIDAD EDUCATIVA JOSE MARIA PACURUCU ORTEGA,osm_emparejado,similitud 100 con 'Escuela de Educación Básica José María Pacurucu Ortega'
+Llacao,amie:01H00612,ESCUELA DE EDUCACIÓN BÁSICA ALFREDO HUMBERTO MORA,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Llacao,msp:12,LLACAO,osm_emparejado,similitud 100 con 'CENTRO DE SALUD LLACAO'
+Llacao,msp:2435,DISPENSARIO SSC LLACAO,osm_emparejado,emparejado a mano
+Ricaurte,amie:01B00030,UNIDAD EDUCATIVA PARTICULAR BUENA ESPERANZA,osm_emparejado,similitud 100 con 'Unidad Educativa Bilingue Buena Esperanza'
+Ricaurte,amie:01H00001,UNIDAD EDUCATIVA UNITEC DISCOVERY NICOLAS COPÉRNICO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H00271,UNIDAD EDUCATIVA SUDAMERICANO,osm_emparejado,similitud 100 con 'UNIDAD EDUCATIVA SUDAMERICANO'
+Ricaurte,amie:01H00754,ESCUELA DE EDUCACIÓN BÁSICA ISAAC  A CHICO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H00761,UNIDAD EDUCATIVA ESTADOS UNIDOS DE NORTE AMERICA,osm_emparejado,similitud 100 con 'Esc. Bas. Estados Unidos de Norteamérica'
+Ricaurte,amie:01H00762,COLEGIO DE BACHILLERATO RICAURTE,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H00764,ESCUELA DE EDUCACIÓN BÁSICA  HNO ENRIQUE VAZQUEZ PACHECO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H00769,UNIDAD EDUCATIVA SAN FRANCISCO DE SALES,comunidad,punto de la comunidad 'San Francisco' (Poblacion Periurbana)
+Ricaurte,amie:01H00770,ESCUELA DE EDUCACIÓN BÁSICA MANUEL MARIA PALACIOS BRAVO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H00771,UNIDAD EDUCATIVA PARTICULAR SANTIAGO DE COMPOSTELA,osm_emparejado,similitud 100 con 'SANTIAGO DE COMPOSTELA'
+Ricaurte,amie:01H00774,CENTRO DE EDUCACIÓN INICIAL ALBERTO ASTUDILLO MONTESINOS,osm_emparejado,similitud 100 con 'ALBERTO ASTUDILLO MONTESINOS'
+Ricaurte,amie:01H00777,ESCUELA DE EDUCACIÓN BÁSICA VICENTE LEON PICON,geocodificado,"Nominatim 'Vicente Leon Picon, Ricaurte' → Escuela Vicente León Picón, Vía a San Miguel, Corazon de Jesus, Ricaurte, Los An (node/5102283321)"
+Ricaurte,amie:01H00779,ESCUELA DE EDUCACIÓN BÁSICA FEDERICO MALO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H01639,UNIDAD EDUCATIVA ROSA DE JESUS CORDERO,osm_emparejado,similitud 100 con 'Unidad Educativa Particular Rosa de Jesús Cordero - Catalinas'
+Ricaurte,amie:01H02015,UNIDAD EDUCATIVA SAINT JOSEPH,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H02016,CENTRO DE EDUCACIÓN INICIAL SEABYS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H02023,CENTRO DE EDUCACIÓN INICIAL PARTICULAR SAN CARLOS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,amie:01H02038,CENTRO DE EDUCACIÓN INICIAL PARTICULAR PEQUEÑOS PASOS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Ricaurte,msp:10,RICAURTE,osm_emparejado,similitud 100 con 'Subcentro de Salud Ricaurte'
+Sidcay,amie:01H00831,ESCUELA DE EDUCACIÓN BÁSICA LUIS SERRANO AREVALO,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sidcay,amie:01H00833,UNIDAD EDUCATIVA DORA BEATRIZ CANELOS,osm_emparejado,similitud 100 con 'Unidad Educativa Dora Beatriz Canelos'
+Sidcay,amie:01H00835,ESCUELA DE EDUCACIÓN BÁSICA ROSARIO PRIETO DE FARFAN,osm_emparejado,similitud 100 con 'Escuela de Educación Básica Rosario Prieto de Farfán'
+Sidcay,amie:01H00837,ESCUELA DE EDUCACIÓN BÁSICA MIGUEL PRIETO,osm_emparejado,similitud 100 con 'Escuela De Educación Basica Miguel Prieto'
+Sidcay,msp:11,SIDCAY,osm_emparejado,similitud 100 con 'Subcentro de Salud Sidcay'
+Sinincay,amie:01H00231,UNIDAD EDUCATIVA  AUSUBEL HIGH SCHOOL,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H00322,ESCUELA DE EDUCACIÓN BÁSICA ÁNGELA RODRÍGUEZ,osm_emparejado,similitud 100 con 'Angela Rodriguez'
+Sinincay,amie:01H00326,ESCUELA DE EDUCACIÓN BÁSICA REINALDO CHICO GARCÍA,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H00329,ESCUELA DE EDUCACIÓN BÁSICA IGNACIO MALO TAMARÍZ,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H00839,UNIDAD EDUCATIVA SININCAY,osm_emparejado,similitud 100 con 'UNIDAD EDUCATIVA SININCAY'
+Sinincay,amie:01H00840,ESCUELA DE EDUCACION BASICA PADRE JUAN CARLO,osm_emparejado,similitud 97 con 'Escuela fiscal Mixta Padre Juan Carlos'
+Sinincay,amie:01H00842,ESCUELA DE EDUCACION BASICA JOSE MARIA ASTUDILLO ORTEGA,osm_emparejado,similitud 100 con 'Escuela José Maria Astudillo '
+Sinincay,amie:01H00845,ESCUELA DE EDUCACION BASICA CAROLINA DE FEBRES CORDERO,osm_emparejado,similitud 100 con 'Carolina de Febres Cordero'
+Sinincay,amie:01H00850,UNIDAD EDUCATIVA JOAQUIN FERNANDEZ DE CORDOVA,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H00851,ESCUELA DE EDUCACION BASICA ALEJANDRO PADILLA VASQUEZ,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H00852,CENTRO DE EDUCACION INICIAL LA MERCED,comunidad,punto de la comunidad 'La Merced' (Poblacion Periurbana)
+Sinincay,amie:01H01660,UNIDAD EDUCATIVA JOSÉ MARÍA VÉLAZ SJ IRFEYAL EXTENSIÓN 58 A SIGCHO,comunidad,punto de la comunidad 'Sigcho' (Poblacion Periurbana)
+Sinincay,amie:01H02034,CENTRO DE EDUCACIÓN INICIAL PARTICULAR LUZ Y ESPERANZA,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,amie:01H02043,CENTRO DE EDUCACIÓN INICIAL MUNDO DE APRENDIZAJE Y SUEÑOS,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sinincay,msp:23,SININCAY,osm_emparejado,similitud 100 con 'Subcentro de Salud Sinincay'
+Sinincay,msp:2463,DISPENSARIO SSC MAYANCELA,osm_emparejado,similitud 100 con 'Dispensario SSC Mayancela'
+Sayausí,amie:01H00821,UNIDAD EDUCATIVA JOAQUIN MALO TAMARIZ,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Joaquin Malo Tamariz'
+Sayausí,amie:01H00825,ESCUELA DE EDUCACIÓN BÁSICA MARIA GUARDIANA DE LA FE,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Maria Guardiana De La Fe'
+Sayausí,amie:01H02020,ESCUELA DE EDUCACIÓN BÁSICA PARTICULAR SAN PEDRO DE SAYAUSÍ,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+Sayausí,msp:2462,DISPENSARIO SSC MARIANZA,osm_emparejado,similitud 100 con 'Dispensario SSC Marianza'
+Sayausí,msp:36,SAYAUSI,osm_emparejado,similitud 100 con 'Sub Centro de Salud Sayausi'
+Sayausí,msp:40064,LABORATORIO MARIANZA,osm_emparejado,similitud 100 con 'Dispensario SSC Marianza'
+San Joaquín,amie:01H00782,ESCUELA DE EDUCACION BASICA MANUEL ORMAZA BRIONES,osm_emparejado,similitud 100 con 'Escuela de Educación Basica Manuel Ormaza Briones'
+San Joaquín,amie:01H00785,ESCUELA DE EDUCACIÓN BÁSICA JOSE GORELIK,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+San Joaquín,amie:01H00786,UNIDAD EDUCATIVA SAN JOAQUIN,osm_emparejado,similitud 100 con 'Unidad Educativa San Joaquin'
+San Joaquín,amie:01H00790,UNIDAD EDUCATIVA GENERAL ANTONIO FARFAN,osm_emparejado,similitud 100 con 'Escuela de Educación Básica General Antonio Farfán'
+San Joaquín,amie:01H00792,UNIDAD EDUCATIVA EDUARDO CRESPO MALO,osm_emparejado,similitud 100 con 'Escuela De Educación Básica Eduardo Crespo Malo'
+San Joaquín,amie:01H01807,UNIDAD EDUCATIVA PASOS,geocodificado,"Nominatim 'Pasos, San Joaquín' → Pasos Educación Activa Integral, Avenida Enrique Arízaga Toral, La Florida, Sant (node/1887599699)"
+San Joaquín,amie:01H02057,CENTRO DE EDUCACION INICIAL LEGOSLAND,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+San Joaquín,amie:01H02074,UNIDAD EDUCATIVA WALDORF,sin_ubicar,"sin equivalente OSM, sin resultado en Nominatim y sin comunidad en el nombre"
+San Joaquín,msp:34,SAN JOAQUIN,osm_emparejado,similitud 100 con 'Subcentro de San Joaquín'
+San Joaquín,msp:51444,LABORATORIO DE CENTRO DE SALUD SAN JOAQUIN,osm_emparejado,similitud 100 con 'Subcentro de San Joaquín'

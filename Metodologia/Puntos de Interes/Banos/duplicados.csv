@@ -1,0 +1,24 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/12309548852,osm:way/691495166,Banos-013,Santuario Católico del Espíritu Santo y de Nuestra Señora de Guadalupe | Baños,misma_categoria_50m,34.3,osm:node/12309548852;osm:way/691495166,fusionado,
+osm:way/1172847313,amie:01H00509,Banos-016,ESCUELA DE EDUCACIÓN BÁSICA AGUSTÍN CARRIÓN HEREDIA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00509;osm:way/1172847313,fusionado,
+osm:way/1172847302,amie:01H00511,Banos-017,ESCUELA DE EDUCACIÓN BÁSICA ENRIQUETA CORDERO DÁVILA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00511;osm:node/5977250385;osm:way/1172847302,fusionado,
+osm:node/5977250385,amie:01H00511,Banos-017,ESCUELA DE EDUCACIÓN BÁSICA ENRIQUETA CORDERO DÁVILA,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,28.6,amie:01H00511;osm:node/5977250385;osm:way/1172847302,fusionado,
+osm:way/1172847310,amie:01H00503,Banos-018,ESCUELA DE EDUCACIÓN BÁSICA SEGUNDO ESPINOSA CALLE,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00503;osm:way/1172847310,fusionado,
+osm:way/1172847314,amie:01H00514,Banos-020,UNIDAD EDUCATIVA AGUSTIN CUESTA VINTIMILLA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00514;osm:way/1172847314,fusionado,
+osm:way/1172847301,amie:01H00497,Banos-021,UNIDAD EDUCATIVA ALFONSO CARRIÓN HEREDIA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00497;osm:way/1172847301,fusionado,
+osm:way/1172847304,amie:01H00542,Banos-022,UNIDAD EDUCATIVA CORNELIO CRESPO TORAL,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00542;osm:way/1172847304,fusionado,
+osm:way/419525991,amie:01H00523,Banos-023,UNIDAD EDUCATIVA MANUEL CORDOVA GALARZA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00523;osm:way/419525991,fusionado,
+osm:way/419523293,amie:01H00520,Banos-024,UNIDAD EDUCATIVA PARTICULAR CEDFI,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00520;osm:way/419523293;osm:way/669785604,fusionado,
+osm:way/669785604,amie:01H00520,Banos-024,UNIDAD EDUCATIVA PARTICULAR CEDFI,dentro_de_poligono,11.3,osm:way/419523293,fusionado,
+osm:node/12368991002,osm:node/12368985412,Banos-025,ENTRADA PROYECTO 2,nombre_similar_200m,99.4,osm:node/12368985412,fusionado,
+osm:node/4353317495,osm:way/1210621231,Banos-033,Condominio los tilos,mismo_barrio_1500m,384.8,osm:node/4353317495;osm:way/1210621231,fusionado,
+osm:node/10897489455,osm:node/10827230481,Banos-045,Narancay Bajo,mismo_barrio_1500m,451.2,osm:node/10827230481,fusionado,
+osm:way/1323929902,msp:2975,Banos-056,BAÑOS,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2975;osm:way/1323929902,fusionado,
+osm:node/4552079705,msp:2144,Banos-058,DISPENSARIO SSC BARABON,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2144;osm:node/4552079705,fusionado,
+osm:node/13235890525,osm:way/1442521441,Banos-061,Hospital Básico Municipal de Baños,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,1.7,osm:node/13235890525;osm:way/1442521441,fusionado,
+osm:node/12656833201,osm:way/691495168,Banos-063,Balnearios Durán,dentro_de_poligono;misma_categoria_50m,41.7,osm:node/12656833201;osm:node/13837045101;osm:way/691495168,fusionado,
+osm:node/13837045101,osm:way/691495168,Banos-063,Balnearios Durán,dentro_de_poligono;misma_categoria_50m,41.7,osm:node/12656833201;osm:node/13837045101;osm:way/691495168,fusionado,
+Banos-062,Banos-002,Banos-002,Cooperativa Baños / Unidad de Policía Comunitaria Baños,nombre_similar_200m,36.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (comercio / servicios públicos)
+Banos-047,Banos-007,Banos-007,Capilla de San José de Huizhil / San José,nombre_similar_200m,112.7,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Banos-041,Banos-011,Banos-011,Los laureles / Los Laureles,nombre_similar_200m,96.6,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Banos-062,Banos-056,Banos-056,BAÑOS / Unidad de Policía Comunitaria Baños,nombre_similar_200m,186.5,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (salud / servicios públicos)

@@ -1,0 +1,24 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/9261237818,osm:node/1778234308,Turi-002,Asaderos Pollos Al Carbón,misma_categoria_50m,37.6,osm:node/1778234308,fusionado,
+osm:node/9261237819,osm:node/4719085966,Turi-003,Azotea,misma_categoria_50m,11.3,osm:node/11517088569;osm:node/12086256969;osm:node/4719085966;osm:node/9261237819,fusionado,
+osm:node/11517088569,osm:node/4719085966,Turi-003,Azotea,misma_categoria_50m,10.0,osm:node/11517088569;osm:node/12086256969;osm:node/4719085966;osm:node/9261237819,fusionado,
+osm:node/12086256969,osm:node/4719085966,Turi-003,Azotea,misma_categoria_50m,16.3,osm:node/11517088569;osm:node/4719085966;osm:node/9261237819,fusionado,
+osm:node/7103172955,osm:node/7103172954,Turi-005,Corresponsal Solidario Jardin Azuayo,misma_categoria_50m,6.3,osm:node/7103172954,fusionado,
+osm:way/1171761558,amie:01B00034,Turi-023,CECIB DE EDUCACIÓN BÁSICA CESAR VICTORIANO MARTINEZ VERDUGO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01B00034;osm:way/1171761558,fusionado,
+osm:way/942312770,amie:01B00035,Turi-024,CECIB DE EDUCACIÓN BÁSICA MARCO MARTINEZ,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01B00035;osm:way/942312770,fusionado,
+osm:way/1171761556,amie:01H00880,Turi-026,ESCUELA DE EDUCACIÓN BÁSICA ÁNGEL BENIGNO BARRETO TAPIA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00880;osm:way/1171761556,fusionado,
+osm:way/1171761555,amie:01H00884,Turi-027,ESCUELA DE EDUCACIÓN BÁSICA AURELIO OCHOA ALVEAR,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00884;osm:way/1171761555,fusionado,
+osm:way/1171761557,amie:01H00886,Turi-028,ESCUELA DE EDUCACIÓN BÁSICA FRANCISCO ASTUDILLO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00886;osm:way/1171761557,fusionado,
+osm:way/688236145,amie:01H00887,Turi-030,UNIDAD EDUCATIVA TURI,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00887;osm:way/688236145,fusionado,
+osm:node/4556916190,msp:2542,Turi-054,DISPENSARIO SSC PUNTA CORRAL,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2542;osm:node/4556916190,fusionado,
+osm:node/6453042927,msp:28,Turi-057,TURI,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:28;osm:node/6453042927,fusionado,
+osm:node/4795176228,osm:way/1003708172,Turi-062,Aventuri,dentro_de_poligono;misma_categoria_50m,23.4,osm:node/4795176228;osm:way/1003708172,fusionado,
+osm:node/9261237820,osm:way/1003708172,Turi-062,Aventuri,dentro_de_poligono,66.9,osm:node/9261237820;osm:way/1003708172,fusionado,
+osm:node/8721872970,osm:node/8367460917,Turi-063,El Boquerón,misma_categoria_50m,36.9,osm:node/8367460917,fusionado,
+Turi-038,Turi-015,Turi-015,Iglesia Corazón de Jesús - Turi / Corazón de Jesús,nombre_similar_200m,37.9,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Turi-036,Turi-016,Turi-016,Iglesia de El Carmen de Guzho / Carmen de Guzho,nombre_similar_200m,89.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Turi-046,Turi-019,Turi-019,Iglesia de Punta Corral / Punta Corral,nombre_similar_200m,42.6,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Turi-050,Turi-020,Turi-020,Iglesia de Santa Anita / Santa Anita,nombre_similar_200m,70.2,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Turi-039,Turi-021,Turi-021,Iglesia del Calvario / El Calvario,nombre_similar_200m,49.3,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Turi-061,Turi-030,Turi-030,UNIDAD EDUCATIVA TURI / Upc Turi,nombre_similar_200m,156.9,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (educación / servicios públicos)
+Turi-061,Turi-057,Turi-057,TURI / Upc Turi,nombre_similar_200m,124.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (salud / servicios públicos)

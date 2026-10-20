@@ -1,0 +1,20 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/6813062702,osm:way/726968742,Sayausi-001,"Agencia Sayausí, Cooperativa JEP",dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,2.3,osm:node/6813062702;osm:way/726968742,fusionado,
+osm:node/10902530766,osm:way/1173403693,Sayausi-030,Templo Chino,nombre_similar_200m,121.2,osm:node/10902530766;osm:way/1173403693,fusionado,
+osm:way/1173776578,amie:01H00825,Sayausi-034,ESCUELA DE EDUCACIÓN BÁSICA MARIA GUARDIANA DE LA FE,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00825;osm:way/1173776578,fusionado,
+osm:way/591037901,amie:01H00821,Sayausi-037,UNIDAD EDUCATIVA JOAQUIN MALO TAMARIZ,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00821;osm:way/591037901,fusionado,
+msp:40064,msp:2462,Sayausi-062,DISPENSARIO SSC MARIANZA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2462;osm:node/4645946991,fusionado,
+osm:node/4645946991,msp:2462,Sayausi-062,DISPENSARIO SSC MARIANZA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2462;msp:40064;osm:node/4645946991,fusionado,
+osm:node/2150913301,msp:36,Sayausi-063,SAYAUSI,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:36;osm:node/2150913301;osm:node/3673577404,fusionado,
+osm:node/3673577404,msp:36,Sayausi-063,SAYAUSI,misma_categoria_50m,37.6,msp:36;osm:node/2150913301;osm:node/3673577404,fusionado,
+osm:node/2150914210,osm:node/8741134202,Sayausi-064,GAD Parroquial de Sayausí,misma_categoria_50m,37.1,osm:node/2150914210;osm:node/8741134202,fusionado,
+osm:node/5035836814,osm:node/2140942444,Sayausi-070,Laguna Toreadora Parking Lot Camping,misma_categoria_50m,34.5,osm:node/2140942444,fusionado,
+osm:node/606263308,osm:node/338403144,Sayausi-075,Tres Cruces,misma_categoria_50m;nombre_similar_200m,35.5,osm:node/338403144,fusionado,
+Sayausi-051,Sayausi-007,Sayausi-007,Guagrahuma / Guagrahuma,nombre_similar_200m,64.1,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (comercio / residencial/barrio)
+Sayausi-046,Sayausi-025,Sayausi-025,Capilla Bellavista / Bellavista,nombre_similar_200m,31.4,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sayausi-038,Sayausi-026,Sayausi-026,Capilla Corazón de Jesús / Cancha Corazón de Jesús,nombre_similar_200m,17.6,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / recreación/deporte)
+Sayausi-050,Sayausi-026,Sayausi-026,Capilla Corazón de Jesús / Corazón de Jesús,nombre_similar_200m,65.3,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sayausi-060,Sayausi-027,Sayausi-027,Capilla San Vicente / San Vicente,nombre_similar_200m,108.6,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sayausi-046,Sayausi-033,Sayausi-033,Escuela de Educación Basica Cornelio Ruilova Sanchez / Bellavista,dentro_de_poligono,22.9,,no fusionado,no son el mismo lugar: un barrio/comunidad dentro de una instalación: son cosas distintas
+Sayausi-050,Sayausi-038,Sayausi-038,Cancha Corazón de Jesús / Corazón de Jesús,nombre_similar_200m,51.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (recreación/deporte / residencial/barrio)
+Sayausi-062,Sayausi-058,Sayausi-058,Marianza / DISPENSARIO SSC MARIANZA,nombre_similar_200m,118.5,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (residencial/barrio / salud)

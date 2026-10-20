@@ -1,0 +1,25 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/10852974718,osm:node/6283737185,Ricaurte-001,Abastos Barbecho,misma_categoria_50m,5.4,osm:node/6283737185,fusionado,
+osm:node/6812994299,osm:way/726960808,Ricaurte-003,"Agencia Ricaurte, Cooperativa JEP",dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,1.7,osm:node/6812994299;osm:way/726960808,fusionado,
+osm:node/7817761585,osm:node/2809306745,Ricaurte-004,Alcatras,nombre_similar_200m,180.0,osm:node/2809306745,fusionado,
+osm:node/6860907286,osm:node/4536408089,Ricaurte-006,Banco del Pichincha,misma_categoria_50m,35.1,osm:node/4536408089,fusionado,
+osm:node/12019380969,osm:node/4536408089,Ricaurte-006,Banco del Pichincha,misma_categoria_50m;nombre_similar_200m,25.2,osm:node/4536408089,fusionado,
+osm:node/10853051817,osm:way/1154808400,Ricaurte-007,Comercial Sanchez,misma_categoria_50m,24.6,osm:node/10853051817;osm:way/1154808400,fusionado,
+osm:node/6860908886,osm:node/6860908885,Ricaurte-008,Cooperativa Bancaria,misma_categoria_50m,48.4,osm:node/6860908886;osm:node/7094724374,fusionado,
+osm:node/7094724374,osm:node/6860908885,Ricaurte-008,Cooperativa Bancaria,misma_categoria_50m,36.9,osm:node/6860908885;osm:node/6860908886,fusionado,
+osm:node/8787702118,amie:01H00774,Ricaurte-028,CENTRO DE EDUCACIÓN INICIAL ALBERTO ASTUDILLO MONTESINOS,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00774;osm:node/6514376985;osm:node/8787702118,fusionado,
+osm:node/6514376985,amie:01H00774,Ricaurte-028,CENTRO DE EDUCACIÓN INICIAL ALBERTO ASTUDILLO MONTESINOS,misma_categoria_50m,8.2,amie:01H00774;osm:node/6514376985;osm:node/8787702118,fusionado,
+osm:way/1445774509,osm:way/666133652,Ricaurte-029,CIITT,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,1.8,osm:node/13265040659;osm:way/666133652,fusionado,
+osm:node/13265040659,osm:way/666133652,Ricaurte-029,CIITT,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,1.8,osm:node/13265040659;osm:way/1445774509;osm:way/666133652,fusionado,
+osm:node/6122610958,amie:01H00761,Ricaurte-031,UNIDAD EDUCATIVA ESTADOS UNIDOS DE NORTE AMERICA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00761;osm:node/6122610958,fusionado,
+osm:node/10739705699,amie:01B00030,Ricaurte-032,UNIDAD EDUCATIVA PARTICULAR BUENA ESPERANZA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01B00030;osm:node/10739705699,fusionado,
+osm:node/4465431509,amie:01H00771,Ricaurte-033,UNIDAD EDUCATIVA PARTICULAR SANTIAGO DE COMPOSTELA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00771;osm:node/4465431509,fusionado,
+osm:way/691536155,amie:01H01639,Ricaurte-034,UNIDAD EDUCATIVA ROSA DE JESUS CORDERO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H01639;osm:way/691536155,fusionado,
+osm:way/352176124,amie:01H00271,Ricaurte-036,UNIDAD EDUCATIVA SUDAMERICANO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00271;osm:way/352176124,fusionado,
+osm:node/9871527317,osm:node/9871530517,Ricaurte-054,Laboratorio Clínico BioMedic,misma_categoria_50m,2.8,osm:node/9871527217;osm:node/9871527317;osm:node/9871530517,fusionado,
+osm:node/9871527217,osm:node/9871530517,Ricaurte-054,Laboratorio Clínico BioMedic,misma_categoria_50m,2.8,osm:node/9871527217;osm:node/9871527317;osm:node/9871530517,fusionado,
+osm:node/3391535453,msp:10,Ricaurte-056,RICAURTE,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:10;osm:node/3391535453,fusionado,
+osm:node/4737190922,osm:node/6367692686,Ricaurte-058,Estación 7 Bomberos de Cuenca,revisión a mano,,osm:node/6367692686,fusionado,"'Estación 7 Bomberos de Cuenca' y 'Estación N7 bomberos Ricaurte': la misma estación, a 60 m"
+Ricaurte-040,Ricaurte-021,Ricaurte-021,Capilla Señor de Burgos / Parque Señor de Burgos,nombre_similar_200m,173.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / recreación/deporte)
+Ricaurte-048,Ricaurte-025,Ricaurte-025,Iglesia María Auxiliadora / María Auxiliadora de la Dolorosa,nombre_similar_200m,118.2,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Ricaurte-060,Ricaurte-049,Ricaurte-049,Mira Valle / Mira Valle,nombre_similar_200m,41.2,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (residencial/barrio / servicios públicos)

@@ -1,0 +1,112 @@
+﻿parroquia,categoria,fuente,n_crudo,n_limpio
+Baños,comercio,osm,8,5
+Baños,culto,osm,11,8
+Baños,educación,amie,9,8
+Baños,educación,osm,14,3
+Baños,recreación/deporte,osm,14,4
+Baños,residencial/barrio,osm,30,26
+Baños,salud,msp,2,2
+Baños,salud,osm,9,5
+Baños,servicios públicos,osm,1,1
+Baños,turismo,osm,14,11
+El Valle,comercio,osm,6,6
+El Valle,culto,osm,14,13
+El Valle,educación,amie,16,12
+El Valle,educación,osm,17,4
+El Valle,recreación/deporte,osm,19,7
+El Valle,residencial/barrio,osm,80,53
+El Valle,salud,msp,2,2
+El Valle,salud,osm,5,2
+El Valle,servicios públicos,osm,5,4
+El Valle,turismo,osm,4,1
+Llacao,comercio,osm,5,5
+Llacao,culto,osm,6,4
+Llacao,educación,amie,7,6
+Llacao,educación,osm,8,0
+Llacao,recreación/deporte,osm,3,1
+Llacao,residencial/barrio,osm,26,24
+Llacao,salud,msp,2,2
+Llacao,salud,osm,3,0
+Llacao,servicios públicos,osm,1,1
+Llacao,turismo,osm,5,5
+Nulti,comercio,osm,4,2
+Nulti,culto,osm,18,17
+Nulti,educación,amie,8,7
+Nulti,educación,osm,12,1
+Nulti,recreación/deporte,osm,53,25
+Nulti,residencial/barrio,osm,79,27
+Nulti,salud,msp,1,1
+Nulti,salud,osm,6,3
+Nulti,servicios públicos,osm,2,2
+Nulti,turismo,osm,2,2
+Paccha,comercio,osm,14,11
+Paccha,culto,osm,11,10
+Paccha,educación,amie,5,4
+Paccha,educación,osm,7,1
+Paccha,recreación/deporte,osm,43,21
+Paccha,residencial/barrio,osm,56,39
+Paccha,salud,msp,2,2
+Paccha,salud,osm,7,3
+Paccha,servicios públicos,osm,1,1
+Paccha,turismo,osm,3,3
+Ricaurte,comercio,osm,26,17
+Ricaurte,culto,osm,10,10
+Ricaurte,educación,amie,18,7
+Ricaurte,educación,osm,10,2
+Ricaurte,recreación/deporte,osm,6,4
+Ricaurte,residencial/barrio,osm,14,13
+Ricaurte,salud,msp,1,1
+Ricaurte,salud,osm,7,2
+Ricaurte,servicios públicos,osm,6,5
+Ricaurte,turismo,osm,8,4
+San Joaquín,comercio,osm,43,30
+San Joaquín,culto,osm,5,3
+San Joaquín,educación,amie,8,5
+San Joaquín,educación,osm,8,1
+San Joaquín,recreación/deporte,osm,9,1
+San Joaquín,residencial/barrio,osm,32,24
+San Joaquín,salud,msp,2,1
+San Joaquín,salud,osm,5,2
+San Joaquín,servicios públicos,osm,2,2
+San Joaquín,transporte,osm,1,1
+San Joaquín,turismo,osm,8,4
+Sayausí,comercio,osm,29,24
+Sayausí,culto,osm,8,6
+Sayausí,educación,amie,3,2
+Sayausí,educación,osm,7,5
+Sayausí,recreación/deporte,osm,9,7
+Sayausí,residencial/barrio,osm,19,17
+Sayausí,salud,msp,3,2
+Sayausí,salud,osm,4,0
+Sayausí,servicios públicos,osm,3,1
+Sayausí,turismo,osm,44,11
+Sidcay,comercio,osm,1,1
+Sidcay,culto,osm,7,7
+Sidcay,educación,amie,4,3
+Sidcay,educación,osm,3,0
+Sidcay,recreación/deporte,osm,3,2
+Sidcay,residencial/barrio,osm,24,16
+Sidcay,salud,msp,1,1
+Sidcay,salud,osm,1,0
+Sidcay,servicios públicos,osm,1,1
+Sidcay,turismo,osm,3,3
+Sinincay,comercio,osm,5,5
+Sinincay,culto,osm,29,25
+Sinincay,educación,amie,14,6
+Sinincay,educación,osm,5,0
+Sinincay,recreación/deporte,osm,14,9
+Sinincay,residencial/barrio,osm,17,13
+Sinincay,salud,msp,2,2
+Sinincay,salud,osm,6,0
+Sinincay,servicios públicos,osm,11,9
+Sinincay,turismo,osm,6,2
+Turi,comercio,osm,19,13
+Turi,culto,osm,11,9
+Turi,educación,amie,6,6
+Turi,educación,osm,10,2
+Turi,recreación/deporte,osm,8,1
+Turi,residencial/barrio,osm,27,22
+Turi,salud,msp,2,2
+Turi,salud,osm,5,2
+Turi,servicios públicos,osm,4,4
+Turi,turismo,osm,13,5

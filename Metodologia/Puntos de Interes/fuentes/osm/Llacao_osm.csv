@@ -1,0 +1,58 @@
+﻿element,id,name,place,amenity,cuisine,healthcare,healthcare:speciality,operator,denomination,religion,tourism,addr:city,addr:street,email,opening_hours,internet_access,check_date:opening_hours,addr:housenumber,building,building:levels,height,phone,website,leisure,sport,landuse,check_date,surface,fecha_descarga,lat,lon
+node,1849278241,Zhiquir,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8439016000000046,-78.9252002
+node,4408516504,El Cumpa,,restaurant,ecuadorian,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8401354999999944,-78.883609
+node,4747541672,Subcentro de Salud de Llacao,,,,doctor,general,MSP,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8401998999999956,-78.9421754
+node,5135677923,Iglesia de Zhiquir,,place_of_worship,,,,,catholic,christian,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8440166000000007,-78.9253857
+node,6028789585,El mirador de llacao,,,,,,,,,viewpoint,,,,,,,,,,,,,,,,,,2026-10-13,-2.8391542999999997,-78.94766
+node,6104419586,Unidad Educativa Gabriel Arsenio Ullauri,,school,,,,Ministerio de Educación del Ecuador,,Laico,,Cuenca,La Playa,colaullauri@hotmail.es,,,,,,,,,,,,,,,2026-10-13,-2.840764299999996,-78.9425192
+node,6749487889,URB BALCONES DE CHALLUABAMBA,,,,,,,,,apartment,,Panamericana Norte,,24/7,,,,,,,,,,,,,,2026-10-13,-2.8444963999999957,-78.9001006
+node,6749514485,MOTEL ANTHEA loft,,,,,,,,,motel,,Panamericana Norte,,24/7,wlan,,,,,,,,,,,,,2026-10-13,-2.8445917000000014,-78.8910577
+node,6749549085,VILLA MONTE VERDE,,,,,,,,,apartment,,Panamericana Norte,,Mo-Su 09:00-18:00,,,,,,,,,,,,,,2026-10-13,-2.844346100000004,-78.9028072
+node,6749576992,RESTAURANT AL PASO,,restaurant,,,,,,,,,Panamericana,,Mo-Sa 09:00-18:00,,2026-08-30,,,,,,,,,,,,2026-10-13,-2.8450558000000035,-78.9100985
+node,6749577192,MARISQUERIA CHOLA CUENCANA,,restaurant,,,,,,,,,Panamericana,,Mo-Sa 09:00-18:00,wlan,2026-08-30,,,,,,,,,,,,2026-10-13,-2.845654400000003,-78.9114193
+node,7656973585,Urna de San Lucas,,place_of_worship,,,,,roman_catholic,christian,,Llacao,Vía a Llacao,,,,,,,,,,,,,,,,2026-10-13,-2.8374127000000056,-78.9416653
+node,7661517489,Gruta de La Inmaculada Concepción de Ripichala - Mirador Turístico,,place_of_worship,,,,,roman_catholic,christian,,Llacao,Vía a Llacao,,,,,,,,,,,,,,,,2026-10-13,-2.8366033000000024,-78.9431637
+node,8787702220,CENTRO DE SALUD LLACAO,,hospital,,,,,,,,,Qapac Ñan - Camino del Inca,,Mo-Sa 09:00-05:00,wlan,,001,,,,,,,,,,,2026-10-13,-2.8401599000000046,-78.9423251
+node,9312608319,Iglesia de Lourdes,,place_of_worship,,,,,,,,,Vía a Llacao,,,,,,,,,,,,,,,,2026-10-13,-2.8512139999999966,-78.9482367
+node,9403639817,Rancho El Descanso,,restaurant,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8356868000000035,-78.8768625
+node,10845059663,Escuela de Educación Básica José María Pacurucu Ortega,,school,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8477699000000056,-78.9332914
+node,10845059747,Reina de la Paz,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8503979000000017,-78.9296866
+node,10845059748,Pachamama,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.840732399999995,-78.927927
+node,10845059749,Voluntad de Dios,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.843411300000005,-78.9295149
+node,10845059751,San Martin,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.852669600000006,-78.9412523
+node,10845059752,La Dolorosa,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8523480999999946,-78.9389348
+node,10845059753,La Nueva Dolorosa,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.852455299999996,-78.9360702
+node,10845059754,Huayraloma,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8567094000000046,-78.9372182
+node,10845059755,Corazón de Jesus,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.856848700000003,-78.9413917
+node,10845059756,La Merced Dos,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.855273499999996,-78.9455813
+node,10845059762,La Alborada,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.857713999999998,-78.9391413
+node,10845059763,Buena Esperanza,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.853826899999993,-78.9299441
+node,10845059764,La Merced de Zhiquir,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8508479999999934,-78.9225197
+node,10845059766,La Gruta Zumbahuayco,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8383321000000024,-78.9025748
+node,10845059767,Cruz Loma,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8425754999999944,-78.8915026
+node,10845059768,La Unión,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.845082999999994,-78.93795310000002
+node,10845059769,La Playa,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.842864899999994,-78.9423144
+node,10845059770,El Mirador,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.842028999999994,-78.9462948
+node,10845059771,San Pedro,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.852492800000008,-78.9478773
+node,10845059772,Lourdes,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.846561699999999,-78.9537192
+node,10845059773,Santa Maria,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.833531500000006,-78.9512569
+node,10845059774,Negas,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.834710199999992,-78.9455867
+node,10845059775,3 de Noviembre,hamlet,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8405074000000003,-78.9381302
+node,10966370681,Santa Cruz,neighbourhood,,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8414836000000068,-78.951822
+node,11229003237,Las Vegas,,,,,,,,,motel,,,,,,,,,,,,,,,,,,2026-10-13,-2.8357817999999986,-78.8780833
+node,14095151701,Picanteria El Sabor,,restaurant,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8371393999999923,-78.9420554
+way,665090427,Escuela de Educación Básica Gonzalo S. Córdova,,school,,,,Ministerio de Educación del Ecuador,,Laico,,cuenca,,,,,,,,,,,,,,,,,2026-10-13,-2.836516507628678,-78.9426489784212
+way,665090489,,,school,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.840759859560494,-78.94252333865018
+way,665091120,Iglesia San Lucas,,place_of_worship,,,,,roman_catholic,christian,,Llacao,Vía Llacao,iglesiasanlucas.llacao@gmail.com,,,,,yes,1,7,07-4098735,https://facebook.com/Iglesia-San-Lucas-de-Llacao-103036518031913,,,,,,2026-10-13,-2.8374158609785196,-78.94163610395275
+way,665092525,Seguro Campesino,,hospital,,hospital,general,IESS,,,,,Vía Llacao,,,,,,,,,,,,,,,,2026-10-13,-2.8369387132441615,-78.94165329780571
+way,665092673,GAD Llacao,,townhall,,,,Gobierno,,,,cuenca,Vía Llacao,,,,,,yes,,,,,,,,,,2026-10-13,-2.8369692573953813,-78.9417891107157
+way,665093337,,,,,,,,,,,,,,,,,,,,,,,pitch,Indoor_Fútbol;Voley,,,,2026-10-13,-2.837298718718142,-78.94175203163331
+way,709661538,,,,,,,,,,,,,,,,,,,,,,,,,residential,,,2026-10-13,-2.8387692260161237,-78.94196037715895
+way,709662101,Urbanización Los Nogales,,,,,,,,,,,,,,,,,,,,,,,,residential,,,2026-10-13,-2.860043539780491,-78.93567791228254
+way,745986116,,,,,,,,,,,,,,,,,,church,,7,,,,,,,,2026-10-13,-2.8440099542368524,-78.92535729940174
+way,1166019465,Escuela de Educación Básica Manuela Mogrovejo,,school,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.8429934561107992,-78.92511904520161
+way,1166019466,Escuela de Educación Básica Xavier Muñoz Chávez,,school,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.84602207066321,-78.95424893652874
+way,1166019467,Unidad Educativa Gabriel Arsenio Ullauri,,school,,,,,,,,,,,,,,,,,,,,,,,,,2026-10-13,-2.841616465159572,-78.94333114303663
+way,1166019468,Unidad Educativa Miguel Díaz Cueva,,school,,,,,,,,,,,,,,,,,,,,,,,2026-08-30,,2026-10-13,-2.8403670956228972,-78.90853000301034
+way,1223354077,,,,,,,,,,,,,,,,,,,,,,,pitch,,,,,2026-10-13,-2.834799441936321,-78.87715401548574
+way,1223354078,Basket,,,,,,,,,,,,,,,,,,,,,,pitch,,,,concrete,2026-10-13,-2.835072515036326,-78.87700320280533

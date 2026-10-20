@@ -1,0 +1,33 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/11985673069,osm:node/4586378190,San_Joaquin-002,Asador Pircon,misma_categoria_50m,35.2,osm:node/4586378190,fusionado,
+osm:node/9291335019,osm:node/4275350190,San_Joaquin-003,Campana Huaico,misma_categoria_50m,47.6,osm:node/4275350190,fusionado,
+osm:node/9576401500,osm:node/9291352820,San_Joaquin-006,D Julia,misma_categoria_50m,23.8,osm:node/14150082302;osm:node/14150086101;osm:node/9291352820;osm:node/9576401500,fusionado,
+osm:node/14150082302,osm:node/9291352820,San_Joaquin-006,D Julia,misma_categoria_50m,32.6,osm:node/14150082302;osm:node/14150086101;osm:node/9291352820;osm:node/9576401500,fusionado,
+osm:node/14150086101,osm:node/9291352820,San_Joaquin-006,D Julia,misma_categoria_50m,23.8,osm:node/14150082302;osm:node/9291352820;osm:node/9576401500,fusionado,
+osm:node/9291352917,osm:node/9291352819,San_Joaquin-007,Dona Rosita,misma_categoria_50m,19.6,osm:node/9291352819,fusionado,
+osm:node/1756110603,osm:node/1756110604,San_Joaquin-013,Gran Sol,misma_categoria_50m;nombre_similar_200m,34.1,osm:node/11074178405;osm:node/1756110603;osm:node/1756110604,fusionado,
+osm:node/11074178405,osm:node/1756110604,San_Joaquin-013,Gran Sol,misma_categoria_50m,34.1,osm:node/1756110603;osm:node/1756110604,fusionado,
+osm:node/9291352818,osm:node/9291352817,San_Joaquin-016,Las golosinas,misma_categoria_50m,29.6,osm:node/9291352817,fusionado,
+osm:node/1756110611,osm:way/1193037512,San_Joaquin-022,Mansion Heras,misma_categoria_50m,26.6,osm:node/1756110611;osm:way/1193037512,fusionado,
+osm:node/9672342817,osm:node/9672342717,San_Joaquin-025,Paycarumi,misma_categoria_50m,22.2,osm:node/14150086102;osm:node/9672342717;osm:node/9672342817,fusionado,
+osm:node/14150086102,osm:node/9672342717,San_Joaquin-025,Paycarumi,misma_categoria_50m,12.0,osm:node/9672342717;osm:node/9672342817,fusionado,
+osm:node/10900346747,amie:01H00782,San_Joaquin-035,ESCUELA DE EDUCACION BASICA MANUEL ORMAZA BRIONES,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00782;osm:node/10900346747,fusionado,
+osm:way/1173149802,amie:01H00792,San_Joaquin-036,UNIDAD EDUCATIVA EDUARDO CRESPO MALO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00792;osm:way/1173149802,fusionado,
+osm:way/475498701,amie:01H00790,San_Joaquin-037,UNIDAD EDUCATIVA GENERAL ANTONIO FARFAN,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00790;osm:way/475498701,fusionado,
+osm:node/1112032689,amie:01H01807,San_Joaquin-038,UNIDAD EDUCATIVA PASOS,nombre_similar_200m,51.6,osm:node/1112032689;osm:node/1887599699,fusionado,
+osm:node/1887599699,amie:01H01807,San_Joaquin-038,UNIDAD EDUCATIVA PASOS,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H01807;osm:node/1112032689;osm:node/1887599699,fusionado,
+osm:way/1173149804,amie:01H00786,San_Joaquin-039,UNIDAD EDUCATIVA SAN JOAQUIN,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00786;osm:way/1173149804,fusionado,
+msp:51444,msp:34,San_Joaquin-067,SAN JOAQUIN,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:34;osm:way/1098437252,fusionado,
+osm:way/1098437252,msp:34,San_Joaquin-067,SAN JOAQUIN,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:34;msp:51444;osm:way/1098437252,fusionado,
+San_Joaquin-062,San_Joaquin-005,San_Joaquin-005,Chico Soldados / Soldados Chico,nombre_similar_200m,128.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (comercio / residencial/barrio)
+San_Joaquin-039,San_Joaquin-032,San_Joaquin-032,Iglesia de San Joaquín / UNIDAD EDUCATIVA SAN JOAQUIN,nombre_similar_200m,177.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / educación)
+San_Joaquin-059,San_Joaquin-032,San_Joaquin-032,Iglesia de San Joaquín / San Joaquín,nombre_similar_200m,89.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+San_Joaquin-065,San_Joaquin-032,San_Joaquin-032,Iglesia de San Joaquín / Comunitarias San Joaquín,nombre_similar_200m,79.7,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / salud)
+San_Joaquin-068,San_Joaquin-032,San_Joaquin-032,Iglesia de San Joaquín / GAD parroquial de San Joaquín,nombre_similar_200m,136.9,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / servicios públicos)
+San_Joaquin-059,San_Joaquin-039,San_Joaquin-039,UNIDAD EDUCATIVA SAN JOAQUIN / San Joaquín,nombre_similar_200m,89.9,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (educación / residencial/barrio)
+San_Joaquin-067,San_Joaquin-039,San_Joaquin-039,UNIDAD EDUCATIVA SAN JOAQUIN / SAN JOAQUIN,nombre_similar_200m,76.1,,no fusionado,no son el mismo lugar: una escuela (AMIE) y un establecimiento de salud (MSP): instituciones distintas
+San_Joaquin-068,San_Joaquin-039,San_Joaquin-039,UNIDAD EDUCATIVA SAN JOAQUIN / GAD parroquial de San Joaquín,nombre_similar_200m,48.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (educación / servicios públicos)
+San_Joaquin-065,San_Joaquin-059,San_Joaquin-059,San Joaquín / Comunitarias San Joaquín,nombre_similar_200m,152.4,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (residencial/barrio / salud)
+San_Joaquin-067,San_Joaquin-059,San_Joaquin-059,San Joaquín / SAN JOAQUIN,nombre_similar_200m,139.7,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (residencial/barrio / salud)
+San_Joaquin-068,San_Joaquin-059,San_Joaquin-059,San Joaquín / GAD parroquial de San Joaquín,nombre_similar_200m,47.1,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (residencial/barrio / servicios públicos)
+San_Joaquin-068,San_Joaquin-067,San_Joaquin-067,SAN JOAQUIN / GAD parroquial de San Joaquín,nombre_similar_200m,93.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (salud / servicios públicos)

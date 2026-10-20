@@ -1,0 +1,32 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/13900227701,osm:node/10155917055,Paccha-007,Plaza Baguanchi,misma_categoria_50m,27.0,osm:node/10155917055,fusionado,
+osm:way/1166282363,amie:01H00723,Paccha-022,ESCUELA DE EDUCACION BASICA HUMBERTO MARIA ESQUIVEL,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00723;osm:way/1166282363,fusionado,
+osm:way/1168136365,amie:01H00719,Paccha-023,ESCUELA DE EDUCACIÓN BÁSICA MEDARDO LUIS TORRES,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00719;osm:way/1168136365;osm:way/699102616;osm:way/699102617;osm:way/699102619,fusionado,
+osm:way/699102619,amie:01H00719,Paccha-023,ESCUELA DE EDUCACIÓN BÁSICA MEDARDO LUIS TORRES,dentro_de_poligono,27.3,osm:way/1168136365;osm:way/699102619,fusionado,
+osm:way/699102617,amie:01H00719,Paccha-023,ESCUELA DE EDUCACIÓN BÁSICA MEDARDO LUIS TORRES,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,26.6,amie:01H00719;osm:way/1168136365;osm:way/699102616;osm:way/699102617,fusionado,
+osm:way/699102616,amie:01H00719,Paccha-023,ESCUELA DE EDUCACIÓN BÁSICA MEDARDO LUIS TORRES,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,14.8,amie:01H00719;osm:way/1168136365;osm:way/699102616;osm:way/699102617,fusionado,
+osm:way/1169164873,amie:01H00725,Paccha-025,UNIDAD EDUCATIVA ELIAS GALARZA ARTEAGA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00725;osm:way/1169164873,fusionado,
+osm:way/648501140,amie:01H00721,Paccha-026,UNIDAD EDUCATIVA PACCHA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00721;osm:way/648501140,fusionado,
+osm:way/741682658,osm:way/741682648,Paccha-028,Basket,misma_categoria_50m,42.4,osm:way/741682648,fusionado,
+osm:way/689488398,osm:way/689488421,Paccha-038,Fútbol,nombre_similar_200m,63.8,osm:way/689488398;osm:way/689488421,fusionado,
+osm:way/726172545,osm:way/726172554,Paccha-043,Futbol,nombre_similar_200m,103.6,osm:way/726172545;osm:way/726172554,fusionado,
+osm:way/683593238,osm:way/683593245,Paccha-046,Volley,misma_categoria_50m;nombre_similar_200m,43.6,osm:way/683593137;osm:way/683593238;osm:way/683593245,fusionado,
+osm:way/683593137,osm:way/683593245,Paccha-046,Volley,misma_categoria_50m;nombre_similar_200m,43.6,osm:way/683593137;osm:way/683593238;osm:way/683593245,fusionado,
+osm:node/6121720965,osm:way/1078689068,Paccha-051,Barrio Union y Progreso (Paccha),mismo_barrio_1500m;nombre_similar_200m,66.2,osm:node/6121720965;osm:way/1078689068,fusionado,
+osm:node/6356674806,osm:way/1078687991,Paccha-061,HigosPamba,mismo_barrio_1500m,470.4,osm:node/6356674806;osm:way/1078687991,fusionado,
+osm:node/6343616713,osm:way/1078689221,Paccha-062,La Dolorosa de Paccha,mismo_barrio_1500m,796.4,osm:node/6343616713;osm:way/1078689221,fusionado,
+osm:way/1078689097,osm:way/1078551274,Paccha-067,Naranjos de Paccha,mismo_barrio_1500m,96.5,osm:node/6341994193;osm:way/1078551274,fusionado,
+osm:node/6341994193,osm:way/1078551274,Paccha-067,Naranjos de Paccha,mismo_barrio_1500m,96.5,osm:node/6341994193;osm:way/1078551274;osm:way/1078689097,fusionado,
+osm:node/6321997131,osm:way/1078689570,Paccha-072,Peñasol (Paccha),mismo_barrio_1500m,189.4,osm:node/6321997131;osm:way/1078689570,fusionado,
+osm:node/6391381438,osm:way/1078549727,Paccha-073,Poligono de Tiro,mismo_barrio_1500m,242.6,osm:node/6391381438;osm:way/1078549727,fusionado,
+osm:node/10863672772,osm:way/1078684859,Paccha-075,Rayoloma,mismo_barrio_1500m;nombre_similar_200m,169.3,osm:node/10863672772;osm:way/1078684859,fusionado,
+osm:node/6365984406,osm:way/1078550858,Paccha-085,Viola (Pacccha),revisión a mano,,osm:node/6365984406;osm:way/1078550858,fusionado,'Viola' y 'Viola (Pacccha)' (Paccha): la misma comunidad; 'Pacccha' es una errata
+osm:way/664225049,msp:2631,Paccha-089,DISPENSARIO SSC SAN VICENTE 2,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2631;osm:node/12472736091;osm:way/664225049,fusionado,
+osm:node/12472736091,msp:2631,Paccha-089,DISPENSARIO SSC SAN VICENTE 2,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,11.4,msp:2631;osm:node/12472736091;osm:way/664225049,fusionado,
+osm:way/642261390,msp:14,Paccha-090,PACCHA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:14;osm:way/642261390,fusionado,
+Paccha-054,Paccha-017,Paccha-017,Cochas / Cochas,nombre_similar_200m,87.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Paccha-024,Paccha-020,Paccha-020,Iglesia Quituiña / Escuela Quituiña,nombre_similar_200m,24.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / educación)
+Paccha-074,Paccha-020,Paccha-020,Iglesia Quituiña / Quituiña,nombre_similar_200m,17.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Paccha-074,Paccha-024,Paccha-024,Escuela Quituiña / Quituiña,nombre_similar_200m,38.1,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (educación / residencial/barrio)
+Paccha-090,Paccha-037,Paccha-037,Estadio de Paccha / PACCHA,nombre_similar_200m,161.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (recreación/deporte / salud)
+Paccha-082,Paccha-046,Paccha-046,Volley / Tres Esqinas Los Naranjos,dentro_de_poligono,1.8,,no fusionado,no son el mismo lugar: un barrio/comunidad dentro de una instalación: son cosas distintas

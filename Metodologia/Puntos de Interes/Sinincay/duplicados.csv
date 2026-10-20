@@ -1,0 +1,20 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/4323929250,osm:way/1333498919,Sinincay-019,Iglesia de Mayancela de Sinincay,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,2.0,osm:node/4323929250;osm:way/1333498919,fusionado,
+osm:node/4241757365,osm:way/760268680,Sinincay-027,Iglesia San Francisco de Sinincay,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,13.2,osm:node/4241757365;osm:way/760268680,fusionado,
+osm:node/4287064290,amie:01H00845,Sinincay-032,ESCUELA DE EDUCACION BASICA CAROLINA DE FEBRES CORDERO,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00845;osm:node/4287064290,fusionado,
+osm:node/4286310489,amie:01H00842,Sinincay-033,ESCUELA DE EDUCACION BASICA JOSE MARIA ASTUDILLO ORTEGA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00842;osm:node/4286310489,fusionado,
+osm:node/4486208993,amie:01H00840,Sinincay-034,ESCUELA DE EDUCACION BASICA PADRE JUAN CARLO,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00840;osm:node/4486208993,fusionado,
+osm:node/4508866189,amie:01H00839,Sinincay-036,UNIDAD EDUCATIVA SININCAY,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00839;osm:node/4508866189,fusionado,
+osm:node/3736295778,osm:way/1221773296,Sinincay-044,Estadio Jose Aurelio Puma,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,12.3,osm:node/3736295778;osm:way/1221773296,fusionado,
+osm:way/379919045,osm:way/379919039,Sinincay-048,"Conjunto Residencial ""Las Praderas de Bemani""",misma_categoria_50m;nombre_similar_200m,37.7,osm:way/379919039;osm:way/379919043;osm:way/379919045;osm:way/379919051,fusionado,
+osm:way/379919043,osm:way/379919039,Sinincay-048,"Conjunto Residencial ""Las Praderas de Bemani""",misma_categoria_50m;nombre_similar_200m,15.0,osm:way/379919039;osm:way/379919043;osm:way/379919045;osm:way/379919051,fusionado,
+osm:way/379919051,osm:way/379919039,Sinincay-048,"Conjunto Residencial ""Las Praderas de Bemani""",nombre_similar_200m,140.2,osm:way/379919043;osm:way/379919045,fusionado,
+osm:way/1333498927,msp:2463,Sinincay-059,DISPENSARIO SSC MAYANCELA,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,9.4,msp:2463;osm:node/4556951589;osm:way/1333498927,fusionado,
+osm:node/4556951589,msp:2463,Sinincay-059,DISPENSARIO SSC MAYANCELA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:2463;osm:node/4556951589;osm:way/1333498927,fusionado,
+osm:way/1097953776,msp:23,Sinincay-060,SININCAY,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:23;osm:way/1097953776,fusionado,
+Sinincay-057,Sinincay-006,Sinincay-006,Capilla de San Miguel del Carmen / San Miguel,nombre_similar_200m,71.1,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sinincay-062,Sinincay-018,Sinincay-018,Iglesia de Las Playas del Carmen / Casa Comunal de las Playas del carmen,nombre_similar_200m,44.5,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / servicios públicos)
+Sinincay-058,Sinincay-022,Sinincay-022,Iglesia de San Vicente de Sinincay / San Vicente de Sinincay,nombre_similar_200m,34.3,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sinincay-056,Sinincay-028,Sinincay-028,Iglesia San José del Carmen / San José,nombre_similar_200m,27.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sinincay-060,Sinincay-036,Sinincay-036,UNIDAD EDUCATIVA SININCAY / SININCAY,nombre_similar_200m,170.1,,no fusionado,no son el mismo lugar: una escuela (AMIE) y un establecimiento de salud (MSP): instituciones distintas
+Sinincay-064,Sinincay-060,Sinincay-060,SININCAY / casa comunal de sinincay,nombre_similar_200m,139.1,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (salud / servicios públicos)

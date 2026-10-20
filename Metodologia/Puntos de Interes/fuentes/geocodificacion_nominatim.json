@@ -1,0 +1,616 @@
+{
+ "Cecib De Educación Básica  Juan Peñafiel|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Juan Penafiel, El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Los Delfines|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Delfines, El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Valle, El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2578653,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 10869239294,
+    "lat": "-2.9296875",
+    "lon": "-78.9544056",
+    "category": "place",
+    "type": "hamlet",
+    "place_rank": 20,
+    "importance": 0.13337083466849772,
+    "addresstype": "hamlet",
+    "name": "Baguanchi El Valle",
+    "display_name": "Baguanchi El Valle, El Valle, Cuenca, Azuay, 010170, Ecuador",
+    "boundingbox": [
+     "-2.9496875",
+     "-2.9096875",
+     "-78.9744056",
+     "-78.9344056"
+    ]
+   },
+   {
+    "place_id": 2575427,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 1089352433,
+    "lat": "-2.9168126",
+    "lon": "-78.9872142",
+    "category": "place",
+    "type": "neighbourhood",
+    "place_rank": 24,
+    "importance": 0.08003750133516438,
+    "addresstype": "neighbourhood",
+    "name": "Autopista Gapal - El Valle",
+    "display_name": "Autopista Gapal - El Valle, Virgen del Cisne, Chilcapamba, El Valle, Cuenca, Azuay, Ecuador",
+    "boundingbox": [
+     "-2.9190510",
+     "-2.9141624",
+     "-78.9940672",
+     "-78.9854196"
+    ]
+   },
+   {
+    "place_id": 2575232,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 1330228118,
+    "lat": "-2.9402526",
+    "lon": "-78.9540246",
+    "category": "leisure",
+    "type": "park",
+    "place_rank": 24,
+    "importance": 0.08003750133516438,
+    "addresstype": "park",
+    "name": "Ecoparque El Valle",
+    "display_name": "Ecoparque El Valle, Ayasana, Cuenca, Azuay, Ecuador",
+    "boundingbox": [
+     "-2.9417561",
+     "-2.9384279",
+     "-78.9553765",
+     "-78.9519981"
+    ]
+   },
+   {
+    "place_id": 2574499,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 732555928,
+    "lat": "-2.9383082",
+    "lon": "-78.9607861",
+    "category": "landuse",
+    "type": "cemetery",
+    "place_rank": 24,
+    "importance": 0.08003750133516438,
+    "addresstype": "cemetery",
+    "name": "CEMENTERIO DE EL VALLE",
+    "display_name": "CEMENTERIO DE EL VALLE, Laguna del sol, Cochapamba, Chilcapamba, El Valle, Cuenca, Azuay, Ecuador",
+    "boundingbox": [
+     "-2.9388012",
+     "-2.9378418",
+     "-78.9614330",
+     "-78.9601683"
+    ]
+   },
+   {
+    "place_id": 2577023,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 1330231583,
+    "lat": "-2.9417863",
+    "lon": "-78.9658679",
+    "category": "leisure",
+    "type": "park",
+    "place_rank": 24,
+    "importance": 0.08003750133516438,
+    "addresstype": "park",
+    "name": "Parque Paraíso de El Valle",
+    "display_name": "Parque Paraíso de El Valle, Laguna del sol, Ayasana, San Miguel, Cuenca, Azuay, Ecuador",
+    "boundingbox": [
+     "-2.9421132",
+     "-2.9414514",
+     "-78.9664967",
+     "-78.9653055"
+    ]
+   }
+  ]
+ },
+ "Centro De Educación Inicial Cinco Sentidos|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Cinco Sentidos, El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Dispensario Ssc Gualalcay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Gualalcay, El Valle|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2612264,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 10869239280,
+    "lat": "-2.9610649",
+    "lon": "-78.9882464",
+    "category": "place",
+    "type": "hamlet",
+    "place_rank": 20,
+    "importance": 0.13337083466849772,
+    "addresstype": "hamlet",
+    "name": "Gualalcay",
+    "display_name": "Gualalcay, El Valle, Cuenca, Azuay, 010217, Ecuador",
+    "boundingbox": [
+     "-2.9810649",
+     "-2.9410649",
+     "-79.0082464",
+     "-78.9682464"
+    ]
+   }
+  ]
+ },
+ "Centro De Educación Inicial Particular Hopeseed School|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Hopeseed School, Baños|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Jose Ochoa Serrano|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Jose Ochoa Serrano, Paccha|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Miguel Cherrez Maldonado|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Miguel Cherrez Maldonado, Nulti|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Particular Le Gos|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Le Gos, Nulti|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Alfredo Humberto Mora|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Alfredo Humberto Mora, Llacao|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Unitec Discovery Nicolas Copérnico|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unitec Discovery Nicolas Copernico, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Isaac  A Chico|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Isaac A Chico, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Estados Unidos De Norte America|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Estados Unidos De Norte America, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Colegio De Bachillerato Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Ricaurte, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2607983,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "relation",
+    "osm_id": 3842916,
+    "lat": "-2.8556936",
+    "lon": "-78.9646691",
+    "category": "boundary",
+    "type": "administrative",
+    "place_rank": 18,
+    "importance": 0.16005995498588538,
+    "addresstype": "city_district",
+    "name": "Ricaurte",
+    "display_name": "Ricaurte, Cuenca, Azuay, 010108, Ecuador",
+    "boundingbox": [
+     "-2.8771962",
+     "-2.8338874",
+     "-78.9821966",
+     "-78.9370133"
+    ]
+   }
+  ]
+ },
+ "Escuela De Educación Básica  Hno Enrique Vazquez Pacheco|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Hno Enrique Vazquez Pacheco, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa San Francisco De Sales|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "San Francisco De Sales, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Manuel Maria Palacios Bravo|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Manuel Maria Palacios Bravo, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Vicente Leon Picon|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Vicente Leon Picon, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2678861,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 5102283321,
+    "lat": "-2.8453095",
+    "lon": "-78.9817354",
+    "category": "amenity",
+    "type": "school",
+    "place_rank": 30,
+    "importance": 3.750133516437045e-05,
+    "addresstype": "amenity",
+    "name": "Escuela Vicente León Picón",
+    "display_name": "Escuela Vicente León Picón, Vía a San Miguel, Corazon de Jesus, Ricaurte, Los Angeles, Cuenca, Azuay, 010108, Ecuador",
+    "boundingbox": [
+     "-2.8453595",
+     "-2.8452595",
+     "-78.9817854",
+     "-78.9816854"
+    ]
+   }
+  ]
+ },
+ "Escuela De Educación Básica Federico Malo|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Federico Malo, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Saint Joseph|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Saint Joseph, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Seabys|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Seabys, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Particular San Carlos|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "San Carlos, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2616520,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 4392891291,
+    "lat": "-2.8604622",
+    "lon": "-78.9647168",
+    "category": "shop",
+    "type": "department_store",
+    "place_rank": 30,
+    "importance": 5.995498588535923e-05,
+    "addresstype": "shop",
+    "name": "Funeraria San Carlos",
+    "display_name": "Funeraria San Carlos, Miguel Uzcha, Ricaurte, Cuenca, Azuay, 010108, Ecuador",
+    "boundingbox": [
+     "-2.8605122",
+     "-2.8604122",
+     "-78.9647668",
+     "-78.9646668"
+    ]
+   },
+   {
+    "place_id": 2609127,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 2120211420,
+    "lat": "-2.8625083",
+    "lon": "-78.9648498",
+    "category": "amenity",
+    "type": "place_of_worship",
+    "place_rank": 30,
+    "importance": 5.995498588535923e-05,
+    "addresstype": "amenity",
+    "name": "Iglesia San Carlos Borromeo",
+    "display_name": "Iglesia San Carlos Borromeo, Eloy Guambaña, Ricaurte, Cuenca, Azuay, 010108, Ecuador",
+    "boundingbox": [
+     "-2.8625583",
+     "-2.8624583",
+     "-78.9648998",
+     "-78.9647998"
+    ]
+   }
+  ]
+ },
+ "Centro De Educación Inicial Particular Pequeños Pasos|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Pequenos Pasos, Ricaurte|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Luis Serrano Arevalo|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Luis Serrano Arevalo, Sidcay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa  Ausubel High School|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Ausubel High School, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Ángela Rodríguez|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Angela Rodriguez, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Reinaldo Chico García|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Reinaldo Chico Garcia, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Ignacio Malo Tamaríz|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Ignacio Malo Tamariz, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Joaquin Fernandez De Cordova|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Joaquin Fernandez De Cordova, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educacion Basica Alejandro Padilla Vasquez|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Alejandro Padilla Vasquez, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educacion Inicial La Merced|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Merced, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2619291,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 4277744692,
+    "lat": "-2.8517991",
+    "lon": "-79.0204981",
+    "category": "amenity",
+    "type": "place_of_worship",
+    "place_rank": 30,
+    "importance": 4.5001144426596745e-05,
+    "addresstype": "amenity",
+    "name": "Gruta de la Virgen de la Merced",
+    "display_name": "Gruta de la Virgen de la Merced, Avenida H, Fátima, El Carmen de Sinincay, Sinincay, Cuenca, Azuay, 010167, Ecuador",
+    "boundingbox": [
+     "-2.8518491",
+     "-2.8517491",
+     "-79.0205481",
+     "-79.0204481"
+    ]
+   }
+  ]
+ },
+ "Unidad Educativa José María Vélaz Sj Irfeyal Extensión 58 A Sigcho|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Jose Maria Velaz Sj Irfeyal Extension 58 A Sigcho, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Particular Luz Y Esperanza|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Luz Y Esperanza, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Centro De Educación Inicial Mundo De Aprendizaje Y Sueños|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Mundo De Aprendizaje Y Suenos, Sinincay|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Escuela De Educación Básica Particular San Pedro De Sayausí|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "San Pedro De Sayausi, Sayausí|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2662306,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 3673577404,
+    "lat": "-2.8736718",
+    "lon": "-79.0744763",
+    "category": "amenity",
+    "type": "pharmacy",
+    "place_rank": 30,
+    "importance": 3.750133516437045e-05,
+    "addresstype": "amenity",
+    "name": "Farmacia Sayausi",
+    "display_name": "Farmacia Sayausi, Avenida Ordoñez Lasso, San Sebastián, Cuenca, Azuay, 010112, Ecuador",
+    "boundingbox": [
+     "-2.8737218",
+     "-2.8736218",
+     "-79.0745263",
+     "-79.0744263"
+    ]
+   }
+  ]
+ },
+ "Escuela De Educación Básica Jose Gorelik|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Jose Gorelik, San Joaquín|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Pasos|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Pasos, San Joaquín|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": [
+   {
+    "place_id": 2628978,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 1887599699,
+    "lat": "-2.8997720",
+    "lon": "-79.0508006",
+    "category": "amenity",
+    "type": "kindergarten",
+    "place_rank": 30,
+    "importance": 4.5001144426596745e-05,
+    "addresstype": "amenity",
+    "name": "Pasos Educación Activa Integral",
+    "display_name": "Pasos Educación Activa Integral, Avenida Enrique Arízaga Toral, La Florida, SantaTeresita, San Joaquín, Cuenca, Azuay, 010219, Ecuador",
+    "boundingbox": [
+     "-2.8998220",
+     "-2.8997220",
+     "-79.0508506",
+     "-79.0507506"
+    ]
+   },
+   {
+    "place_id": 2634220,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 1112032689,
+    "lat": "-2.9001126",
+    "lon": "-79.0511171",
+    "category": "amenity",
+    "type": "school",
+    "place_rank": 30,
+    "importance": 4.5001144426596745e-05,
+    "addresstype": "amenity",
+    "name": "Escuela Pasos educación activa integral",
+    "display_name": "Escuela Pasos educación activa integral, Avenida Enrique Arízaga Toral, La Florida, SantaTeresita, San Joaquín, Cuenca, Azuay, 010219, Ecuador",
+    "boundingbox": [
+     "-2.9001626",
+     "-2.9000626",
+     "-79.0511671",
+     "-79.0510671"
+    ]
+   }
+  ]
+ },
+ "Centro De Educacion Inicial Legosland|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Legosland, San Joaquín|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Unidad Educativa Waldorf|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ },
+ "Waldorf, San Joaquín|-79.384071,-2.6556678,-78.8271228,-3.092328100000005": {
+  "fecha": "2026-10-13",
+  "respuesta": []
+ }
+}

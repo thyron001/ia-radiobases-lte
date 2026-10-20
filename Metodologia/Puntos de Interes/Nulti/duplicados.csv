@@ -1,0 +1,26 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/7810997834,osm:way/648501131,Nulti-010,Iglesia,misma_categoria_50m,5.6,osm:node/7810997834;osm:way/648501131,fusionado,
+osm:way/1166282364,amie:01H00704,Nulti-020,ESCUELA DE EDUCACIÓN BÁSICA MANUEL VEGA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00704;osm:way/1166282364,fusionado,
+osm:way/685740848,amie:01H00705,Nulti-021,ESCUELA DE EDUCACIÓN BÁSICA MIGUEL CHERREZ MALDONADO,misma_categoria_50m,25.7,amie:01H00705;osm:way/685740846;osm:way/685740848,fusionado,
+osm:way/685740846,amie:01H00705,Nulti-021,ESCUELA DE EDUCACIÓN BÁSICA MIGUEL CHERREZ MALDONADO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id,0.0,amie:01H00705;osm:way/685740846;osm:way/685740848,fusionado,
+osm:node/10848072931,amie:01H00692,Nulti-022,ESCUELA DE EDUCACIÓN BÁSICA TERESA SEMERIA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00692;osm:node/10848072931,fusionado,
+osm:way/1166282361,amie:01H00706,Nulti-024,UNIDAD EDUCATIVA FRANCISCO EUGENIO TAMARIZ,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00706;osm:way/1166282361,fusionado,
+osm:way/1166282362,amie:01H00700,Nulti-025,UNIDAD EDUCATIVA NULTI,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00700;osm:way/1166282362,fusionado,
+osm:way/1167811037,amie:01H01686,Nulti-026,UNIDAD EDUCATIVA PARTICULAR ASIAN AMERICAN SCHOOL,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H01686;osm:way/1167811037,fusionado,
+osm:way/648501133,amie:01H00694,Nulti-027,UNIDAD EDUCATIVA VERBO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00694;osm:way/648501133,fusionado,
+osm:way/681496865,osm:way/681682415,Nulti-031,Cancha de Volley,misma_categoria_50m;nombre_similar_200m,13.2,osm:way/681496865;osm:way/681682415;osm:way/685750358,fusionado,
+osm:way/685750358,osm:way/681682415,Nulti-031,Cancha de Volley,nombre_similar_200m,140.5,osm:way/681496865;osm:way/681682415,fusionado,
+osm:way/682248039,osm:way/682248060,Nulti-032,Cancha de Volley,nombre_similar_200m,147.3,osm:way/682248039;osm:way/682248060,fusionado,
+osm:way/682314702,osm:way/682314701,Nulti-035,Futbol,misma_categoria_50m,19.4,osm:way/682314701,fusionado,
+osm:way/733976748,osm:way/724730408,Nulti-041,Futbol,nombre_similar_200m,139.3,osm:way/724730408,fusionado,
+osm:way/734159919,osm:way/724730408,Nulti-041,Futbol,misma_categoria_50m,30.6,osm:way/724730408,fusionado,
+osm:node/6779792819,osm:way/705255733,Nulti-046,Pista Aeromodelismo Cuenca,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,9.9,osm:node/6779792819;osm:way/705255733,fusionado,
+osm:way/650266197,msp:13,Nulti-081,NULTI,misma_categoria_50m,7.4,msp:13;osm:node/6757842030;osm:way/650266197,fusionado,
+osm:node/6757842030,msp:13,Nulti-081,NULTI,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:13;osm:node/6757842030;osm:way/650266197,fusionado,
+osm:node/7209646185,osm:way/664245003,Nulti-083,Puesto Salud Challuabamba,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,5.5,osm:node/7209646185;osm:way/664245003,fusionado,
+Nulti-054,Nulti-005,Nulti-005,Capilla de Allpayacu / Allpayacu,nombre_similar_200m,57.6,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Nulti-064,Nulti-006,Nulti-006,Capilla de El Molle / El Molle,nombre_similar_200m,16.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Nulti-063,Nulti-013,Nulti-013,Iglesia de El Arenal / El Arenal,nombre_similar_200m,19.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Nulti-025,Nulti-018,Nulti-018,Iglesia Nulti / UNIDAD EDUCATIVA NULTI,nombre_similar_200m,75.5,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / educación)
+Nulti-081,Nulti-018,Nulti-018,Iglesia Nulti / NULTI,nombre_similar_200m,186.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / salud)
+Nulti-081,Nulti-025,Nulti-025,UNIDAD EDUCATIVA NULTI / NULTI,nombre_similar_200m,132.8,,no fusionado,no son el mismo lugar: una escuela (AMIE) y un establecimiento de salud (MSP): instituciones distintas

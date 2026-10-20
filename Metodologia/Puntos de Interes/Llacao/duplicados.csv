@@ -1,0 +1,13 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:node/7656973585,osm:way/665091120,Llacao-009,Iglesia San Lucas,dentro_de_poligono;misma_categoria_50m;nombre_similar_200m,3.3,osm:node/7656973585;osm:way/665091120,fusionado,
+osm:way/1166019465,amie:01H00599,Llacao-010,ESCUELA DE EDUCACION BASICA MANUELA MOGROVEJO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00599;osm:way/1166019465,fusionado,
+osm:way/1166019466,amie:01H00595,Llacao-011,ESCUELA DE EDUCACION BASICA XAVIER MUÑOZ CHAVEZ,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00595;osm:way/1166019466,fusionado,
+osm:way/1166019467,amie:01H00604,Llacao-012,UNIDAD EDUCATIVA GABRIEL ARSENIO ULLAURI,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00604;osm:node/6104419586;osm:way/1166019467,fusionado,
+osm:node/6104419586,amie:01H00604,Llacao-012,UNIDAD EDUCATIVA GABRIEL ARSENIO ULLAURI,nombre_similar_200m,130.5,amie:01H00604;osm:node/6104419586;osm:way/1166019467,fusionado,
+osm:way/665090427,amie:01H00594,Llacao-013,UNIDAD EDUCATIVA GONZALO S CORDOVA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00594;osm:way/665090427,fusionado,
+osm:node/10845059663,amie:01H00606,Llacao-014,UNIDAD EDUCATIVA JOSE MARIA PACURUCU ORTEGA,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00606;osm:node/10845059663,fusionado,
+osm:way/1166019468,amie:01H00605,Llacao-015,UNIDAD EDUCATIVA MIGUEL DIAZ CUEVA,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00605;osm:way/1166019468,fusionado,
+osm:way/665092525,msp:2435,Llacao-041,DISPENSARIO SSC LLACAO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id,0.0,msp:2435;osm:way/665092525,fusionado,
+osm:node/8787702220,msp:12,Llacao-042,LLACAO,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:12;osm:node/4747541672;osm:node/8787702220,fusionado,
+osm:node/4747541672,msp:12,Llacao-042,LLACAO,misma_categoria_50m;nombre_similar_200m,17.2,msp:12;osm:node/4747541672;osm:node/8787702220,fusionado,
+Llacao-040,Llacao-008,Llacao-008,Iglesia de Zhiquir / Zhiquir,nombre_similar_200m,24.2,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)

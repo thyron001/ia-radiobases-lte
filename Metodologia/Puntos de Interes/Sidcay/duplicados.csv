@@ -1,0 +1,11 @@
+﻿id_fusionado,id_queda,id_poi,nombre_queda,regla,distancia_m,via,accion,motivo
+osm:way/1166019509,amie:01H00837,Sidcay-009,ESCUELA DE EDUCACIÓN BÁSICA MIGUEL PRIETO,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00837;osm:way/1166019509,fusionado,
+osm:way/1050455414,amie:01H00835,Sidcay-010,ESCUELA DE EDUCACIÓN BÁSICA ROSARIO PRIETO DE FARFAN,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00835;osm:way/1050455414,fusionado,
+osm:way/1166019511,amie:01H00833,Sidcay-011,UNIDAD EDUCATIVA DORA BEATRIZ CANELOS,dentro_de_poligono;misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,amie:01H00833;osm:way/1166019511,fusionado,
+osm:node/9653200161,osm:way/1059119528,Sidcay-026,San Jose,mismo_barrio_1500m;nombre_similar_200m,166.7,osm:node/9653200161;osm:way/1059119528,fusionado,
+osm:node/4747559737,msp:11,Sidcay-030,SIDCAY,misma_categoria_50m;mismo_osm_id;nombre_similar_200m,0.0,msp:11;osm:node/4747559737,fusionado,
+Sidcay-015,Sidcay-002,Sidcay-002,Iglesia De Bibin / Bibin,nombre_similar_200m,35.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sidcay-016,Sidcay-003,Sidcay-003,Iglesia de Cristo Rey / Cristo Rey,nombre_similar_200m,136.4,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sidcay-022,Sidcay-004,Sidcay-004,Iglesia de la Caldera / La Caldera,nombre_similar_200m,28.3,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sidcay-026,Sidcay-006,Sidcay-006,Iglesia de San José de Sidcay / San Jose,nombre_similar_200m,157.8,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / residencial/barrio)
+Sidcay-030,Sidcay-007,Sidcay-007,Iglesia de Sidcay / SIDCAY,nombre_similar_200m,100.0,,no fusionado,no son el mismo lugar: mismo nombre pero categorías distintas (culto / salud)
