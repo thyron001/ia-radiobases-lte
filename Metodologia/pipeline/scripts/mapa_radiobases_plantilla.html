@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radiobases LTE periurbanas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <link rel="icon" type="image/png" href="__LOGO__"/>
+  <style>
+    /* ===== Estilos base de data_base_antennas ===== */
+    body { background:#1f1f1f; color:#fff; font-family:Inter, system-ui, Arial; padding:20px; margin:0; }
+    .toolbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+    .btn { background:#2f2f2f; color:#fff; border:1px solid #3a3a3a; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; font-size:13.33px; }
+    .btn:hover { background:#3a3a3a; }
+    select, input[type="text"] { background:#2c2c2c; color:#fff; border:1px solid #3a3a3a; border-radius:6px; padding:6px 8px; font:inherit; font-size:13.33px; }
+    .pill { background:#2b2b2b; border:1px solid #444; color:#ddd; padding:4px 8px; border-radius:999px; display:inline-flex; align-items:center; gap:8px; font-size:13px; }
+    .pill .x { cursor:pointer; opacity:.8; }
+    .pill .x:hover { opacity:1; }
+
+    .page-title { display:flex; align-items:center; gap:20px; margin:0 0 10px 0; }
+    .page-title .logo { height:32px; width:auto; }
+    .tabs { display:flex; gap:6px; }
+    .tab { padding:8px 14px; border:1px solid #3a3a3a; border-bottom:none; border-radius:10px 10px 0 0; background:#2a2a2a; color:#fff; text-decoration:none; cursor:pointer; font-size:14px; }
+    .tab.active { background:#1f1f1f; font-weight:600; }
+    .tab:hover { background:#333; }
+    .tabspacer { height:0; border-bottom:1px solid #3a3a3a; margin-bottom:20px; }
+
+    .drawer-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; z-index:1040; }
+    .drawer { position:fixed; top:0; height:100%; width:340px; background:#1c1c1c; border-left:1px solid #333; border-right:1px solid #333; z-index:1050; display:flex; flex-direction:column; transform:translateX(-100%); transition:transform .25s ease; }
+    .drawer.open { transform:translateX(0); }
+    .drawer-header { padding:14px 16px; border-bottom:1px solid #2a2a2a; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .drawer-title { font-weight:600; }
+    .drawer-content { padding:0 16px 10px 16px; overflow-y:auto; margin-top:10px; }
+    .drawer-right { right:0; left:auto; width:60vw; transform:translateX(100%); }
+    .drawer-right.open { transform:translateX(0); }
+    .map-wrap { height:45vh; border:1px solid #333; border-radius:8px; overflow:hidden; margin-bottom:12px; background-color:#1c1c1c; }
+    #miniMap { width:100%; height:100%; }
+    @media (max-width:900px) { .drawer-right { width:100vw; } .map-wrap { height:35vh; } }
+
+    .kv { display:grid; grid-template-columns:200px 1fr; gap:10px; align-items:center; padding:6px 0; border-bottom:1px dashed #2a2a2a; }
+    .kv .k { color:#9a9a9a; }
+    .kv .v { color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .section-title { margin:18px 0 6px; color:#9a9a9a; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+
+    /* Tabla compacta tipo Notion */
+    .tbl-wrap { overflow-x:auto; border:1px solid #333; border-radius:10px; }
+    table.cells { width:100%; border-collapse:collapse; font-size:13px; }
+    table.cells th, table.cells td { border-bottom:1px solid #333; padding:4px 8px; height:28px; line-height:20px; white-space:nowrap; text-align:left; }
+    table.cells th { background:#2f2f2f; font-weight:500; position:sticky; top:0; }
+    table.cells tr:hover td { background:#262626; }
+
+    .autocomplete-wrap { position:relative; display:inline-block; }
+    .suggest-list { position:absolute; left:0; right:0; background:#2c2c2c; border:1px solid #3a3a3a; border-radius:6px; margin-top:4px; max-height:240px; overflow-y:auto; z-index:1100; min-width:300px; }
+    .suggest-item { padding:6px 8px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .suggest-item:hover, .suggest-item.active { background:#3a3a3a; }
+
+    .drawer-content, .drawer-right { scrollbar-width:none; -ms-overflow-style:none; }
+    .drawer-content::-webkit-scrollbar, .drawer-right::-webkit-scrollbar { display:none; }
+    *::-webkit-scrollbar { width:10px; height:10px; }
+    *::-webkit-scrollbar-track { background:#1f1f1f; }
+    *::-webkit-scrollbar-thumb { background-color:#444; border-radius:6px; }
+    *::-webkit-scrollbar-thumb:hover { background-color:#666; }
+    * { scrollbar-color:#444 #1f1f1f; scrollbar-width:thin; }
+
+    /* ===== Popup glass (igual que data_base_antennas) ===== */
+    .leaflet-container .leaflet-popup.glass-popup .leaflet-popup-content-wrapper {
+      background:rgba(255,255,255,0.18); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
+      border:0; border-radius:16px; box-shadow:0 22px 60px rgba(0,0,0,0.22); color:#0b1324;
+    }
+    .leaflet-container .leaflet-popup.glass-popup .leaflet-popup-tip { background:rgba(255,255,255,0.18); }
+    .leaflet-container .leaflet-popup.glass-popup .leaflet-popup-content { margin:0; padding:12px; }
+    .leaflet-popup-content { width:auto !important; max-width:80vw !important; }
+    .leaflet-popup-close-button { display:none !important; }
+    .leaflet-popup-tip-container { margin-top:0 !important; }
+
+    .antena-popup { max-width:100%; }
+    .antena-popup .loc-head { color:#fff; font-weight:600; font-size:13px; margin:0 2px 8px; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+    .antena-grid { display:flex; gap:12px; align-items:stretch; flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+    .antena-grid::-webkit-scrollbar { height:6px; }
+    .antena-grid::-webkit-scrollbar-track { background:rgba(255,255,255,0.15); border-radius:6px; }
+    .antena-grid::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.25); border-radius:6px; }
+    .antena-grid { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,.25) rgba(255,255,255,0); }
+    .glass-card {
+      background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.38); border-radius:14px;
+      backdrop-filter:blur(10px) saturate(160%); -webkit-backdrop-filter:blur(10px) saturate(160%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 28px rgba(0,0,0,0.12);
+    }
+    .antena-card { min-width:240px; padding:10px 12px; color:#0b1324; display:flex; flex-direction:column; justify-content:space-between; font-size:12.5px; background:rgba(255,255,255,0.72); }
+    .antena-card .row { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:280px; line-height:1.55; }
+    .antena-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .antena-card-head .code { font-weight:700; font-size:13px; }
+    .antena-badge { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 10px; font-size:12px; color:#fff; line-height:1; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,0.12); }
+    .antena-card b { font-weight:600; opacity:.85; }
+    .antena-card .btn { background:rgba(255,255,255,0.6); color:#0b1324 !important; border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:6px 10px; font-weight:600; transition:transform .06s ease, background .15s ease, box-shadow .15s ease; }
+    .antena-card .btn:hover { background:rgba(255,255,255,0.85); box-shadow:0 4px 18px rgba(0,0,0,0.12); }
+    .antena-card .btn:active { transform:translateY(1px); }
+
+    /* ===== Propios de esta vista ===== */
+    #mapView { height:calc(100vh - 205px); min-height:420px; border-radius:12px; overflow:hidden; position:relative; }
+    #bigMap { width:100%; height:100%; z-index:1; }
+    .op-toggle { display:inline-flex; align-items:center; gap:8px; }
+    .op-toggle .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+    .op-toggle.off { opacity:.45; }
+    .op-toggle.off .dot { background:#666 !important; }
+    .stats { color:#9a9a9a; font-size:13px; margin-left:auto; }
+    .legend { position:absolute; left:12px; bottom:22px; z-index:500; background:rgba(28,28,28,.88); border:1px solid #333; border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.7; }
+    .legend .sw { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:8px; vertical-align:-1px; border:1.5px solid #fff; }
+    .legend .poly { display:inline-block; width:14px; height:10px; margin-right:8px; vertical-align:0; border:2px dashed #ffd54a; background:transparent; }
+    .legend .zona { display:inline-block; width:14px; height:10px; margin-right:8px; vertical-align:0; border:2px solid #f2a541; background:rgba(242,165,65,.35); }
+    .legend .agua { display:inline-block; width:14px; height:3px; margin-right:8px; vertical-align:3px; background:#4fc3f7; }
+    .legend .sw.poi { width:7px; height:7px; background:#b0b0b0; border:1px solid #555; }
+    .legend .sw.barrio { width:9px; height:9px; background:#fff; border:2px solid #222; }
+    #view3d { height:calc(100vh - 205px); min-height:420px; border-radius:12px; overflow:hidden; display:none; background:#151515; border:1px solid #333; }
+    .btn.active { background:#3a3a3a; border-color:#777; font-weight:600; }
+    .leaflet-control-layers { background:rgba(28,28,28,.9) !important; color:#fff; border:1px solid #333 !important; border-radius:10px !important; font-size:12.5px; }
+    .leaflet-control-layers-separator { border-top-color:#444 !important; }
+    .parr-label { background:rgba(28,28,28,.82); color:#fff; border:1px solid #444; border-radius:999px; padding:2px 8px; font-size:11.5px; font-weight:600; box-shadow:none; }
+    .parr-label::before { display:none; }
+    .peek-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .peek-nav .pill { cursor:pointer; }
+    .peek-nav .pill.active { background:#3a3a3a; border-color:#666; color:#fff; font-weight:600; }
+    .peek-sub { color:#9a9a9a; font-size:12px; font-weight:400; margin-top:2px; }
+    .note { color:#9a9a9a; font-size:12px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div style="display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <h1 class="page-title">
+      <img src="__LOGO__" alt="Logo" class="logo">
+      Radiobases LTE · Parroquias periurbanas
+    </h1>
+    <div class="tabs">
+      <a class="tab active" data-scope="todas">Parroquias + 5 km</a>
+      <a class="tab" data-scope="dentro">Solo dentro de parroquias</a>
+    </div>
+  </div>
+  <div class="tabspacer"></div>
+
+  <div class="toolbar">
+    <button class="btn op-toggle" data-op="claro"><span class="dot"></span>Claro</button>
+    <button class="btn op-toggle" data-op="movistar"><span class="dot"></span>Movistar</button>
+    <button class="btn op-toggle" data-op="cnt"><span class="dot"></span>CNT</button>
+    <div class="autocomplete-wrap">
+      <input id="search" type="text" placeholder="Buscar código o nombre…" autocomplete="off" style="width:240px"/>
+      <div id="suggest" class="suggest-list" style="display:none;"></div>
+    </div>
+    <button id="fitParr" class="btn">Centrar en la zona de estudio</button>
+    <button id="btn3d" class="btn">Vista 3D (relieve e hidrografía)</button>
+    <span id="stats" class="stats"></span>
+  </div>
+
+  <div id="mapView">
+    <div id="bigMap"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div id="view3d"></div>
+
+  <!-- ===== Drawer derecho (side peek) ===== -->
+  <div id="peekBackdrop" class="drawer-backdrop"></div>
+  <aside id="peekDrawer" class="drawer drawer-right" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title" id="peekTitle">Radiobase</div>
+        <div class="peek-sub" id="peekSub"></div>
+      </div>
+      <button id="closePeek" class="btn">Cerrar</button>
+    </div>
+    <div class="drawer-content">
+      <div id="peekNav" class="peek-nav"></div>
+      <div class="map-wrap"><div id="miniMap"></div></div>
+      <div id="peekContent"></div>
+    </div>
+  </aside>
+
+<script>
+const SITIOS = __SITIOS__;
+const PARROQUIAS = __PARROQUIAS__;
+const TOLERANCIA = __TOLERANCIA__;
+const CAPAS = __CAPAS__;
+const TERRENO = __TERRENO__;
+
+const OPS = {
+  claro:    { nombre: 'Claro',    color: '#d73a49' },
+  movistar: { nombre: 'Movistar', color: '#1f6feb' },
+  cnt:      { nombre: 'CNT',      color: '#f39c12' },
+};
+const MULTI_COLOR = '#2ecc71';
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+const CAMPOS_SITIO = [
+  ['operadora', 'Operadora', v => OPS[v]?.nombre ?? v],
+  ['codigo', 'Código de estructura'],
+  ['nombre', 'Nombre'],
+  ['canton', 'Cantón'],
+  ['parroquia', 'Parroquia (formulario)'],
+  ['parroquia_zona', 'Parroquia de estudio', v => v === 'fuera' ? 'Fuera (margen de 5 km)' : v],
+  ['lat', 'Latitud', v => v?.toFixed(6)],
+  ['lon', 'Longitud', v => v?.toFixed(6)],
+  ['tipo_estructura', 'Tipo de estructura'],
+  ['cota_m', 'Cota (m s. n. m.)'],
+  ['altura_estructura_m', 'Altura de estructura (m)'],
+  ['n_celdas_lte', 'Celdas LTE'],
+  ['n_sectores', 'Sectores'],
+  ['bandas_mhz', 'Bandas (MHz)'],
+  ['n_bandas', 'Número de bandas'],
+  ['banda_min_mhz', 'Banda más baja (MHz)'],
+  ['portadoras_total', 'Portadoras (total)'],
+  ['capacidad_kbps_total', 'Capacidad total (kbps)'],
+  ['mimo', 'MIMO'],
+  ['altura_antena_m', 'Altura de antena (m)'],
+  ['potencia_max_dbm', 'Potencia máx. (dBm)'],
+  ['ganancia_max_dbi', 'Ganancia máx. (dBi)'],
+  ['pire_max_w', 'PIRE máx. (W)', v => v?.toFixed(1)],
+  ['azimuts_deg', 'Azimuts (°)'],
+];
+const CAMPOS_CELDA = [
+  ['radiobase', 'Radiobase'], ['sector', 'Sector'], ['banda_texto', 'Banda'], ['banda_mhz', 'MHz'],
+  ['cell_id', 'Cell ID'], ['portadoras', 'Portadoras'], ['tipo_radiobase', 'Tipo'], ['capacidad_kbps', 'Capacidad (kbps)'],
+  ['mimo', 'MIMO'], ['azimut_deg', 'Azimut (°)'], ['ganancia_dbi', 'Ganancia (dBi)'], ['altura_antena_m', 'Alt. antena (m)'],
+  ['potencia_dbm', 'Potencia (dBm)'], ['pire_w', 'PIRE (W)'],
+];
+
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const fmt = (campo, s) => { const v = s[campo[0]]; if (v === null || v === undefined || v === '') return '—'; return campo[2] ? campo[2](v) : v; };
+
+// ===== Estado =====
+const state = { ops: new Set(Object.keys(OPS)), scope: 'todas' };
+SITIOS.forEach((s, i) => s._i = i);
+
+// ===== Mapa principal =====
+const BIGMAP = L.map('bigMap', { zoomControl: true, zoomSnap: 0.25, zoomDelta: 0.5 });
+L.tileLayer(ESRI, { attribution: 'Esri', maxZoom: 19 }).addTo(BIGMAP);
+
+[['zonaPane', 350], ['hidroPane', 380], ['parrPane', 410], ['puntosPane', 450], ['rbPane', 620]]
+  .forEach(([n, z]) => { BIGMAP.createPane(n).style.zIndex = z; });
+const numero = v => v === null || v === undefined ? '—' : Number(v).toLocaleString('es-EC');
+
+const zonaLayer = L.geoJSON(CAPAS.zona, {
+  pane: 'zonaPane', style: { color: '#f2a541', weight: 2, fillColor: '#f2a541', fillOpacity: 0.30 },
+  onEachFeature: (f, layer) => layer.bindTooltip(
+    `<b>Zona de estudio · ${esc(f.properties.parroquia)}</b><br>${f.properties.area_zona_km2} km² ` +
+    `(${f.properties.pct_parroquia} % de la parroquia)<br>Población 2026: ${numero(f.properties.poblacion_2026_zona)}`,
+    { sticky: true }),
+}).addTo(BIGMAP);
+const parrLayer = L.geoJSON(PARROQUIAS, {
+  pane: 'parrPane', interactive: false,
+  style: { color: '#ffd54a', weight: 2, dashArray: '6 6', fill: false },
+  onEachFeature: (f, layer) => {
+    layer.bindTooltip(f.properties.parroquia, { permanent: true, direction: 'center', className: 'parr-label' });
+  },
+}).addTo(BIGMAP);
+const lagunasLayer = L.geoJSON(CAPAS.lagunas, {
+  pane: 'hidroPane', style: { color: '#4fc3f7', weight: 1, fillColor: '#4fc3f7', fillOpacity: 0.6 },
+  onEachFeature: (f, layer) => f.properties.nombre && layer.bindTooltip(esc(f.properties.nombre)),
+});
+const riosLayer = L.geoJSON(CAPAS.rios, {
+  pane: 'hidroPane', style: f => ({ color: '#4fc3f7', weight: f.properties.tipo === 'river' ? 2.2 : 1, opacity: 0.85 }),
+  onEachFeature: (f, layer) => f.properties.nombre && layer.bindTooltip(esc(f.properties.nombre), { sticky: true }),
+});
+const hidroLayer = L.layerGroup([lagunasLayer, riosLayer]).addTo(BIGMAP);
+const poiLayer = L.layerGroup(CAPAS.poi.map(p => L.circleMarker([p.lat, p.lon], {
+  pane: 'puntosPane', radius: 3.5, weight: 1, color: '#4a4a4a', fillColor: '#b8b8b8', fillOpacity: 0.95,
+}).bindTooltip(`<b>${esc(p.nombre)}</b><br>${esc(p.categoria)} · ${esc(p.parroquia)}`))).addTo(BIGMAP);
+const barriosLayer = L.layerGroup(CAPAS.barrios.map(b => L.circleMarker([b.lat, b.lon], {
+  pane: 'puntosPane', radius: 4.5, weight: 2, color: '#222', fillColor: '#ffffff', fillOpacity: 1,
+}).bindTooltip(`<b>${esc(b.barrio)}</b> · ${esc(b.parroquia)}<br>Población 2026: ${numero(b.poblacion_2026)}`))).addTo(BIGMAP);
+const fitParroquias = () => { BIGMAP.invalidateSize(); BIGMAP.fitBounds(zonaLayer.getBounds(), { padding: [10, 10] }); };
+BIGMAP.setView([-2.88, -78.99], 12);
+// Encuadra cuando el contenedor ya tiene tamaño (si la pestaña carga oculta, fitBounds daría zoom máximo)
+// y vuelve a encuadrar mientras el usuario no haya movido el mapa.
+let usuarioMovio = false;
+['mousedown', 'wheel', 'touchstart', 'keydown'].forEach(ev =>
+  document.getElementById('bigMap').addEventListener(ev, () => { usuarioMovio = true; }, { passive: true }));
+new ResizeObserver(() => {
+  if (!document.getElementById('bigMap').clientWidth) return;
+  if (!usuarioMovio) fitParroquias(); else BIGMAP.invalidateSize();
+}).observe(document.getElementById('bigMap'));
+
+const POINTS_LAYER = L.layerGroup().addTo(BIGMAP);
+L.control.layers(null, {
+  'Zona de estudio': zonaLayer,
+  'Límite parroquial (punteado)': parrLayer,
+  'Ríos y lagunas': hidroLayer,
+  [`Barrios (${CAPAS.barrios.length})`]: barriosLayer,
+  [`PoI en la zona (${CAPAS.poi.length})`]: poiLayer,
+  'Radiobases LTE': POINTS_LAYER,
+}, { collapsed: false, position: 'topright' }).addTo(BIGMAP);
+const markersByGroup = new Map();
+
+function visibles() {
+  return SITIOS.filter(s => state.ops.has(s.operadora) && (state.scope === 'todas' || s.parroquia_zona !== 'fuera'));
+}
+
+function popupHtml(items) {
+  const head = items.length > 1
+    ? `<div class="loc-head">${items.length} radiobases en esta ubicación (≤ ${TOLERANCIA} m)</div>` : '';
+  const cards = items.map((s, idx) => `
+    <div class="antena-card glass-card">
+      <div class="antena-card-head">
+        <span class="antena-badge" style="background:${OPS[s.operadora].color}">${OPS[s.operadora].nombre}</span>
+        <span class="code">${esc(s.codigo)}</span>
+      </div>
+      <div class="row"><b>Nombre</b>: ${esc(s.nombre)}</div>
+      <div class="row"><b>Parroquia</b>: ${esc(s.parroquia_zona === 'fuera' ? s.parroquia + ' (fuera)' : s.parroquia_zona)}</div>
+      <div class="row"><b>Bandas</b>: ${esc(s.bandas_mhz)} MHz</div>
+      <div class="row"><b>Celdas / sectores</b>: ${esc(s.n_celdas_lte)} / ${esc(s.n_sectores)}</div>
+      <div class="row"><b>Estructura</b>: ${esc(s.tipo_estructura)} · ${esc(s.altura_estructura_m ?? '—')} m</div>
+      <div class="row"><b>MIMO</b>: ${esc(s.mimo)}</div>
+      <div style="margin-top:8px"><button class="btn open-from-map" data-idx="${idx}">Ver más</button></div>
+    </div>`).join('');
+  return `<div class="antena-popup">${head}<div class="antena-grid">${cards}</div></div>`;
+}
+
+function draw() {
+  POINTS_LAYER.clearLayers();
+  markersByGroup.clear();
+  const vis = visibles();
+  const groups = new Map();
+  for (const s of vis) {
+    if (!groups.has(s.grupo)) groups.set(s.grupo, []);
+    groups.get(s.grupo).push(s);
+  }
+  for (const [g, items] of groups) {
+    items.sort((a, b) => a.operadora.localeCompare(b.operadora) || a.codigo.localeCompare(b.codigo));
+    const lat = items.reduce((a, s) => a + s.lat, 0) / items.length;
+    const lon = items.reduce((a, s) => a + s.lon, 0) / items.length;
+    const multiple = items.length > 1;
+    const marker = L.circleMarker([lat, lon], {
+      pane: 'rbPane', radius: multiple ? 8 : 6, weight: 1.5, color: '#fff', fillOpacity: 0.95,
+      fillColor: multiple ? MULTI_COLOR : OPS[items[0].operadora].color,
+    });
+    marker.bindTooltip(items.map(s => `${OPS[s.operadora].nombre} ${s.codigo}`).join('<br>'), { direction: 'top', offset: [0, -6] });
+    marker.bindPopup(popupHtml(items), { className: 'glass-popup', maxWidth: 980 });
+    marker.on('popupopen', e => {
+      e.popup.getElement().querySelectorAll('.open-from-map').forEach(btn => {
+        btn.addEventListener('click', ev => { ev.preventDefault(); openPeek(items, Number(btn.dataset.idx) || 0); });
+      });
+    });
+    POINTS_LAYER.addLayer(marker);
+    markersByGroup.set(g, marker);
+  }
+  const multi = [...groups.values()].filter(x => x.length > 1).length;
+  document.getElementById('stats').textContent =
+    `${vis.length} radiobases · ${groups.size} ubicaciones · ${multi} compartidas`;
+}
+
+// ===== Leyenda =====
+document.getElementById('legend').innerHTML =
+  Object.values(OPS).map(o => `<div><span class="sw" style="background:${o.color}"></span>${o.nombre}</div>`).join('') +
+  `<div><span class="sw" style="background:${MULTI_COLOR}"></span>Varias radiobases</div>` +
+  `<div><span class="zona"></span>Zona de estudio (barrios y PoI + 2 km)</div>` +
+  `<div><span class="poly"></span>Límite parroquial real</div>` +
+  `<div><span class="agua"></span>Ríos y lagunas</div>` +
+  `<div><span class="sw barrio"></span>Barrios</div>` +
+  `<div><span class="sw poi"></span>PoI en la zona</div>`;
+
+// ===== Drawer derecho =====
+const peekDrawer = document.getElementById('peekDrawer');
+const peekBackdrop = document.getElementById('peekBackdrop');
+let MINIMAP = null, MINI_LAYER = null;
+
+function destino(lat, lon, az, d) {
+  const R = 6378137, b = az * Math.PI / 180, p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(d / R) + Math.cos(p1) * Math.sin(d / R) * Math.cos(b));
+  const l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d / R) * Math.cos(p1), Math.cos(d / R) - Math.sin(p1) * Math.sin(p2));
+  return [p2 * 180 / Math.PI, l2 * 180 / Math.PI];
+}
+
+function drawMini(items, sel) {
+  if (!MINIMAP) {
+    MINIMAP = L.map('miniMap', { zoomControl: true, attributionControl: false });
+    L.tileLayer(ESRI, { maxZoom: 19 }).addTo(MINIMAP);
+    L.geoJSON(PARROQUIAS, { style: { color: '#ffd54a', weight: 2, fillOpacity: 0 }, interactive: false }).addTo(MINIMAP);
+    MINI_LAYER = L.layerGroup().addTo(MINIMAP);
+  }
+  MINI_LAYER.clearLayers();
+  const s = items[sel];
+  // Azimuts por sector (solo Claro los reporta)
+  const azs = [...new Set(s.celdas.map(c => c.azimut_deg).filter(a => a !== null && a !== undefined))];
+  for (const az of azs) {
+    L.polyline([[s.lat, s.lon], destino(s.lat, s.lon, az, 120)], { color: OPS[s.operadora].color, weight: 3, opacity: .95 })
+      .bindTooltip(`Azimut ${az}°`).addTo(MINI_LAYER);
+  }
+  items.forEach((o, i) => {
+    L.circleMarker([o.lat, o.lon], {
+      radius: i === sel ? 8 : 5, weight: i === sel ? 2.5 : 1.5, color: '#fff', fillOpacity: 0.95, fillColor: OPS[o.operadora].color,
+    }).bindTooltip(`${OPS[o.operadora].nombre} ${o.codigo}`).addTo(MINI_LAYER);
+  });
+  setTimeout(() => { MINIMAP.invalidateSize(); MINIMAP.setView([s.lat, s.lon], 17); }, 260);
+}
+
+function openPeek(items, sel) {
+  const s = items[sel];
+  document.getElementById('peekTitle').textContent = `${OPS[s.operadora].nombre} · ${s.codigo} · ${s.nombre}`;
+  document.getElementById('peekSub').textContent = `${s.canton} / ${s.parroquia}`;
+
+  document.getElementById('peekNav').innerHTML = items.length > 1
+    ? items.map((o, i) => `<span class="pill ${i === sel ? 'active' : ''}" data-i="${i}">
+        <span class="op-toggle"><span class="dot" style="background:${OPS[o.operadora].color}"></span></span>${OPS[o.operadora].nombre} ${esc(o.codigo)}</span>`).join('')
+    : '';
+  document.querySelectorAll('#peekNav .pill').forEach(p => p.addEventListener('click', () => openPeek(items, Number(p.dataset.i))));
+
+  let html = '<div class="section-title">Estructura</div>';
+  for (const c of CAMPOS_SITIO) {
+    const v = String(fmt(c, s));
+    html += `<div class="kv"><div class="k">${c[1]}</div><div class="v" title="${esc(v)}">${esc(v)}</div></div>`;
+  }
+  const cols = CAMPOS_CELDA.filter(c => s.celdas.some(r => r[c[0]] !== null && r[c[0]] !== undefined && r[c[0]] !== ''));
+  html += `<div class="section-title">Celdas LTE (${s.celdas.length})</div>`;
+  html += `<div class="tbl-wrap"><table class="cells"><thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`;
+  for (const r of s.celdas) html += `<tr>${cols.map(c => `<td>${esc(fmt(c, r))}</td>`).join('')}</tr>`;
+  html += '</tbody></table></div>';
+  if (s.operadora !== 'claro') html += '<div class="note">Movistar y CNT no reportan azimut, ganancia ni potencia por sector (solo Claro en el RFE-1A).</div>';
+  document.getElementById('peekContent').innerHTML = html;
+
+  peekDrawer.classList.add('open');
+  peekDrawer.setAttribute('aria-hidden', 'false');
+  peekBackdrop.style.display = 'block';
+  drawMini(items, sel);
+}
+function closePeek() {
+  peekDrawer.classList.remove('open');
+  peekDrawer.setAttribute('aria-hidden', 'true');
+  peekBackdrop.style.display = 'none';
+}
+document.getElementById('closePeek').addEventListener('click', closePeek);
+peekBackdrop.addEventListener('click', closePeek);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
+
+// ===== Toolbar =====
+document.querySelectorAll('.op-toggle[data-op]').forEach(b => {
+  b.querySelector('.dot').style.background = OPS[b.dataset.op].color;
+  b.addEventListener('click', () => {
+    const op = b.dataset.op;
+    state.ops.has(op) ? state.ops.delete(op) : state.ops.add(op);
+    b.classList.toggle('off', !state.ops.has(op));
+    draw();
+  });
+});
+document.querySelectorAll('.tab[data-scope]').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab[data-scope]').forEach(x => x.classList.toggle('active', x === t));
+  state.scope = t.dataset.scope;
+  draw();
+}));
+document.getElementById('fitParr').addEventListener('click', fitParroquias);
+
+// Buscador con sugerencias
+const search = document.getElementById('search'), suggest = document.getElementById('suggest');
+function goTo(s) {
+  suggest.style.display = 'none';
+  search.value = `${s.codigo} · ${s.nombre}`;
+  if (!state.ops.has(s.operadora) || (state.scope === 'dentro' && s.parroquia_zona === 'fuera')) {
+    state.ops.add(s.operadora); state.scope = 'todas';
+    document.querySelectorAll('.op-toggle[data-op]').forEach(b => b.classList.toggle('off', !state.ops.has(b.dataset.op)));
+    document.querySelectorAll('.tab[data-scope]').forEach(x => x.classList.toggle('active', x.dataset.scope === 'todas'));
+    draw();
+  }
+  const m = markersByGroup.get(s.grupo);
+  BIGMAP.setView(m.getLatLng(), 17);
+  setTimeout(() => m.openPopup(), 300);
+}
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  if (!q) { suggest.style.display = 'none'; return; }
+  const hits = SITIOS.filter(s => `${s.codigo} ${s.nombre}`.toLowerCase().includes(q)).slice(0, 30);
+  suggest.innerHTML = hits.map(s => `<div class="suggest-item" data-i="${s._i}">
+      <span class="op-toggle"><span class="dot" style="background:${OPS[s.operadora].color}"></span></span>
+      ${esc(s.codigo)} · ${esc(s.nombre)}</div>`).join('') || '<div class="suggest-item" style="color:#9a9a9a">Sin resultados</div>';
+  suggest.style.display = 'block';
+  suggest.querySelectorAll('[data-i]').forEach(d => d.addEventListener('click', () => goTo(SITIOS[Number(d.dataset.i)])));
+});
+document.addEventListener('click', e => { if (!e.target.closest('.autocomplete-wrap')) suggest.style.display = 'none'; });
+
+// ===== Vista 3D (Plotly) =====
+let vista3dLista = false;
+function linea3d(d, nombre, color, ancho, dash, visible = true) {
+  return { type: 'scatter3d', mode: 'lines', name: nombre, x: d.x, y: d.y, z: d.z, visible,
+           line: { color, width: ancho, dash }, hoverinfo: 'skip', connectgaps: false };
+}
+function dibujar3d() {
+  const T = TERRENO;
+  const vx = T.zona.x.filter(v => v !== null), vy = T.zona.y.filter(v => v !== null);
+  const rx = [Math.min(...vx) - 1, Math.max(...vx) + 1], ry = [Math.min(...vy) - 1, Math.max(...vy) + 1];
+  const lx = rx[1] - rx[0], ly = ry[1] - ry[0];
+  const ci = T.x.map((v, j) => v >= rx[0] && v <= rx[1] ? j : -1).filter(j => j >= 0);
+  const fi = T.y.map((v, i) => v >= ry[0] && v <= ry[1] ? i : -1).filter(i => i >= 0);
+  const relieve = {
+    type: 'surface', name: 'Relieve', x: ci.map(j => T.x[j]), y: fi.map(i => T.y[i]),
+    z: fi.map(i => ci.map(j => T.z[i][j])), cmin: T.zmin, cmax: T.zmax, showscale: true,
+    colorscale: [[0, '#2f6b3a'], [0.2, '#7fa65a'], [0.4, '#c9b97a'], [0.65, '#a8875f'], [0.85, '#d9d0c4'], [1, '#ffffff']],
+    colorbar: { title: { text: 'm s.n.m.', font: { color: '#ddd' } }, tickfont: { color: '#ddd' }, len: 0.6 },
+    lighting: { ambient: 0.55, diffuse: 0.8, roughness: 0.9, specular: 0.05 },
+    hovertemplate: '%{z:.0f} m s.n.m.<extra></extra>',
+  };
+  const S = T.sitios;
+  const sitios = Object.entries(OPS).map(([op, o]) => {
+    const idx = S.operadora.map((v, i) => v === op ? i : -1).filter(i => i >= 0);
+    return { type: 'scatter3d', mode: 'markers', name: `Radiobases ${o.nombre}`,
+             x: idx.map(i => S.x[i]), y: idx.map(i => S.y[i]), z: idx.map(i => S.z[i]),
+             text: idx.map(i => `${o.nombre} ${S.texto[i]}`), hovertemplate: '%{text}<br>%{z:.0f} m<extra></extra>',
+             marker: { size: 4.5, color: o.color, line: { color: '#fff', width: 1 } } };
+  });
+  const poi = { type: 'scatter3d', mode: 'markers', name: 'PoI en la zona', visible: 'legendonly',
+                x: T.poi.x, y: T.poi.y, z: T.poi.z, text: T.poi.texto, hovertemplate: '%{text}<extra></extra>',
+                marker: { size: 2, color: '#b8b8b8' } };
+  const trazos = [
+    relieve,
+    linea3d(T.rios, 'Ríos y quebradas', '#29b6f6', 3),
+    linea3d(T.lagunas, 'Lagunas', '#4fc3f7', 3),
+    linea3d(T.zona, 'Zona de estudio', '#f2a541', 5),
+    linea3d(T.parroquias, 'Límite parroquial', '#ffd54a', 3, 'dash'),
+    ...sitios, poi,
+  ];
+  const layout = {
+    paper_bgcolor: '#151515', font: { color: '#ddd', family: 'Inter, system-ui, Arial' },
+    margin: { l: 0, r: 0, t: 30, b: 0 },
+    title: { text: `Relieve (Copernicus 30 m, malla de 150 m, exageración vertical ×${T.realce}) e hidrografía OSM`, font: { size: 13 } },
+    legend: { bgcolor: 'rgba(28,28,28,.85)', bordercolor: '#333', borderwidth: 1, x: 0.01, y: 0.98 },
+    scene: {
+      aspectmode: 'manual',
+      aspectratio: { x: 1, y: ly / lx, z: (T.zmax - T.zmin) * T.realce / 1000 / lx },
+      xaxis: { title: 'Este (km)', range: rx, color: '#999', gridcolor: '#333', backgroundcolor: '#151515' },
+      yaxis: { title: 'Norte (km)', range: ry, color: '#999', gridcolor: '#333', backgroundcolor: '#151515' },
+      zaxis: { title: 'm', color: '#999', gridcolor: '#333', backgroundcolor: '#151515' },
+      camera: { eye: { x: -0.15, y: -0.7, z: 0.5 } },
+    },
+  };
+  Plotly.newPlot('view3d', trazos, layout, { responsive: true, displaylogo: false });
+  vista3dLista = true;
+}
+document.getElementById('btn3d').addEventListener('click', e => {
+  const en3d = document.getElementById('view3d').style.display === 'block';
+  document.getElementById('view3d').style.display = en3d ? 'none' : 'block';
+  document.getElementById('mapView').style.display = en3d ? 'block' : 'none';
+  e.currentTarget.classList.toggle('active', !en3d);
+  e.currentTarget.textContent = en3d ? 'Vista 3D (relieve e hidrografía)' : 'Volver al mapa 2D';
+  if (en3d) { BIGMAP.invalidateSize(); return; }
+  if (!vista3dLista) {
+    if (typeof Plotly === 'undefined') { document.getElementById('view3d').textContent = 'No se pudo cargar Plotly (requiere internet).'; return; }
+    dibujar3d();
+  } else Plotly.Plots.resize('view3d');
+});
+
+draw();
+window.addEventListener('load', () => { if (!usuarioMovio) setTimeout(fitParroquias, 300); });
+</script>
+</body>
+</html>
