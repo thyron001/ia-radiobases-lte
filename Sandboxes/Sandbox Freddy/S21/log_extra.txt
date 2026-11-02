@@ -1,0 +1,3 @@
+S21_pu_p50               AUC=0.843 captura5/10/20=0.33/0.40/0.62 Boyce=0.88 quitadas(suma pliegues)=8516
+S21_pu_p75               AUC=0.845 captura5/10/20=0.33/0.47/0.65 Boyce=0.88 quitadas(suma pliegues)=2050
+listo en 316 s

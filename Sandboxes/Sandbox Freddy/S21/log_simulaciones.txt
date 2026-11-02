@@ -1,0 +1,7 @@
+S16_repro                AUC=0.852 captura5/10/20=0.33/0.47/0.62 Boyce=0.91 quitadas(suma pliegues)=0
+S16_pool                 AUC=0.845 captura5/10/20=0.35/0.47/0.65 Boyce=0.88 quitadas(suma pliegues)=0
+S21_pu_p01               AUC=0.798 captura5/10/20=0.28/0.33/0.55 Boyce=0.90 quitadas(suma pliegues)=76402
+S21_pu_p05               AUC=0.809 captura5/10/20=0.28/0.40/0.60 Boyce=0.93 quitadas(suma pliegues)=67061
+S21_pu_p10               AUC=0.811 captura5/10/20=0.28/0.42/0.57 Boyce=0.91 quitadas(suma pliegues)=52398
+S21_pu_p25               AUC=0.835 captura5/10/20=0.33/0.33/0.65 Boyce=0.79 quitadas(suma pliegues)=19507
+listo en 1223 s
