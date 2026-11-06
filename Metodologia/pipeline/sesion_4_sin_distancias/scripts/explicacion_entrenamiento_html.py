@@ -14,7 +14,7 @@ probabilidad reproducida es la de salidas/prediccion_celdas.csv.
 Tarda unos 25 min (200 bosques). Los datos quedan en salidas/explicacion_entrenamiento_datos.json;
 con --solo-html se reutilizan y solo se vuelve a armar la página desde la plantilla.
 
-Uso:  python explicacion_entrenamiento_html.py [--solo-html]   →  salidas/explicacion_entrenamiento.html
+Uso:  python explicacion_entrenamiento_html.py [--solo-html]   →  salidas/explicacion_modelo_sin_distancias.html
 """
 import json
 import sys
@@ -37,7 +37,7 @@ RATIO = CONFIG["ratio_negativos"]
 BOSQUES, PARTICIONES, BUFFER = (CONFIG["prediccion"][k] for k in ("bosques", "particiones", "buffer_m"))
 N_PLIEGUES = 5
 PLANTILLA = SALIDAS.parent / "scripts" / "explicacion_entrenamiento_plantilla.html"
-SALIDA = SALIDAS / "explicacion_entrenamiento.html"
+SALIDA = SALIDAS / "explicacion_modelo_sin_distancias.html"
 CACHE = SALIDAS / "explicacion_entrenamiento_datos.json"
 PROF_DIBUJO = 4          # niveles del árbol real que se dibujan completos
 
