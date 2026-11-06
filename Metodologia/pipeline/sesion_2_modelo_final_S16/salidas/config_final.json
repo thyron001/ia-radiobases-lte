@@ -1,0 +1,71 @@
+{
+ "simulacion_base": "S16_seleccion_radio250",
+ "predictores": [
+  "dist_area_urbana_m",
+  "area_visible_km2",
+  "dist_centro_cuenca_m",
+  "tpi_300m",
+  "poblacion_5km",
+  "n_poi_educacion_1km",
+  "poblacion_1km",
+  "tpi_1000m",
+  "altitud_media_m",
+  "poblacion_2km",
+  "n_poi_salud_1km",
+  "densidad_hab_km2",
+  "bajo_cumbre_2km_m",
+  "dist_barrio_m",
+  "n_poi_1000m",
+  "poblacion_visible",
+  "altitud_min_m",
+  "n_poi_recreacion_1km",
+  "poblacion",
+  "altitud_max_m",
+  "dist_cauce_m"
+ ],
+ "etiqueta_sin_ratio": {
+  "buffer_negativos_m": 500,
+  "radio_positivo_m": 250
+ },
+ "ratio_negativos": 10,
+ "rf_final": {
+  "n_estimators": 300,
+  "max_depth": null,
+  "min_samples_leaf": 5,
+  "max_features": "sqrt",
+  "class_weight": null
+ },
+ "repeticiones_final": 20,
+ "mapas": [
+  [
+   "S02_espacial",
+   "S02 · Punto de partida con validación espacial",
+   "Un solo bosque, negativos = todas las celdas sin torre, sin ninguna corrección. La probabilidad queda casi en cero en todas partes: con 40 torres frente a 25 000 celdas, los árboles casi nunca votan «torre» y el modelo no distingue lugares."
+  ],
+  [
+   "S06_ensamble",
+   "S06 · Ensamble de pseudo-ausencias",
+   "Diez bosques, cada uno con todos los positivos (ampliados a 150 m) y una muestra distinta de pseudo-ausencias. Aparece estructura: el modelo empieza a pintar las zonas bajas y pobladas cerca de la ciudad."
+  ],
+  [
+   "S13_contexto",
+   "S13 · Con contexto urbano",
+   "Se agregan la distancia al borde urbano y al centro de Cuenca, población a 5 km y PoI a 2 km. El modelo concentra la probabilidad en la franja que rodea la ciudad, donde está la mayoría de torres."
+  ],
+  [
+   "S15_fuga_cobertura",
+   "S15 · Demostración de fuga (no se usa)",
+   "Si se le dan al modelo las capas de cobertura 4G, encuentra el 90 % de las torres: no porque entienda el terreno, sino porque la señal es fuerte donde ya hay una torre. Es una trampa; por eso la cobertura solo filtra al final."
+  ],
+  [
+   "S16_seleccion_radio250",
+   "S16 · Configuración elegida",
+   "21 variables elegidas por permutación, positivos a 250 m, ensamble de 10 bosques. Es la configuración con la mayor y más estable captura de torres en el 10 % superior."
+  ],
+  [
+   "S20_por_parroquia",
+   "S20 · Validación dejando fuera una parroquia",
+   "Cada parroquia la predice un modelo que no vio ninguna celda de ella. Es la prueba más dura: mide si el modelo sirve para un territorio nuevo."
+  ]
+ ]
+}

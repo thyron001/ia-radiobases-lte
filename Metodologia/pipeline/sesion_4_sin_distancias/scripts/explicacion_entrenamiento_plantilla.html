@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cómo entrena y califica el modelo cada celda</title>
+<style>
+  :root { --T:#ff4d4f; --V:#ff9f43; --G:#5a5a5a; --N:#3fa7d6; --fondo:#1f1f1f; --panel:#262626; --borde:#333; --ok:#2ecc71; --amar:#ffd54a; }
+  * { box-sizing:border-box; }
+  body { background:var(--fondo); color:#fff; font-family:Inter, system-ui, Arial; margin:0; }
+  main { padding:0 20px 60px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:23px; margin:22px 0 4px; }
+  h2 { font-size:19px; margin:0 0 6px; display:flex; gap:10px; align-items:baseline; }
+  h2 .num { background:var(--amar); color:#111; border-radius:8px; padding:1px 9px; font-size:15px; }
+  h3 { font-size:12px; color:#9a9a9a; text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; font-weight:600; }
+  .sub { color:#a8a8a8; font-size:14px; margin-bottom:16px; line-height:1.65; max-width:1050px; }
+  section { margin:34px 0 0; scroll-margin-top:110px; }
+  .fila { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:12px; }
+  .panel { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; }
+  .txt { font-size:14px; line-height:1.72; color:#ddd; }
+  .txt b { color:#fff; } .txt p { margin:0 0 10px; }
+  .mono, code { font-family:Consolas, monospace; font-size:12.5px; color:#d6d6d6; }
+  .chip { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+  .tu { background:#2d2a1c; border:1px solid #5c5220; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.65; color:#f1e7b8; margin-top:10px; }
+  .tu b { color:#ffe680; }
+  .tu::before { content:"🔎 Tu celda: "; font-weight:700; color:var(--amar); }
+  button { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:6px 11px; cursor:pointer; font:inherit; font-size:13px; }
+  button:hover { background:#3e3e3e; } button.on { background:var(--amar); color:#111; border-color:var(--amar); font-weight:600; }
+  button.play { background:#1f6feb; border-color:#1f6feb; } button.play:hover { background:#3b82f6; }
+  .ctrl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:#ccc; margin:0 0 10px; }
+  .ctrl label { display:flex; gap:6px; align-items:center; }
+  select, input[type=range] { accent-color:var(--amar); }
+  select { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:5px 8px; font:inherit; font-size:13px; }
+  canvas { display:block; max-width:100%; border-radius:8px; background:#151515; }
+  table { border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:5px 7px; border-bottom:1px solid #333; text-align:right; white-space:nowrap; }
+  th { color:#9a9a9a; font-weight:600; position:sticky; top:0; background:#262626; }
+  td:first-child, th:first-child { text-align:left; }
+  .tabla { overflow:auto; max-height:430px; border-radius:8px; }
+  .leyenda { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:#bbb; margin-top:8px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .kpi { background:#1f1f1f; border:1px solid #333; border-radius:10px; padding:10px 12px; }
+  .kpi .n { font-size:24px; font-weight:700; } .kpi .t { font-size:12px; color:#aaa; line-height:1.45; }
+  /* barra superior */
+  #barra { position:sticky; top:0; z-index:20; background:rgba(25,25,25,.96); backdrop-filter:blur(6px); border-bottom:1px solid #333; padding:9px 20px; }
+  #barra .in { max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:7px; }
+  #pasos { display:flex; gap:4px; flex-wrap:wrap; }
+  #pasos a { font-size:11.5px; color:#bbb; text-decoration:none; border:1px solid #3a3a3a; border-radius:999px; padding:2px 9px; }
+  #pasos a:hover, #pasos a.act { background:#3a3a3a; color:#fff; }
+  #selCelda { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:#ccc; }
+  /* flujo */
+  .flujo { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .flujo .caja { background:#1f1f1f; border:1px solid #3a3a3a; border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.4; cursor:pointer; min-width:110px; max-width:150px; transition:transform .2s, border-color .2s; }
+  .flujo .caja:hover { border-color:var(--amar); transform:translateY(-2px); }
+  .flujo .caja b { display:block; color:var(--amar); font-size:11px; }
+  .flujo .fl { color:#666; font-size:18px; }
+  /* tabla del dataframe */
+  td.X { background:rgba(63,167,214,.06); } td.Y { font-weight:700; }
+  tr.sel td { background:rgba(255,213,74,.12) !important; }
+  .resX td.X { background:rgba(63,167,214,.22); } .resX td.Y { background:rgba(255,77,79,.25); }
+  /* nodo de árbol */
+  svg text { font-family:Inter, system-ui, Arial; }
+  .paso { display:flex; gap:10px; align-items:flex-start; padding:7px 9px; border-radius:8px; font-size:13px; line-height:1.5; opacity:.35; transition:opacity .3s, background .3s; }
+  .paso.vis { opacity:1; } .paso.act { background:#33301f; }
+  .paso .d { color:#888; font-family:Consolas, monospace; min-width:36px; }
+  #camino { max-height:420px; overflow:auto; }
+  .gini-caja { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px; }
+  .gini-caja div { background:#1f1f1f; border:1px solid #333; border-radius:8px; padding:8px; font-size:12.5px; line-height:1.55; }
+  .vchip { display:inline-block; padding:3px 8px; margin:3px; border-radius:999px; border:1px solid #444; font-size:12px; color:#aaa; transition:all .3s; }
+  .vchip.on { background:var(--amar); color:#111; border-color:var(--amar); font-weight:600; }
+  .vchip.gana { background:var(--ok); color:#111; border-color:var(--ok); }
+  .formula { font-family:Consolas, monospace; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:13px; color:#eee; margin:8px 0; display:inline-block; }
+  .nota { font-size:12.5px; color:#999; line-height:1.55; margin-top:8px; }
+  @media (max-width:700px) { main { padding:0 12px 40px; } #barra { padding:8px 12px; } }
+</style>
+</head>
+<body>
+<div id="barra"><div class="in">
+  <div id="selCelda"><b style="color:#fff">Celda que seguimos:</b></div>
+  <div id="pasos"></div>
+</div></div>
+<main>
+<h1>¿Qué hace el modelo con cada celda? · entrenamiento y predicción paso a paso</h1>
+<div class="sub">
+  Esta página parte del <b>dataframe ya etiquetado</b> (cómo se etiqueta está en <span class="mono">explicacion_etiquetado.html</span>)
+  y sigue a <b>una celda real</b> por todo el camino hasta su probabilidad final y la recomendación de sitios.
+  Todo lo que ves son <b>datos reales</b> del modelo de <span class="mono">config_final.json</span>: el script
+  <span class="mono">explicacion_entrenamiento_html.py</span> vuelve a correr los <b id="nModelos"></b> bosques con las mismas semillas y comprueba
+  que la probabilidad reproducida es idéntica a la de <span class="mono">prediccion_celdas.csv</span>.
+  Arriba puedes cambiar la celda que seguimos; todas las gráficas se actualizan.
+</div>
+
+<div class="panel">
+  <h3>El viaje completo (toca una caja para ir a ese paso)</h3>
+  <div class="flujo" id="flujo"></div>
+</div>
+
+<!-- 1 ─────────────────────────────────────────────────────────────── -->
+<section id="s1">
+  <h2><span class="num">1</span> El punto de partida: el dataframe etiquetado</h2>
+  <div class="sub">Cada fila es una celda de 100 m × 100 m. El modelo solo mira las <b id="nPred1"></b> columnas de predictores
+  (la «<b>X</b>») y trata de adivinar la columna de etiqueta (la «<b>y</b>»): <b>1</b> = aquí hay (o casi hay) una radiobase LTE,
+  <b>0</b> = pseudo-ausencia (lejos de toda torre). Las celdas grises no tienen etiqueta: no se usan para entrenar, pero sí se califican al final.</div>
+  <div class="panel">
+    <div class="ctrl"><button id="btnXY" class="play">▶ Separar X e y</button>
+      <span class="nota" style="margin:0">Fila amarilla = la celda que seguimos. Desplázate a la derecha para ver las <span class="nPred"></span> variables.</span></div>
+    <div class="tabla" id="tablaDF"></div>
+  </div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <h3>Las 25 069 celdas pintadas según su etiqueta</h3>
+      <canvas id="map1"></canvas>
+      <div class="leyenda">
+        <span><span class="chip" style="background:var(--T)"></span>Celda con torre (y = 1)</span>
+        <span><span class="chip" style="background:var(--V)"></span>Vecina ≤ <span class="vRadio"></span> m (y = 1)</span>
+        <span><span class="chip" style="background:var(--G)"></span>Zona gris, sin etiqueta</span>
+        <span><span class="chip" style="background:var(--N)"></span>Pseudo-ausencia (y = 0)</span>
+        <span>◎ tu celda</span>
+      </div>
+    </div>
+    <div class="panel" style="flex:1 1 280px">
+      <h3>Cuántas hay de cada una</h3>
+      <div class="kpis" id="kpi1"></div>
+      <div class="txt" style="margin-top:12px">
+        <p>Fíjate en el <b>desbalance</b>: por cada «1» hay más de 30 «0». Si se entrenara con todo, el modelo aprendería
+        a decir «0» siempre y acertaría el 97 % de las veces sin aprender nada. Por eso, más adelante, cada bosque ve
+        <b>solo una muestra</b> de los «0» (paso 4).</p>
+      </div>
+      <div class="tu" id="tu1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────────────────────── -->
+<section id="s2">
+  <h2><span class="num">2</span> Cortar la zona en bloques de 2 km y repartirlos en 5 pliegues</h2>
+  <div class="sub">Para saber si el modelo sirve, hay que preguntarle por celdas que <b>nunca vio</b>. Pero dos celdas vecinas son casi
+  idénticas (misma altitud, misma población…): si una está en el entrenamiento y la otra en el examen, el modelo «copia» la respuesta.
+  Por eso no se reparten celdas sueltas sino <b>bloques enteros de 2 km × 2 km</b> (<b id="nBloques"></b> bloques). Cada bloque se sortea a uno
+  de <b>5 pliegues</b> (colores). Y como un solo sorteo podría salir raro, se hace <b id="nPart2"></b> veces con semillas distintas (<b>particiones</b>).</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl">
+        <span>Partición:</span><span id="partBtns2"></span>
+        <button class="play" id="play2">▶ Animar el sorteo</button>
+      </div>
+      <canvas id="map2"></canvas>
+      <div class="leyenda" id="ley2"></div>
+    </div>
+    <div class="panel txt" style="flex:1 1 280px">
+      <h3>Por qué bloques y no celdas sueltas</h3>
+      <p>Imagina un examen donde las preguntas son casi copias de los ejercicios resueltos: sacarías 10 sin entender nada.
+      Con celdas sueltas pasa lo mismo: la vecina de una torre (también «1») estaría en el entrenamiento y el modelo la reconocería.</p>
+      <p>Con bloques de 2 km, el bloque de examen queda <b>lejos</b> (en su mayoría) de lo que el modelo estudió.</p>
+      <p>El sorteo de la partición 1 no es igual al de la 2: así cada celda se califica 4 veces con <b>vecindarios de entrenamiento distintos</b> y el resultado no depende de la suerte de un solo reparto.</p>
+      <div class="tu" id="tu2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────────────────────── -->
+<section id="s3">
+  <h2><span class="num">3</span> Tapar un pliegue (y 500 m alrededor) y entrenar con el resto</h2>
+  <div class="sub">En cada ronda se elige un pliegue como <b>examen</b>: sus celdas no se usan para entrenar, solo se califican al final.
+  Además se <b>borran las etiquetas</b> de todo lo que esté a ≤ <b class="vBuf"></b> m del examen (franja de seguridad): una torre justo al otro lado
+  del borde del bloque tendría vecinas «1» dentro del examen. Con lo que queda (colores) se entrenan los bosques. Se hace 5 veces (una por pliegue) y así
+  <b>cada celda recibe una nota de un modelo que no vio su zona</b>.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl">
+        <span>Partición:</span><span id="partBtns3"></span>
+        <span style="margin-left:8px">Pliegue de examen:</span><span id="plieBtns3"></span>
+        <button class="play" id="play3">▶ Recorrer los 5</button>
+      </div>
+      <canvas id="map3"></canvas>
+      <div class="leyenda">
+        <span><span class="chip" style="background:#f2f2f2"></span>Examen (se califica)</span>
+        <span><span class="chip" style="background:#3b3b3b;border:1px dashed #888"></span>Franja de <span class="vBuf"></span> m: etiqueta borrada</span>
+        <span><span class="chip" style="background:var(--T)"></span><span class="chip" style="background:var(--V)"></span>«1» para entrenar</span>
+        <span><span class="chip" style="background:var(--N)"></span>«0» disponibles</span>
+        <span><span class="chip" style="background:#262626;border:1px solid #444"></span>Gris (sin etiqueta)</span>
+      </div>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>Zoom a tu celda y su bloque</h3>
+      <canvas id="zoom3"></canvas>
+      <div class="kpis" id="kpi3" style="margin-top:10px"></div>
+      <div class="tu" id="tu3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────────────────────── -->
+<section id="s4">
+  <h2><span class="num">4</span> Sorteo de pseudo-ausencias: tantos «0» como «1»</h2>
+  <div class="sub">De los «0» disponibles se sortean al azar <b>tantos como «1» haya</b> (ratio <b class="vRatio"></b>:1). Así el bosque ve una
+  pelea pareja. Como un solo sorteo deja fuera casi todos los «0», se entrenan <b class="vBosques"></b> bosques, <b>cada uno con un sorteo distinto</b>,
+  y luego se promedian (paso 10). Entre los 10, el modelo termina viendo una buena parte del fondo.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><span>Sorteo del bosque:</span><span id="sortBtns4"></span><button class="play" id="play4">▶ Animar el sorteo</button></div>
+      <canvas id="map4"></canvas>
+      <div class="leyenda">
+        <span><span class="chip" style="background:var(--T)"></span>«1» (todos entran)</span>
+        <span><span class="chip" style="background:#9be7ff"></span>«0» sorteados para este bosque</span>
+        <span><span class="chip" style="background:#20394a"></span>«0» que este bosque no ve</span>
+        <span><span class="chip" style="background:#f2f2f2"></span>Examen</span>
+      </div>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>La cuenta</h3>
+      <canvas id="barras4" width="320" height="200"></canvas>
+      <div class="txt" id="txt4" style="margin-top:8px"></div>
+      <div class="tu" id="tu4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────────────────────── -->
+<section id="s5">
+  <h2><span class="num">5</span> Dentro de un bosque: cada árbol estudia con una muestra «bootstrap»</h2>
+  <div class="sub">Un bosque tiene <b class="vArboles"></b> árboles. Para que no sean todos iguales, cada árbol recibe una <b>muestra con reemplazo</b>:
+  se sacan al azar <i>n</i> filas de las <i>n</i> del conjunto de entrenamiento, pudiendo repetir. Algunas filas salen 2 o 3 veces (pesan más) y
+  más o menos un tercio no sale nunca (el árbol no las ve). Abajo está la muestra <b>real</b> del árbol nº 1 del bosque que califica a tu celda.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><button class="play" id="play5">▶ Sacar las filas una por una</button><span id="cont5" class="mono"></span></div>
+      <canvas id="boot5"></canvas>
+      <div class="leyenda">
+        <span><span class="chip" style="background:#2a2a2a;border:1px solid #444"></span>No salió (fuera de la bolsa)</span>
+        <span><span class="chip" style="background:#5b8def"></span>1 vez</span>
+        <span><span class="chip" style="background:#a66cff"></span>2 veces</span>
+        <span><span class="chip" style="background:#ff6bcb"></span>3 o más</span>
+        <span>Borde rojo = fila con y = 1</span>
+      </div>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>Cuántas veces salió cada fila</h3>
+      <canvas id="hist5" width="320" height="190"></canvas>
+      <div class="txt" id="txt5" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────────────────────── -->
+<section id="s6">
+  <h2><span class="num">6</span> Cómo un árbol hace su primera pregunta (índice de Gini)</h2>
+  <div class="sub">Un árbol es una cadena de preguntas de tipo <b>«¿variable ≤ umbral?»</b>. Para elegir la primera, el árbol:
+  (1) sortea <b>√<span class="nPred"></span> ≈ <span class="nSqrt"></span></b> variables al azar (<span class="mono">max_features = "sqrt"</span>), (2) para cada una prueba todos los umbrales posibles,
+  (3) se queda con la pregunta que deja los dos grupos <b>más puros</b> (todo «1» de un lado, todo «0» del otro). La «impureza» se mide con el índice de Gini.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 600px">
+      <div class="ctrl">
+        <label>Variable <select id="var6"></select></label>
+        <label style="flex:1;min-width:200px">Umbral <input type="range" id="umb6" min="0" max="1000" value="500" style="flex:1"></label>
+        <button class="play" id="buscar6">▶ Buscar el mejor umbral</button>
+      </div>
+      <canvas id="gini6"></canvas>
+      <div class="gini-caja" id="gcaja6"></div>
+    </div>
+    <div class="panel txt" style="flex:1 1 300px">
+      <h3>El índice de Gini, sin miedo</h3>
+      <p>Si en un grupo una fracción <i>p</i> son «1»:</p>
+      <div class="formula">Gini = 1 − p² − (1 − p)²</div>
+      <p>• Grupo puro (todo «1» o todo «0»): Gini = 0.<br>• Mitad y mitad: Gini = 0,5 (el peor caso).</p>
+      <p>La <b>ganancia</b> de una pregunta es cuánto baja el Gini al partir:</p>
+      <div class="formula">ganancia = Gini(padre) − n<sub>izq</sub>/n·Gini(izq) − n<sub>der</sub>/n·Gini(der)</div>
+      <p>Mueve el umbral y mira cómo cambian los dos grupos. La curva amarilla es la ganancia para cada umbral: el mejor es su punto más alto.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="ctrl"><button class="play" id="sorteo6">▶ Sortear 4 variables y elegir la ganadora</button>
+      <span class="nota" style="margin:0">Las barras son la mejor ganancia que logra cada variable en la raíz de este árbol.</span></div>
+    <div id="chips6"></div>
+    <canvas id="cand6" style="margin-top:8px"></canvas>
+    <div class="txt" id="txt6" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────────────────────── -->
+<section id="s7">
+  <h2><span class="num">7</span> Pregunta tras pregunta: el árbol corta el espacio en rectángulos</h2>
+  <div class="sub">Después de la primera pregunta, cada grupo se vuelve a partir con la misma receta, y así sucesivamente. Para <b>verlo</b> en un dibujo,
+  aquí hay un árbol de juguete con solo las <b>2 variables más importantes</b> del modelo final y 3 niveles de profundidad, entrenado con los datos
+  reales de un bosque (el nº 1 que califica al sitio recomendado nº 1, con <span id="nToy"></span> filas). Cada pregunta es una línea que corta el plano; cada rectángulo final es una <b>hoja</b>, y su color es la fracción de «1» que cayó ahí.
+  (El árbol real usa las <span class="nPred"></span> variables y muchísimos más niveles: es lo mismo, pero en <span class="nPred"></span> dimensiones.)</div>
+  <div class="fila">
+    <div class="panel" style="flex:1 1 520px">
+      <div class="ctrl"><button class="play" id="play7">▶ Crecer el árbol</button><button id="cel7">Soltar mi celda</button><span id="cont7" class="mono"></span></div>
+      <canvas id="toy7"></canvas>
+      <div class="leyenda"><span><span class="chip" style="background:var(--T)"></span>y = 1</span><span><span class="chip" style="background:var(--N)"></span>y = 0</span><span>★ tu celda</span></div>
+    </div>
+    <div class="panel" style="flex:1 1 480px">
+      <h3>El mismo árbol como diagrama</h3>
+      <div style="overflow-x:auto"><svg id="toyTree7" width="100%"></svg></div>
+      <div class="tu" id="tu7"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────────────────────── -->
+<section id="s8">
+  <h2><span class="num">8</span> Un árbol real del modelo y el camino de tu celda</h2>
+  <div class="sub">Este es el <b>árbol nº 1</b> del bosque nº 1 que califica a tu celda (partición 1). Se dibujan sus primeros <b>5 niveles</b>; el árbol sigue
+  hasta que un grupo queda puro o tendría menos de <b class="vHoja"></b> filas (<span class="mono">min_samples_leaf</span>). La celda baja respondiendo
+  cada pregunta con sus propios valores, hasta caer en una <b>hoja</b>. La «nota» del árbol es la fracción de «1» de esa hoja.</div>
+  <div class="panel">
+    <div class="ctrl"><button class="play" id="play8">▶ Bajar mi celda por el árbol</button><span id="info8" class="nota" style="margin:0"></span></div>
+    <div style="overflow-x:auto"><svg id="arbol8"></svg></div>
+    <div class="leyenda"><span>Color del nodo = fracción de «1» (azul 0 → rojo 1)</span><span>n = filas del bootstrap en el nodo</span><span>Borde amarillo = camino de tu celda</span></div>
+  </div>
+  <div class="fila">
+    <div class="panel" style="flex:1 1 520px">
+      <h3>Pregunta por pregunta (camino completo)</h3>
+      <div id="camino"></div>
+    </div>
+    <div class="panel txt" style="flex:1 1 320px">
+      <h3>Qué es una hoja</h3>
+      <p>Al final de las preguntas queda un grupito de filas del entrenamiento que se parecen a tu celda en todas las variables que el árbol preguntó.
+      Si de ese grupito, por ejemplo, 4 de 5 tienen torre, el árbol dice <b>0,8</b>.</p>
+      <p>Por eso el árbol <b>no inventa reglas a mano</b>: los umbrales (ej. «más de 3 000 personas a 1 km») salen solos de los datos.</p>
+      <div class="tu" id="tu8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────────────────────── -->
+<section id="s9">
+  <h2><span class="num">9</span> 300 árboles = 1 bosque: se promedian sus notas</h2>
+  <div class="sub">Cada uno de los <b class="vArboles"></b> árboles tuvo otro bootstrap y otras variables sorteadas en cada nodo, así que cada uno lleva
+  a tu celda a una hoja distinta y le da una nota distinta. El bosque <b>promedia las 300 notas</b>
+  (<span class="mono">predict_proba</span>). Un árbol solo se equivoca mucho; el promedio de 300 árboles distintos es estable.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><button class="play" id="play9">▶ Preguntar a los 300 árboles</button><span id="cont9" class="mono"></span></div>
+      <canvas id="arb9"></canvas>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>Promedio acumulado</h3>
+      <canvas id="prom9" width="320" height="200"></canvas>
+      <div class="txt" id="txt9" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ────────────────────────────────────────────────────────────── -->
+<section id="s10">
+  <h2><span class="num">10</span> 10 bosques × 4 particiones = la probabilidad final de tu celda</h2>
+  <div class="sub">En cada partición, tu celda cae en un pliegue de examen; ese pliegue lo califican <b class="vBosques"></b> bosques (uno por sorteo de
+  pseudo-ausencias, paso 4). Se promedian los 10 y luego las 4 particiones: <b>40 bosques, 12 000 árboles</b> opinan sobre tu celda, y
+  <b>ninguno vio su bloque ni las etiquetas a 500 m de él</b>. Esa es la columna <span class="mono">prob_sitio</span>.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 600px">
+      <div class="ctrl"><button class="play" id="play10">▶ Llenar la tabla</button></div>
+      <canvas id="mat10"></canvas>
+    </div>
+    <div class="panel txt" style="flex:1 1 300px">
+      <h3>Resultado</h3>
+      <div id="txt10"></div>
+      <div class="tu" id="tu10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ────────────────────────────────────────────────────────────── -->
+<section id="s11">
+  <h2><span class="num">11</span> Lo mismo para las 25 069 celdas: mapa de probabilidad</h2>
+  <div class="sub">El mismo proceso le da una probabilidad a cada celda. Como lo que importa es el <b>orden</b> (qué celdas se parecen más a donde ya hay
+  torres), se mira el <b>percentil</b>: percentil 95 = la celda supera al 95 % de la zona. Las torres reales también se calificaron <b>sin que el modelo
+  supiera que tenían torre</b> (su bloque estaba tapado): si caen en colores claros, el modelo las «encontró».</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><button class="play" id="play11">▶ Pintar celda por celda</button>
+        <label><input type="checkbox" id="tor11" checked> Mostrar torres reales</label></div>
+      <canvas id="map11"></canvas>
+      <canvas id="esc11" height="34" style="margin-top:6px;background:none"></canvas>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>Distribución de la probabilidad</h3>
+      <canvas id="hist11" width="320" height="200"></canvas>
+      <div class="txt" id="txt11" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ────────────────────────────────────────────────────────────── -->
+<section id="s12">
+  <h2><span class="num">12</span> De la probabilidad a los 15 sitios recomendados</h2>
+  <div class="sub">La probabilidad dice «se parece a donde las operadoras ponen torres», no «aquí falta señal». La cobertura 4G <b>nunca entra al modelo</b>
+  (sería trampa: la señal es fuerte justo donde ya hay torre). Se usa solo al final como filtro: (1) déficit 4G de las tres operadoras en ≥ 50 % de la celda,
+  (2) a más de 1 km de toda radiobase, (3) de mayor a menor probabilidad, aceptando una celda solo si está a ≥ 1,5 km de las ya elegidas.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><span id="etapas12"></span><button class="play" id="play12">▶ Elegir los 15</button></div>
+      <canvas id="map12"></canvas>
+    </div>
+    <div class="panel" style="flex:1 1 300px">
+      <h3>Sitios elegidos</h3>
+      <div id="lista12" class="txt" style="font-size:13px;max-height:470px;overflow:auto"></div>
+      <div class="tu" id="tu12"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ────────────────────────────────────────────────────────────── -->
+<section id="s13">
+  <h2><span class="num">13</span> El modelo final guardado (para zonas nuevas)</h2>
+  <div class="sub">Los 200 bosques de arriba existen solo para calificar la zona <b>sin hacer trampa</b>. Además se entrena un <b>modelo final</b> con
+  <b>todas</b> las etiquetas (<b class="vFinal"></b> bosques de 300 árboles, cada uno con todos los «1» y otro sorteo de «0»), guardado en
+  <span class="mono">modelo_final.joblib</span>. Ese es el que se aplicaría a una parroquia que no está en el estudio, donde ningún bloque fue visto.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <h3>Qué variables usa más el modelo final (importancia de Gini, promedio de los 20 bosques)</h3>
+      <canvas id="imp13"></canvas>
+    </div>
+    <div class="panel txt" style="flex:1 1 300px">
+      <h3>Resumen de la receta</h3>
+      <div id="receta13"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const D = /*DATOS*/null;
+const $ = s => document.querySelector(s);
+const NOMBRE = {
+  dist_area_urbana_m: "Distancia al área urbana (m)", area_visible_km2: "Área visible (km²)",
+  dist_centro_cuenca_m: "Distancia al centro de Cuenca (m)", tpi_300m: "TPI 300 m (m)", poblacion_5km: "Población a 5 km",
+  n_poi_educacion_1km: "PoI educación a 1 km", poblacion_1km: "Población a 1 km", tpi_1000m: "TPI 1 km (m)",
+  altitud_media_m: "Altitud media (m)", poblacion_2km: "Población a 2 km", n_poi_salud_1km: "PoI salud a 1 km",
+  densidad_hab_km2: "Densidad (hab/km²)", bajo_cumbre_2km_m: "Bajo la cumbre a 2 km (m)", dist_barrio_m: "Distancia a un barrio (m)",
+  n_poi_1000m: "PoI a 1 km", poblacion_visible: "Población visible", altitud_min_m: "Altitud mínima (m)",
+  n_poi_recreacion_1km: "PoI recreación a 1 km", poblacion: "Población en la celda", altitud_max_m: "Altitud máxima (m)",
+  dist_cauce_m: "Distancia a un cauce (m)", desnivel_celda_m: "Desnivel en la celda (m)", pendiente_media_deg: "Pendiente media (°)",
+  pendiente_max_deg: "Pendiente máxima (°)", prominencia_2km_m: "Prominencia a 2 km (m)", rugosidad_330m_m: "Rugosidad 330 m (m)",
+  dist_poi_m: "Distancia a un PoI (m)", n_poi_500m: "PoI a 500 m", n_poi_2000m: "PoI a 2 km", n_poi_comercio_1km: "PoI comercio a 1 km",
+  n_poi_culto_1km: "PoI culto a 1 km", n_poi_servicios_1km: "PoI servicios a 1 km", pct_cuerpo_agua: "% cuerpo de agua" };
+const nom = f => NOMBRE[f] || f;
+const fmt = (v, d = 0) => (v === null || v === undefined) ? "—" : Number(v).toLocaleString("es-EC", {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtA = v => Math.abs(v) >= 100 ? fmt(v, 0) : Math.abs(v) >= 10 ? fmt(v, 1) : fmt(v, 2);
+const COL = ["#ff4d4f", "#ff9f43", "#5a5a5a", "#3fa7d6"];   // T V G N
+const FOLD = ["#8dd3c7", "#ffd166", "#bebada", "#fb8072", "#80b1d3"];
+const CFG = D.config, M = D.mapa, NC = D.n;
+let CEL = 0;                         // índice de la celda seguida
+const C = () => D.celdas[CEL];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const tokens = {};
+function nuevoToken(k) { tokens[k] = (tokens[k] || 0) + 1; return tokens[k]; }
+const vivo = (k, t) => tokens[k] === t;
+
+// ── colores ───────────────────────────────────────────────────────────
+const MAGMA = [[0,[0,0,4]],[.13,[28,16,68]],[.25,[79,18,123]],[.38,[129,37,129]],[.5,[181,54,122]],[.63,[229,80,100]],[.75,[251,135,97]],[.88,[254,194,135]],[1,[252,253,191]]];
+function magma(t) { t = Math.max(0, Math.min(1, t)); for (let i = 1; i < MAGMA.length; i++) if (t <= MAGMA[i][0]) { const [a, ca] = MAGMA[i-1], [b, cb] = MAGMA[i]; const u = (t - a) / (b - a); return `rgb(${ca.map((c, j) => Math.round(c + u * (cb[j] - c))).join(",")})`; } return "rgb(252,253,191)"; }
+function rojoAzul(p) { const a = [63,167,214], b = [255,77,79]; return `rgb(${a.map((c, j) => Math.round(c + p * (b[j] - c))).join(",")})`; }
+
+// ── datos derivados ───────────────────────────────────────────────────
+const foldOf = D.particiones.map(pt => Int8Array.from(M.b, b => pt.asign[D.bloques[b]]));
+const orden = Array.from(M.p.keys()).sort((a, b) => M.p[a] - M.p[b]);
+const pct = new Float32Array(NC); orden.forEach((i, r) => pct[i] = r / (NC - 1));
+const porXY = new Map(); for (let i = 0; i < NC; i++) porXY.set(M.ix[i] * 1000 + M.iy[i], i);
+const ex0 = D.x0 - 50, ey1 = D.y1 + 50;
+const bordesX = [], bordesY = [];
+for (let m = Math.ceil(ex0 / 2000); (2000 * m - ex0) / 100 <= M.W; m++) bordesX.push((2000 * m - ex0) / 100);
+for (let m = Math.floor(ey1 / 2000); (ey1 - 2000 * m) / 100 <= M.H; m--) bordesY.push((ey1 - 2000 * m) / 100);
+function cajaBloque(b) { let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < NC; i++) if (M.b[i] === b) { x0 = Math.min(x0, M.ix[i]); x1 = Math.max(x1, M.ix[i]); y0 = Math.min(y0, M.iy[i]); y1 = Math.max(y1, M.iy[i]); } return [x0, y0, x1, y1]; }
+const torresIdx = []; for (let i = 0; i < NC; i++) if (M.c[i] === 0) torresIdx.push(i);
+
+// ── dibujante de mapas ─────────────────────────────────────────────────
+function prepararCanvas(cv, w, h) { const r = window.devicePixelRatio || 1; cv.width = w * r; cv.height = h * r; cv.style.width = "100%"; cv.style.maxWidth = w + "px"; cv.style.aspectRatio = `${w}/${h}`; const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); return g; }
+function mapa(cv, colorFn, op = {}) {
+  const win = op.win || [0, 0, M.W, M.H], esc = op.esc || 3, W = win[2] * esc, H = win[3] * esc;
+  const g = cv._g && cv._w === W && cv._h === H ? cv._g : (cv._g = prepararCanvas(cv, W, H), cv._w = W, cv._h = H, cv._g);
+  g.fillStyle = "#151515"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < NC; i++) {
+    const x = M.ix[i] - win[0], y = M.iy[i] - win[1];
+    if (x < 0 || y < 0 || x >= win[2] || y >= win[3]) continue;
+    const c = colorFn(i); if (!c) continue;
+    g.fillStyle = c; g.fillRect(x * esc, y * esc, esc + .3, esc + .3);
+  }
+  if (op.rejilla) { g.strokeStyle = op.rejilla; g.lineWidth = 1; g.beginPath();
+    bordesX.forEach(e => { g.moveTo((e - win[0]) * esc, 0); g.lineTo((e - win[0]) * esc, H); });
+    bordesY.forEach(e => { g.moveTo(0, (e - win[1]) * esc); g.lineTo(W, (e - win[1]) * esc); }); g.stroke(); }
+  if (op.etiquetas) { g.font = "600 12px Inter, Arial, sans-serif"; g.textAlign = "center"; D.parr.forEach(([n, x, y]) => { g.fillStyle = "rgba(0,0,0,.6)"; g.fillText(n, (x - win[0]) * esc + 1, (y - win[1]) * esc + 1); g.fillStyle = "#fff"; g.fillText(n, (x - win[0]) * esc, (y - win[1]) * esc); }); }
+  if (op.extra) op.extra(g, esc, win);
+  if (op.marca !== false) marcaCelda(g, esc, win);
+  return g;
+}
+function marcaCelda(g, esc, win) {
+  const c = C(), x = (c.ix - win[0] + .5) * esc, y = (c.iy - win[1] + .5) * esc;
+  g.lineWidth = 2.5; g.strokeStyle = "#000"; g.beginPath(); g.arc(x, y, Math.max(9, esc * 2.2), 0, 7); g.stroke();
+  g.lineWidth = 2; g.strokeStyle = "#ffd54a"; g.beginPath(); g.arc(x, y, Math.max(9, esc * 2.2), 0, 7); g.stroke();
+}
+function rectBloque(g, esc, win, b, color, ancho = 2.5) { const [x0, y0, x1, y1] = cajaBloque(b); g.strokeStyle = color; g.lineWidth = ancho; g.strokeRect((x0 - win[0]) * esc, (y0 - win[1]) * esc, (x1 - x0 + 1) * esc, (y1 - y0 + 1) * esc); }
+
+// ── barra superior, flujo y selector ─────────────────────────────────────
+const PASOS = ["Dataframe", "Bloques 2 km", "Tapar pliegue", "Sorteo de 0", "Bootstrap", "Gini", "Rectángulos", "Árbol real", "300 árboles", "40 bosques", "Mapa", "15 sitios", "Modelo final"];
+const FLUJO = [`25 069 celdas con ${D.pred.length} variables y etiqueta`, "110 bloques → 5 pliegues (×4 particiones)", "Se tapa 1 pliegue + 500 m", "Mismo nº de «0» que de «1»", "Muestra con reemplazo por árbol", "Mejor pregunta entre 4 variables", "Pregunta a pregunta → hojas", "La celda baja hasta una hoja", "Promedio de 300 hojas", "Promedio 10 × 4 = prob_sitio", "Percentil en la zona", "Filtro déficit + 1,5 km", "20 bosques con todo"];
+$("#pasos").innerHTML = PASOS.map((p, i) => `<a href="#s${i + 1}">${i + 1}. ${p}</a>`).join("");
+$("#flujo").innerHTML = FLUJO.map((t, i) => `<div class="caja" onclick="location.hash='s${i + 1}'"><b>${i + 1}. ${PASOS[i]}</b>${t}</div>`).join('<span class="fl">→</span>');
+const ETQ = c => c.clase === "T" ? `torre ${c.codigos}` : c.id === D.elegidos[0] ? "sitio recomendado nº 1" : "celda poco probable";
+$("#selCelda").innerHTML += D.celdas.map((c, i) => `<button data-i="${i}">${["⭐ Sitio recomendado nº 1", "📡 Torre real", "⛰️ Celda poco probable"][i]} · ${c.parroquia}</button>`).join("");
+document.querySelectorAll("#selCelda button").forEach(b => b.onclick = () => { CEL = +b.dataset.i; todo(); });
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("#pasos a").forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-40% 0px -55% 0px"}).observe;
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("#pasos a").forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-35% 0px -60% 0px"});
+document.querySelectorAll("section").forEach(s => obs.observe(s));
+document.querySelectorAll(".vRadio").forEach(e => e.textContent = CFG.radio_positivo_m);
+document.querySelectorAll(".vBuf").forEach(e => e.textContent = CFG.buffer);
+document.querySelectorAll(".vRatio").forEach(e => e.textContent = CFG.ratio);
+document.querySelectorAll(".vBosques").forEach(e => e.textContent = CFG.bosques);
+document.querySelectorAll(".vArboles").forEach(e => e.textContent = CFG.n_estimators);
+document.querySelectorAll(".vHoja").forEach(e => e.textContent = CFG.min_samples_leaf);
+document.querySelectorAll(".vFinal").forEach(e => e.textContent = CFG.final);
+$("#nModelos").textContent = CFG.particiones * CFG.pliegues * CFG.bosques;
+$("#nPred1").textContent = D.pred.length; document.querySelectorAll(".nPred").forEach(e => e.textContent = D.pred.length); document.querySelectorAll(".nSqrt").forEach(e => e.textContent = Math.floor(Math.sqrt(D.pred.length))); $("#nBloques").textContent = D.n_bloques; $("#nPart2").textContent = CFG.particiones;
+function botones(cont, n, etiqueta, actual, fn) { const el = $(cont); el.innerHTML = Array.from({length: n}, (_, i) => `<button class="${i === actual ? "on" : ""}" data-i="${i}">${etiqueta(i)}</button>`).join(" "); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(+b.dataset.i)); }
+const descCelda = c => `celda <b>${c.id}</b> (${c.parroquia}, cerca de ${c.barrio}, bloque <span class="mono">${c.bloque}</span>)`;
+
+// ═════ 1. dataframe ═════════════════════════════════════════════════════
+const CLASE_TXT = {T: "torre", V: "vecina ≤ " + CFG.radio_positivo_m + " m", G: "gris", N: "pseudo-ausencia"};
+function s1() {
+  const c = C();
+  let h = `<table><thead><tr><th>id_celda</th><th>parroquia</th><th>bloque_2km</th>${D.pred.map(f => `<th title="${nom(f)}">${f}</th>`).join("")}<th>grupo</th><th>y</th></tr></thead><tbody>`;
+  D.tabla.forEach(r => { const col = COL["TVGN".indexOf(r.clase)];
+    h += `<tr class="${r.id === c.id ? "sel" : ""}"><td>${r.id}</td><td>${r.parroquia}</td><td class="mono">${r.bloque}</td>${r.vals.map(v => `<td class="X">${fmtA(v)}</td>`).join("")}<td><span class="chip" style="background:${col}"></span>${CLASE_TXT[r.clase]}</td><td class="Y" style="color:${col}">${r.y === null ? "—" : r.y}</td></tr>`; });
+  $("#tablaDF").innerHTML = h + "</tbody></table>";
+  mapa($("#map1"), i => COL[M.c[i]], {etiquetas: true});
+  $("#kpi1").innerHTML = [[D.n_pos, "filas con y = 1", COL[0]], [D.n_neg, "filas con y = 0", COL[3]], [D.n_gris, "celdas grises (sin y)", "#999"], [D.n_torres_celda, "celdas con torre real", COL[0]]]
+    .map(([n, t, col]) => `<div class="kpi"><div class="n" style="color:${col}">${fmt(n)}</div><div class="t">${t}</div></div>`).join("");
+  const y = c.clase === "T" || c.clase === "V" ? 1 : c.clase === "N" ? 0 : "—";
+  $("#tu1").innerHTML = `${descCelda(c)}. Grupo: <b>${CLASE_TXT[c.clase]}</b>, etiqueta y = <b>${y}</b>. ` +
+    (c.clase === "T" ? "Tiene una radiobase real; en la predicción su bloque se tapará, así que el modelo tendrá que «descubrirla» sin saberlo." :
+     c.clase === "N" ? "Es un «0»: puede salir sorteada para entrenar a otros bloques, pero cuando se califica a sí misma su etiqueta está tapada." :
+     "Su etiqueta da igual para su propia nota: cuando se califica, su bloque está tapado.") +
+    ` Algunos de sus valores: población a 1 km ${fmt(c.vals.poblacion_1km)}, población a 2 km ${fmt(c.vals.poblacion_2km)}, altitud ${fmt(c.vals.altitud_media_m)} m.`;
+}
+$("#btnXY").onclick = () => { const t = $("#tablaDF"); t.classList.toggle("resX"); $("#btnXY").textContent = t.classList.contains("resX") ? "Quitar resaltado" : "▶ Separar X e y"; };
+
+// ═════ 2. bloques ═══════════════════════════════════════════════════════
+let P2 = 0;
+function pinta2(mostrados) {
+  const f = foldOf[P2];
+  mapa($("#map2"), i => mostrados && !mostrados.has(M.b[i]) ? "#2a2a2a" : FOLD[f[i]], {rejilla: "rgba(0,0,0,.55)",
+    extra: (g, e, w) => rectBloque(g, e, w, M.b[C().id], "#fff", 3)});
+}
+function s2() {
+  botones("#partBtns2", CFG.particiones, i => i + 1, P2, i => { P2 = i; s2(); });
+  pinta2();
+  const n = Array(5).fill(0); new Set(M.b).forEach(b => n[D.particiones[P2].asign[D.bloques[b]]]++);
+  $("#ley2").innerHTML = FOLD.map((c, k) => `<span><span class="chip" style="background:${c}"></span>Pliegue ${k + 1} (${n[k]} bloques)</span>`).join("") + "<span>□ bloque de tu celda</span>";
+  const c = C();
+  $("#tu2").innerHTML = `está en el bloque <span class="mono">${c.bloque}</span>. En las 4 particiones ese bloque cae en los pliegues <b>${c.pliegues.map(k => k + 1).join(", ")}</b>. Cada vez comparte el examen con otros bloques distintos.`;
+}
+$("#play2").onclick = async () => { const t = nuevoToken("s2"); const bl = [...new Set(M.b)].sort(() => Math.random() - .5); const vis = new Set();
+  for (const b of bl) { if (!vivo("s2", t)) return; vis.add(b); pinta2(vis); await sleep(28); } pinta2(); };
+
+// ═════ 3. tapar pliegue ═════════════════════════════════════════════════
+let P3 = 0, K3 = null;
+function color3(i, p, k) {
+  if (foldOf[p][i] === k) return "#f2f2f2";
+  if ((M.tap[p][i] >> k) & 1) return "#3b3b3b";
+  return [COL[0], COL[1], "#262626", COL[3]][M.c[i]];
+}
+function pinta3() {
+  const c = C(), k = K3 ?? c.pliegues[P3], b = M.b[c.id];
+  mapa($("#map3"), i => color3(i, P3, k), {rejilla: "rgba(0,0,0,.35)", extra: (g, e, w) => rectBloque(g, e, w, b, "#ffd54a", 2)});
+  const [x0, y0, x1, y1] = cajaBloque(b), win = [x0 - 12, y0 - 12, x1 - x0 + 25, y1 - y0 + 25];
+  mapa($("#zoom3"), i => color3(i, P3, k), {win, esc: 7, rejilla: "rgba(0,0,0,.7)", extra: (g, e, w) => {
+    rectBloque(g, e, w, b, "#ffd54a", 2.5);
+    g.setLineDash([5, 4]); g.strokeStyle = "#bbb"; g.lineWidth = 1.2; g.strokeRect((x0 - w[0] - 5) * e, (y0 - w[1] - 5) * e, (x1 - x0 + 11) * e, (y1 - y0 + 11) * e); g.setLineDash([]); }});
+  const pl = D.particiones[P3].pliegues[k];
+  $("#kpi3").innerHTML = [[pl.pos, "«1» para entrenar", COL[0]], [pl.neg_disp, "«0» disponibles", COL[3]], [pl.pos_borrados, "«1» tapados (examen + franja)", "#bbb"], [pl.celdas_prueba, `celdas de examen (${pl.torres_prueba} con torre)`, "#f2f2f2"]]
+    .map(([n, t, col]) => `<div class="kpi"><div class="n" style="color:${col};font-size:20px">${fmt(n)}</div><div class="t">${t}</div></div>`).join("");
+  const suyo = k === c.pliegues[P3];
+  $("#tu3").innerHTML = suyo ? `en la partición ${P3 + 1} su bloque está en el <b>pliegue ${k + 1}</b>: ahora es <b>examen</b>. Los bosques de esta ronda se entrenan con ${fmt(pl.pos)} «1» y un sorteo de los ${fmt(pl.neg_disp)} «0», todos fuera del bloque y de la franja de ${CFG.buffer} m. El recuadro punteado del zoom marca más o menos esa franja.`
+    : `en esta ronda (pliegue ${k + 1}) su bloque <b>no</b> es examen. Si tiene etiqueta y no está en la franja, sirve para <b>entrenar</b> a los modelos que califican otros bloques. Su propia nota se calcula en el pliegue ${c.pliegues[P3] + 1}.`;
+}
+function s3() { botones("#partBtns3", CFG.particiones, i => i + 1, P3, i => { P3 = i; K3 = null; s3(); }); const k = K3 ?? C().pliegues[P3]; botones("#plieBtns3", 5, i => i + 1, k, i => { K3 = i; s3(); }); pinta3(); }
+$("#play3").onclick = async () => { const t = nuevoToken("s3"); for (let k = 0; k < 5; k++) { if (!vivo("s3", t)) return; K3 = k; s3(); await sleep(1500); } K3 = null; s3(); };
+
+// ═════ 4. sorteo de 0 ═══════════════════════════════════════════════════
+let R4 = 0;
+function pinta4(n) {
+  const c = C(), k = c.pliegues[0], pl = D.particiones[0].pliegues[k], sel = new Set(pl.sorteos[R4].slice(0, n ?? Infinity));
+  mapa($("#map4"), i => { if (foldOf[0][i] === k) return "#f2f2f2"; if ((M.tap[0][i] >> k) & 1) return "#2a2a2a";
+    if (M.c[i] <= 1) return COL[M.c[i]]; if (M.c[i] === 3) return sel.has(i) ? "#9be7ff" : "#20394a"; return "#222"; });
+  const g = prepararCanvas($("#barras4"), 320, 200), mx = pl.neg_disp, bars = [["«1»", pl.pos, COL[0]], ["«0» disponibles", pl.neg_disp, "#20394a"], ["«0» sorteados", Math.min(n ?? pl.pos, pl.pos), "#9be7ff"]];
+  bars.forEach(([t, v, col], j) => { const y = 18 + j * 60; g.fillStyle = "#aaa"; g.font = "12px Inter, Arial, sans-serif"; g.fillText(t, 0, y); g.fillStyle = col; g.fillRect(0, y + 6, Math.max(2, 310 * v / mx), 26); g.fillStyle = "#fff"; g.font = "600 13px Inter, Arial, sans-serif"; g.fillText(fmt(v), Math.min(250, 310 * v / mx) + 6, y + 24); });
+  $("#txt4").innerHTML = `En la partición 1, pliegue ${k + 1} (el de tu celda): hay <b>${fmt(pl.pos)}</b> «1» y <b>${fmt(pl.neg_disp)}</b> «0» disponibles. Cada bosque recibe los ${fmt(pl.pos)} «1» y <b>${fmt(pl.pos)}</b> «0» al azar: en total <b>${fmt(2 * pl.pos)} filas</b>. Un bosque ve solo el ${fmt(100 * pl.pos / pl.neg_disp, 1)} % de los «0».`;
+  $("#tu4").innerHTML = `su bloque está en blanco (examen): ni sus «1» ni sus «0» se sortean. Cambia de bosque arriba: los puntos celestes cambian, los rojos no.`;
+}
+function s4() { botones("#sortBtns4", 3, i => i + 1, R4, i => { R4 = i; s4(); }); pinta4(); }
+$("#play4").onclick = async () => { const t = nuevoToken("s4"); const N = D.particiones[0].pliegues[C().pliegues[0]].pos; for (let n = 0; n <= N; n += Math.ceil(N / 60)) { if (!vivo("s4", t)) return; pinta4(n); await sleep(40); } pinta4(); };
+
+// ═════ 5. bootstrap ═════════════════════════════════════════════════════
+let B5 = null;
+function prepara5() {
+  const bt = C().arbol.boot, n = bt.n, celdas = new Array(n).fill(null);
+  const pos = Array.from({length: n}, (_, i) => i).sort(() => Math.random() - .5);
+  bt.w.forEach((w, j) => celdas[pos[j]] = {w, y: bt.y[j]});
+  let k = bt.w.length; for (let i = 0; i < n; i++) if (!celdas[i]) celdas[i] = {w: 0, y: null};
+  const ypos = bt.pos_ent - bt.y.reduce((a, b) => a + b, 0); // «1» que no salieron
+  let falt = ypos; for (let i = 0; i < n && falt > 0; i++) if (celdas[i].w === 0 && Math.random() < .55) { celdas[i].y = 1; falt--; }
+  for (let i = 0; i < n && falt > 0; i++) if (celdas[i].w === 0 && celdas[i].y === null) { celdas[i].y = 1; falt--; }
+  const sorteos = []; celdas.forEach((c, i) => { for (let r = 0; r < c.w; r++) sorteos.push(i); }); sorteos.sort(() => Math.random() - .5);
+  B5 = {celdas, sorteos, n};
+}
+function pinta5(hasta) {
+  const {celdas, sorteos, n} = B5, cols = 48, s = 13, rows = Math.ceil(n / cols), g = prepararCanvas($("#boot5"), cols * s, rows * s);
+  const cnt = new Array(n).fill(0); for (let i = 0; i < (hasta ?? sorteos.length); i++) cnt[sorteos[i]]++;
+  g.fillStyle = "#151515"; g.fillRect(0, 0, cols * s, rows * s);
+  celdas.forEach((c, i) => { const x = (i % cols) * s, y = Math.floor(i / cols) * s; const w = cnt[i];
+    g.fillStyle = w === 0 ? "#2a2a2a" : w === 1 ? "#5b8def" : w === 2 ? "#a66cff" : "#ff6bcb"; g.fillRect(x + 1, y + 1, s - 2, s - 2);
+    if (c.y === 1) { g.strokeStyle = "#ff4d4f"; g.lineWidth = 1.5; g.strokeRect(x + 1.5, y + 1.5, s - 3, s - 3); } });
+  $("#cont5").textContent = `filas sacadas: ${fmt(hasta ?? sorteos.length)} de ${fmt(n)}`;
+}
+function s5() {
+  prepara5(); pinta5();
+  const bt = C().arbol.boot, h = bt.cuenta_hist, g = prepararCanvas($("#hist5"), 320, 190), mx = Math.max(...h);
+  h.forEach((v, j) => { const x = 20 + j * (280 / h.length), w = 280 / h.length - 6, hh = 140 * v / mx;
+    g.fillStyle = j === 0 ? "#555" : j === 1 ? "#5b8def" : j === 2 ? "#a66cff" : "#ff6bcb"; g.fillRect(x, 160 - hh, w, hh);
+    g.fillStyle = "#ddd"; g.font = "11px Inter, Arial, sans-serif"; g.textAlign = "center"; g.fillText(fmt(v), x + w / 2, 155 - hh); g.fillStyle = "#999"; g.fillText(j + "×", x + w / 2, 176); });
+  $("#txt5").innerHTML = `Conjunto de entrenamiento: <b>${fmt(bt.n)}</b> filas (${fmt(bt.pos_ent)} con y = 1). El árbol nº 1 sacó ${fmt(bt.n)} veces con reemplazo:
+    <b>${fmt(bt.unicos)}</b> filas distintas (${fmt(100 * bt.unicos / bt.n, 1)} %) y <b>${fmt(bt.n - bt.unicos)}</b> nunca salieron
+    (la teoría dice ≈ 36,8 %). Las filas con torre en su muestra pesan ${fmt(bt.pos_boot)} de ${fmt(bt.n)}.`;
+}
+$("#play5").onclick = async () => { const t = nuevoToken("s5"); const L = B5.sorteos.length; for (let i = 0; i <= L; i += 12) { if (!vivo("s5", t)) return; pinta5(i); await sleep(16); } pinta5(); };
+
+// ═════ 6. Gini ══════════════════════════════════════════════════════════
+let F6 = null, U6 = null, CURVA6 = null;
+const sesgada = f => { const [a, b] = D.rango_vars[f]; return a >= 0 && b > 30 && /poblacion|densidad|dist_|n_poi|area_visible/.test(f); };
+const tr = (f, v) => sesgada(f) ? Math.log10(1 + Math.max(0, v)) : v, inv = (f, t) => sesgada(f) ? Math.pow(10, t) - 1 : t;
+function datos6(f) { const bt = C().arbol.boot, j = D.pred.indexOf(f); return bt.X.map((x, i) => [x[j], bt.y[i], bt.w[i]]); }
+function giniCorte(d, u) { let wl = 0, pl = 0, wr = 0, pr = 0; d.forEach(([v, y, w]) => { if (v <= u) { wl += w; pl += w * y; } else { wr += w; pr += w * y; } });
+  const G = p => 1 - p * p - (1 - p) * (1 - p), W = wl + wr, P = pl + pr;
+  return {wl, pl, wr, pr, gp: G(P / W), gl: wl ? G(pl / wl) : 0, gr: wr ? G(pr / wr) : 0, dec: G(P / W) - (wl ? wl / W * G(pl / wl) : 0) - (wr ? wr / W * G(pr / wr) : 0)}; }
+function curva6(f) { const d = datos6(f), vs = [...new Set(d.map(x => x[0]))].sort((a, b) => a - b), out = [];
+  const paso = Math.max(1, Math.floor(vs.length / 250)); for (let i = 0; i < vs.length - 1; i += paso) { const u = (vs[i] + vs[i + 1]) / 2; out.push([u, giniCorte(d, u).dec]); } return out; }
+function pinta6() {
+  const f = F6, d = datos6(f), W = 760, H = 300, g = prepararCanvas($("#gini6"), W, H);
+  const ts = d.map(x => tr(f, x[0])), t0 = Math.min(...ts), t1 = Math.max(...ts), X = t => 40 + (W - 60) * (t - t0) / ((t1 - t0) || 1);
+  const nb = 60, hp = new Array(nb).fill(0), hn = new Array(nb).fill(0);
+  d.forEach(([v, y, w], i) => { const b = Math.min(nb - 1, Math.floor(nb * (ts[i] - t0) / ((t1 - t0) || 1))); (y ? hp : hn)[b] += w; });
+  const mx = Math.max(...hp, ...hn), mid = 150, bw = (W - 60) / nb;
+  g.fillStyle = "#151515"; g.fillRect(0, 0, W, H);
+  for (let b = 0; b < nb; b++) { g.fillStyle = COL[0]; g.fillRect(40 + b * bw, mid - 100 * hp[b] / mx, bw - 1, 100 * hp[b] / mx); g.fillStyle = COL[3]; g.fillRect(40 + b * bw, mid, bw - 1, 100 * hn[b] / mx); }
+  g.fillStyle = "#aaa"; g.font = "11px Inter, Arial, sans-serif"; g.fillText("y = 1 ↑", 2, mid - 60); g.fillText("y = 0 ↓", 2, mid + 66);
+  // curva de ganancia
+  const mxd = Math.max(...CURVA6.map(c => c[1]), 1e-6); g.strokeStyle = "#ffd54a"; g.lineWidth = 2; g.beginPath();
+  CURVA6.forEach(([u, dd], i) => { const x = X(tr(f, u)), y = 270 - 50 * dd / mxd; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  g.fillStyle = "#ffd54a"; g.fillText("ganancia de Gini", W - 120, 230);
+  // eje
+  g.fillStyle = "#999"; g.textAlign = "center"; [0, .25, .5, .75, 1].forEach(q => { const t = t0 + q * (t1 - t0); g.fillText(fmtA(inv(f, t)), X(t), H - 4); }); g.textAlign = "left";
+  // umbral
+  const xu = X(tr(f, U6)); g.strokeStyle = "#fff"; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(xu, 10); g.lineTo(xu, 285); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "rgba(255,255,255,.06)"; g.fillRect(40, 10, xu - 40, 230);
+  g.fillStyle = "#fff"; g.font = "600 12px Inter, Arial, sans-serif"; g.fillText(`≤ ${fmtA(U6)} → izquierda`, Math.max(42, xu - 160), 22); g.fillText("derecha →", Math.min(W - 80, xu + 6), 22);
+  const r = giniCorte(d, U6), pc = (a, b) => b ? fmt(100 * a / b, 1) + " %" : "—";
+  $("#gcaja6").innerHTML = `<div><b>Izquierda (≤ ${fmtA(U6)})</b><br>${fmt(r.wl)} filas · ${fmt(r.pl)} con «1» (${pc(r.pl, r.wl)})<br>Gini = <b>${fmt(r.gl, 3)}</b></div>
+    <div><b>Derecha (&gt; ${fmtA(U6)})</b><br>${fmt(r.wr)} filas · ${fmt(r.pr)} con «1» (${pc(r.pr, r.wr)})<br>Gini = <b>${fmt(r.gr, 3)}</b></div>
+    <div><b>Ganancia</b><br>Gini padre ${fmt(r.gp, 3)} − ${fmt(r.wl / (r.wl + r.wr), 2)}·${fmt(r.gl, 3)} − ${fmt(r.wr / (r.wl + r.wr), 2)}·${fmt(r.gr, 3)}<br>= <b style="color:#ffd54a;font-size:15px">${fmt(r.dec, 4)}</b></div>`;
+}
+function ponVar6(f, u) { F6 = f; CURVA6 = curva6(f); const d = datos6(f); const ts = d.map(x => tr(f, x[0])); const t0 = Math.min(...ts), t1 = Math.max(...ts);
+  $("#umb6")._r = [t0, t1]; U6 = u ?? inv(f, (t0 + t1) / 2); $("#umb6").value = 1000 * (tr(f, U6) - t0) / ((t1 - t0) || 1); $("#var6").value = f; pinta6(); }
+$("#umb6").oninput = e => { const [t0, t1] = e.target._r; U6 = inv(F6, t0 + (t1 - t0) * e.target.value / 1000); pinta6(); };
+$("#var6").onchange = e => ponVar6(e.target.value);
+$("#buscar6").onclick = async () => { const t = nuevoToken("s6"); for (const [u] of CURVA6) { if (!vivo("s6", t)) return; U6 = u; const [t0, t1] = $("#umb6")._r; $("#umb6").value = 1000 * (tr(F6, u) - t0) / ((t1 - t0) || 1); pinta6(); await sleep(12); }
+  const best = CURVA6.reduce((a, b) => b[1] > a[1] ? b : a); const cand = C().arbol.candidatos.find(c => c.f === F6); U6 = cand ? cand.umbral : best[0]; const [t0, t1] = $("#umb6")._r; $("#umb6").value = 1000 * (tr(F6, U6) - t0) / ((t1 - t0) || 1); pinta6(); };
+function pinta6b(sorteadas, gana) {
+  const a = C().arbol, cands = [...a.candidatos].sort((x, y) => y.dec - x.dec), W = 1000, H = 24 * cands.length + 10, g = prepararCanvas($("#cand6"), W, H), mx = cands[0].dec;
+  cands.forEach((c, j) => { const y = 5 + j * 24, on = sorteadas && sorteadas.includes(c.f);
+    g.globalAlpha = !sorteadas || on ? 1 : .25; g.fillStyle = "#ccc"; g.font = "12px Inter, Arial, sans-serif"; g.textAlign = "right"; g.fillText(nom(c.f), 290, y + 15); g.textAlign = "left";
+    g.fillStyle = gana === c.f ? "#2ecc71" : on ? "#ffd54a" : "#5b8def"; g.fillRect(300, y + 3, 560 * c.dec / mx, 16);
+    g.fillStyle = "#ddd"; g.fillText(`${fmt(c.dec, 4)}  (umbral ${fmtA(c.umbral)})`, 306 + 560 * c.dec / mx, y + 15); });
+  g.globalAlpha = 1;
+}
+function s6() {
+  const a = C().arbol; $("#var6").innerHTML = D.pred.map(f => `<option value="${f}">${nom(f)}</option>`).join("");
+  ponVar6(a.raiz.f, a.raiz.u);
+  $("#chips6").innerHTML = D.pred.map(f => `<span class="vchip" data-f="${f}">${nom(f)}</span>`).join("");
+  pinta6b();
+  const mejorGlobal = [...a.candidatos].sort((x, y) => y.dec - x.dec)[0];
+  $("#txt6").innerHTML = `La raíz real de este árbol pregunta <b>«¿${nom(a.raiz.f)} ≤ ${fmtA(a.raiz.u)}?»</b> (n = ${fmt(a.raiz.w)} filas ponderadas, Gini ${fmt(a.raiz.g, 3)}).
+    ${mejorGlobal.f === a.raiz.f ? `Coincide con la mejor de las ${D.pred.length}: le tocó en el sorteo.` :
+      mejorGlobal.dec - a.candidatos.find(x => x.f === a.raiz.f).dec < 1e-6 ? `Empata con la mejor de las ${D.pred.length} (${nom(mejorGlobal.f)}): las dos parten exactamente las mismas filas${[mejorGlobal.f, a.raiz.f].includes("densidad_hab_km2") ? " (la densidad es la población de la celda dividida para su área)" : ""}, así que da igual cuál pregunte.` : `Fíjate que <b>no es</b> la mejor de las ${D.pred.length} (sería ${nom(mejorGlobal.f)}): no le tocó en el sorteo de 4. Esa «mala suerte» a propósito es lo que hace que los 300 árboles sean distintos entre sí y que el bosque no dependa de una sola variable.`}`;
+}
+$("#sorteo6").onclick = async () => { const t = nuevoToken("s6b"); const a = C().arbol, raiz = a.raiz.f;
+  const menores = a.candidatos.filter(c => c.f !== raiz && c.dec <= a.candidatos.find(x => x.f === raiz).dec).map(c => c.f).sort(() => Math.random() - .5);
+  const sort = [raiz, ...menores.slice(0, 3)].sort(() => Math.random() - .5); const chips = document.querySelectorAll("#chips6 .vchip"); chips.forEach(c => c.className = "vchip"); pinta6b([]);
+  for (let r = 0; r < 14; r++) { if (!vivo("s6b", t)) return; chips.forEach(c => c.classList.remove("on")); const al = D.pred.slice().sort(() => Math.random() - .5).slice(0, 4); chips.forEach(c => al.includes(c.dataset.f) && c.classList.add("on")); await sleep(90); }
+  chips.forEach(c => { c.classList.toggle("on", sort.includes(c.dataset.f)); }); pinta6b(sort); await sleep(1100); if (!vivo("s6b", t)) return;
+  chips.forEach(c => { if (c.dataset.f === raiz) c.classList.add("gana"); }); pinta6b(sort, raiz); ponVar6(raiz, a.raiz.u); };
+
+// ═════ 7. árbol de juguete ══════════════════════════════════════════════
+let N7 = 0, CEL7 = false;
+function geo7() { const T = D.toy, W = 620, H = 470, f = T.f;
+  const tx = T.pts.map(p => tr(f[0], p[0])), ty = T.pts.map(p => tr(f[1], p[1]));
+  const ax = [Math.min(...tx), Math.max(...tx)], ay = [Math.min(...ty), Math.max(...ty)];
+  const X = v => 55 + (W - 70) * (tr(f[0], v) - ax[0]) / (ax[1] - ax[0]), Y = v => H - 40 - (H - 60) * (tr(f[1], v) - ay[0]) / (ay[1] - ay[0]);
+  return {T, W, H, f, X, Y, ax, ay}; }
+function regiones7(T, hasta) { // devuelve regiones hoja (según nodos mostrados) en espacio real
+  const out = []; const rec = (i, lim, prof) => { const n = T.nodos[i]; if (n.L < 0 || !visibles7.has(i)) { out.push({i, lim}); return; }
+    const j = T.f.indexOf(n.f); const l1 = lim.map(a => a.slice()), l2 = lim.map(a => a.slice()); l1[j][1] = Math.min(l1[j][1], n.u); l2[j][0] = Math.max(l2[j][0], n.u); rec(n.L, l1); rec(n.R, l2); };
+  rec(0, [[-Infinity, Infinity], [-Infinity, Infinity]]); return out; }
+let visibles7 = new Set();
+function ordenBFS7() { const T = D.toy, q = [0], o = []; while (q.length) { const i = q.shift(); if (T.nodos[i].L >= 0) { o.push(i); q.push(T.nodos[i].L, T.nodos[i].R); } } return o; }
+function caminoToy(v) { const T = D.toy; let i = 0; const cam = [0]; while (T.nodos[i].L >= 0) { const n = T.nodos[i]; i = v[T.f.indexOf(n.f)] <= n.u ? n.L : n.R; cam.push(i); } return cam; }
+function pinta7() {
+  const {T, W, H, f, X, Y, ax, ay} = geo7(), g = prepararCanvas($("#toy7"), W, H);
+  g.fillStyle = "#151515"; g.fillRect(0, 0, W, H);
+  const cl = (v, a) => Math.max(a[0], Math.min(a[1], v));
+  regiones7(T).forEach(({i, lim}) => { const n = T.nodos[i]; if (!visibles7.size) return;
+    const x0 = lim[0][0] === -Infinity ? 55 : X(lim[0][0]), x1 = lim[0][1] === Infinity ? W - 15 : X(lim[0][1]);
+    const y0 = lim[1][1] === Infinity ? 20 : Y(lim[1][1]), y1 = lim[1][0] === -Infinity ? H - 40 : Y(lim[1][0]);
+    g.fillStyle = rojoAzul(n.p1); g.globalAlpha = .28; g.fillRect(Math.max(55, x0), Math.max(20, y0), Math.min(W - 15, x1) - Math.max(55, x0), Math.min(H - 40, y1) - Math.max(20, y0)); g.globalAlpha = 1; });
+  T.pts.forEach(([a, b, y]) => { g.fillStyle = y ? COL[0] : COL[3]; g.globalAlpha = .75; g.beginPath(); g.arc(X(a), Y(b), 2.4, 0, 7); g.fill(); }); g.globalAlpha = 1;
+  // líneas de corte
+  const dib = (i, lim) => { const n = T.nodos[i]; if (n.L < 0 || !visibles7.has(i)) return; const j = T.f.indexOf(n.f);
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath();
+    if (j === 0) { const x = X(n.u); g.moveTo(x, lim[1][1] === Infinity ? 20 : Y(lim[1][1])); g.lineTo(x, lim[1][0] === -Infinity ? H - 40 : Y(lim[1][0])); }
+    else { const y = Y(n.u); g.moveTo(lim[0][0] === -Infinity ? 55 : X(lim[0][0]), y); g.lineTo(lim[0][1] === Infinity ? W - 15 : X(lim[0][1]), y); }
+    g.stroke(); const l1 = lim.map(a => a.slice()), l2 = lim.map(a => a.slice()); l1[j][1] = n.u; l2[j][0] = n.u; dib(n.L, l1); dib(n.R, l2); };
+  dib(0, [[-Infinity, Infinity], [-Infinity, Infinity]]);
+  g.fillStyle = "#aaa"; g.font = "12px Inter, Arial, sans-serif"; g.textAlign = "center"; g.fillText(nom(f[0]) + (sesgada(f[0]) ? " (escala log)" : ""), W / 2, H - 6);
+  [0, .5, 1].forEach(q => { const t = ax[0] + q * (ax[1] - ax[0]); g.fillText(fmtA(inv(f[0], t)), 55 + (W - 70) * q, H - 24); });
+  g.save(); g.translate(14, H / 2); g.rotate(-Math.PI / 2); g.fillText(nom(f[1]) + (sesgada(f[1]) ? " (escala log)" : ""), 0, 0); g.restore();
+  g.textAlign = "right"; [0, .5, 1].forEach(q => { const t = ay[0] + q * (ay[1] - ay[0]); g.fillText(fmtA(inv(f[1], t)), 52, H - 40 - (H - 60) * q + 4); }); g.textAlign = "left";
+  if (CEL7) { const v = T.celdas[C().id]; const x = X(v[0]), y = Y(v[1]); g.font = "26px Inter, Arial, sans-serif"; g.fillStyle = "#ffd54a"; g.textAlign = "center"; g.fillText("★", x, y + 9); g.textAlign = "left"; }
+  arbolSVG($("#toyTree7"), T.nodos.map((n, i) => ({...n, i})), i => visibles7.has(i) || (i > 0 && [...visibles7].some(p => T.nodos[p].L === i || T.nodos[p].R === i)), CEL7 ? caminoToy(T.celdas[C().id]) : [], 3, 112);
+  $("#cont7").textContent = `${visibles7.size} preguntas`;
+  if (CEL7) { const cam = caminoToy(T.celdas[C().id]), h = T.nodos[cam[cam.length - 1]];
+    $("#tu7").innerHTML = `tiene ${nom(f[0]).toLowerCase()} = <b>${fmtA(T.celdas[C().id][0])}</b> y ${nom(f[1]).toLowerCase()} = <b>${fmtA(T.celdas[C().id][1])}</b>. Responde ${cam.length - 1} preguntas y cae en una hoja con ${fmt(h.n)} filas, ${fmt(100 * h.p1, 0)} % con «1»: este árbol de juguete le daría <b>${fmt(h.p1, 2)}</b>.`; }
+  else $("#tu7").innerHTML = `pulsa «Soltar mi celda» para ver en qué rectángulo cae.`;
+}
+function s7() { $("#nToy").textContent = fmt(D.toy.pts.length); visibles7 = new Set(ordenBFS7()); CEL7 = false; pinta7(); }
+$("#play7").onclick = async () => { const t = nuevoToken("s7"); visibles7 = new Set(); CEL7 = false; pinta7(); await sleep(600);
+  for (const i of ordenBFS7()) { if (!vivo("s7", t)) return; visibles7.add(i); pinta7(); await sleep(900); } };
+$("#cel7").onclick = () => { visibles7 = new Set(ordenBFS7()); CEL7 = true; pinta7(); };
+
+// ── diagrama de árbol genérico (SVG) ───────────────────────────────────
+function arbolSVG(svg, nodos, visible, camino, profMax, ancho = 118) {
+  const porI = new Map(nodos.map(n => [n.i, n])); const pos = new Map(); let hojaX = 0;
+  const lay = (i, d) => { const n = porI.get(i); if (!n || !visible(i)) return null; const hijos = (n.L >= 0 && d < profMax) ? [n.L, n.R].filter(c => porI.has(c) && visible(c)) : [];
+    let x; if (!hijos.length) { x = hojaX++; } else { const xs = hijos.map(c => lay(c, d + 1)).filter(v => v !== null); x = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : hojaX++; }
+    pos.set(i, {x, d}); return x; };
+  lay(nodos[0].i, 0);
+  const W = Math.max(1, hojaX) * ancho + 20, dmax = Math.max(...[...pos.values()].map(p => p.d)), H = (dmax + 1) * 92 + 10;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.maxWidth = "none";
+  const enCam = new Set(camino); let h = "";
+  pos.forEach((p, i) => { const n = porI.get(i); [n.L, n.R].forEach((c, k) => { const q = pos.get(c); if (!q) return; const on = enCam.has(i) && enCam.has(c);
+    h += `<line x1="${10 + p.x * ancho + ancho / 2}" y1="${p.d * 92 + 62}" x2="${10 + q.x * ancho + ancho / 2}" y2="${q.d * 92 + 8}" stroke="${on ? "#ffd54a" : "#555"}" stroke-width="${on ? 3 : 1.2}"/>
+      <text x="${(20 + p.x * ancho + q.x * ancho + ancho) / 2 + (k ? 8 : -8)}" y="${(p.d * 92 + 62 + q.d * 92 + 8) / 2}" fill="#999" font-size="10" text-anchor="middle">${k ? "no" : "sí"}</text>`; }); });
+  pos.forEach((p, i) => { const n = porI.get(i), x = 10 + p.x * ancho + 4, y = p.d * 92 + 8, w = ancho - 8, on = enCam.has(i), hoja = n.L < 0, corta = !hoja && !pos.has(n.L);
+    const nm = n.f ? (NOMBRE[n.f] || n.f).replace(/ \(.*\)/, "") : "";
+    h += `<g><rect x="${x}" y="${y}" width="${w}" height="54" rx="7" fill="${rojoAzul(n.p1)}" fill-opacity=".85" stroke="${on ? "#ffd54a" : "#111"}" stroke-width="${on ? 3.5 : 1}"/>
+      <text x="${x + w / 2}" y="${y + 15}" font-size="10.5" font-weight="700" fill="#111" text-anchor="middle">${hoja ? "HOJA" : nm.length > 19 ? nm.slice(0, 18) + "…" : nm}</text>
+      <text x="${x + w / 2}" y="${y + 29}" font-size="10.5" fill="#111" text-anchor="middle">${hoja ? "nota " + fmt(n.p1, 2) : "≤ " + fmtA(n.u) + " ?"}</text>
+      <text x="${x + w / 2}" y="${y + 44}" font-size="10" fill="#222" text-anchor="middle">n=${fmt(n.w)} · ${fmt(100 * n.p1, 0)} % «1»${corta ? " …" : ""}</text></g>`; });
+  svg.innerHTML = h;
+  return pos;
+}
+
+// ═════ 8. árbol real ════════════════════════════════════════════════════
+let PASO8 = -1;
+function s8() {
+  const c = C(), a = c.arbol, cam = a.caminos[c.id], enCam = new Set(cam.map(p => p.i)), vis = new Set(a.arriba.map(n => n.i));
+  const pos8 = arbolSVG($("#arbol8"), a.arriba, i => vis.has(i), PASO8 < 0 ? [] : cam.slice(0, PASO8 + 1).map(p => p.i), 4, 112);
+  const foco = cam[Math.max(0, Math.min(PASO8, 4))], pf = pos8.get(foco.i), cont = $("#arbol8").parentElement;
+  if (pf) cont.scrollTo({left: 10 + pf.x * 112 + 56 - cont.clientWidth / 2, behavior: PASO8 < 0 ? "auto" : "smooth"});
+  $("#info8").textContent = `Este árbol tiene ${fmt(a.n_nodos)} nodos, ${fmt(a.n_hojas)} hojas y ${a.prof_max} niveles de profundidad. Solo se dibujan los 5 primeros niveles («…» = sigue hacia abajo).`;
+  $("#camino").innerHTML = cam.map((p, j) => p.f ?
+    `<div class="paso ${j <= PASO8 || PASO8 < 0 ? "vis" : ""} ${j === PASO8 ? "act" : ""}"><span class="d">nivel ${p.d}</span><span>¿<b>${nom(p.f)}</b> ≤ ${fmtA(p.u)}? Tu celda tiene <b>${fmtA(p.v)}</b> → <b style="color:${p.izq ? "#8fd18f" : "#f0a0a0"}">${p.izq ? "sí, izquierda" : "no, derecha"}</b> <span style="color:#888">(quedan ${fmt(p.w)} → ${j + 1 < cam.length ? fmt(cam[j + 1].w) : ""} filas)</span></span></div>` :
+    `<div class="paso ${j <= PASO8 || PASO8 < 0 ? "vis" : ""} ${j === PASO8 ? "act" : ""}"><span class="d">hoja</span><span>Llega a una <b>hoja</b> con ${fmt(p.w)} filas del bootstrap (${fmt(p.n)} distintas), <b>${fmt(100 * p.p1, 1)} %</b> con «1». Nota de este árbol: <b style="color:#ffd54a">${fmt(p.p1, 3)}</b></span></div>`).join("");
+  const hoja = cam[cam.length - 1], usadas = [...new Set(cam.filter(p => p.f).map(p => p.f))];
+  $("#tu8").innerHTML = `baja <b>${cam.length - 1} preguntas</b> usando ${usadas.length} variables distintas (${usadas.map(nom).slice(0, 5).join(", ")}${usadas.length > 5 ? "…" : ""}) y el árbol nº 1 le da <b>${fmt(hoja.p1, 3)}</b>.`;
+}
+$("#play8").onclick = async () => { const t = nuevoToken("s8"); const cam = C().arbol.caminos[C().id]; for (let j = 0; j < cam.length; j++) { if (!vivo("s8", t)) return; PASO8 = j; s8(); const el = document.querySelectorAll("#camino .paso")[j]; el && el.scrollIntoView({block: "nearest", behavior: "smooth"}); await sleep(j < 5 ? 1100 : 500); } };
+
+// ═════ 9. 300 árboles ═══════════════════════════════════════════════════
+function pinta9(n) {
+  const a = C().arbol, hs = a.hojas, N = n ?? hs.length, cols = 30, s = 22, g = prepararCanvas($("#arb9"), cols * s, Math.ceil(hs.length / cols) * s);
+  g.fillStyle = "#151515"; g.fillRect(0, 0, cols * s, 10 * s);
+  hs.forEach((h, i) => { const x = (i % cols) * s, y = Math.floor(i / cols) * s; if (i >= N) { g.strokeStyle = "#333"; g.strokeRect(x + 3, y + 3, s - 6, s - 6); return; }
+    g.fillStyle = rojoAzul(h); g.beginPath(); g.moveTo(x + s / 2, y + 2); g.lineTo(x + s - 3, y + s - 6); g.lineTo(x + 3, y + s - 6); g.closePath(); g.fill(); g.fillStyle = "#8b5a2b"; g.fillRect(x + s / 2 - 1.5, y + s - 6, 3, 4); });
+  const q = prepararCanvas($("#prom9"), 320, 200); q.fillStyle = "#151515"; q.fillRect(0, 0, 320, 200);
+  q.strokeStyle = "#444"; q.beginPath(); q.moveTo(30, 10); q.lineTo(30, 175); q.lineTo(315, 175); q.stroke();
+  q.fillStyle = "#999"; q.font = "10px Inter, Arial, sans-serif"; [0, .5, 1].forEach(v => q.fillText(fmt(v, 1), 4, 175 - 160 * v + 3)); q.fillText("árboles →", 250, 192);
+  for (let i = 0; i < N; i++) { q.fillStyle = rojoAzul(hs[i]); q.globalAlpha = .5; q.fillRect(30 + 285 * i / hs.length, 175 - 160 * hs[i] - 1, 2, 2); } q.globalAlpha = 1;
+  q.strokeStyle = "#ffd54a"; q.lineWidth = 2; q.beginPath(); let s_ = 0; for (let i = 0; i < N; i++) { s_ += hs[i]; const x = 30 + 285 * i / hs.length, y = 175 - 160 * s_ / (i + 1); i ? q.lineTo(x, y) : q.moveTo(x, y); } q.stroke();
+  const prom = N ? hs.slice(0, N).reduce((x, y) => x + y, 0) / N : 0;
+  $("#cont9").textContent = `${N} árboles · promedio ${fmt(prom, 3)}`;
+  const cero = hs.filter(h => h === 0).length, uno = hs.filter(h => h >= .999).length;
+  $("#txt9").innerHTML = `Los puntos son las 300 notas (una por árbol) y la línea amarilla el promedio acumulado: al principio salta y luego se estabiliza.
+    ${fmt(cero)} árboles le dan 0 y ${fmt(uno)} le dan 1. Promedio de los 300 = <b style="color:#ffd54a">${fmt(a.bosque, 4)}</b>: la nota del <b>bosque nº 1</b> (partición 1) para tu celda.`;
+}
+function s9() { pinta9(); }
+$("#play9").onclick = async () => { const t = nuevoToken("s9"); for (let n = 0; n <= 300; n += 3) { if (!vivo("s9", t)) return; pinta9(n); await sleep(25); } };
+
+// ═════ 10. 40 bosques ═══════════════════════════════════════════════════
+function pinta10(n) {
+  const c = C(), B = c.bosques, W = 780, H = 60 + 52 * B.length + 50, g = prepararCanvas($("#mat10"), W, H), cw = 52;
+  g.fillStyle = "#151515"; g.fillRect(0, 0, W, H); g.font = "11px Inter, Arial, sans-serif"; g.fillStyle = "#999"; g.textAlign = "center";
+  for (let r = 0; r < CFG.bosques; r++) g.fillText("bosque " + (r + 1), 150 + r * cw + cw / 2, 30);
+  g.fillText("promedio", 150 + CFG.bosques * cw + 45, 30);
+  let k = 0; const medias = [];
+  B.forEach((fila, p) => { const y = 40 + p * 52; g.textAlign = "left"; g.fillStyle = "#ccc"; g.font = "12px Inter, Arial, sans-serif"; g.fillText(`Partición ${p + 1}`, 6, y + 22); g.fillStyle = "#888"; g.font = "11px Inter, Arial, sans-serif"; g.fillText(`examen: pliegue ${c.pliegues[p] + 1}`, 6, y + 38);
+    fila.forEach((v, r) => { const x = 150 + r * cw; if (k++ < (n ?? 1e9)) { g.fillStyle = magma(v / 0.9); g.fillRect(x + 2, y + 4, cw - 4, 42); g.fillStyle = v > .45 ? "#111" : "#fff"; g.textAlign = "center"; g.font = "600 12px Inter, Arial, sans-serif"; g.fillText(fmt(v, 3), x + cw / 2, y + 30); } else { g.strokeStyle = "#333"; g.strokeRect(x + 2, y + 4, cw - 4, 42); } });
+    if (k <= (n ?? 1e9)) { const m = fila.reduce((a, b) => a + b, 0) / fila.length; medias.push(m); g.fillStyle = "#ffd54a"; g.textAlign = "center"; g.font = "700 14px Inter, Arial, sans-serif"; g.fillText(fmt(m, 4), 150 + CFG.bosques * cw + 45, y + 30); } });
+  if (medias.length === B.length) { const f = medias.reduce((a, b) => a + b, 0) / medias.length, y = 40 + B.length * 52 + 26; g.textAlign = "right"; g.fillStyle = "#fff"; g.font = "700 16px Inter, Arial, sans-serif";
+    g.fillText(`prob_sitio = promedio de las ${B.length} particiones = ${fmt(f, 4)}`, W - 10, y); }
+  const todas = B.flat();
+  $("#txt10").innerHTML = `<p>Las 40 notas van de <b>${fmt(Math.min(...todas), 3)}</b> a <b>${fmt(Math.max(...todas), 3)}</b>: cada bosque vio otro sorteo de «0» y, en cada partición, otro vecindario de entrenamiento.</p>
+    <p>Promedio final: <b style="color:#ffd54a;font-size:18px">${fmt(c.prob, 4)}</b> (igual a <span class="mono">prediccion_celdas.csv</span>).</p>
+    <p>Percentil en la zona: <b>${fmt(c.percentil, 1)}</b>: supera al ${fmt(c.percentil, 1)} % de las 25 069 celdas.</p>`;
+  $("#tu10").innerHTML = c.clase === "T" ? `es una torre real calificada a ciegas: queda en el percentil <b>${fmt(c.percentil, 0)}</b>${c.percentil >= 90 ? ", dentro del 10 % superior: el modelo la «encontró»." : ", fuera del 10 % superior."}` :
+    c.percentil >= 90 ? `queda en el <b>10 % más alto</b> de la zona: se parece mucho a los lugares donde ya hay torres.` : `queda en el percentil <b>${fmt(c.percentil, 0)}</b>: se parece poco a donde las operadoras ponen torres.`;
+}
+function s10() { pinta10(); }
+$("#play10").onclick = async () => { const t = nuevoToken("s10"); for (let n = 0; n <= 40; n++) { if (!vivo("s10", t)) return; pinta10(n); await sleep(n % 10 === 0 ? 450 : 90); } };
+
+// ═════ 11. mapa de probabilidad ═════════════════════════════════════════
+function pinta11(hasta) {
+  const lim = hasta ?? NC, vis = hasta === undefined ? null : new Set(orden.slice(NC - lim));
+  mapa($("#map11"), i => vis && !vis.has(i) ? "#202020" : magma(pct[i]), {etiquetas: true, extra: (g, e, w) => { if (!$("#tor11").checked) return;
+    torresIdx.forEach(i => { g.fillStyle = pct[i] >= .9 ? "#2ecc71" : "#ff4d4f"; g.strokeStyle = "#000"; g.lineWidth = 1; g.beginPath(); g.arc((M.ix[i] + .5) * e, (M.iy[i] + .5) * e, 4, 0, 7); g.fill(); g.stroke(); }); }});
+}
+function s11() {
+  pinta11();
+  const e = prepararCanvas($("#esc11"), 600, 34); for (let x = 0; x < 560; x++) { e.fillStyle = magma(x / 560); e.fillRect(20 + x, 2, 1, 14); }
+  e.fillStyle = "#aaa"; e.font = "11px Inter, Arial, sans-serif"; e.fillText("percentil 0", 20, 30); e.fillText("50", 295, 30); e.fillText("100 (más probable)", 480, 30);
+  const c = C(), g = prepararCanvas($("#hist11"), 320, 200), nb = 40, h = new Array(nb).fill(0), mxp = Math.max(...M.p);
+  M.p.forEach(p => h[Math.min(nb - 1, Math.floor(nb * p / mxp))]++); const mx = Math.max(...h);
+  h.forEach((v, b) => { g.fillStyle = magma((b + .5) / nb); g.fillRect(10 + b * 7.5, 170 - 150 * v / mx, 6.5, 150 * v / mx); });
+  const xc = 10 + 300 * c.prob / mxp; g.strokeStyle = "#ffd54a"; g.lineWidth = 2; g.beginPath(); g.moveTo(xc, 10); g.lineTo(xc, 172); g.stroke();
+  g.fillStyle = "#ffd54a"; g.font = "600 11px Inter, Arial, sans-serif"; g.fillText("tu celda", Math.min(xc + 4, 270), 22); g.fillStyle = "#999"; g.font = "10px Inter, Arial, sans-serif"; g.fillText("0", 10, 186); g.fillText(fmt(mxp, 2), 290, 186); g.fillText("probabilidad", 130, 198);
+  const enc = torresIdx.filter(i => pct[i] >= .9).length;
+  $("#txt11").innerHTML = `La mayoría de celdas tiene probabilidad baja; pocas pasan de 0,5. Tu celda: <b>${fmt(c.prob, 3)}</b>, percentil <b>${fmt(c.percentil, 1)}</b>.
+    De las ${torresIdx.length} celdas con torre, <b>${enc}</b> (${fmt(100 * enc / torresIdx.length, 0)} %) cayeron en el 10 % superior (puntos verdes) aunque el modelo nunca vio su etiqueta al calificarlas.`;
+}
+$("#tor11").onchange = () => pinta11();
+$("#play11").onclick = async () => { const t = nuevoToken("s11"); for (let n = 0; n <= NC; n += 600) { if (!vivo("s11", t)) return; pinta11(n); await sleep(30); } pinta11(); };
+
+// ═════ 12. recomendación ════════════════════════════════════════════════
+let E12 = 0;
+function pinta12(elegidos, descartes = [], foco = null) {
+  mapa($("#map12"), i => E12 === 0 ? magma(pct[i]) : M.cand[i] ? magma(pct[i]) : "#262626", {etiquetas: true, extra: (g, e) => {
+    torresIdx.forEach(i => { g.fillStyle = "#fff"; g.beginPath(); g.arc((M.ix[i] + .5) * e, (M.iy[i] + .5) * e, 2.2, 0, 7); g.fill(); });
+    descartes.forEach(i => { g.strokeStyle = "#ff4d4f"; g.lineWidth = 1.5; const x = (M.ix[i] + .5) * e, y = (M.iy[i] + .5) * e; g.beginPath(); g.moveTo(x - 4, y - 4); g.lineTo(x + 4, y + 4); g.moveTo(x + 4, y - 4); g.lineTo(x - 4, y + 4); g.stroke(); });
+    (elegidos || []).forEach((i, r) => { const x = (M.ix[i] + .5) * e, y = (M.iy[i] + .5) * e; g.strokeStyle = "rgba(255,213,74,.7)"; g.setLineDash([4, 3]); g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 15 * e, 0, 7); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#ffd54a"; g.strokeStyle = "#000"; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#111"; g.font = "700 10px Inter, Arial, sans-serif"; g.textAlign = "center"; g.fillText(r + 1, x, y + 3.5); g.textAlign = "left"; });
+    if (foco !== null) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc((M.ix[foco] + .5) * e, (M.iy[foco] + .5) * e, 12, 0, 7); g.stroke(); } }});
+  $("#lista12").innerHTML = (elegidos || []).map((i, r) => `<div style="padding:4px 0;border-bottom:1px solid #333"><b style="color:#ffd54a">#${r + 1}</b> celda ${i} · ${D.parr[M.pa[i]][0]} · prob <b>${fmt(M.p[i], 3)}</b> · percentil ${fmt(100 * pct[i], 0)} · déficit ${M.def[i]} %</div>`).join("") || `<span class="nota">Pulsa «Elegir los 15».</span>`;
+}
+function s12() {
+  botones("#etapas12", 2, i => ["a) Toda la zona", "b) Solo candidatas"][i], E12, i => { E12 = i; s12(); }); pinta12(E12 ? D.elegidos : null);
+  const c = C(), cand = M.cand[c.id], r = D.elegidos.indexOf(c.id);
+  $("#tu12").innerHTML = r >= 0 ? `es el sitio recomendado <b>nº ${r + 1}</b>: déficit 4G de ${c.deficit} %, a ${fmt(c.dist_rb)} m de la radiobase más cercana y la mayor probabilidad entre las ${fmt(D.n_cand)} candidatas.` :
+    cand ? `es candidata (déficit ${c.deficit} %, a ${fmt(c.dist_rb)} m de una torre) pero no quedó entre las 15.` :
+    `no es candidata: ${c.deficit < 50 ? `su déficit 4G es ${c.deficit} % (&lt; 50 %)` : ""}${c.deficit < 50 && c.dist_rb <= 1000 ? " y " : ""}${c.dist_rb <= 1000 ? `está a ${fmt(c.dist_rb)} m de una radiobase (≤ 1 km)` : ""}. El filtro la descarta sin importar su probabilidad.`;
+}
+$("#play12").onclick = async () => { const t = nuevoToken("s12"); E12 = 1; botones("#etapas12", 2, i => ["a) Toda la zona", "b) Solo candidatas"][i], 1, i => { E12 = i; s12(); });
+  const sel = [], des = [], prob = i => M.p[i]; const lista = [...D.elegidos, ...D.descartes].sort((a, b) => prob(b) - prob(a)); const xy = i => [M.ix[i], M.iy[i]];
+  for (const i of lista) { if (!vivo("s12", t) || sel.length === 15) break; const ok = D.elegidos.includes(i); (ok ? sel : des).push(i); if (ok || des.length % 4 === 0) { pinta12(sel, des, i); await sleep(ok ? 650 : 60); } }
+  pinta12(sel, des); };
+
+// ═════ 13. modelo final ═════════════════════════════════════════════════
+function s13() {
+  const imp = Object.entries(D.imp_final).sort((a, b) => b[1] - a[1]), W = 900, H = imp.length * 22 + 10, g = prepararCanvas($("#imp13"), W, H), mx = imp[0][1];
+  imp.forEach(([f, v], j) => { const y = 5 + j * 22; g.fillStyle = "#ccc"; g.font = "12px Inter, Arial, sans-serif"; g.textAlign = "right"; g.fillText(nom(f), 250, y + 14); g.textAlign = "left";
+    g.fillStyle = j < 2 ? "#ffd54a" : "#5b8def"; g.fillRect(260, y + 3, 560 * v / mx, 15); g.fillStyle = "#ddd"; g.fillText(fmt(100 * v, 1) + " %", 266 + 560 * v / mx, y + 14); });
+  $("#receta13").innerHTML = `<p><b>Etiqueta:</b> 1 = torre o vecina a ≤ ${CFG.radio_positivo_m} m; 0 = a más de ${CFG.buffer_negativos_m} m de toda radiobase.</p>
+    <p><b>Validación / predicción:</b> ${D.n_bloques} bloques de 2 km → ${CFG.pliegues} pliegues, ${CFG.particiones} particiones, franja de ${CFG.buffer} m.</p>
+    <p><b>Cada bosque:</b> todos los «1» + igual nº de «0» al azar; ${CFG.n_estimators} árboles, bootstrap, ${CFG.max_features === "sqrt" ? `√${D.pred.length} ≈ ${Math.floor(Math.sqrt(D.pred.length))}` : CFG.max_features} variables por nodo, hoja ≥ ${CFG.min_samples_leaf}, sin límite de profundidad.</p>
+    <p><b>Nota de una celda:</b> promedio de ${CFG.bosques} bosques × ${CFG.particiones} particiones que no vieron su zona.</p>
+    <p><b>Recomendación:</b> déficit 4G ≥ 50 %, &gt; 1 km de una torre, separación 1,5 km → 15 sitios.</p>
+    <p class="nota">La importancia de Gini mide cuánto baja la impureza, en total, cada vez que una variable se usa en una pregunta; las dos amarillas son las del árbol de juguete del paso 7.</p>`;
+}
+
+function todo() {
+  document.querySelectorAll("#selCelda button").forEach(b => b.classList.toggle("on", +b.dataset.i === CEL));
+  Object.keys(tokens).forEach(k => tokens[k]++); PASO8 = -1; K3 = null;
+  s1(); s2(); s3(); s4(); s5(); s6(); s7(); s8(); s9(); s10(); s11(); s12(); s13();
+}
+todo();
+</script>
+</body>
+</html>
