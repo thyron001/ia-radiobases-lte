@@ -1,0 +1,33 @@
+{
+ "conjunto": "ConVias_10_b",
+ "predictores": [
+  "tpi_1000m",
+  "prominencia_2km_m",
+  "bajo_cumbre_2km_m",
+  "poblacion",
+  "poblacion_2km",
+  "poblacion_5km",
+  "pendiente_media_500m",
+  "long_vias_500m_b",
+  "long_vias_1km_b",
+  "long_vias_2km_b"
+ ],
+ "etiqueta_sin_ratio": {
+  "buffer_negativos_m": 500,
+  "radio_positivo_m": 250
+ },
+ "ratio_negativos": 1,
+ "prediccion": {
+  "bosques": 10,
+  "particiones": 4,
+  "buffer_m": 500
+ },
+ "rf_final": {
+  "n_estimators": 300,
+  "max_depth": null,
+  "min_samples_leaf": 10,
+  "max_features": "sqrt",
+  "class_weight": null
+ },
+ "repeticiones_final": 20
+}
