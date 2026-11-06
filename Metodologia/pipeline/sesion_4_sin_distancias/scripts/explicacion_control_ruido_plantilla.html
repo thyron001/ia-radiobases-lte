@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>El control de ruido</title>
+<style>
+  :root { --T:#ff4d4f; --V:#ff9f43; --G:#5a5a5a; --N:#3fa7d6; --fondo:#1f1f1f; --panel:#262626; --borde:#333; --ok:#2ecc71; --amar:#ffd54a; --malo:#e05252; --gris:#8a8a8a; }
+  * { box-sizing:border-box; }
+  body { background:var(--fondo); color:#fff; font-family:Inter, system-ui, Arial; margin:0; }
+  main { padding:0 20px 60px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:23px; margin:22px 0 4px; }
+  h2 { font-size:19px; margin:0 0 6px; display:flex; gap:10px; align-items:baseline; }
+  h2 .num { background:var(--amar); color:#111; border-radius:8px; padding:1px 9px; font-size:15px; }
+  h3 { font-size:12px; color:#9a9a9a; text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; font-weight:600; }
+  .sub { color:#a8a8a8; font-size:14px; margin-bottom:16px; line-height:1.65; max-width:1050px; }
+  .sub b { color:#ddd; }
+  section { margin:34px 0 0; scroll-margin-top:70px; }
+  .fila { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:12px; }
+  .panel { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; min-width:0; }
+  .txt { font-size:14px; line-height:1.72; color:#ddd; }
+  .txt b { color:#fff; } .txt p { margin:0 0 10px; }
+  .mono, code { font-family:Consolas, monospace; font-size:12.5px; color:#d6d6d6; }
+  .chip { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+  .idea { background:#2d2a1c; border:1px solid #5c5220; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.65; color:#f1e7b8; margin-top:10px; }
+  .idea b { color:#ffe680; }
+  .ojo { background:#2c1e1e; border:1px solid #5c2b2b; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.65; color:#f3d0d0; margin-top:10px; }
+  .ojo b { color:#ffb3b3; }
+  button { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:6px 11px; cursor:pointer; font:inherit; font-size:13px; }
+  button:hover { background:#3e3e3e; } button.on { background:var(--amar); color:#111; border-color:var(--amar); font-weight:600; }
+  button.play { background:#1f6feb; border-color:#1f6feb; } button.play:hover { background:#3b82f6; }
+  .ctrl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:#ccc; margin:0 0 10px; }
+  .ctrl label { display:flex; gap:6px; align-items:center; }
+  input[type=range] { accent-color:var(--amar); }
+  select, input[type=search] { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:5px 8px; font:inherit; font-size:13px; }
+  table { border-collapse:collapse; font-size:12.5px; width:100%; }
+  th, td { padding:5px 7px; border-bottom:1px solid #333; text-align:right; white-space:nowrap; }
+  th { color:#9a9a9a; font-weight:600; position:sticky; top:0; background:#262626; }
+  td:first-child, th:first-child { text-align:left; }
+  .tabla { overflow:auto; max-height:460px; border-radius:8px; }
+  .leyenda { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:#bbb; margin-top:8px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .kpi { background:#1f1f1f; border:1px solid #333; border-radius:10px; padding:10px 12px; }
+  .kpi .n { font-size:24px; font-weight:700; } .kpi .t { font-size:12px; color:#aaa; line-height:1.45; }
+  .formula { font-family:Consolas, monospace; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:13px; color:#eee; margin:8px 0; display:inline-block; }
+  .nota { font-size:12.5px; color:#999; line-height:1.55; margin-top:8px; }
+  #barra { position:sticky; top:0; z-index:20; background:rgba(25,25,25,.96); backdrop-filter:blur(6px); border-bottom:1px solid #333; padding:9px 20px; }
+  #barra .in { max-width:1280px; margin:0 auto; display:flex; gap:4px; flex-wrap:wrap; }
+  #barra a { font-size:11.5px; color:#bbb; text-decoration:none; border:1px solid #3a3a3a; border-radius:999px; padding:2px 9px; }
+  #barra a:hover { background:#3a3a3a; color:#fff; }
+  svg text { font-family:Inter, system-ui, Arial; }
+  td.cambio { background:rgba(255,213,74,.14); }
+  tr.torre td:first-child { color:var(--T); font-weight:600; }
+  /* tarjetas de variables */
+  .filtros { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:12px; }
+  .card { background:#1f1f1f; border:1px solid #333; border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.6; color:#ddd; }
+  .card .nom { font-family:Consolas, monospace; font-size:13.5px; color:#fff; font-weight:700; word-break:break-all; }
+  .card .gr { font-size:11px; color:#999; text-transform:uppercase; letter-spacing:.04em; }
+  .card .cab { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin-bottom:6px; }
+  .card .lbl { color:#9a9a9a; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; margin-top:8px; }
+  .card .num { font-family:Consolas, monospace; font-size:12px; color:#ccc; }
+  .tag { display:inline-block; font-size:11px; border-radius:999px; padding:2px 8px; font-weight:600; white-space:nowrap; }
+  .tag.dentro { background:rgba(46,204,113,.18); color:var(--ok); border:1px solid rgba(46,204,113,.5); }
+  .tag.fuera { background:rgba(224,82,82,.15); color:#ff8f8f; border:1px solid rgba(224,82,82,.5); }
+  .tag.excl { background:rgba(138,138,138,.15); color:#bbb; border:1px solid #555; }
+  .op { margin-top:8px; border-left:3px solid var(--gris); padding:2px 0 2px 10px; }
+  .op.si { border-color:var(--ok); } .op.quiza { border-color:var(--amar); } .op.no { border-color:var(--malo); }
+  .op .v { font-weight:700; font-size:12px; }
+  .op.si .v { color:var(--ok); } .op.quiza .v { color:var(--amar); } .op.no .v { color:#ff8f8f; }
+  .barra-mini { height:6px; border-radius:3px; background:#333; position:relative; margin-top:4px; }
+  .barra-mini span { position:absolute; top:0; height:6px; border-radius:3px; }
+  #tip { position:fixed; pointer-events:none; background:#111; border:1px solid #444; border-radius:8px; padding:7px 9px; font-size:12px; line-height:1.5; color:#eee; display:none; z-index:50; max-width:280px; }
+  @media (max-width:700px) { main { padding:0 12px 40px; } #barra { padding:8px 12px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="barra"><div class="in">
+  <a href="#s1">1 · La pregunta</a><a href="#s2">2 · El ruido</a><a href="#s3">3 · Barajar</a><a href="#s4">4 · 25 medidas</a>
+  <a href="#s5">5 · La regla</a><a href="#s6">6 · Límites</a><a href="#s7">7 · Las variables</a>
+</div></div>
+<div id="tip"></div>
+<main>
+<h1>El control de ruido · cómo se eligieron las <span class="nElegidas"></span> variables del modelo</h1>
+<div class="sub">
+  De las <b class="nPartida"></b> variables candidatas, el modelo de la sesión 4 usa solo <b class="nElegidas"></b>. Nadie las eligió a mano:
+  salieron de una prueba contra una <b>columna de números al azar</b>, el «control de ruido». Esta página explica esa prueba paso a paso
+  con <b>datos reales</b>. El script <span class="mono">explicacion_control_ruido_html.py</span> vuelve a correr la prueba de la simulación S13 con las
+  mismas semillas y comprueba que da lo mismo que <span class="mono">importancia_S13.csv</span>.
+  Al final, en la sección 7, está cada variable del dataset explicada en palabras sencillas, con mi opinión sobre si debería importar.
+</div>
+
+<!-- 1 ─────────────────────────────────────────────────────────────── -->
+<section id="s1">
+  <h2><span class="num">1</span> La pregunta: ¿qué variables le sirven al modelo?</h2>
+  <div class="sub">Tenemos <b class="nPartida"></b> columnas que describen cada celda de 100 m: terreno, visibilidad, población, puntos de interés,
+  hidrografía y contexto. Darle todas al Random Forest parece lo más seguro, pero no lo es.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 420px">
+      <p><b>Más variables no es mejor.</b> Solo hay <b class="nTorres"></b> celdas con torre. Con tan pocos ejemplos, un árbol siempre encuentra
+      <i>alguna</i> columna que, por pura casualidad, separa bien esas pocas celdas. El árbol aprende esa casualidad y en celdas nuevas falla.
+      Las variables inútiles no son neutras: le dan al modelo más oportunidades de equivocarse con confianza.</p>
+      <p><b>¿Y la importancia que da scikit-learn?</b> El Random Forest trae una medida de importancia (la de <b>Gini</b>): suma cuánto
+      ayudó cada variable a separar 1 y 0 <i>durante el entrenamiento</i>. Tiene dos defectos. Mide lo que pasó con los datos que el modelo ya vio,
+      no con celdas nuevas. Y favorece a las variables con muchos valores distintos, porque tienen más cortes posibles donde «acertar» por casualidad.</p>
+    </div>
+    <div class="panel" style="flex:1 1 420px">
+      <h3>Lo que Gini le da al ruido</h3>
+      <div class="kpis" id="kpiGini"></div>
+      <div class="idea" id="ideaGini"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────────────────────── -->
+<section id="s2">
+  <h2><span class="num">2</span> El control de ruido: una variable que sabemos que no sirve</h2>
+  <div class="sub">La idea es de sentido común: si quiero saber si una variable aporta, la comparo con una que <b>sé</b> que no aporta.
+  Esa es <span class="mono">control_ruido</span>.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 420px">
+      <p><b>Cómo se fabrica.</b> En <span class="mono">modelo_sitios_comun.cargar()</span> se sortea un número al azar para cada una de las
+      <b class="nCeldas"></b> celdas, de una campana normal (media 0, desviación 1) con la semilla 42:</p>
+      <div class="formula">df["control_ruido"] = rng.normal(0, 1, len(df))</div>
+      <p>Ese número no tiene nada que ver con la celda: ni con su altura, ni con su gente, ni con si hay una torre. Es como tirar un dado por cada celda.</p>
+      <p><b>Para qué sirve.</b> Se mete en el modelo junto con las demás variables, como si fuera una más. Luego se mide la importancia de todas
+      <i>de la misma forma</i>. El ruido marca la <b>importancia que una variable consigue sin aportar nada</b>, solo por estar ahí.
+      Si una variable real no supera claramente al ruido, no hay evidencia de que sirva.</p>
+    </div>
+    <div class="panel" style="flex:1 1 420px">
+      <h3>El ruido en las celdas con torre y en el fondo</h3>
+      <svg id="histRuido" viewBox="0 0 520 230" width="100%"></svg>
+      <div class="leyenda"><span><span class="chip" style="background:var(--T)"></span>Celdas con torre</span>
+        <span><span class="chip" style="background:var(--N)"></span>Fondo (a más de 500 m de una torre)</span></div>
+      <div class="nota">El ruido sale de la misma campana en todas las celdas: no distingue dónde hay torre. Las dos medianas no son iguales
+      solo porque hay pocas celdas con torre (con <span class="nTorres"></span> números al azar, la mediana se mueve bastante). Eso mismo es lo que puede
+      «engañar» a un árbol: con pocos casos, el azar parece un patrón. Cualquier «importancia» que el modelo le dé al ruido es casualidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────────────────────── -->
+<section id="s3">
+  <h2><span class="num">3</span> Cómo se mide la importancia: barajar una columna y ver cuánto empeora</h2>
+  <div class="sub">La importancia por <b>permutación</b> se mide en celdas que el modelo <b>no vio</b>. La pregunta es: si le borro a la variable
+  su información, ¿cuánto peor predice? «Borrar» significa <b>barajar</b> la columna, como un mazo de cartas: los valores siguen siendo los
+  mismos, pero cada celda recibe el de otra celda al azar.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 380px">
+      <p><b>Paso a paso (pliegue 0, datos reales):</b></p>
+      <p>1. La zona está cortada en bloques de 2 km repartidos en 5 pliegues. Se entrenan <b class="nRep"></b> bosques con los pliegues 1–4
+      (<b id="entPos"></b> positivos y <b id="entNeg"></b> pseudo-ausencias por bosque).</p>
+      <p>2. Se califican las <b id="nEv0"></b> celdas de examen del pliegue 0 (<b id="nTor0"></b> con torre). Con esas probabilidades se calcula el
+      <b>AUC</b>: la probabilidad de que una celda con torre quede por encima de una del fondo. 0,5 es azar y 1 es perfecto.
+      Aquí da <b id="auc0"></b>.</p>
+      <p>3. Se baraja <i>una</i> columna en esas celdas, se vuelve a calificar sin reentrenar y se calcula otra vez el AUC.</p>
+      <p>4. La <b>caída</b> es <span class="mono">AUC original − AUC barajado</span>. Si la variable importaba, el modelo se confunde y el AUC baja.
+      Si no importaba, el AUC casi no cambia.</p>
+    </div>
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl">
+        <span>Variable a barajar:</span>
+        <span id="botonesVar"></span>
+        <button id="btnBarajar" class="play">▶ Barajar</button>
+      </div>
+      <div class="tabla" style="max-height:none"><table id="tablaEj"></table></div>
+      <div class="kpis" style="margin-top:12px" id="kpiEj"></div>
+      <div class="nota">Muestra de 12 celdas del examen: las torres del pliegue (en rojo) y celdas del fondo con probabilidad alta, media y baja.
+      El AUC se calcula con las <span class="nEv0b"></span> celdas, no solo con estas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────────────────────── -->
+<section id="s4">
+  <h2><span class="num">4</span> Una barajada no basta: 5 pliegues × 5 barajadas = 25 medidas por variable</h2>
+  <div class="sub">Cada barajada es un sorteo, y cada pliegue tiene pocas torres (de <b id="torMin"></b> a <b id="torMax"></b>). Una sola medida sería muy
+  ruidosa. Por eso se baraja <b>5 veces</b> en cada uno de los <b>5 pliegues</b>. Cada variable tiene 25 caídas: se reportan su
+  <b>media</b> y su <b>desviación</b>. Cada punto del gráfico es una de esas 25 medidas, y la raya blanca es la media.</div>
+  <div class="panel">
+    <div class="ctrl">
+      <label><input type="checkbox" id="chkPuntos" checked /> Mostrar las 25 medidas</label>
+      <label>Ordenar por <select id="selOrden"><option value="media">media de la caída</option><option value="gana">veces que gana al ruido</option><option value="gini">importancia de Gini</option></select></label>
+    </div>
+    <div style="overflow-x:auto"><svg id="strip" width="100%" style="min-width:880px"></svg></div>
+    <div class="leyenda">
+      <span><span class="chip" style="background:var(--ok)"></span>Supera el umbral: entra al modelo</span>
+      <span><span class="chip" style="background:var(--malo)"></span>No lo supera: sale</span>
+      <span><span class="chip" style="background:var(--amar)"></span>control_ruido</span>
+      <span>┆ línea amarilla = umbral (media del ruido + 1 desviación del ruido)</span>
+    </div>
+    <div class="nota">Una caída negativa significa que barajar la variable <i>mejoró</i> un poco el AUC. Es otra señal de que esa variable no aportaba.</div>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────────────────────── -->
+<section id="s5">
+  <h2><span class="num">5</span> La regla: entra la variable que le gana al ruido con margen</h2>
+  <div class="sub">En <span class="mono">entrenar_modelo_sitios.py</span> (tanda 3) la regla es una sola línea. Se queda la variable cuya caída media
+  supera la caída media del ruido <b>más una desviación del ruido</b>. La desviación da un margen: no basta con ganarle al ruido por poco,
+  porque el ruido también varía de una medida a otra.</div>
+  <div class="fila">
+    <div class="panel" style="flex:1 1 380px">
+      <div class="formula" id="formUmbral"></div>
+      <div class="ctrl" style="margin-top:10px">
+        <label>¿Y si el margen fuera otro? <input type="range" id="rngK" min="0" max="3" step="0.5" value="1" /></label>
+        <b id="lblK"></b>
+      </div>
+      <div class="kpis" id="kpiUmbral"></div>
+      <div class="txt" style="margin-top:12px" id="txtUmbral"></div>
+    </div>
+    <div class="panel" style="flex:1 1 520px">
+      <h3>Antes y después de la selección</h3>
+      <div class="kpis" id="kpiSel"></div>
+      <div class="txt" style="margin-top:12px">
+        <p>S13 usa las <span class="nPartida"></span> variables más el ruido. S14 repite exactamente lo mismo, pero solo con las que pasaron (y el ruido).
+        El AUC sube un poco: quitar variables que no aportaban <b>no hizo perder nada</b>, y el modelo quedó más simple y fácil de explicar.
+        Después, S16 cambió los positivos a 250 m con esas mismas variables y es la base del modelo final. El modelo final
+        (<span class="mono">config_final.json</span>) ya no lleva la columna de ruido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────────────────────── -->
+<section id="s6">
+  <h2><span class="num">6</span> Lo que la prueba sí dice y lo que no</h2>
+  <div class="sub">El control de ruido es una regla objetiva y fácil de defender ante un tribunal. Pero tiene límites que conviene conocer
+  antes de escribirla en la memoria.</div>
+  <div class="fila" id="limites"></div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────────────────────── -->
+<section id="s7">
+  <h2><span class="num">7</span> Cada variable del dataset, en palabras sencillas</h2>
+  <div class="sub">Todas las columnas de <span class="mono">dataset_periurbano_100m.csv</span>. Para las candidatas se muestra la mediana en las
+  <b class="nTorres"></b> celdas con torre frente al fondo (celdas a más de 500 m de una torre) y el resultado de la prueba del ruido.
+  La parte <b>«Mi opinión»</b> es eso: un juicio sobre si la variable <i>debería</i> importar para ubicar una radiobase, más allá de lo que dijo
+  la prueba. <span style="color:var(--ok)">■ sí</span> · <span style="color:var(--amar)">■ quizá</span> · <span style="color:#ff8f8f">■ no</span>.</div>
+  <div class="filtros" id="filtros"></div>
+  <div class="ctrl"><input type="search" id="buscar" placeholder="Buscar variable…" style="min-width:220px" /> <span id="cuenta" class="nota" style="margin:0"></span></div>
+  <div class="grid" id="tarjetas"></div>
+</section>
+</main>
+
+<script>
+const D = /*__DATOS__*/null;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const es = (v, n = 3) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : Number(v).toLocaleString("es-EC", { minimumFractionDigits: n, maximumFractionDigits: n });
+const esN = (v, n = 0) => Number(v).toLocaleString("es-EC", { maximumFractionDigits: n });
+const media = a => a.reduce((s, x) => s + x, 0) / a.length;
+const desv = a => { const m = media(a); return Math.sqrt(media(a.map(x => (x - m) ** 2))); };
+const tip = $("#tip");
+function verTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function ocultarTip() { tip.style.display = "none"; }
+
+const RUIDO = "control_ruido";
+const CANDIDATAS = D.pred.filter(c => c !== RUIDO);
+const M = {}, S = {}, GANA = {};
+for (const c of D.pred) { M[c] = media(D.caidas[c]); S[c] = desv(D.caidas[c]); }
+for (const c of D.pred) GANA[c] = D.caidas[c].filter((x, i) => x > D.caidas[RUIDO][i]).length;
+const umbral = k => M[RUIDO] + k * S[RUIDO];
+const ELEG = new Set(D.elegidas);
+
+$$(".nPartida").forEach(e => e.textContent = CANDIDATAS.length);
+$$(".nElegidas").forEach(e => e.textContent = D.elegidas.length);
+$$(".nTorres").forEach(e => e.textContent = D.n_torres);
+$$(".nCeldas").forEach(e => e.textContent = esN(D.n_celdas));
+$$(".nRep").forEach(e => e.textContent = D.config.repeticiones);
+
+// 1 · Gini ---------------------------------------------------------------
+(function () {
+  const g = D.gini, ordenG = CANDIDATAS.slice().sort((a, b) => g[a] - g[b]);
+  const debajo = ordenG.filter(c => g[c] < g[RUIDO]);
+  const rankRuidoPerm = D.pred.slice().sort((a, b) => M[b] - M[a]).indexOf(RUIDO) + 1;
+  $("#kpiGini").innerHTML = `
+    <div class="kpi"><div class="n">${es(g[RUIDO], 4)}</div><div class="t">importancia de Gini del <b>ruido</b>: el bosque sí lo usó para cortar</div></div>
+    <div class="kpi"><div class="n">${debajo.length}</div><div class="t">variables reales con <b>menos</b> Gini que el ruido</div></div>
+    <div class="kpi"><div class="n">${rankRuidoPerm}.º</div><div class="t">puesto del ruido entre ${D.pred.length} por permutación</div></div>`;
+  $("#ideaGini").innerHTML = `Aunque el ruido no sirve para nada, los árboles lo usaron en algunos cortes y Gini le da <b>${es(g[RUIDO], 4)}</b>, no cero.
+    Gini nunca dice «cero» para una columna que el árbol tocó, así que con Gini solo no se sabe <b>dónde empieza el «no sirve»</b>.
+    Hace falta una vara de medir: una variable que <i>sabemos</i> inútil. Y hay que medir en celdas que el modelo no vio. Eso es la permutación con control de ruido.`;
+})();
+
+// 2 · histograma del ruido ------------------------------------------------
+(function () {
+  const v = D.variables[RUIDO];
+  const svg = $("#histRuido");
+  // densidad normal teórica + medianas reales
+  const W = 520, H = 230, x0 = 40, x1 = 500, y0 = 190, y1 = 20;
+  const X = z => x0 + (z + 3.5) / 7 * (x1 - x0);
+  let p = "";
+  for (let z = -3.5; z <= 3.5; z += .05) p += `${p ? "L" : "M"}${X(z).toFixed(1)},${(y0 - Math.exp(-z * z / 2) * (y0 - y1)).toFixed(1)}`;
+  let h = `<path d="${p}" fill="none" stroke="#3fa7d6" stroke-width="3"/>`;
+  h += `<path d="${p}" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+  for (let z = -3; z <= 3; z++) h += `<line x1="${X(z)}" x2="${X(z)}" y1="${y0}" y2="${y0 + 5}" stroke="#666"/><text x="${X(z)}" y="${y0 + 18}" fill="#999" font-size="11" text-anchor="middle">${z}</text>`;
+  h += `<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#555"/>`;
+  if (v) {
+    h += `<line x1="${X(v.med_torre)}" x2="${X(v.med_torre)}" y1="${y1}" y2="${y0}" stroke="#ff4d4f" stroke-width="1.5"/>`;
+    h += `<line x1="${X(v.med_fondo)}" x2="${X(v.med_fondo)}" y1="${y1}" y2="${y0}" stroke="#3fa7d6" stroke-width="1.5"/>`;
+    h += `<text x="${X(Math.max(v.med_torre, v.med_fondo)) + 6}" y="${y1 + 12}" fill="#ccc" font-size="11.5">medianas: torre ${es(v.med_torre, 2)} · fondo ${es(v.med_fondo, 2)}</text>`;
+  }
+  h += `<text x="${(x0 + x1) / 2}" y="${H - 2}" fill="#999" font-size="11" text-anchor="middle">valor de control_ruido</text>`;
+  svg.innerHTML = h;
+})();
+
+// 3 · ejemplo de barajado ----------------------------------------------------
+(function () {
+  const E = D.ejemplo, P0 = D.pliegues[0];
+  $("#entPos").textContent = esN(P0.n_ent_pos); $("#entNeg").textContent = esN(P0.n_ent_neg);
+  $("#nEv0").textContent = esN(P0.n_ev); $$(".nEv0b").forEach(e => e.textContent = esN(P0.n_ev));
+  $("#nTor0").textContent = P0.n_torres;
+  const tor = D.pliegues.map(q => q.n_torres); $("#torMin").textContent = Math.min(...tor); $("#torMax").textContent = Math.max(...tor); $("#auc0").textContent = es(P0.auc_base);
+  const vars = Object.keys(E.var);
+  let actual = vars[0], barajado = false;
+  $("#botonesVar").innerHTML = vars.map(c => `<button data-v="${c}">${c}</button>`).join(" ");
+  $$("#botonesVar button").forEach(b => b.onclick = () => { actual = b.dataset.v; barajado = false; pintar(); });
+  $("#btnBarajar").onclick = () => { barajado = !barajado; pintar(); };
+  function pintar() {
+    $$("#botonesVar button").forEach(b => b.classList.toggle("on", b.dataset.v === actual));
+    $("#btnBarajar").textContent = barajado ? "↺ Deshacer" : "▶ Barajar";
+    const V = E.var[actual];
+    let h = `<tr><th>Celda</th><th>Parroquia</th><th>¿Torre?</th><th>${actual}</th><th>Prob. original</th><th>Prob. con la columna barajada</th><th>Cambio</th></tr>`;
+    E.id_celda.forEach((id, i) => {
+      const val = barajado ? V.despues[i] : V.antes[i];
+      const p = barajado ? V.p_despues[i] : E.p_base[i];
+      const d = barajado ? V.p_despues[i] - E.p_base[i] : null;
+      h += `<tr class="${E.y[i] ? "torre" : ""}"><td>${id}</td><td>${E.parroquia[i]}</td><td>${E.y[i] ? "sí" : "no"}</td>
+        <td class="${barajado ? "cambio" : ""}">${es(val, 2)}</td><td>${es(E.p_base[i], 3)}</td>
+        <td>${barajado ? es(p, 3) : "—"}</td><td style="color:${d === null ? "#777" : d < 0 ? "#ff8f8f" : d > 0 ? "#8fe3b0" : "#aaa"}">${d === null ? "—" : (d > 0 ? "+" : "") + es(d, 3)}</td></tr>`;
+    });
+    $("#tablaEj").innerHTML = h;
+    const caida = P0.auc_base - V.auc_despues;
+    $("#kpiEj").innerHTML = `
+      <div class="kpi"><div class="n">${es(P0.auc_base)}</div><div class="t">AUC original del pliegue 0</div></div>
+      <div class="kpi"><div class="n">${barajado ? es(V.auc_despues) : "?"}</div><div class="t">AUC con <span class="mono">${actual}</span> barajada (1.ª barajada)</div></div>
+      <div class="kpi"><div class="n" style="color:${barajado ? (caida > umbral(1) ? "var(--ok)" : "var(--malo)") : "#fff"}">${barajado ? es(caida, 4) : "?"}</div><div class="t">caída del AUC = importancia de esta medida</div></div>`;
+  }
+  pintar();
+})();
+
+// 4 · gráfico de las 25 medidas ------------------------------------------------
+const colorVar = c => c === RUIDO ? "#ffd54a" : (M[c] > umbral(1) ? "#2ecc71" : "#e05252");
+function strip() {
+  const ordenPor = $("#selOrden").value, puntos = $("#chkPuntos").checked;
+  const clave = { media: c => M[c], gana: c => GANA[c] + M[c] * 1e-3, gini: c => D.gini[c] }[ordenPor];
+  const vars = D.pred.slice().sort((a, b) => clave(b) - clave(a));
+  const todas = D.pred.flatMap(c => D.caidas[c]);
+  const lo = Math.min(...todas), hi = Math.max(...todas);
+  const W = 1200, izq = 190, der = 150, fila = 19, top = 26, H = top + vars.length * fila + 26;
+  const X = v => izq + (v - lo) / (hi - lo) * (W - izq - der);
+  const svg = $("#strip");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let h = "";
+  for (let t = Math.ceil(lo * 50) / 50; t <= hi; t += .02) h += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - 22}" stroke="#2f2f2f"/><text x="${X(t)}" y="${H - 8}" fill="#888" font-size="11" text-anchor="middle">${es(t, 2)}</text>`;
+  h += `<line x1="${X(0)}" x2="${X(0)}" y1="${top - 6}" y2="${H - 22}" stroke="#666"/>`;
+  h += `<line x1="${X(umbral(1))}" x2="${X(umbral(1))}" y1="${top - 10}" y2="${H - 22}" stroke="#ffd54a" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+  h += `<text x="${X(umbral(1)) + 4}" y="${top - 12}" fill="#ffd54a" font-size="11">umbral ${es(umbral(1), 4)}</text>`;
+  h += `<text x="${W - der + 10}" y="${top - 12}" fill="#999" font-size="11">media ± desv. · gana al ruido</text>`;
+  vars.forEach((c, i) => {
+    const y = top + i * fila + fila / 2, col = colorVar(c);
+    h += `<g data-c="${c}" class="filaStrip"><rect x="0" y="${y - fila / 2}" width="${W}" height="${fila}" fill="transparent"/>`;
+    h += `<text x="${izq - 8}" y="${y + 4}" fill="${c === RUIDO ? "#ffd54a" : "#ddd"}" font-size="12" text-anchor="end" font-family="Consolas, monospace">${c}</text>`;
+    h += `<line x1="${X(M[c] - S[c])}" x2="${X(M[c] + S[c])}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`;
+    if (puntos) D.caidas[c].forEach(v => h += `<circle cx="${X(v)}" cy="${y + (Math.random() - .5) * 8}" r="2.3" fill="${col}" fill-opacity=".75"/>`);
+    h += `<line x1="${X(M[c])}" x2="${X(M[c])}" y1="${y - 7}" y2="${y + 7}" stroke="#fff" stroke-width="2.5"/>`;
+    h += `<text x="${W - der + 10}" y="${y + 4}" fill="#bbb" font-size="11.5" font-family="Consolas, monospace">${es(M[c], 4)} ± ${es(S[c], 3)} · ${c === RUIDO ? "—" : GANA[c] + "/25"}</text></g>`;
+  });
+  svg.innerHTML = h;
+  $$(".filaStrip").forEach(g => {
+    g.onmousemove = e => { const c = g.dataset.c;
+      verTip(e, `<b class="mono">${c}</b><br>caída media ${es(M[c], 4)} · desv. ${es(S[c], 4)}<br>Gini ${es(D.gini[c], 4)}<br>` +
+        (c === RUIDO ? "es el control" : `gana al ruido en ${GANA[c]} de 25 medidas emparejadas<br>${M[c] > umbral(1) ? "✔ entra al modelo" : "✘ sale del modelo"}`)); };
+    g.onmouseleave = ocultarTip;
+  });
+}
+$("#chkPuntos").onchange = strip; $("#selOrden").onchange = strip;
+strip();
+
+// 5 · regla y control deslizante -------------------------------------------------
+(function () {
+  $("#formUmbral").innerHTML = `umbral = media(ruido) + 1 × desv(ruido)<br>       = ${es(M[RUIDO], 4)} + ${es(S[RUIDO], 4)} = <b style="color:var(--amar)">${es(umbral(1), 4)}</b>`;
+  function pintar() {
+    const k = +$("#rngK").value, u = umbral(k);
+    const pasan = CANDIDATAS.filter(c => M[c] > u);
+    $("#lblK").textContent = `media + ${es(k, 1)} desv.`;
+    const nuevas = pasan.filter(c => !ELEG.has(c)), perdidas = D.elegidas.filter(c => M[c] <= u);
+    $("#kpiUmbral").innerHTML = `<div class="kpi"><div class="n">${es(u, 4)}</div><div class="t">umbral</div></div>
+      <div class="kpi"><div class="n">${pasan.length}</div><div class="t">variables que pasan (de ${CANDIDATAS.length})</div></div>`;
+    $("#txtUmbral").innerHTML = k === 1 ? `<p>Es la regla que se usó: deja las <b>${pasan.length}</b> variables del modelo final.</p>` :
+      `<p>Con este margen pasarían <b>${pasan.length}</b>. ${nuevas.length ? `Entrarían: ${nuevas.map(c => `<span class="mono">${c}</span>`).join(", ")}. ` : ""}${perdidas.length ? `Saldrían: ${perdidas.map(c => `<span class="mono">${c}</span>`).join(", ")}.` : ""}</p>
+       <p class="nota">Esto es solo el filtro. No se volvió a entrenar ni a validar el modelo con este margen.</p>`;
+  }
+  $("#rngK").oninput = pintar; pintar();
+  $("#kpiSel").innerHTML = `
+    <div class="kpi"><div class="n">${CANDIDATAS.length} → ${D.elegidas.length}</div><div class="t">variables (sin contar el ruido)</div></div>
+    <div class="kpi"><div class="n">0,815 → 0,829</div><div class="t">AUC de S13 → S14 (validación espacial)</div></div>
+    <div class="kpi"><div class="n">${CANDIDATAS.length - D.elegidas.length}</div><div class="t">variables que salieron sin perder AUC</div></div>`;
+})();
+
+// 6 · límites ------------------------------------------------------------------------
+(function () {
+  const ultimas = D.elegidas.slice().sort((a, b) => M[a] - M[b]).slice(0, 4);
+  const flojas = D.elegidas.filter(c => GANA[c] < 18).sort((a, b) => GANA[a] - GANA[b]);
+  const dens = D.variables.densidad_hab_km2;
+  const p5 = D.variables.poblacion_5km;
+  const caja = (cls, titulo, html) => `<div class="panel" style="flex:1 1 360px"><h3>${titulo}</h3><div class="${cls}">${html}</div></div>`;
+  $("#limites").innerHTML =
+    caja("idea", "Lo que sí dice", `Las variables de abajo del ruido <b>no tienen evidencia</b> de ayudar a encontrar torres en celdas nuevas.
+      Quitarlas no bajó el AUC (0,815 → 0,829). La regla es objetiva y no la decidió nadie a mano.`) +
+    caja("ojo", "1 · Los márgenes son pequeños", `Las últimas que entraron (${ultimas.map(c => `<span class="mono">${c}</span> ${es(M[c], 4)}`).join(", ")})
+      están muy cerca del umbral (${es(umbral(1), 4)}). Su propia desviación es varias veces mayor que su media. Con otra semilla del ruido o de los
+      pliegues, alguna podría quedar fuera, o entrar alguna de las que salieron. ${flojas.length ? `Al comparar medida por medida con el ruido,
+      ${flojas.map(c => `<span class="mono">${c}</span> (${GANA[c]}/25)`).join(", ")} le ganan en menos de 18 de 25.` : ""}
+      En la memoria conviene decir «las variables con evidencia de aportar», no «las únicas que importan».`) +
+    caja("ojo", "2 · Mide de qué depende el modelo, no qué información es nueva", `La permutación mide cuánto se apoya <i>este</i> bosque en cada columna.
+      Si dos columnas dicen lo mismo, el bosque reparte sus cortes entre ellas y las dos pueden pasar. El caso extremo es
+      <span class="mono">densidad_hab_km2</span>: es exactamente <span class="mono">poblacion</span> dividida para 0,01 km²
+      (correlación de rango ${dens ? es(dens.rho, 3) : "1"} con <span class="mono">${dens ? dens.par : "poblacion"}</span>). Pasaron las dos, aunque son la misma variable.
+      Lo mismo pasa con las poblaciones a 1, 2 y 5 km. Al revés, una variable útil pero repetida puede quedar fuera porque otra la reemplaza.`) +
+    caja("ojo", "3 · Una sola prueba, un solo umbral", `El margen de «1 desviación» es una convención, no una ley. Con el control deslizante de la sección 5
+      se ve cuánto cambia la lista con otro margen. El ruido se sorteó una sola vez (semilla 42). Una versión más robusta repetiría la prueba
+      con varias columnas de ruido o varias semillas y se quedaría con las variables que pasan casi siempre.`) +
+    caja("ojo", "4 · La ciudad vuelve a entrar por la población", `Las distancias al borde urbano y al centro de Cuenca se quitaron a propósito.
+      Pero la gente vive cerca de la ciudad, y las poblaciones alrededor de la celda guardan casi la misma información. Su correlación de rango
+      con <span class="mono">dist_centro_cuenca_m</span> es: ${["poblacion_1km", "poblacion_2km", "poblacion_5km"].map(c => `<span class="mono">${c}</span> ${es(D.variables[c].rho_centro, 2)}`).join(", ")}.
+      Para mí esto <b>no es un error</b>: la población es una razón legítima para poner una torre (demanda) y la distancia no. Pero hay que
+      saber que el modelo sigue «viendo» la ciudad a través de la gente, y no decir en la memoria que el efecto urbano desapareció.
+      De las tres, <span class="mono">poblacion_5km</span> es la más discutible: a 5 km ya no es la demanda de una torre.`);
+})();
+
+// 7 · tarjetas de variables ------------------------------------------------------------
+const OP = {
+  // identificación
+  id_celda: ["id", "Número de la celda (0, 1, 2…).", "Contador al armar la malla.", "no", "Es una etiqueta. Si se usara, el modelo aprendería «la celda 1234 tiene torre», que no sirve para ninguna otra."],
+  x: ["id", "Posición este-oeste del centro de la celda, en metros (UTM 17 S).", "Centro de la celda de 100 m.", "no", "Con x e y el modelo memorizaría <i>dónde</i> están las torres en vez de aprender <i>por qué</i> están ahí. Solo sirve para mapas y para la validación por bloques."],
+  y: ["id", "Posición norte-sur del centro de la celda, en metros (UTM 17 S).", "Centro de la celda de 100 m.", "no", "Igual que x: es posición, no una razón para poner una torre."],
+  lon: ["id", "Longitud geográfica (grados) del centro de la celda.", "Conversión de x, y a WGS 84.", "no", "La misma posición en otras unidades; solo para mapas web."],
+  lat: ["id", "Latitud geográfica (grados) del centro de la celda.", "Conversión de x, y a WGS 84.", "no", "Igual que lon."],
+  parroquia: ["id", "Nombre de la parroquia rural donde cae la celda.", "Cruce del centro de la celda con la zona de estudio.", "no", "Es texto, y como variable haría que el modelo aprenda «en tal parroquia hay más torres», que no se traslada a otro lugar. Se usa en la validación por parroquia (S20)."],
+  bloque_2km: ["id", "Código del cuadro de 2 km × 2 km al que pertenece la celda.", "x e y divididos para 2 000 m.", "no", "Solo sirve para la validación espacial: las celdas de un mismo bloque van juntas al examen o al entrenamiento."],
+  barrio_cercano: ["id", "Nombre del barrio más cercano.", "Vecino más cercano entre los puntos de barrio.", "no", "Texto descriptivo, no una medida."],
+  // etiqueta
+  hay_radiobase: ["et", "1 si dentro de la celda hay al menos una radiobase LTE real; 0 si no.", "Ubicación de las estructuras de Claro, Movistar y CNT.", "no", "Es la <b>respuesta</b> que el modelo intenta adivinar. Nunca puede ser variable de entrada."],
+  n_estructuras_celda: ["et", "Cuántas estructuras de radiobase hay en la celda.", "Conteo de sitios dentro de la celda.", "no", "Es la etiqueta en forma de número: sería hacer trampa."],
+  operadoras_celda: ["et", "Qué operadoras tienen estructura en la celda (texto).", "Operadoras de los sitios de la celda.", "no", "Parte de la respuesta, no una característica del lugar."],
+  codigos_celda: ["et", "Códigos de las estructuras de la celda.", "Códigos S### de los Excel de radiobases.", "no", "Identificadores, solo para rastrear de dónde salió cada torre."],
+  dist_radiobase_m: ["et", "Distancia a la radiobase más cercana (incluye torres fuera de la zona).", "Vecino más cercano entre todos los sitios.", "no", "Es casi la respuesta: vale 0 donde hay torre. Solo se usa para elegir las pseudo-ausencias (celdas a más de 500 m de toda torre)."],
+  // terreno
+  altitud_media_m: ["t", "Qué tan alto está el terreno de la celda sobre el nivel del mar, en promedio.", "DEM de 30 m remuestreado a 10 m y promediado en las 100 sub-celdas.", "quiza", "Para la radio importa más estar <i>más alto que el entorno</i> que la altura absoluta: una celda a 2 900 m puede estar en una hondonada. En la zona, la altitud también separa el valle poblado del páramo vacío, así que el modelo la usa en parte como «qué tan rural y alto es». Útil, pero hay que leerla con cuidado."],
+  altitud_max_m: ["t", "El punto más alto dentro de la celda.", "Máximo de las 100 sub-celdas de 10 m.", "no", "En 100 m el terreno cambia poco: es casi igual a la altitud media. Repite información."],
+  altitud_min_m: ["t", "El punto más bajo dentro de la celda.", "Mínimo de las 100 sub-celdas de 10 m.", "no", "Igual que la máxima: casi la misma información que la media."],
+  desnivel_celda_m: ["t", "Diferencia entre el punto más alto y el más bajo dentro de la celda.", "altitud_max_m − altitud_min_m.", "no", "A escala de 100 m no cambia cómo viaja la señal. Podría hablar de lo difícil que es construir, pero es una señal muy débil."],
+  pendiente_media_deg: ["t", "Qué tan inclinado es el terreno, en promedio (grados).", "Gradiente del DEM de 30 m, promediado en la celda.", "quiza", "Para construir sí importa: acceso, vía, energía. Pero las torres suelen ir en lomas, que tienen pendiente, así que los dos efectos se cruzan. Que el modelo no la necesite es razonable; no por eso deja de ser un criterio práctico de obra."],
+  pendiente_max_deg: ["t", "La parte más empinada de la celda (grados).", "Máximo de la pendiente en la celda.", "no", "Igual que la media pero más ruidosa: un solo talud la dispara."],
+  tpi_300m: ["t", "Si la celda está más alta (+) o más baja (−) que el terreno de alrededor en unos 300 m. Positivo = loma, negativo = hondonada.", "Altura de la celda menos la altura media en una ventana de ~630 m.", "si", "Es justo lo que buscaría un ingeniero de radio: una antena en una loma ve por encima de lo que la rodea y una en una hondonada queda tapada."],
+  tpi_1000m: ["t", "Lo mismo que el TPI de 300 m, pero comparando con el terreno en 1 km a la redonda.", "Altura menos la altura media en una ventana de ~2 km.", "si", "La escala de 1 km se parece más al alcance de una celda LTE periurbana. Tiene sentido físico directo."],
+  prominencia_2km_m: ["t", "Cuántos metros sobresale la celda sobre el punto más bajo de los alrededores (cuadro de 4 × 4 km).", "Altura menos el mínimo en una ventana de 4 km.", "si", "Mide si el sitio «domina» el valle. Cuenta una historia parecida a la del TPI de 1 km (estar por encima del entorno), así que con las dos dentro el modelo tiene una idea parecida dos veces."],
+  bajo_cumbre_2km_m: ["t", "Cuántos metros le faltan a la celda para llegar al punto más alto de los alrededores (cuadro de 4 × 4 km). 0 = es la cima.", "Máximo en una ventana de 4 km menos la altura de la celda.", "si", "Si hay un cerro mucho más alto al lado, ese cerro es mejor sitio o tapa la señal. Tiene sentido físico. Es de las que entró más justas al umbral."],
+  rugosidad_330m_m: ["t", "Qué tan «arrugado» es el terreno: cuánto varía la altura en unos 330 m.", "Desviación estándar de la altura en una ventana de 11 × 11 píxeles de 30 m.", "quiza", "El terreno quebrado crea sombras de señal, pero eso ya lo miden mejor la visibilidad y el TPI. Que haya salido es lógico."],
+  // visibilidad
+  area_visible_km2: ["v", "Si pongo una antena de 27 m (la altura mediana de las torres reales) en la celda, cuántos km² de terreno quedan a la vista hasta 8 km.", "360 rayos sobre el DEM de 30 m con curvatura de la Tierra k = 4/3; un móvil a 1,5 m es visible si ningún cerro lo tapa.", "si", "Es la variable más «de radio» del dataset: aproxima la línea de vista, que en LTE pesa mucho. Si una variable debe importar, es esta."],
+  poblacion_visible: ["v", "Cuánta gente vive en el área que se ve desde esa antena de 27 m.", "Suma de la población de todas las celdas visibles (mismo trazado de rayos).", "si", "Junta cobertura y demanda: cuánta gente alcanzaría una torre ahí. Es lo que una operadora busca maximizar. Para mí, la mejor variable del modelo."],
+  // población
+  poblacion: ["p", "Cuántas personas viven, estimadas, dentro de la celda de 100 m.", "La población 2026 de cada barrio se reparte por igual en su polígono de Voronoi (el área más cercana a ese barrio).", "quiza", "Las torres van donde hay gente, pero una torre cubre kilómetros, no 100 m. Además el reparto es parejo dentro del área de cada barrio: no sabe dónde están realmente las casas. Las versiones a 1 y 2 km tienen más sentido."],
+  densidad_hab_km2: ["p", "Habitantes por km² en la celda.", "poblacion ÷ 0,01 km². Es la misma columna multiplicada por 100.", "no", "No es información nueva: es <span class=\"mono\">poblacion</span> en otra escala. Una de las dos sobra. No cambia lo que el modelo sabe, pero cuenta dos veces la misma idea y confunde la lectura de importancias."],
+  poblacion_1km: ["p", "Cuánta gente vive en 1 km a la redonda.", "Suma de la población de las celdas cuyo centro está a ≤ 1 km.", "si", "Es la escala de una celda LTE en zona periurbana: la demanda que esa torre atendería. Muy razonable."],
+  poblacion_2km: ["p", "Cuánta gente vive en 2 km a la redonda.", "Igual que la de 1 km, con radio 2 km.", "si", "Igual de razonable que la de 1 km, para torres con más alcance. Está muy correlacionada con la de 1 km."],
+  dist_barrio_m: ["p", "Distancia al punto del barrio más cercano.", "Vecino más cercano entre los puntos de barrios dentro de la zona.", "quiza", "Dice «estoy cerca de un asentamiento». Tiene lógica, pero repite lo que ya dicen las poblaciones."],
+  // PoI
+  dist_poi_m: ["poi", "Distancia al punto de interés más cercano (escuela, iglesia, tienda, centro de salud, barrio…).", "Vecino más cercano entre los 792 PoI.", "no", "Un solo punto cercano no mide cuánta demanda hay. Salió del modelo con caída negativa, y tiene sentido."],
+  n_poi_500m: ["poi", "Cuántos puntos de interés hay en 500 m.", "Conteo de PoI a ≤ 500 m.", "quiza", "Mide actividad muy local. La versión de 1 km la reemplaza bien."],
+  n_poi_1000m: ["poi", "Cuántos puntos de interés hay en 1 km.", "Conteo de PoI a ≤ 1 km. Incluye los 274 puntos «residencial/barrio».", "si", "Marca bien los centros poblados. Ojo: como incluye los puntos de barrio, también es en parte otra medida de población."],
+  n_poi_educacion_1km: ["poi", "Cuántas escuelas y colegios hay en 1 km.", "Conteo de PoI de categoría «educación» (AMIE y OSM) a ≤ 1 km.", "quiza", "Fue la más importante. Pero no creo que las torres se pongan para servir a las escuelas: cada cabecera parroquial tiene su escuela, así que la escuela marca «aquí está el centro del pueblo». Es un buen marcador, no una causa. Conviene decirlo así en la memoria."],
+  n_poi_salud_1km: ["poi", "Cuántos centros de salud hay en 1 km.", "Conteo de PoI de «salud» (MSP y OSM) a ≤ 1 km.", "quiza", "Lo mismo que las escuelas: los subcentros están en las cabeceras. Sirve como marcador de centro poblado."],
+  n_poi_comercio_1km: ["poi", "Cuántos comercios hay en 1 km.", "Conteo de PoI de «comercio» a ≤ 1 km.", "quiza", "En teoría debería marcar actividad, pero el registro de comercios de OSM en zona rural es incompleto. Que no sirva puede ser culpa del dato, no de la idea."],
+  n_poi_culto_1km: ["poi", "Cuántas iglesias y capillas hay en 1 km.", "Conteo de PoI de «culto» a ≤ 1 km.", "no", "Casi cada barrio tiene su capilla, así que están en todas partes y no distinguen sitios con torre. Salida correcta."],
+  n_poi_recreacion_1km: ["poi", "Cuántas canchas, parques y sitios de deporte hay en 1 km.", "Conteo de PoI de «recreación/deporte» a ≤ 1 km.", "no", "Igual que las capillas: hay en casi todos los barrios."],
+  n_poi_servicios_1km: ["poi", "Cuántos servicios públicos hay en 1 km (GAD parroquial, UPC, registro civil…).", "Conteo de PoI de «servicios públicos» a ≤ 1 km.", "quiza", "Marcan cabeceras como las escuelas, pero son muy pocos (31), así que casi siempre valen 0 o 1 y no le dan al modelo de dónde agarrarse."],
+  // contexto urbano
+  poblacion_5km: ["ctx", "Cuánta gente vive en 5 km a la redonda.", "Suma de la población de las celdas a ≤ 5 km.", "quiza", "A 5 km ya no es la demanda de una torre, sino «qué tan cerca estoy de la masa de gente», que en la zona es casi lo mismo que la cercanía a Cuenca. Si las distancias a la ciudad se quitaron por principio, esta merece la misma discusión (sección 6). Las de 1 y 2 km se parecen igual a la distancia al centro, pero ellas sí miden la demanda de una torre."],
+  n_poi_2000m: ["ctx", "Cuántos puntos de interés hay en 2 km.", "Conteo de PoI a ≤ 2 km.", "no", "Demasiado amplio: mezcla varios barrios y repite lo que ya dice la población a 2 km."],
+  dist_area_urbana_m: ["excl", "Distancia al borde del área urbana de Cuenca.", "Distancia al hueco que rodean las 11 parroquias (cerrado con ±500 m).", "quiza", "Excluida por decisión de diseño: la cercanía a la ciudad no debe ser el criterio. Estoy de acuerdo como regla, pero no es una variable «tonta». Detrás de la ciudad están la fibra troncal, la demanda y la expansión urbana, y sin ella el modelo pierde más al predecir parroquias enteras que no vio (S20)."],
+  dist_centro_cuenca_m: ["excl", "Distancia al Parque Calderón (centro de Cuenca).", "Distancia en línea recta al centro.", "no", "Comparto la exclusión: una torre en Baños no depende de qué tan lejos está del parque central. Es la que más fácil hace que el modelo copie «cerca de la ciudad = torre»."],
+  // hidrografía
+  dist_cauce_m: ["h", "Distancia al río o quebrada más cercano.", "Distancia a las líneas de hidrografía.", "no", "Las quebradas están en todas partes y no hay razón de radio para acercarse o alejarse de ellas. Lo único que dicen es «estoy en un fondo de valle», y eso ya lo dice el TPI."],
+  pct_cuerpo_agua: ["h", "Qué porcentaje de la celda es agua (laguna, embalse).", "Polígonos de agua quemados en la sub-malla de 10 m.", "no", "Casi todas las celdas valen 0, así que barajarla no cambia nada (caída exactamente 0). Sirve como filtro («no se construye en el agua»), no como predictor."],
+};
+const COB_TXT = ["cob", "", "Mapas de cobertura 4G de ARCOTEL (2026 Claro y Movistar, 2025 CNT), normalizados a bandas.", "no",
+  "<b>Fuga:</b> la señal es fuerte junto a una torre porque la torre está ahí. Como variable, el modelo «encuentra» las torres sin entender nada (S15). Se usa solo al final, para filtrar los sitios recomendados hacia zonas con déficit."];
+const OPS = { claro: "Claro", movistar: "Movistar", cnt: "CNT" };
+for (const op of Object.keys(OPS)) {
+  for (const [n, t] of [["sin", "sin cobertura 4G"], ["baja", "con cobertura 4G baja"], ["media", "con cobertura 4G media"], ["alta", "con cobertura 4G alta"]])
+    OP[`pct_${n}_${op}`] = [COB_TXT[0], `Qué porcentaje de la celda está ${t} de ${OPS[op]}.`, ...COB_TXT.slice(2)];
+  OP[`pct_deficit_${op}`] = [COB_TXT[0], `Qué porcentaje de la celda tiene déficit (sin señal o baja) de ${OPS[op]}.`, ...COB_TXT.slice(2)];
+}
+OP.pct_deficit_todas = [COB_TXT[0], "Qué porcentaje de la celda tiene déficit con las tres operadoras a la vez.", ...COB_TXT.slice(2)];
+OP.n_operadoras_servicio = [COB_TXT[0], "Cuántas operadoras dan buena señal (media o alta) en la celda, en promedio.", ...COB_TXT.slice(2)];
+OP.control_ruido = ["ctrl", "Un número al azar por celda. No mide nada.", "rng.normal(0, 1) con semilla 42, en modelo_sitios_comun.cargar(). No está en el CSV: se crea al cargar.", "no", "Es la vara de medir de la sección 2. No debe importar, y si importara sería una alarma."];
+
+const GRUPOS = { t: "Terreno", v: "Visibilidad", p: "Población", poi: "Puntos de interés", ctx: "Contexto urbano", h: "Hidrografía",
+  excl: "Excluidas a propósito", cob: "Cobertura 4G (fuga)", et: "Etiqueta y radiobases", id: "Identificación", ctrl: "Control" };
+const VERED = { si: "Sí debería importar", quiza: "Quizá / con matices", no: "No debería importar" };
+let filtro = "todas";
+function estado(c) {
+  if (ELEG.has(c)) return ["dentro", "en el modelo"];
+  if (CANDIDATAS.includes(c)) return ["fuera", "no superó al ruido"];
+  if (D.excluidas.includes(c)) return ["excl", "excluida por diseño"];
+  if (c === RUIDO) return ["excl", "control"];
+  return ["excl", "no es candidata"];
+}
+function fmt(v) { const a = Math.abs(v); return es(v, a >= 1000 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3); }
+function tarjeta(c) {
+  const [g, que, como, ver, opin] = OP[c];
+  const [cls, lbl] = estado(c);
+  const v = D.variables[c];
+  let stats = "";
+  if (v) {
+    const lo = Math.min(v.p10, v.med_torre, v.med_fondo), hi = Math.max(v.p90, v.med_torre, v.med_fondo), X = z => hi > lo ? (z - lo) / (hi - lo) * 100 : 50;
+    stats = `<div class="lbl">Mediana con torre vs. fondo</div>
+      <div class="num"><span style="color:var(--T)">torre ${fmt(v.med_torre)}</span> · <span style="color:var(--N)">fondo ${fmt(v.med_fondo)}</span> · rango p10–p90 ${fmt(v.p10)} a ${fmt(v.p90)}${v.pct_cero > 50 ? ` · ${es(v.pct_cero, 0)} % de celdas en 0` : ""}</div>
+      <div class="barra-mini"><span style="left:${X(v.p10)}%;width:${X(v.p90) - X(v.p10)}%;background:#444"></span>
+        <span style="left:calc(${X(v.med_fondo)}% - 2px);width:4px;background:var(--N)"></span><span style="left:calc(${X(v.med_torre)}% - 2px);width:4px;background:var(--T)"></span></div>`;
+    if (v.par) stats += `<div class="num" style="margin-top:4px">más parecida: <span class="mono">${v.par}</span> (correlación de rango ${es(v.rho, 2)})</div>`;
+  }
+  if (D.caidas[c]) stats += `<div class="lbl">Prueba del ruido (S13)</div><div class="num">caída media ${es(M[c], 4)} ± ${es(S[c], 3)} · umbral ${es(umbral(1), 4)}${c !== RUIDO ? ` · gana al ruido ${GANA[c]}/25` : ""} · Gini ${es(D.gini[c], 4)}</div>`;
+  return `<div class="card" data-c="${c}" data-g="${g}" data-ver="${ver}" data-est="${cls}">
+    <div class="cab"><div><div class="nom">${c}</div><div class="gr">${GRUPOS[g]}</div></div><span class="tag ${cls}">${lbl}</span></div>
+    <div><b>Qué mide:</b> ${que}</div>
+    <div class="nota" style="margin-top:4px"><b>Cómo se calculó:</b> ${como}</div>
+    ${stats}
+    <div class="op ${ver}"><span class="v">Mi opinión · ${VERED[ver]}.</span> ${opin}</div></div>`;
+}
+const COLS = Object.keys(D.variables).concat(Object.keys(OP)).filter((c, i, a) => a.indexOf(c) === i && OP[c]);
+const ORDEN_G = ["t", "v", "p", "poi", "ctx", "h", "excl", "ctrl", "cob", "et", "id"];
+COLS.sort((a, b) => ORDEN_G.indexOf(OP[a][0]) - ORDEN_G.indexOf(OP[b][0]) || (ELEG.has(b) - ELEG.has(a)) || (M[b] ?? -9) - (M[a] ?? -9));
+$("#tarjetas").innerHTML = COLS.map(tarjeta).join("");
+const FILTROS = [["todas", "Todas"], ["dentro", `En el modelo (${D.elegidas.length})`], ["fuera", "No superaron al ruido"], ["excl", "Excluidas / no candidatas"],
+  ["si", "Mi opinión: sí"], ["quiza", "Mi opinión: quizá"], ["no", "Mi opinión: no"]];
+$("#filtros").innerHTML = FILTROS.map(([k, t]) => `<button data-f="${k}">${t}</button>`).join("");
+function filtrar() {
+  const q = $("#buscar").value.trim().toLowerCase();
+  let n = 0;
+  $$(".card").forEach(el => {
+    const ok = (filtro === "todas" || el.dataset.est === filtro || el.dataset.ver === filtro) && (!q || el.textContent.toLowerCase().includes(q));
+    el.style.display = ok ? "" : "none"; n += ok;
+  });
+  $$("#filtros button").forEach(b => b.classList.toggle("on", b.dataset.f === filtro));
+  $("#cuenta").textContent = `${n} de ${COLS.length} columnas`;
+}
+$$("#filtros button").forEach(b => b.onclick = () => { filtro = b.dataset.f; filtrar(); });
+$("#buscar").oninput = filtrar;
+filtrar();
+</script>
+</body>
+</html>

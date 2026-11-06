@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>El control de ruido</title>
+<style>
+  :root { --T:#ff4d4f; --V:#ff9f43; --G:#5a5a5a; --N:#3fa7d6; --fondo:#1f1f1f; --panel:#262626; --borde:#333; --ok:#2ecc71; --amar:#ffd54a; --malo:#e05252; --gris:#8a8a8a; }
+  * { box-sizing:border-box; }
+  body { background:var(--fondo); color:#fff; font-family:Inter, system-ui, Arial; margin:0; }
+  main { padding:0 20px 60px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:23px; margin:22px 0 4px; }
+  h2 { font-size:19px; margin:0 0 6px; display:flex; gap:10px; align-items:baseline; }
+  h2 .num { background:var(--amar); color:#111; border-radius:8px; padding:1px 9px; font-size:15px; }
+  h3 { font-size:12px; color:#9a9a9a; text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; font-weight:600; }
+  .sub { color:#a8a8a8; font-size:14px; margin-bottom:16px; line-height:1.65; max-width:1050px; }
+  .sub b { color:#ddd; }
+  section { margin:34px 0 0; scroll-margin-top:70px; }
+  .fila { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:12px; }
+  .panel { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; min-width:0; }
+  .txt { font-size:14px; line-height:1.72; color:#ddd; }
+  .txt b { color:#fff; } .txt p { margin:0 0 10px; }
+  .mono, code { font-family:Consolas, monospace; font-size:12.5px; color:#d6d6d6; }
+  .chip { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+  .idea { background:#2d2a1c; border:1px solid #5c5220; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.65; color:#f1e7b8; margin-top:10px; }
+  .idea b { color:#ffe680; }
+  .ojo { background:#2c1e1e; border:1px solid #5c2b2b; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.65; color:#f3d0d0; margin-top:10px; }
+  .ojo b { color:#ffb3b3; }
+  button { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:6px 11px; cursor:pointer; font:inherit; font-size:13px; }
+  button:hover { background:#3e3e3e; } button.on { background:var(--amar); color:#111; border-color:var(--amar); font-weight:600; }
+  button.play { background:#1f6feb; border-color:#1f6feb; } button.play:hover { background:#3b82f6; }
+  .ctrl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:#ccc; margin:0 0 10px; }
+  .ctrl label { display:flex; gap:6px; align-items:center; }
+  input[type=range] { accent-color:var(--amar); }
+  select, input[type=search] { background:#333; color:#fff; border:1px solid #474747; border-radius:8px; padding:5px 8px; font:inherit; font-size:13px; }
+  table { border-collapse:collapse; font-size:12.5px; width:100%; }
+  th, td { padding:5px 7px; border-bottom:1px solid #333; text-align:right; white-space:nowrap; }
+  th { color:#9a9a9a; font-weight:600; position:sticky; top:0; background:#262626; }
+  td:first-child, th:first-child { text-align:left; }
+  .tabla { overflow:auto; max-height:460px; border-radius:8px; }
+  .leyenda { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:#bbb; margin-top:8px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .kpi { background:#1f1f1f; border:1px solid #333; border-radius:10px; padding:10px 12px; }
+  .kpi .n { font-size:24px; font-weight:700; } .kpi .t { font-size:12px; color:#aaa; line-height:1.45; }
+  .formula { font-family:Consolas, monospace; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:8px 10px; font-size:13px; color:#eee; margin:8px 0; display:inline-block; }
+  .nota { font-size:12.5px; color:#999; line-height:1.55; margin-top:8px; }
+  #barra { position:sticky; top:0; z-index:20; background:rgba(25,25,25,.96); backdrop-filter:blur(6px); border-bottom:1px solid #333; padding:9px 20px; }
+  #barra .in { max-width:1280px; margin:0 auto; display:flex; gap:4px; flex-wrap:wrap; }
+  #barra a { font-size:11.5px; color:#bbb; text-decoration:none; border:1px solid #3a3a3a; border-radius:999px; padding:2px 9px; }
+  #barra a:hover { background:#3a3a3a; color:#fff; }
+  svg text { font-family:Inter, system-ui, Arial; }
+  td.cambio { background:rgba(255,213,74,.14); }
+  tr.torre td:first-child { color:var(--T); font-weight:600; }
+  /* tarjetas de variables */
+  .filtros { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:12px; }
+  .card { background:#1f1f1f; border:1px solid #333; border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.6; color:#ddd; }
+  .card .nom { font-family:Consolas, monospace; font-size:13.5px; color:#fff; font-weight:700; word-break:break-all; }
+  .card .gr { font-size:11px; color:#999; text-transform:uppercase; letter-spacing:.04em; }
+  .card .cab { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin-bottom:6px; }
+  .card .lbl { color:#9a9a9a; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; margin-top:8px; }
+  .card .num { font-family:Consolas, monospace; font-size:12px; color:#ccc; }
+  .tag { display:inline-block; font-size:11px; border-radius:999px; padding:2px 8px; font-weight:600; white-space:nowrap; }
+  .tag.dentro { background:rgba(46,204,113,.18); color:var(--ok); border:1px solid rgba(46,204,113,.5); }
+  .tag.fuera { background:rgba(224,82,82,.15); color:#ff8f8f; border:1px solid rgba(224,82,82,.5); }
+  .tag.excl { background:rgba(138,138,138,.15); color:#bbb; border:1px solid #555; }
+  .op { margin-top:8px; border-left:3px solid var(--gris); padding:2px 0 2px 10px; }
+  .op.si { border-color:var(--ok); } .op.quiza { border-color:var(--amar); } .op.no { border-color:var(--malo); }
+  .op .v { font-weight:700; font-size:12px; }
+  .op.si .v { color:var(--ok); } .op.quiza .v { color:var(--amar); } .op.no .v { color:#ff8f8f; }
+  .barra-mini { height:6px; border-radius:3px; background:#333; position:relative; margin-top:4px; }
+  .barra-mini span { position:absolute; top:0; height:6px; border-radius:3px; }
+  #tip { position:fixed; pointer-events:none; background:#111; border:1px solid #444; border-radius:8px; padding:7px 9px; font-size:12px; line-height:1.5; color:#eee; display:none; z-index:50; max-width:280px; }
+  @media (max-width:700px) { main { padding:0 12px 40px; } #barra { padding:8px 12px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="barra"><div class="in">
+  <a href="#s1">1 · La pregunta</a><a href="#s2">2 · El ruido</a><a href="#s3">3 · Barajar</a><a href="#s4">4 · 25 medidas</a>
+  <a href="#s5">5 · La regla</a><a href="#s6">6 · Límites</a><a href="#s7">7 · Las variables</a>
+</div></div>
+<div id="tip"></div>
+<main>
+<h1>El control de ruido · cómo se eligieron las <span class="nElegidas"></span> variables del modelo</h1>
+<div class="sub">
+  De las <b class="nPartida"></b> variables candidatas, el modelo de la sesión 4 usa solo <b class="nElegidas"></b>. Nadie las eligió a mano:
+  salieron de una prueba contra una <b>columna de números al azar</b>, el «control de ruido». Esta página explica esa prueba paso a paso
+  con <b>datos reales</b>. El script <span class="mono">explicacion_control_ruido_html.py</span> vuelve a correr la prueba de la simulación S13 con las
+  mismas semillas y comprueba que da lo mismo que <span class="mono">importancia_S13.csv</span>.
+  Al final, en la sección 7, está cada variable del dataset explicada en palabras sencillas, con mi opinión sobre si debería importar.
+</div>
+
+<!-- 1 ─────────────────────────────────────────────────────────────── -->
+<section id="s1">
+  <h2><span class="num">1</span> La pregunta: ¿qué variables le sirven al modelo?</h2>
+  <div class="sub">Tenemos <b class="nPartida"></b> columnas que describen cada celda de 100 m: terreno, visibilidad, población, puntos de interés,
+  hidrografía y contexto. Darle todas al Random Forest parece lo más seguro, pero no lo es.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 420px">
+      <p><b>Más variables no es mejor.</b> Solo hay <b class="nTorres"></b> celdas con torre. Con tan pocos ejemplos, un árbol siempre encuentra
+      <i>alguna</i> columna que, por pura casualidad, separa bien esas pocas celdas. El árbol aprende esa casualidad y en celdas nuevas falla.
+      Las variables inútiles no son neutras: le dan al modelo más oportunidades de equivocarse con confianza.</p>
+      <p><b>¿Y la importancia que da scikit-learn?</b> El Random Forest trae una medida de importancia (la de <b>Gini</b>): suma cuánto
+      ayudó cada variable a separar 1 y 0 <i>durante el entrenamiento</i>. Tiene dos defectos. Mide lo que pasó con los datos que el modelo ya vio,
+      no con celdas nuevas. Y favorece a las variables con muchos valores distintos, porque tienen más cortes posibles donde «acertar» por casualidad.</p>
+    </div>
+    <div class="panel" style="flex:1 1 420px">
+      <h3>Lo que Gini le da al ruido</h3>
+      <div class="kpis" id="kpiGini"></div>
+      <div class="idea" id="ideaGini"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────────────────────── -->
+<section id="s2">
+  <h2><span class="num">2</span> El control de ruido: una variable que sabemos que no sirve</h2>
+  <div class="sub">La idea es de sentido común: si quiero saber si una variable aporta, la comparo con una que <b>sé</b> que no aporta.
+  Esa es <span class="mono">control_ruido</span>.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 420px">
+      <p><b>Cómo se fabrica.</b> En <span class="mono">modelo_sitios_comun.cargar()</span> se sortea un número al azar para cada una de las
+      <b class="nCeldas"></b> celdas, de una campana normal (media 0, desviación 1) con la semilla 42:</p>
+      <div class="formula">df["control_ruido"] = rng.normal(0, 1, len(df))</div>
+      <p>Ese número no tiene nada que ver con la celda: ni con su altura, ni con su gente, ni con si hay una torre. Es como tirar un dado por cada celda.</p>
+      <p><b>Para qué sirve.</b> Se mete en el modelo junto con las demás variables, como si fuera una más. Luego se mide la importancia de todas
+      <i>de la misma forma</i>. El ruido marca la <b>importancia que una variable consigue sin aportar nada</b>, solo por estar ahí.
+      Si una variable real no supera claramente al ruido, no hay evidencia de que sirva.</p>
+    </div>
+    <div class="panel" style="flex:1 1 420px">
+      <h3>El ruido en las celdas con torre y en el fondo</h3>
+      <svg id="histRuido" viewBox="0 0 520 230" width="100%"></svg>
+      <div class="leyenda"><span><span class="chip" style="background:var(--T)"></span>Celdas con torre</span>
+        <span><span class="chip" style="background:var(--N)"></span>Fondo (a más de 500 m de una torre)</span></div>
+      <div class="nota">El ruido sale de la misma campana en todas las celdas: no distingue dónde hay torre. Las dos medianas no son iguales
+      solo porque hay pocas celdas con torre (con <span class="nTorres"></span> números al azar, la mediana se mueve bastante). Eso mismo es lo que puede
+      «engañar» a un árbol: con pocos casos, el azar parece un patrón. Cualquier «importancia» que el modelo le dé al ruido es casualidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────────────────────── -->
+<section id="s3">
+  <h2><span class="num">3</span> Cómo se mide la importancia: barajar una columna y ver cuánto empeora</h2>
+  <div class="sub">La importancia por <b>permutación</b> se mide en celdas que el modelo <b>no vio</b>. La pregunta es: si le borro a la variable
+  su información, ¿cuánto peor predice? «Borrar» significa <b>barajar</b> la columna, como un mazo de cartas: los valores siguen siendo los
+  mismos, pero cada celda recibe el de otra celda al azar.</div>
+  <div class="fila">
+    <div class="panel txt" style="flex:1 1 380px">
+      <p><b>Paso a paso (pliegue 0, datos reales):</b></p>
+      <p>1. La zona está cortada en bloques de 2 km repartidos en 5 pliegues. Se entrenan <b class="nRep"></b> bosques con los pliegues 1–4
+      (<b id="entPos"></b> positivos y <b id="entNeg"></b> pseudo-ausencias por bosque).</p>
+      <p>2. Se califican las <b id="nEv0"></b> celdas de examen del pliegue 0 (<b id="nTor0"></b> con torre). Con esas probabilidades se calcula el
+      <b>AUC</b>: la probabilidad de que una celda con torre quede por encima de una del fondo. 0,5 es azar y 1 es perfecto.
+      Aquí da <b id="auc0"></b>.</p>
+      <p>3. Se baraja <i>una</i> columna en esas celdas, se vuelve a calificar sin reentrenar y se calcula otra vez el AUC.</p>
+      <p>4. La <b>caída</b> es <span class="mono">AUC original − AUC barajado</span>. Si la variable importaba, el modelo se confunde y el AUC baja.
+      Si no importaba, el AUC casi no cambia.</p>
+    </div>
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl">
+        <span>Variable a barajar:</span>
+        <span id="botonesVar"></span>
+        <button id="btnBarajar" class="play">▶ Barajar</button>
+      </div>
+      <div class="tabla" style="max-height:none"><table id="tablaEj"></table></div>
+      <div class="kpis" style="margin-top:12px" id="kpiEj"></div>
+      <div class="nota">Muestra de 12 celdas del examen: las torres del pliegue (en rojo) y celdas del fondo con probabilidad alta, media y baja.
+      El AUC se calcula con las <span class="nEv0b"></span> celdas, no solo con estas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────────────────────── -->
+<section id="s4">
+  <h2><span class="num">4</span> Una barajada no basta: 5 pliegues × 5 barajadas = 25 medidas por variable</h2>
+  <div class="sub">Cada barajada es un sorteo, y cada pliegue tiene pocas torres (de <b id="torMin"></b> a <b id="torMax"></b>). Una sola medida sería muy
+  ruidosa. Por eso se baraja <b>5 veces</b> en cada uno de los <b>5 pliegues</b>. Cada variable tiene 25 caídas: se reportan su
+  <b>media</b> y su <b>desviación</b>. Cada punto del gráfico es una de esas 25 medidas, y la raya blanca es la media.</div>
+  <div class="panel">
+    <div class="ctrl">
+      <label><input type="checkbox" id="chkPuntos" checked /> Mostrar las 25 medidas</label>
+      <label>Ordenar por <select id="selOrden"><option value="media">media de la caída</option><option value="gana">veces que gana al ruido</option><option value="gini">importancia de Gini</option></select></label>
+    </div>
+    <div style="overflow-x:auto"><svg id="strip" width="100%" style="min-width:880px"></svg></div>
+    <div class="leyenda">
+      <span><span class="chip" style="background:var(--ok)"></span>Supera el umbral: entra al modelo</span>
+      <span><span class="chip" style="background:var(--malo)"></span>No lo supera: sale</span>
+      <span><span class="chip" style="background:var(--amar)"></span>control_ruido</span>
+      <span>┆ línea amarilla = umbral (media del ruido + 1 desviación del ruido)</span>
+    </div>
+    <div class="nota">Una caída negativa significa que barajar la variable <i>mejoró</i> un poco el AUC. Es otra señal de que esa variable no aportaba.</div>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────────────────────── -->
+<section id="s5">
+  <h2><span class="num">5</span> La regla: entra la variable que le gana al ruido con margen</h2>
+  <div class="sub">En <span class="mono">entrenar_modelo_sitios.py</span> (tanda 3) la regla es una sola línea. Se queda la variable cuya caída media
+  supera la caída media del ruido <b>más una desviación del ruido</b>. La desviación da un margen: no basta con ganarle al ruido por poco,
+  porque el ruido también varía de una medida a otra.</div>
+  <div class="fila">
+    <div class="panel" style="flex:1 1 380px">
+      <div class="formula" id="formUmbral"></div>
+      <div class="ctrl" style="margin-top:10px">
+        <label>¿Y si el margen fuera otro? <input type="range" id="rngK" min="0" max="3" step="0.5" value="1" /></label>
+        <b id="lblK"></b>
+      </div>
+      <div class="kpis" id="kpiUmbral"></div>
+      <div class="txt" style="margin-top:12px" id="txtUmbral"></div>
+    </div>
+    <div class="panel" style="flex:1 1 520px">
+      <h3>Antes y después de la selección</h3>
+      <div class="kpis" id="kpiSel"></div>
+      <div class="txt" style="margin-top:12px">
+        <p>S13 usa las <span class="nPartida"></span> variables más el ruido. S14 repite exactamente lo mismo, pero solo con las que pasaron (y el ruido).
+        El AUC sube un poco: quitar variables que no aportaban <b>no hizo perder nada</b>, y el modelo quedó más simple y fácil de explicar.
+        Después, S16 cambió los positivos a 250 m con esas mismas variables y es la base del modelo final. El modelo final
+        (<span class="mono">config_final.json</span>) ya no lleva la columna de ruido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────────────────────── -->
+<section id="s6">
+  <h2><span class="num">6</span> Lo que la prueba sí dice y lo que no</h2>
+  <div class="sub">El control de ruido es una regla objetiva y fácil de defender ante un tribunal. Pero tiene límites que conviene conocer
+  antes de escribirla en la memoria.</div>
+  <div class="fila" id="limites"></div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────────────────────── -->
+<section id="s7">
+  <h2><span class="num">7</span> Cada variable del dataset, en palabras sencillas</h2>
+  <div class="sub">Todas las columnas de <span class="mono">dataset_periurbano_100m.csv</span>. Para las candidatas se muestra la mediana en las
+  <b class="nTorres"></b> celdas con torre frente al fondo (celdas a más de 500 m de una torre) y el resultado de la prueba del ruido.
+  La parte <b>«Mi opinión»</b> es eso: un juicio sobre si la variable <i>debería</i> importar para ubicar una radiobase, más allá de lo que dijo
+  la prueba. <span style="color:var(--ok)">■ sí</span> · <span style="color:var(--amar)">■ quizá</span> · <span style="color:#ff8f8f">■ no</span>.</div>
+  <div class="filtros" id="filtros"></div>
+  <div class="ctrl"><input type="search" id="buscar" placeholder="Buscar variable…" style="min-width:220px" /> <span id="cuenta" class="nota" style="margin:0"></span></div>
+  <div class="grid" id="tarjetas"></div>
+</section>
+</main>
+
+<script>
+const D = {"pred":["altitud_media_m","altitud_max_m","altitud_min_m","desnivel_celda_m","pendiente_media_deg","pendiente_max_deg","tpi_300m","tpi_1000m","prominencia_2km_m","bajo_cumbre_2km_m","rugosidad_330m_m","area_visible_km2","poblacion_visible","poblacion","densidad_hab_km2","poblacion_1km","poblacion_2km","dist_barrio_m","dist_poi_m","n_poi_500m","n_poi_1000m","n_poi_educacion_1km","n_poi_salud_1km","n_poi_comercio_1km","n_poi_culto_1km","n_poi_recreacion_1km","n_poi_servicios_1km","dist_cauce_m","pct_cuerpo_agua","poblacion_5km","n_poi_2000m","control_ruido"],"grupo":{"altitud_media_m":"Terreno","altitud_max_m":"Terreno","altitud_min_m":"Terreno","desnivel_celda_m":"Terreno","pendiente_media_deg":"Terreno","pendiente_max_deg":"Terreno","tpi_300m":"Terreno","tpi_1000m":"Terreno","prominencia_2km_m":"Terreno","bajo_cumbre_2km_m":"Terreno","rugosidad_330m_m":"Terreno","area_visible_km2":"Visibilidad","poblacion_visible":"Visibilidad","poblacion":"Población","densidad_hab_km2":"Población","poblacion_1km":"Población","poblacion_2km":"Población","dist_barrio_m":"Población","dist_poi_m":"PoI","n_poi_500m":"PoI","n_poi_1000m":"PoI","n_poi_educacion_1km":"PoI","n_poi_salud_1km":"PoI","n_poi_comercio_1km":"PoI","n_poi_culto_1km":"PoI","n_poi_recreacion_1km":"PoI","n_poi_servicios_1km":"PoI","dist_cauce_m":"Hidrografía","pct_cuerpo_agua":"Hidrografía","poblacion_5km":"Contexto urbano","n_poi_2000m":"Contexto urbano","control_ruido":"Control","dist_area_urbana_m":"Control","dist_centro_cuenca_m":"Control","pct_deficit_claro":"Cobertura (fuga)","pct_deficit_movistar":"Cobertura (fuga)","pct_deficit_cnt":"Cobertura (fuga)","pct_deficit_todas":"Cobertura (fuga)","pct_alta_claro":"Cobertura (fuga)","pct_alta_movistar":"Cobertura (fuga)","pct_alta_cnt":"Cobertura (fuga)","n_operadoras_servicio":"Cobertura (fuga)"},"caidas":{"altitud_media_m":[-0.00337,0.00153,-0.00982,-6e-05,0.00113,-0.00354,0.00186,0.00033,0.00613,0.00098,0.01012,0.01731,0.02142,0.0199,0.01084,0.01288,0.01207,0.00705,0.01026,0.01111,0.03009,0.03272,0.02356,0.0115,0.02285],"altitud_max_m":[-0.0082,0.003,0.00245,0.00119,0.0007,0.00369,0.00452,-0.00118,-0.02568,0.00367,-0.01347,0.01384,-0.01902,-0.03136,-0.01403,0.01325,0.01417,-0.00291,0.01037,0.01387,-0.01232,0.03406,0.03539,-0.00794,-0.01577],"altitud_min_m":[-0.00272,0.00061,0.00122,-0.00159,0.00098,0.00477,0.00394,0.00552,0.00198,0.0048,-0.01786,0.0101,-0.03681,0.00793,0.0174,0.00756,0.01457,0.00295,0.01557,0.01114,0.00215,0.00315,0.00378,0.02063,-0.02033],"desnivel_celda_m":[0.00034,0.00015,0.00193,0.00132,0.00147,0.00166,0.00284,-0.00043,0.00088,0.00143,0.00474,-0.00994,0.00504,-0.01967,-0.00275,-0.00118,-0.00184,0.00557,0.00184,0.00299,0.00534,0.00605,0.00119,0.00211,-0.00289],"pendiente_media_deg":[0.00095,-0.00122,0.00132,0.00122,0.00196,-0.00311,-0.00582,-0.00334,-0.00249,-0.00394,-0.01142,-0.00065,-0.01174,-0.02604,-0.00978,-0.00317,0.00162,0.00184,-0.00229,0.00026,0.00297,0.00215,0.00323,-0.00319,0.002],"pendiente_max_deg":[0.00462,0.00346,0.00337,0.00263,0.00392,-0.00648,0.00432,0.00567,0.00638,0.00015,0.00666,0.00848,0.00217,-0.00141,0.00691,0.001,0.00055,0.00055,-0.00565,-0.00365,-0.0026,0.01354,0.00011,0.01135,0.01228],"tpi_300m":[0.00955,0.00771,-0.01628,-0.00315,0.003,-0.0054,-0.0004,0.01107,0.00658,0.0064,0.00273,0.00381,0.00823,0.00446,0.00409,0.02671,0.03313,0.02181,0.01749,0.02919,-0.00234,-0.02348,0.0345,-0.00122,0.00779],"tpi_1000m":[0.00321,-0.00086,-0.00407,-0.00395,-0.01459,0.00075,0.00015,-0.00201,-0.00279,0.005,0.04564,0.03815,0.04506,0.04742,0.03513,0.00974,0.00561,0.00981,0.00491,0.00491,0.00048,0.00671,0.01057,0.00657,0.01072],"prominencia_2km_m":[0.05131,0.04657,0.04271,0.04642,0.04657,-0.00946,0.01243,-0.02473,0.01102,0.01386,0.00827,-0.0532,-0.05371,-0.0254,0.00668,0.02967,-0.00284,0.01166,0.01653,-0.00321,0.03012,0.02897,-0.01143,-0.0345,0.01358],"bajo_cumbre_2km_m":[-0.00398,-0.00652,-0.00652,0.00061,-0.00462,0.02506,0.02365,0.0304,-0.00889,0.03,0.07457,0.04844,0.04754,0.07987,0.05244,-0.02129,-0.00823,-0.02575,-0.01701,-0.01767,-0.08752,-0.00341,0.00082,0.00608,-0.00386],"rugosidad_330m_m":[0.00095,-0.00275,0.00061,0.00208,0.00159,-0.00085,0.00344,-0.00261,0.00577,0.00414,0.01877,-0.01008,0.01324,-0.00351,-0.01331,0.00214,0.00144,-0.00221,-0.00369,-0.00137,0.01254,0.00653,0.00812,0.00694,0.00868],"area_visible_km2":[-0.00496,-0.00569,-0.00854,0.00052,0.00734,0.01052,0.01145,0.00557,0.00821,0.01034,-0.03349,0.02235,-0.01132,-0.03889,-0.02036,0.0166,0.01513,0.01162,0.01214,0.01509,0.09019,0.04519,0.08967,0.07832,0.09505],"poblacion_visible":[-0.00245,-0.00073,0.00229,0.00306,0.00306,0.00844,0.00753,0.00926,0.00773,0.00675,0.00804,0.01747,-0.02417,0.03268,0.01283,0.01509,0.00255,0.01251,0.01148,0.00922,0.03135,0.06782,0.03576,0.05394,0.05702],"poblacion":[-0.00049,-0.01166,0.00294,-0.00263,-0.00991,0.00108,0.00397,0.00653,0.00562,0.00766,0.05343,0.00952,0.0602,0.02903,-0.00465,-0.019,-0.0162,0.00432,-0.00956,0.00096,0.0539,0.01988,-0.02315,0.03743,0.02938],"densidad_hab_km2":[0.00089,-0.00964,-0.00881,0.00245,0.00095,0.02262,0.02217,0.01675,0.01177,0.00407,0.00629,0.05331,0.05516,0.04976,0.04409,-0.0083,-0.00572,-0.00793,-0.00225,-0.00321,-0.01662,-0.01235,0.04938,0.04593,0.04589],"poblacion_1km":[0.00312,0.01108,-0.00052,0.01668,0.0082,0.01346,0.00176,0.01667,0.00585,-0.00251,0.06552,0.01491,0.06073,0.05214,0.02237,0.00491,0.00476,0.00111,0.00402,0.00291,-0.0493,0.02901,0.04363,-0.00378,0.02693],"poblacion_2km":[0.0052,0.00315,0.00483,0.00725,0.00076,0.00944,0.00957,-0.01406,0.01172,0.00738,0.02494,0.04846,0.00192,0.02965,0.03332,0.01207,0.00952,0.02409,0.01675,0.01723,0.00582,0.01922,0.0371,0.04879,0.03313],"dist_barrio_m":[0.01114,0.01196,0.00688,0.01144,0.00878,0.00121,0.00362,-0.00311,0.00171,0.00387,0.04511,0.0458,0.02602,0.0562,0.01504,0.00295,-0.00236,0.00712,0.0017,0.00277,-0.00646,-0.01436,0.01718,-0.00527,0.02233],"dist_poi_m":[-0.00067,-0.00086,-0.00468,-0.00352,0.00101,-0.00384,-0.00392,-0.01145,-0.00181,-0.00291,0.00407,0.00506,-0.00703,0.0025,0.00582,0.00649,0.00424,0.00111,-0.00018,-0.00214,-0.01039,-0.001,-0.00226,0.00315,-0.00111],"n_poi_500m":[0.00658,0.00679,0.00796,0.00649,0.00704,-0.00173,0.00344,0.00098,-0.00241,0.00314,-0.00148,0.00661,0.00802,0.00599,0.00203,-0.001,-0.00122,-0.00184,-0.00144,-0.00236,0.01213,0.01629,-0.01005,0.01614,-0.00189],"n_poi_1000m":[-0.00306,-0.00474,-0.00349,0.00474,0.00379,-0.01589,0.00776,0.00356,0.00994,0.00105,0.01035,0.01927,0.01394,0.01153,0.01537,0.00668,0.00694,0.00354,0.00945,0.01247,0.00471,0.03198,0.02482,0.03161,0.02983],"n_poi_educacion_1km":[0.02377,0.02344,0.02304,0.02301,0.01983,0.00417,0.0056,-0.00025,-0.00058,0.00914,-0.00083,0.00065,-0.00679,0.00095,-0.0003,0.03649,0.03837,0.04051,0.03011,0.03812,0.03862,0.03773,0.03784,0.0371,0.03981],"n_poi_salud_1km":[0.00701,0.00037,-0.0101,0.0075,0.00777,0.00424,0.01434,0.00939,0.0187,0.01906,0.01091,0.01153,0.01357,0.01387,0.00802,-0.00177,-0.00048,-0.02277,-0.01055,-0.00258,0.01981,0.03306,0.01788,0.03016,0.0309],"n_poi_comercio_1km":[0.00291,-0.00664,0.00217,0.00153,0.00177,0.00336,0.00254,-0.00171,-0.00233,0.00432,0.00485,0.00072,0.00633,-0.01188,-0.01608,0.00225,0.00232,0.00184,0.00339,0.00251,0.04496,-0.00753,-0.01243,-0.01276,-0.06359],"n_poi_culto_1km":[-0.00171,-9e-05,-0.00202,-0.00327,-0.00202,0.00389,0.00397,0.00218,0.00266,0.0011,0.00261,-0.01306,0.00361,0.00277,-0.0037,-0.00125,-0.00845,-0.00797,-0.0038,-0.00524,0.00627,0.00445,0.00479,0.00104,0.00215],"n_poi_recreacion_1km":[0.00147,-9e-05,0.00211,0.00171,0.00049,-0.00356,0.00244,0.00153,-0.00999,-0.00487,0.00018,-0.00079,-0.00074,0.00083,0.00067,0.01059,0.01029,0.01092,0.01063,0.00295,-0.01042,0.01643,0.01106,-0.01491,0.00768],"n_poi_servicios_1km":[0.00052,-0.00018,3e-05,3e-05,-9e-05,-0.00018,-0.00028,-0.00362,-0.00083,-0.00035,-0.00545,0.00273,0.00347,0.00384,0.00254,-0.00114,-0.00229,-0.00063,-0.00041,-0.00026,0.00501,0.00501,0.00556,0.00441,-0.00968],"dist_cauce_m":[-3e-05,0.00315,0.00217,0.00199,0.00324,0.00249,-0.0,0.00068,-0.00151,0.00126,0.01717,0.01749,0.01303,0.0287,0.01213,-0.00897,-0.00779,-0.00882,-0.00531,-0.00332,-0.00764,-0.01484,0.00701,0.00916,0.00653],"pct_cuerpo_agua":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"poblacion_5km":[0.04183,0.01753,0.03653,0.0335,0.01432,0.00688,3e-05,0.00859,0.03761,0.02317,0.02279,0.00247,0.02967,0.04199,-0.00511,-0.00258,-0.00753,0.00827,0.01018,-0.00528,0.00916,0.00085,-0.03472,0.00378,-0.03387],"n_poi_2000m":[-0.0033,-0.00554,0.00857,-0.01049,0.00942,0.00196,-0.02337,0.00256,0.00379,-0.02059,-0.00989,0.02256,0.00712,0.0153,0.0245,0.01325,0.00819,0.02096,-0.01797,-0.0076,0.01287,0.01172,-0.01966,-0.0512,0.01347],"control_ruido":[0.0004,-0.0022,-0.00193,0.00015,-0.00055,-0.00216,3e-05,0.00038,0.00068,-0.00065,0.00968,0.01387,0.0067,0.01262,0.01172,0.00089,0.00089,0.00041,-0.00063,-0.00018,0.00022,0.00126,0.00037,0.00093,0.00237]},"gini":{"altitud_media_m":0.0321,"altitud_max_m":0.03282,"altitud_min_m":0.03167,"desnivel_celda_m":0.01374,"pendiente_media_deg":0.01568,"pendiente_max_deg":0.0242,"tpi_300m":0.02251,"tpi_1000m":0.02964,"prominencia_2km_m":0.05444,"bajo_cumbre_2km_m":0.03865,"rugosidad_330m_m":0.03637,"area_visible_km2":0.03605,"poblacion_visible":0.03805,"poblacion":0.04898,"densidad_hab_km2":0.0474,"poblacion_1km":0.06164,"poblacion_2km":0.04453,"dist_barrio_m":0.03274,"dist_poi_m":0.01664,"n_poi_500m":0.01508,"n_poi_1000m":0.03745,"n_poi_educacion_1km":0.06076,"n_poi_salud_1km":0.02368,"n_poi_comercio_1km":0.0288,"n_poi_culto_1km":0.01418,"n_poi_recreacion_1km":0.01672,"n_poi_servicios_1km":0.01196,"dist_cauce_m":0.02109,"pct_cuerpo_agua":0.0,"poblacion_5km":0.07294,"n_poi_2000m":0.03266,"control_ruido":0.00684},"pliegues":[{"k":0,"n_ent_pos":240,"n_ent_neg":2400,"n_ev":4676,"n_torres":7,"auc_base":0.9336,"auc_perm":{"altitud_media_m":[0.937,0.9321,0.9435,0.9337,0.9325],"altitud_max_m":[0.9418,0.9306,0.9312,0.9324,0.9329],"altitud_min_m":[0.9364,0.933,0.9324,0.9352,0.9327],"desnivel_celda_m":[0.9333,0.9335,0.9317,0.9323,0.9322],"pendiente_media_deg":[0.9327,0.9349,0.9323,0.9324,0.9317],"pendiente_max_deg":[0.929,0.9302,0.9303,0.931,0.9297],"tpi_300m":[0.9241,0.9259,0.9499,0.9368,0.9306],"tpi_1000m":[0.9304,0.9345,0.9377,0.9376,0.9482],"prominencia_2km_m":[0.8823,0.8871,0.8909,0.8872,0.8871],"bajo_cumbre_2km_m":[0.9376,0.9402,0.9402,0.933,0.9383],"rugosidad_330m_m":[0.9327,0.9364,0.933,0.9316,0.932],"area_visible_km2":[0.9386,0.9393,0.9422,0.9331,0.9263],"poblacion_visible":[0.9361,0.9344,0.9313,0.9306,0.9306],"poblacion":[0.9341,0.9453,0.9307,0.9363,0.9435],"densidad_hab_km2":[0.9327,0.9433,0.9424,0.9312,0.9327],"poblacion_1km":[0.9305,0.9226,0.9342,0.917,0.9254],"poblacion_2km":[0.9284,0.9305,0.9288,0.9264,0.9329],"dist_barrio_m":[0.9225,0.9217,0.9268,0.9222,0.9249],"dist_poi_m":[0.9343,0.9345,0.9383,0.9372,0.9326],"n_poi_500m":[0.9271,0.9268,0.9257,0.9271,0.9266],"n_poi_1000m":[0.9367,0.9384,0.9371,0.9289,0.9298],"n_poi_educacion_1km":[0.9099,0.9102,0.9106,0.9106,0.9138],"n_poi_salud_1km":[0.9266,0.9333,0.9437,0.9261,0.9259],"n_poi_comercio_1km":[0.9307,0.9403,0.9315,0.9321,0.9319],"n_poi_culto_1km":[0.9353,0.9337,0.9357,0.9369,0.9357],"n_poi_recreacion_1km":[0.9322,0.9337,0.9315,0.9319,0.9331],"n_poi_servicios_1km":[0.9331,0.9338,0.9336,0.9336,0.9337],"dist_cauce_m":[0.9337,0.9305,0.9315,0.9316,0.9304],"pct_cuerpo_agua":[0.9336,0.9336,0.9336,0.9336,0.9336],"poblacion_5km":[0.8918,0.9161,0.8971,0.9001,0.9193],"n_poi_2000m":[0.9369,0.9392,0.9251,0.9441,0.9242],"control_ruido":[0.9332,0.9358,0.9356,0.9335,0.9342]}},{"k":1,"n_ent_pos":218,"n_ent_neg":2180,"n_ev":3077,"n_torres":13,"auc_base":0.8751,"auc_perm":{"altitud_media_m":[0.8786,0.8732,0.8747,0.8689,0.8741],"altitud_max_m":[0.8714,0.8706,0.8763,0.9008,0.8714],"altitud_min_m":[0.8703,0.8711,0.8696,0.8731,0.8703],"desnivel_celda_m":[0.8734,0.8722,0.8755,0.8742,0.8736],"pendiente_media_deg":[0.8782,0.8809,0.8784,0.8776,0.879],"pendiente_max_deg":[0.8816,0.8708,0.8694,0.8687,0.8749],"tpi_300m":[0.8805,0.8755,0.864,0.8685,0.8687],"tpi_1000m":[0.8743,0.8749,0.8771,0.8779,0.8701],"prominencia_2km_m":[0.8845,0.8626,0.8998,0.8641,0.8612],"bajo_cumbre_2km_m":[0.85,0.8514,0.8447,0.884,0.8451],"rugosidad_330m_m":[0.8759,0.8716,0.8777,0.8693,0.8709],"area_visible_km2":[0.8646,0.8636,0.8695,0.8669,0.8647],"poblacion_visible":[0.8666,0.8675,0.8658,0.8673,0.8683],"poblacion":[0.874,0.8711,0.8685,0.8695,0.8674],"densidad_hab_km2":[0.8525,0.8529,0.8583,0.8633,0.871],"poblacion_1km":[0.8616,0.8733,0.8584,0.8692,0.8776],"poblacion_2km":[0.8656,0.8655,0.8891,0.8634,0.8677],"dist_barrio_m":[0.8739,0.8715,0.8782,0.8734,0.8712],"dist_poi_m":[0.8789,0.879,0.8865,0.8769,0.878],"n_poi_500m":[0.8768,0.8716,0.8741,0.8775,0.8719],"n_poi_1000m":[0.891,0.8673,0.8715,0.8651,0.874],"n_poi_educacion_1km":[0.8709,0.8695,0.8753,0.8757,0.8659],"n_poi_salud_1km":[0.8708,0.8607,0.8657,0.8564,0.856],"n_poi_comercio_1km":[0.8717,0.8725,0.8768,0.8774,0.8708],"n_poi_culto_1km":[0.8712,0.8711,0.8729,0.8724,0.874],"n_poi_recreacion_1km":[0.8786,0.8726,0.8735,0.8851,0.8799],"n_poi_servicios_1km":[0.8753,0.8754,0.8787,0.8759,0.8754],"dist_cauce_m":[0.8726,0.8751,0.8744,0.8766,0.8738],"pct_cuerpo_agua":[0.8751,0.8751,0.8751,0.8751,0.8751],"poblacion_5km":[0.8682,0.8751,0.8665,0.8375,0.8519],"n_poi_2000m":[0.8731,0.8984,0.8725,0.8713,0.8957],"control_ruido":[0.8772,0.8751,0.8747,0.8744,0.8757]}},{"k":2,"n_ent_pos":252,"n_ent_neg":2520,"n_ev":4817,"n_torres":9,"auc_base":0.7212,"auc_perm":{"altitud_media_m":[0.7111,0.7039,0.6998,0.7013,0.7103],"altitud_max_m":[0.7347,0.7073,0.7402,0.7525,0.7352],"altitud_min_m":[0.739,0.7111,0.758,0.7133,0.7038],"desnivel_celda_m":[0.7164,0.7311,0.7161,0.7408,0.7239],"pendiente_media_deg":[0.7326,0.7218,0.7329,0.7472,0.731],"pendiente_max_deg":[0.7145,0.7127,0.719,0.7226,0.7143],"tpi_300m":[0.7185,0.7174,0.713,0.7167,0.7171],"tpi_1000m":[0.6755,0.683,0.6761,0.6738,0.6861],"prominencia_2km_m":[0.7129,0.7744,0.7749,0.7466,0.7145],"bajo_cumbre_2km_m":[0.6466,0.6727,0.6736,0.6413,0.6687],"rugosidad_330m_m":[0.7024,0.7313,0.7079,0.7247,0.7345],"area_visible_km2":[0.7547,0.6988,0.7325,0.7601,0.7415],"poblacion_visible":[0.7131,0.7037,0.7454,0.6885,0.7084],"poblacion":[0.6678,0.7117,0.661,0.6922,0.7258],"densidad_hab_km2":[0.7149,0.6679,0.666,0.6714,0.6771],"poblacion_1km":[0.6557,0.7063,0.6605,0.669,0.6988],"poblacion_2km":[0.6962,0.6727,0.7193,0.6915,0.6879],"dist_barrio_m":[0.6761,0.6754,0.6952,0.665,0.7061],"dist_poi_m":[0.7171,0.7161,0.7282,0.7187,0.7154],"n_poi_500m":[0.7227,0.7146,0.7132,0.7152,0.7191],"n_poi_1000m":[0.7108,0.7019,0.7072,0.7097,0.7058],"n_poi_educacion_1km":[0.722,0.7205,0.728,0.7202,0.7215],"n_poi_salud_1km":[0.7103,0.7097,0.7076,0.7073,0.7132],"n_poi_comercio_1km":[0.7163,0.7205,0.7149,0.7331,0.7373],"n_poi_culto_1km":[0.7186,0.7342,0.7176,0.7184,0.7249],"n_poi_recreacion_1km":[0.721,0.722,0.7219,0.7204,0.7205],"n_poi_servicios_1km":[0.7266,0.7185,0.7177,0.7173,0.7186],"dist_cauce_m":[0.704,0.7037,0.7081,0.6925,0.709],"pct_cuerpo_agua":[0.7212,0.7212,0.7212,0.7212,0.7212],"poblacion_5km":[0.6984,0.7187,0.6915,0.6792,0.7263],"n_poi_2000m":[0.7311,0.6986,0.7141,0.7059,0.6967],"control_ruido":[0.7115,0.7073,0.7145,0.7086,0.7095]}},{"k":3,"n_ent_pos":264,"n_ent_neg":2640,"n_ev":4523,"n_torres":6,"auc_base":0.9023,"auc_perm":{"altitud_media_m":[0.8894,0.8902,0.8952,0.892,0.8912],"altitud_max_m":[0.889,0.8881,0.9052,0.8919,0.8884],"altitud_min_m":[0.8947,0.8877,0.8993,0.8867,0.8912],"desnivel_celda_m":[0.9035,0.9041,0.8967,0.9005,0.8993],"pendiente_media_deg":[0.9055,0.9007,0.9005,0.9046,0.902],"pendiente_max_deg":[0.9013,0.9017,0.9017,0.9079,0.9059],"tpi_300m":[0.8756,0.8692,0.8805,0.8848,0.8731],"tpi_1000m":[0.8926,0.8967,0.8925,0.8974,0.8974],"prominencia_2km_m":[0.8726,0.9051,0.8906,0.8858,0.9055],"bajo_cumbre_2km_m":[0.9236,0.9105,0.928,0.9193,0.92],"rugosidad_330m_m":[0.9002,0.9009,0.9045,0.906,0.9037],"area_visible_km2":[0.8857,0.8872,0.8907,0.8902,0.8872],"poblacion_visible":[0.8872,0.8997,0.8898,0.8908,0.8931],"poblacion":[0.9213,0.9185,0.898,0.9119,0.9013],"densidad_hab_km2":[0.9106,0.908,0.9102,0.9045,0.9055],"poblacion_1km":[0.8974,0.8975,0.9012,0.8983,0.8994],"poblacion_2km":[0.8902,0.8928,0.8782,0.8855,0.8851],"dist_barrio_m":[0.8993,0.9047,0.8952,0.9006,0.8995],"dist_poi_m":[0.8958,0.8981,0.9012,0.9025,0.9044],"n_poi_500m":[0.9033,0.9035,0.9041,0.9037,0.9047],"n_poi_1000m":[0.8956,0.8954,0.8988,0.8928,0.8898],"n_poi_educacion_1km":[0.8658,0.8639,0.8618,0.8722,0.8642],"n_poi_salud_1km":[0.9041,0.9028,0.9251,0.9128,0.9049],"n_poi_comercio_1km":[0.9,0.9,0.9005,0.8989,0.8998],"n_poi_culto_1km":[0.9035,0.9107,0.9103,0.9061,0.9075],"n_poi_recreacion_1km":[0.8917,0.892,0.8914,0.8917,0.8993],"n_poi_servicios_1km":[0.9034,0.9046,0.9029,0.9027,0.9026],"dist_cauce_m":[0.9113,0.9101,0.9111,0.9076,0.9056],"pct_cuerpo_agua":[0.9023,0.9023,0.9023,0.9023,0.9023],"poblacion_5km":[0.9049,0.9098,0.894,0.8921,0.9076],"n_poi_2000m":[0.889,0.8941,0.8813,0.9203,0.9099],"control_ruido":[0.9014,0.9014,0.9019,0.9029,0.9025]}},{"k":4,"n_ent_pos":270,"n_ent_neg":2700,"n_ev":5396,"n_torres":5,"auc_base":0.6305,"auc_perm":{"altitud_media_m":[0.6004,0.5977,0.6069,0.619,0.6076],"altitud_max_m":[0.6428,0.5964,0.5951,0.6384,0.6462],"altitud_min_m":[0.6283,0.6273,0.6267,0.6098,0.6508],"desnivel_celda_m":[0.6251,0.6244,0.6293,0.6283,0.6334],"pendiente_media_deg":[0.6275,0.6283,0.6272,0.6336,0.6285],"pendiente_max_deg":[0.6331,0.6169,0.6303,0.6191,0.6182],"tpi_300m":[0.6328,0.6539,0.596,0.6317,0.6227],"tpi_1000m":[0.63,0.6237,0.6199,0.6239,0.6197],"prominencia_2km_m":[0.6003,0.6015,0.6419,0.665,0.6169],"bajo_cumbre_2km_m":[0.718,0.6339,0.6296,0.6244,0.6343],"rugosidad_330m_m":[0.6179,0.6239,0.6223,0.6235,0.6218],"area_visible_km2":[0.5403,0.5853,0.5408,0.5521,0.5354],"poblacion_visible":[0.5991,0.5626,0.5947,0.5765,0.5734],"poblacion":[0.5766,0.6106,0.6536,0.593,0.6011],"densidad_hab_km2":[0.6471,0.6428,0.5811,0.5845,0.5846],"poblacion_1km":[0.6798,0.6014,0.5868,0.6342,0.6035],"poblacion_2km":[0.6246,0.6112,0.5934,0.5817,0.5973],"dist_barrio_m":[0.6369,0.6448,0.6133,0.6357,0.6081],"dist_poi_m":[0.6408,0.6315,0.6327,0.6273,0.6316],"n_poi_500m":[0.6183,0.6142,0.6405,0.6143,0.6324],"n_poi_1000m":[0.6257,0.5985,0.6056,0.5988,0.6006],"n_poi_educacion_1km":[0.5918,0.5927,0.5926,0.5934,0.5907],"n_poi_salud_1km":[0.6106,0.5974,0.6126,0.6003,0.5996],"n_poi_comercio_1km":[0.5855,0.638,0.6429,0.6432,0.694],"n_poi_culto_1km":[0.6242,0.626,0.6257,0.6294,0.6283],"n_poi_recreacion_1km":[0.6409,0.614,0.6194,0.6454,0.6228],"n_poi_servicios_1km":[0.6254,0.6254,0.6249,0.626,0.6401],"dist_cauce_m":[0.6381,0.6453,0.6234,0.6213,0.6239],"pct_cuerpo_agua":[0.6305,0.6305,0.6305,0.6305,0.6305],"poblacion_5km":[0.6213,0.6296,0.6652,0.6267,0.6643],"n_poi_2000m":[0.6176,0.6187,0.6501,0.6817,0.617],"control_ruido":[0.6302,0.6292,0.6301,0.6295,0.6281]}}],"ejemplo":{"var":{"altitud_media_m":{"antes":[2550.8,2547.3,2521.5,2579.7,2718.4,2599.8,2536.6,2538.2,2568.2,2695.6,3168.2,2755.7],"despues":[2530.9,3042.0,2722.6,3135.7,2915.5,2888.2,2854.4,2699.6,2758.9,2862.3,2653.7,2625.1],"p_despues":[0.7352,0.7807,0.8413,0.1612,0.332,0.0888,0.7882,0.7846,0.4461,0.1914,0.0317,0.0004],"auc_despues":0.937},"poblacion_visible":{"antes":[39238.0,40409.0,37150.0,23856.0,16753.0,6300.0,38588.0,38224.0,44832.0,13133.0,19011.0,782.0],"despues":[29442.0,1696.0,16325.0,4215.0,1052.0,17531.0,592.0,8027.0,29516.0,12732.0,11024.0,21084.0],"p_despues":[0.728,0.6353,0.702,0.1307,0.3259,0.1098,0.606,0.5715,0.45,0.1902,0.0256,0.0144],"auc_despues":0.9361},"control_ruido":{"antes":[-0.46,-0.64,-0.84,-0.43,-0.02,0.25,-1.03,0.26,-0.41,-1.03,-0.04,0.16],"despues":[-1.05,-0.82,-0.37,1.04,0.03,0.64,0.74,0.32,-0.02,0.37,-0.63,0.29],"p_despues":[0.7377,0.803,0.8567,0.1416,0.3316,0.0839,0.7894,0.7785,0.4553,0.189,0.0285,0.0],"auc_despues":0.9332}},"id_celda":[7585,7991,9730,14762,16764,19279,8875,8876,7793,14941,1257,22843],"parroquia":["Ricaurte","Ricaurte","Ricaurte","El Valle","Baños","Baños","Ricaurte","Ricaurte","Ricaurte","Baños","Sinincay","Baños"],"y":[1,1,1,1,1,1,0,0,0,0,0,0],"p_base":[0.7375,0.8033,0.857,0.1439,0.3314,0.0837,0.8062,0.7793,0.4562,0.1902,0.0284,0.0]},"variables":{"altitud_media_m":{"med_torre":2653.1,"med_fondo":2696.4,"p10":2507.2,"p90":2929.1,"pct_cero":0.0,"par":"altitud_min_m","rho":0.998,"rho_centro":0.051},"altitud_max_m":{"med_torre":2658.6,"med_fondo":2712.1,"p10":2520.0,"p90":2950.1,"pct_cero":0.0,"par":"altitud_media_m","rho":0.998,"rho_centro":0.065},"altitud_min_m":{"med_torre":2641.25,"med_fondo":2681.1,"p10":2493.1,"p90":2906.62,"pct_cero":0.0,"par":"altitud_media_m","rho":0.998,"rho_centro":0.037},"desnivel_celda_m":{"med_torre":16.2,"med_fondo":28.1,"p10":10.3,"p90":58.2,"pct_cero":0.0,"par":"pendiente_media_deg","rho":0.984,"rho_centro":0.327},"pendiente_media_deg":{"med_torre":8.48,"med_fondo":14.21,"p10":5.53,"p90":26.92,"pct_cero":0.0,"par":"desnivel_celda_m","rho":0.984,"rho_centro":0.336},"pendiente_max_deg":{"med_torre":13.05,"med_fondo":20.83,"p10":9.01,"p90":34.82,"pct_cero":0.0,"par":"pendiente_media_deg","rho":0.942,"rho_centro":0.364},"tpi_300m":{"med_torre":5.94,"med_fondo":-1.62,"p10":-23.59,"p90":23.97,"pct_cero":0.0,"par":"tpi_1000m","rho":0.725,"rho_centro":-0.052},"tpi_1000m":{"med_torre":9.89,"med_fondo":-3.98,"p10":-60.21,"p90":58.698,"pct_cero":0.0,"par":"tpi_300m","rho":0.725,"rho_centro":-0.062},"prominencia_2km_m":{"med_torre":134.4,"med_fondo":173.1,"p10":78.2,"p90":312.82,"pct_cero":0.0,"par":"altitud_max_m","rho":0.676,"rho_centro":0.294},"bajo_cumbre_2km_m":{"med_torre":214.75,"med_fondo":292.3,"p10":149.2,"p90":597.62,"pct_cero":0.0,"par":"tpi_1000m","rho":-0.548,"rho_centro":0.231},"rugosidad_330m_m":{"med_torre":13.485,"med_fondo":20.75,"p10":9.02,"p90":40.14,"pct_cero":0.0,"par":"pendiente_media_deg","rho":0.914,"rho_centro":0.381},"area_visible_km2":{"med_torre":24.53,"med_fondo":13.29,"p10":3.23,"p90":27.82,"pct_cero":0.0,"par":"poblacion_visible","rho":0.901,"rho_centro":-0.364},"poblacion_visible":{"med_torre":25916.5,"med_fondo":10151.0,"p10":1056.0,"p90":32741.4,"pct_cero":0.0,"par":"area_visible_km2","rho":0.901,"rho_centro":-0.557},"poblacion":{"med_torre":11.99,"med_fondo":3.55,"p10":0.84,"p90":16.26,"pct_cero":0.0,"par":"densidad_hab_km2","rho":1.0,"rho_centro":-0.642},"densidad_hab_km2":{"med_torre":1199.0,"med_fondo":355.0,"p10":84.0,"p90":1626.0,"pct_cero":0.0,"par":"poblacion","rho":1.0,"rho_centro":-0.642},"poblacion_1km":{"med_torre":3863.45,"med_fondo":1355.5,"p10":351.2,"p90":4607.3,"pct_cero":0.0,"par":"poblacion_2km","rho":0.931,"rho_centro":-0.767},"poblacion_2km":{"med_torre":10550.85,"med_fondo":5491.3,"p10":1508.26,"p90":14953.64,"pct_cero":0.0,"par":"poblacion_1km","rho":0.931,"rho_centro":-0.819},"dist_barrio_m":{"med_torre":301.0,"med_fondo":496.0,"p10":175.0,"p90":1098.0,"pct_cero":0.0,"par":"dist_poi_m","rho":0.553,"rho_centro":0.387},"dist_poi_m":{"med_torre":277.0,"med_fondo":368.0,"p10":120.0,"p90":815.0,"pct_cero":0.0,"par":"n_poi_500m","rho":-0.802,"rho_centro":0.263},"n_poi_500m":{"med_torre":3.0,"med_fondo":1.0,"p10":0.0,"p90":5.0,"pct_cero":29.9,"par":"dist_poi_m","rho":-0.802,"rho_centro":-0.277},"n_poi_1000m":{"med_torre":10.0,"med_fondo":6.0,"p10":1.0,"p90":19.0,"pct_cero":5.4,"par":"n_poi_2000m","rho":0.821,"rho_centro":-0.382},"n_poi_educacion_1km":{"med_torre":2.0,"med_fondo":1.0,"p10":0.0,"p90":2.0,"pct_cero":44.8,"par":"n_poi_1000m","rho":0.618,"rho_centro":-0.238},"n_poi_salud_1km":{"med_torre":1.0,"med_fondo":0.0,"p10":0.0,"p90":1.0,"pct_cero":72.3,"par":"n_poi_1000m","rho":0.583,"rho_centro":-0.241},"n_poi_comercio_1km":{"med_torre":1.0,"med_fondo":0.0,"p10":0.0,"p90":4.0,"pct_cero":67.7,"par":"n_poi_1000m","rho":0.642,"rho_centro":-0.305},"n_poi_culto_1km":{"med_torre":1.0,"med_fondo":1.0,"p10":0.0,"p90":3.0,"pct_cero":38.2,"par":"n_poi_1000m","rho":0.666,"rho_centro":-0.244},"n_poi_recreacion_1km":{"med_torre":1.0,"med_fondo":0.0,"p10":0.0,"p90":3.0,"pct_cero":63.4,"par":"n_poi_1000m","rho":0.635,"rho_centro":-0.079},"n_poi_servicios_1km":{"med_torre":0.0,"med_fondo":0.0,"p10":0.0,"p90":1.0,"pct_cero":76.4,"par":"n_poi_1000m","rho":0.459,"rho_centro":-0.355},"dist_cauce_m":{"med_torre":439.5,"med_fondo":531.0,"p10":79.0,"p90":1604.2,"pct_cero":0.0,"par":"tpi_1000m","rho":0.345,"rho_centro":-0.059},"pct_cuerpo_agua":{"med_torre":0.0,"med_fondo":0.0,"p10":0.0,"p90":0.0,"pct_cero":99.7,"par":"altitud_max_m","rho":-0.06,"rho_centro":0.046},"poblacion_5km":{"med_torre":45440.85,"med_fondo":34517.6,"p10":11117.58,"p90":49842.76,"pct_cero":0.0,"par":"poblacion_2km","rho":0.85,"rho_centro":-0.814},"n_poi_2000m":{"med_torre":40.0,"med_fondo":25.0,"p10":7.0,"p90":55.0,"pct_cero":0.0,"par":"n_poi_1000m","rho":0.821,"rho_centro":-0.458},"dist_area_urbana_m":{"med_torre":1020.5,"med_fondo":3005.0,"p10":573.0,"p90":6232.0,"pct_cero":0.0,"par":"dist_centro_cuenca_m","rho":0.821},"dist_centro_cuenca_m":{"med_torre":5747.5,"med_fondo":8219.0,"p10":4867.8,"p90":12306.2,"pct_cero":0.0,"par":"dist_area_urbana_m","rho":0.821},"pct_deficit_claro":{"med_torre":0.0,"med_fondo":100.0,"p10":0.0,"p90":100.0,"pct_cero":19.6},"pct_deficit_movistar":{"med_torre":0.0,"med_fondo":28.0,"p10":0.0,"p90":100.0,"pct_cero":46.9},"pct_deficit_cnt":{"med_torre":0.0,"med_fondo":100.0,"p10":0.0,"p90":100.0,"pct_cero":28.4},"pct_deficit_todas":{"med_torre":0.0,"med_fondo":4.0,"p10":0.0,"p90":100.0,"pct_cero":54.1},"pct_alta_claro":{"med_torre":100.0,"med_fondo":0.0,"p10":0.0,"p90":0.0,"pct_cero":90.9},"pct_alta_movistar":{"med_torre":100.0,"med_fondo":0.0,"p10":0.0,"p90":68.8,"pct_cero":81.2},"pct_alta_cnt":{"med_torre":13.5,"med_fondo":0.0,"p10":0.0,"p90":18.0,"pct_cero":89.1},"n_operadoras_servicio":{"med_torre":3.0,"med_fondo":1.0,"p10":0.0,"p90":3.0,"pct_cero":27.0},"control_ruido":{"med_torre":-0.387,"med_fondo":0.007,"p10":-1.283,"p90":1.302,"pct_cero":0.0}},"elegidas":["n_poi_educacion_1km","area_visible_km2","poblacion_2km","poblacion_visible","densidad_hab_km2","poblacion_1km","dist_barrio_m","tpi_1000m","poblacion_5km","altitud_media_m","n_poi_1000m","n_poi_salud_1km","poblacion","bajo_cumbre_2km_m","prominencia_2km_m","tpi_300m"],"excluidas":["dist_area_urbana_m","dist_centro_cuenca_m"],"cobertura":["pct_deficit_claro","pct_deficit_movistar","pct_deficit_cnt","pct_deficit_todas","pct_alta_claro","pct_alta_movistar","pct_alta_cnt","n_operadoras_servicio"],"n_torres":40,"n_fondo":22449,"n_celdas":25069,"config":{"etiqueta":{"buffer_negativos_m":500,"radio_positivo_m":150,"ratio_negativos":10},"rf":{"n_estimators":300,"max_depth":null,"min_samples_leaf":5,"max_features":"sqrt","class_weight":null},"repeticiones":10,"pliegues":5,"barajadas":5}};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const es = (v, n = 3) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : Number(v).toLocaleString("es-EC", { minimumFractionDigits: n, maximumFractionDigits: n });
+const esN = (v, n = 0) => Number(v).toLocaleString("es-EC", { maximumFractionDigits: n });
+const media = a => a.reduce((s, x) => s + x, 0) / a.length;
+const desv = a => { const m = media(a); return Math.sqrt(media(a.map(x => (x - m) ** 2))); };
+const tip = $("#tip");
+function verTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function ocultarTip() { tip.style.display = "none"; }
+
+const RUIDO = "control_ruido";
+const CANDIDATAS = D.pred.filter(c => c !== RUIDO);
+const M = {}, S = {}, GANA = {};
+for (const c of D.pred) { M[c] = media(D.caidas[c]); S[c] = desv(D.caidas[c]); }
+for (const c of D.pred) GANA[c] = D.caidas[c].filter((x, i) => x > D.caidas[RUIDO][i]).length;
+const umbral = k => M[RUIDO] + k * S[RUIDO];
+const ELEG = new Set(D.elegidas);
+
+$$(".nPartida").forEach(e => e.textContent = CANDIDATAS.length);
+$$(".nElegidas").forEach(e => e.textContent = D.elegidas.length);
+$$(".nTorres").forEach(e => e.textContent = D.n_torres);
+$$(".nCeldas").forEach(e => e.textContent = esN(D.n_celdas));
+$$(".nRep").forEach(e => e.textContent = D.config.repeticiones);
+
+// 1 · Gini ---------------------------------------------------------------
+(function () {
+  const g = D.gini, ordenG = CANDIDATAS.slice().sort((a, b) => g[a] - g[b]);
+  const debajo = ordenG.filter(c => g[c] < g[RUIDO]);
+  const rankRuidoPerm = D.pred.slice().sort((a, b) => M[b] - M[a]).indexOf(RUIDO) + 1;
+  $("#kpiGini").innerHTML = `
+    <div class="kpi"><div class="n">${es(g[RUIDO], 4)}</div><div class="t">importancia de Gini del <b>ruido</b>: el bosque sí lo usó para cortar</div></div>
+    <div class="kpi"><div class="n">${debajo.length}</div><div class="t">variables reales con <b>menos</b> Gini que el ruido</div></div>
+    <div class="kpi"><div class="n">${rankRuidoPerm}.º</div><div class="t">puesto del ruido entre ${D.pred.length} por permutación</div></div>`;
+  $("#ideaGini").innerHTML = `Aunque el ruido no sirve para nada, los árboles lo usaron en algunos cortes y Gini le da <b>${es(g[RUIDO], 4)}</b>, no cero.
+    Gini nunca dice «cero» para una columna que el árbol tocó, así que con Gini solo no se sabe <b>dónde empieza el «no sirve»</b>.
+    Hace falta una vara de medir: una variable que <i>sabemos</i> inútil. Y hay que medir en celdas que el modelo no vio. Eso es la permutación con control de ruido.`;
+})();
+
+// 2 · histograma del ruido ------------------------------------------------
+(function () {
+  const v = D.variables[RUIDO];
+  const svg = $("#histRuido");
+  // densidad normal teórica + medianas reales
+  const W = 520, H = 230, x0 = 40, x1 = 500, y0 = 190, y1 = 20;
+  const X = z => x0 + (z + 3.5) / 7 * (x1 - x0);
+  let p = "";
+  for (let z = -3.5; z <= 3.5; z += .05) p += `${p ? "L" : "M"}${X(z).toFixed(1)},${(y0 - Math.exp(-z * z / 2) * (y0 - y1)).toFixed(1)}`;
+  let h = `<path d="${p}" fill="none" stroke="#3fa7d6" stroke-width="3"/>`;
+  h += `<path d="${p}" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+  for (let z = -3; z <= 3; z++) h += `<line x1="${X(z)}" x2="${X(z)}" y1="${y0}" y2="${y0 + 5}" stroke="#666"/><text x="${X(z)}" y="${y0 + 18}" fill="#999" font-size="11" text-anchor="middle">${z}</text>`;
+  h += `<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#555"/>`;
+  if (v) {
+    h += `<line x1="${X(v.med_torre)}" x2="${X(v.med_torre)}" y1="${y1}" y2="${y0}" stroke="#ff4d4f" stroke-width="1.5"/>`;
+    h += `<line x1="${X(v.med_fondo)}" x2="${X(v.med_fondo)}" y1="${y1}" y2="${y0}" stroke="#3fa7d6" stroke-width="1.5"/>`;
+    h += `<text x="${X(Math.max(v.med_torre, v.med_fondo)) + 6}" y="${y1 + 12}" fill="#ccc" font-size="11.5">medianas: torre ${es(v.med_torre, 2)} · fondo ${es(v.med_fondo, 2)}</text>`;
+  }
+  h += `<text x="${(x0 + x1) / 2}" y="${H - 2}" fill="#999" font-size="11" text-anchor="middle">valor de control_ruido</text>`;
+  svg.innerHTML = h;
+})();
+
+// 3 · ejemplo de barajado ----------------------------------------------------
+(function () {
+  const E = D.ejemplo, P0 = D.pliegues[0];
+  $("#entPos").textContent = esN(P0.n_ent_pos); $("#entNeg").textContent = esN(P0.n_ent_neg);
+  $("#nEv0").textContent = esN(P0.n_ev); $$(".nEv0b").forEach(e => e.textContent = esN(P0.n_ev));
+  $("#nTor0").textContent = P0.n_torres;
+  const tor = D.pliegues.map(q => q.n_torres); $("#torMin").textContent = Math.min(...tor); $("#torMax").textContent = Math.max(...tor); $("#auc0").textContent = es(P0.auc_base);
+  const vars = Object.keys(E.var);
+  let actual = vars[0], barajado = false;
+  $("#botonesVar").innerHTML = vars.map(c => `<button data-v="${c}">${c}</button>`).join(" ");
+  $$("#botonesVar button").forEach(b => b.onclick = () => { actual = b.dataset.v; barajado = false; pintar(); });
+  $("#btnBarajar").onclick = () => { barajado = !barajado; pintar(); };
+  function pintar() {
+    $$("#botonesVar button").forEach(b => b.classList.toggle("on", b.dataset.v === actual));
+    $("#btnBarajar").textContent = barajado ? "↺ Deshacer" : "▶ Barajar";
+    const V = E.var[actual];
+    let h = `<tr><th>Celda</th><th>Parroquia</th><th>¿Torre?</th><th>${actual}</th><th>Prob. original</th><th>Prob. con la columna barajada</th><th>Cambio</th></tr>`;
+    E.id_celda.forEach((id, i) => {
+      const val = barajado ? V.despues[i] : V.antes[i];
+      const p = barajado ? V.p_despues[i] : E.p_base[i];
+      const d = barajado ? V.p_despues[i] - E.p_base[i] : null;
+      h += `<tr class="${E.y[i] ? "torre" : ""}"><td>${id}</td><td>${E.parroquia[i]}</td><td>${E.y[i] ? "sí" : "no"}</td>
+        <td class="${barajado ? "cambio" : ""}">${es(val, 2)}</td><td>${es(E.p_base[i], 3)}</td>
+        <td>${barajado ? es(p, 3) : "—"}</td><td style="color:${d === null ? "#777" : d < 0 ? "#ff8f8f" : d > 0 ? "#8fe3b0" : "#aaa"}">${d === null ? "—" : (d > 0 ? "+" : "") + es(d, 3)}</td></tr>`;
+    });
+    $("#tablaEj").innerHTML = h;
+    const caida = P0.auc_base - V.auc_despues;
+    $("#kpiEj").innerHTML = `
+      <div class="kpi"><div class="n">${es(P0.auc_base)}</div><div class="t">AUC original del pliegue 0</div></div>
+      <div class="kpi"><div class="n">${barajado ? es(V.auc_despues) : "?"}</div><div class="t">AUC con <span class="mono">${actual}</span> barajada (1.ª barajada)</div></div>
+      <div class="kpi"><div class="n" style="color:${barajado ? (caida > umbral(1) ? "var(--ok)" : "var(--malo)") : "#fff"}">${barajado ? es(caida, 4) : "?"}</div><div class="t">caída del AUC = importancia de esta medida</div></div>`;
+  }
+  pintar();
+})();
+
+// 4 · gráfico de las 25 medidas ------------------------------------------------
+const colorVar = c => c === RUIDO ? "#ffd54a" : (M[c] > umbral(1) ? "#2ecc71" : "#e05252");
+function strip() {
+  const ordenPor = $("#selOrden").value, puntos = $("#chkPuntos").checked;
+  const clave = { media: c => M[c], gana: c => GANA[c] + M[c] * 1e-3, gini: c => D.gini[c] }[ordenPor];
+  const vars = D.pred.slice().sort((a, b) => clave(b) - clave(a));
+  const todas = D.pred.flatMap(c => D.caidas[c]);
+  const lo = Math.min(...todas), hi = Math.max(...todas);
+  const W = 1200, izq = 190, der = 150, fila = 19, top = 26, H = top + vars.length * fila + 26;
+  const X = v => izq + (v - lo) / (hi - lo) * (W - izq - der);
+  const svg = $("#strip");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let h = "";
+  for (let t = Math.ceil(lo * 50) / 50; t <= hi; t += .02) h += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 6}" y2="${H - 22}" stroke="#2f2f2f"/><text x="${X(t)}" y="${H - 8}" fill="#888" font-size="11" text-anchor="middle">${es(t, 2)}</text>`;
+  h += `<line x1="${X(0)}" x2="${X(0)}" y1="${top - 6}" y2="${H - 22}" stroke="#666"/>`;
+  h += `<line x1="${X(umbral(1))}" x2="${X(umbral(1))}" y1="${top - 10}" y2="${H - 22}" stroke="#ffd54a" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+  h += `<text x="${X(umbral(1)) + 4}" y="${top - 12}" fill="#ffd54a" font-size="11">umbral ${es(umbral(1), 4)}</text>`;
+  h += `<text x="${W - der + 10}" y="${top - 12}" fill="#999" font-size="11">media ± desv. · gana al ruido</text>`;
+  vars.forEach((c, i) => {
+    const y = top + i * fila + fila / 2, col = colorVar(c);
+    h += `<g data-c="${c}" class="filaStrip"><rect x="0" y="${y - fila / 2}" width="${W}" height="${fila}" fill="transparent"/>`;
+    h += `<text x="${izq - 8}" y="${y + 4}" fill="${c === RUIDO ? "#ffd54a" : "#ddd"}" font-size="12" text-anchor="end" font-family="Consolas, monospace">${c}</text>`;
+    h += `<line x1="${X(M[c] - S[c])}" x2="${X(M[c] + S[c])}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`;
+    if (puntos) D.caidas[c].forEach(v => h += `<circle cx="${X(v)}" cy="${y + (Math.random() - .5) * 8}" r="2.3" fill="${col}" fill-opacity=".75"/>`);
+    h += `<line x1="${X(M[c])}" x2="${X(M[c])}" y1="${y - 7}" y2="${y + 7}" stroke="#fff" stroke-width="2.5"/>`;
+    h += `<text x="${W - der + 10}" y="${y + 4}" fill="#bbb" font-size="11.5" font-family="Consolas, monospace">${es(M[c], 4)} ± ${es(S[c], 3)} · ${c === RUIDO ? "—" : GANA[c] + "/25"}</text></g>`;
+  });
+  svg.innerHTML = h;
+  $$(".filaStrip").forEach(g => {
+    g.onmousemove = e => { const c = g.dataset.c;
+      verTip(e, `<b class="mono">${c}</b><br>caída media ${es(M[c], 4)} · desv. ${es(S[c], 4)}<br>Gini ${es(D.gini[c], 4)}<br>` +
+        (c === RUIDO ? "es el control" : `gana al ruido en ${GANA[c]} de 25 medidas emparejadas<br>${M[c] > umbral(1) ? "✔ entra al modelo" : "✘ sale del modelo"}`)); };
+    g.onmouseleave = ocultarTip;
+  });
+}
+$("#chkPuntos").onchange = strip; $("#selOrden").onchange = strip;
+strip();
+
+// 5 · regla y control deslizante -------------------------------------------------
+(function () {
+  $("#formUmbral").innerHTML = `umbral = media(ruido) + 1 × desv(ruido)<br>       = ${es(M[RUIDO], 4)} + ${es(S[RUIDO], 4)} = <b style="color:var(--amar)">${es(umbral(1), 4)}</b>`;
+  function pintar() {
+    const k = +$("#rngK").value, u = umbral(k);
+    const pasan = CANDIDATAS.filter(c => M[c] > u);
+    $("#lblK").textContent = `media + ${es(k, 1)} desv.`;
+    const nuevas = pasan.filter(c => !ELEG.has(c)), perdidas = D.elegidas.filter(c => M[c] <= u);
+    $("#kpiUmbral").innerHTML = `<div class="kpi"><div class="n">${es(u, 4)}</div><div class="t">umbral</div></div>
+      <div class="kpi"><div class="n">${pasan.length}</div><div class="t">variables que pasan (de ${CANDIDATAS.length})</div></div>`;
+    $("#txtUmbral").innerHTML = k === 1 ? `<p>Es la regla que se usó: deja las <b>${pasan.length}</b> variables del modelo final.</p>` :
+      `<p>Con este margen pasarían <b>${pasan.length}</b>. ${nuevas.length ? `Entrarían: ${nuevas.map(c => `<span class="mono">${c}</span>`).join(", ")}. ` : ""}${perdidas.length ? `Saldrían: ${perdidas.map(c => `<span class="mono">${c}</span>`).join(", ")}.` : ""}</p>
+       <p class="nota">Esto es solo el filtro. No se volvió a entrenar ni a validar el modelo con este margen.</p>`;
+  }
+  $("#rngK").oninput = pintar; pintar();
+  $("#kpiSel").innerHTML = `
+    <div class="kpi"><div class="n">${CANDIDATAS.length} → ${D.elegidas.length}</div><div class="t">variables (sin contar el ruido)</div></div>
+    <div class="kpi"><div class="n">0,815 → 0,829</div><div class="t">AUC de S13 → S14 (validación espacial)</div></div>
+    <div class="kpi"><div class="n">${CANDIDATAS.length - D.elegidas.length}</div><div class="t">variables que salieron sin perder AUC</div></div>`;
+})();
+
+// 6 · límites ------------------------------------------------------------------------
+(function () {
+  const ultimas = D.elegidas.slice().sort((a, b) => M[a] - M[b]).slice(0, 4);
+  const flojas = D.elegidas.filter(c => GANA[c] < 18).sort((a, b) => GANA[a] - GANA[b]);
+  const dens = D.variables.densidad_hab_km2;
+  const p5 = D.variables.poblacion_5km;
+  const caja = (cls, titulo, html) => `<div class="panel" style="flex:1 1 360px"><h3>${titulo}</h3><div class="${cls}">${html}</div></div>`;
+  $("#limites").innerHTML =
+    caja("idea", "Lo que sí dice", `Las variables de abajo del ruido <b>no tienen evidencia</b> de ayudar a encontrar torres en celdas nuevas.
+      Quitarlas no bajó el AUC (0,815 → 0,829). La regla es objetiva y no la decidió nadie a mano.`) +
+    caja("ojo", "1 · Los márgenes son pequeños", `Las últimas que entraron (${ultimas.map(c => `<span class="mono">${c}</span> ${es(M[c], 4)}`).join(", ")})
+      están muy cerca del umbral (${es(umbral(1), 4)}). Su propia desviación es varias veces mayor que su media. Con otra semilla del ruido o de los
+      pliegues, alguna podría quedar fuera, o entrar alguna de las que salieron. ${flojas.length ? `Al comparar medida por medida con el ruido,
+      ${flojas.map(c => `<span class="mono">${c}</span> (${GANA[c]}/25)`).join(", ")} le ganan en menos de 18 de 25.` : ""}
+      En la memoria conviene decir «las variables con evidencia de aportar», no «las únicas que importan».`) +
+    caja("ojo", "2 · Mide de qué depende el modelo, no qué información es nueva", `La permutación mide cuánto se apoya <i>este</i> bosque en cada columna.
+      Si dos columnas dicen lo mismo, el bosque reparte sus cortes entre ellas y las dos pueden pasar. El caso extremo es
+      <span class="mono">densidad_hab_km2</span>: es exactamente <span class="mono">poblacion</span> dividida para 0,01 km²
+      (correlación de rango ${dens ? es(dens.rho, 3) : "1"} con <span class="mono">${dens ? dens.par : "poblacion"}</span>). Pasaron las dos, aunque son la misma variable.
+      Lo mismo pasa con las poblaciones a 1, 2 y 5 km. Al revés, una variable útil pero repetida puede quedar fuera porque otra la reemplaza.`) +
+    caja("ojo", "3 · Una sola prueba, un solo umbral", `El margen de «1 desviación» es una convención, no una ley. Con el control deslizante de la sección 5
+      se ve cuánto cambia la lista con otro margen. El ruido se sorteó una sola vez (semilla 42). Una versión más robusta repetiría la prueba
+      con varias columnas de ruido o varias semillas y se quedaría con las variables que pasan casi siempre.`) +
+    caja("ojo", "4 · La ciudad vuelve a entrar por la población", `Las distancias al borde urbano y al centro de Cuenca se quitaron a propósito.
+      Pero la gente vive cerca de la ciudad, y las poblaciones alrededor de la celda guardan casi la misma información. Su correlación de rango
+      con <span class="mono">dist_centro_cuenca_m</span> es: ${["poblacion_1km", "poblacion_2km", "poblacion_5km"].map(c => `<span class="mono">${c}</span> ${es(D.variables[c].rho_centro, 2)}`).join(", ")}.
+      Para mí esto <b>no es un error</b>: la población es una razón legítima para poner una torre (demanda) y la distancia no. Pero hay que
+      saber que el modelo sigue «viendo» la ciudad a través de la gente, y no decir en la memoria que el efecto urbano desapareció.
+      De las tres, <span class="mono">poblacion_5km</span> es la más discutible: a 5 km ya no es la demanda de una torre.`);
+})();
+
+// 7 · tarjetas de variables ------------------------------------------------------------
+const OP = {
+  // identificación
+  id_celda: ["id", "Número de la celda (0, 1, 2…).", "Contador al armar la malla.", "no", "Es una etiqueta. Si se usara, el modelo aprendería «la celda 1234 tiene torre», que no sirve para ninguna otra."],
+  x: ["id", "Posición este-oeste del centro de la celda, en metros (UTM 17 S).", "Centro de la celda de 100 m.", "no", "Con x e y el modelo memorizaría <i>dónde</i> están las torres en vez de aprender <i>por qué</i> están ahí. Solo sirve para mapas y para la validación por bloques."],
+  y: ["id", "Posición norte-sur del centro de la celda, en metros (UTM 17 S).", "Centro de la celda de 100 m.", "no", "Igual que x: es posición, no una razón para poner una torre."],
+  lon: ["id", "Longitud geográfica (grados) del centro de la celda.", "Conversión de x, y a WGS 84.", "no", "La misma posición en otras unidades; solo para mapas web."],
+  lat: ["id", "Latitud geográfica (grados) del centro de la celda.", "Conversión de x, y a WGS 84.", "no", "Igual que lon."],
+  parroquia: ["id", "Nombre de la parroquia rural donde cae la celda.", "Cruce del centro de la celda con la zona de estudio.", "no", "Es texto, y como variable haría que el modelo aprenda «en tal parroquia hay más torres», que no se traslada a otro lugar. Se usa en la validación por parroquia (S20)."],
+  bloque_2km: ["id", "Código del cuadro de 2 km × 2 km al que pertenece la celda.", "x e y divididos para 2 000 m.", "no", "Solo sirve para la validación espacial: las celdas de un mismo bloque van juntas al examen o al entrenamiento."],
+  barrio_cercano: ["id", "Nombre del barrio más cercano.", "Vecino más cercano entre los puntos de barrio.", "no", "Texto descriptivo, no una medida."],
+  // etiqueta
+  hay_radiobase: ["et", "1 si dentro de la celda hay al menos una radiobase LTE real; 0 si no.", "Ubicación de las estructuras de Claro, Movistar y CNT.", "no", "Es la <b>respuesta</b> que el modelo intenta adivinar. Nunca puede ser variable de entrada."],
+  n_estructuras_celda: ["et", "Cuántas estructuras de radiobase hay en la celda.", "Conteo de sitios dentro de la celda.", "no", "Es la etiqueta en forma de número: sería hacer trampa."],
+  operadoras_celda: ["et", "Qué operadoras tienen estructura en la celda (texto).", "Operadoras de los sitios de la celda.", "no", "Parte de la respuesta, no una característica del lugar."],
+  codigos_celda: ["et", "Códigos de las estructuras de la celda.", "Códigos S### de los Excel de radiobases.", "no", "Identificadores, solo para rastrear de dónde salió cada torre."],
+  dist_radiobase_m: ["et", "Distancia a la radiobase más cercana (incluye torres fuera de la zona).", "Vecino más cercano entre todos los sitios.", "no", "Es casi la respuesta: vale 0 donde hay torre. Solo se usa para elegir las pseudo-ausencias (celdas a más de 500 m de toda torre)."],
+  // terreno
+  altitud_media_m: ["t", "Qué tan alto está el terreno de la celda sobre el nivel del mar, en promedio.", "DEM de 30 m remuestreado a 10 m y promediado en las 100 sub-celdas.", "quiza", "Para la radio importa más estar <i>más alto que el entorno</i> que la altura absoluta: una celda a 2 900 m puede estar en una hondonada. En la zona, la altitud también separa el valle poblado del páramo vacío, así que el modelo la usa en parte como «qué tan rural y alto es». Útil, pero hay que leerla con cuidado."],
+  altitud_max_m: ["t", "El punto más alto dentro de la celda.", "Máximo de las 100 sub-celdas de 10 m.", "no", "En 100 m el terreno cambia poco: es casi igual a la altitud media. Repite información."],
+  altitud_min_m: ["t", "El punto más bajo dentro de la celda.", "Mínimo de las 100 sub-celdas de 10 m.", "no", "Igual que la máxima: casi la misma información que la media."],
+  desnivel_celda_m: ["t", "Diferencia entre el punto más alto y el más bajo dentro de la celda.", "altitud_max_m − altitud_min_m.", "no", "A escala de 100 m no cambia cómo viaja la señal. Podría hablar de lo difícil que es construir, pero es una señal muy débil."],
+  pendiente_media_deg: ["t", "Qué tan inclinado es el terreno, en promedio (grados).", "Gradiente del DEM de 30 m, promediado en la celda.", "quiza", "Para construir sí importa: acceso, vía, energía. Pero las torres suelen ir en lomas, que tienen pendiente, así que los dos efectos se cruzan. Que el modelo no la necesite es razonable; no por eso deja de ser un criterio práctico de obra."],
+  pendiente_max_deg: ["t", "La parte más empinada de la celda (grados).", "Máximo de la pendiente en la celda.", "no", "Igual que la media pero más ruidosa: un solo talud la dispara."],
+  tpi_300m: ["t", "Si la celda está más alta (+) o más baja (−) que el terreno de alrededor en unos 300 m. Positivo = loma, negativo = hondonada.", "Altura de la celda menos la altura media en una ventana de ~630 m.", "si", "Es justo lo que buscaría un ingeniero de radio: una antena en una loma ve por encima de lo que la rodea y una en una hondonada queda tapada."],
+  tpi_1000m: ["t", "Lo mismo que el TPI de 300 m, pero comparando con el terreno en 1 km a la redonda.", "Altura menos la altura media en una ventana de ~2 km.", "si", "La escala de 1 km se parece más al alcance de una celda LTE periurbana. Tiene sentido físico directo."],
+  prominencia_2km_m: ["t", "Cuántos metros sobresale la celda sobre el punto más bajo de los alrededores (cuadro de 4 × 4 km).", "Altura menos el mínimo en una ventana de 4 km.", "si", "Mide si el sitio «domina» el valle. Cuenta una historia parecida a la del TPI de 1 km (estar por encima del entorno), así que con las dos dentro el modelo tiene una idea parecida dos veces."],
+  bajo_cumbre_2km_m: ["t", "Cuántos metros le faltan a la celda para llegar al punto más alto de los alrededores (cuadro de 4 × 4 km). 0 = es la cima.", "Máximo en una ventana de 4 km menos la altura de la celda.", "si", "Si hay un cerro mucho más alto al lado, ese cerro es mejor sitio o tapa la señal. Tiene sentido físico. Es de las que entró más justas al umbral."],
+  rugosidad_330m_m: ["t", "Qué tan «arrugado» es el terreno: cuánto varía la altura en unos 330 m.", "Desviación estándar de la altura en una ventana de 11 × 11 píxeles de 30 m.", "quiza", "El terreno quebrado crea sombras de señal, pero eso ya lo miden mejor la visibilidad y el TPI. Que haya salido es lógico."],
+  // visibilidad
+  area_visible_km2: ["v", "Si pongo una antena de 27 m (la altura mediana de las torres reales) en la celda, cuántos km² de terreno quedan a la vista hasta 8 km.", "360 rayos sobre el DEM de 30 m con curvatura de la Tierra k = 4/3; un móvil a 1,5 m es visible si ningún cerro lo tapa.", "si", "Es la variable más «de radio» del dataset: aproxima la línea de vista, que en LTE pesa mucho. Si una variable debe importar, es esta."],
+  poblacion_visible: ["v", "Cuánta gente vive en el área que se ve desde esa antena de 27 m.", "Suma de la población de todas las celdas visibles (mismo trazado de rayos).", "si", "Junta cobertura y demanda: cuánta gente alcanzaría una torre ahí. Es lo que una operadora busca maximizar. Para mí, la mejor variable del modelo."],
+  // población
+  poblacion: ["p", "Cuántas personas viven, estimadas, dentro de la celda de 100 m.", "La población 2026 de cada barrio se reparte por igual en su polígono de Voronoi (el área más cercana a ese barrio).", "quiza", "Las torres van donde hay gente, pero una torre cubre kilómetros, no 100 m. Además el reparto es parejo dentro del área de cada barrio: no sabe dónde están realmente las casas. Las versiones a 1 y 2 km tienen más sentido."],
+  densidad_hab_km2: ["p", "Habitantes por km² en la celda.", "poblacion ÷ 0,01 km². Es la misma columna multiplicada por 100.", "no", "No es información nueva: es <span class=\"mono\">poblacion</span> en otra escala. Una de las dos sobra. No cambia lo que el modelo sabe, pero cuenta dos veces la misma idea y confunde la lectura de importancias."],
+  poblacion_1km: ["p", "Cuánta gente vive en 1 km a la redonda.", "Suma de la población de las celdas cuyo centro está a ≤ 1 km.", "si", "Es la escala de una celda LTE en zona periurbana: la demanda que esa torre atendería. Muy razonable."],
+  poblacion_2km: ["p", "Cuánta gente vive en 2 km a la redonda.", "Igual que la de 1 km, con radio 2 km.", "si", "Igual de razonable que la de 1 km, para torres con más alcance. Está muy correlacionada con la de 1 km."],
+  dist_barrio_m: ["p", "Distancia al punto del barrio más cercano.", "Vecino más cercano entre los puntos de barrios dentro de la zona.", "quiza", "Dice «estoy cerca de un asentamiento». Tiene lógica, pero repite lo que ya dicen las poblaciones."],
+  // PoI
+  dist_poi_m: ["poi", "Distancia al punto de interés más cercano (escuela, iglesia, tienda, centro de salud, barrio…).", "Vecino más cercano entre los 792 PoI.", "no", "Un solo punto cercano no mide cuánta demanda hay. Salió del modelo con caída negativa, y tiene sentido."],
+  n_poi_500m: ["poi", "Cuántos puntos de interés hay en 500 m.", "Conteo de PoI a ≤ 500 m.", "quiza", "Mide actividad muy local. La versión de 1 km la reemplaza bien."],
+  n_poi_1000m: ["poi", "Cuántos puntos de interés hay en 1 km.", "Conteo de PoI a ≤ 1 km. Incluye los 274 puntos «residencial/barrio».", "si", "Marca bien los centros poblados. Ojo: como incluye los puntos de barrio, también es en parte otra medida de población."],
+  n_poi_educacion_1km: ["poi", "Cuántas escuelas y colegios hay en 1 km.", "Conteo de PoI de categoría «educación» (AMIE y OSM) a ≤ 1 km.", "quiza", "Fue la más importante. Pero no creo que las torres se pongan para servir a las escuelas: cada cabecera parroquial tiene su escuela, así que la escuela marca «aquí está el centro del pueblo». Es un buen marcador, no una causa. Conviene decirlo así en la memoria."],
+  n_poi_salud_1km: ["poi", "Cuántos centros de salud hay en 1 km.", "Conteo de PoI de «salud» (MSP y OSM) a ≤ 1 km.", "quiza", "Lo mismo que las escuelas: los subcentros están en las cabeceras. Sirve como marcador de centro poblado."],
+  n_poi_comercio_1km: ["poi", "Cuántos comercios hay en 1 km.", "Conteo de PoI de «comercio» a ≤ 1 km.", "quiza", "En teoría debería marcar actividad, pero el registro de comercios de OSM en zona rural es incompleto. Que no sirva puede ser culpa del dato, no de la idea."],
+  n_poi_culto_1km: ["poi", "Cuántas iglesias y capillas hay en 1 km.", "Conteo de PoI de «culto» a ≤ 1 km.", "no", "Casi cada barrio tiene su capilla, así que están en todas partes y no distinguen sitios con torre. Salida correcta."],
+  n_poi_recreacion_1km: ["poi", "Cuántas canchas, parques y sitios de deporte hay en 1 km.", "Conteo de PoI de «recreación/deporte» a ≤ 1 km.", "no", "Igual que las capillas: hay en casi todos los barrios."],
+  n_poi_servicios_1km: ["poi", "Cuántos servicios públicos hay en 1 km (GAD parroquial, UPC, registro civil…).", "Conteo de PoI de «servicios públicos» a ≤ 1 km.", "quiza", "Marcan cabeceras como las escuelas, pero son muy pocos (31), así que casi siempre valen 0 o 1 y no le dan al modelo de dónde agarrarse."],
+  // contexto urbano
+  poblacion_5km: ["ctx", "Cuánta gente vive en 5 km a la redonda.", "Suma de la población de las celdas a ≤ 5 km.", "quiza", "A 5 km ya no es la demanda de una torre, sino «qué tan cerca estoy de la masa de gente», que en la zona es casi lo mismo que la cercanía a Cuenca. Si las distancias a la ciudad se quitaron por principio, esta merece la misma discusión (sección 6). Las de 1 y 2 km se parecen igual a la distancia al centro, pero ellas sí miden la demanda de una torre."],
+  n_poi_2000m: ["ctx", "Cuántos puntos de interés hay en 2 km.", "Conteo de PoI a ≤ 2 km.", "no", "Demasiado amplio: mezcla varios barrios y repite lo que ya dice la población a 2 km."],
+  dist_area_urbana_m: ["excl", "Distancia al borde del área urbana de Cuenca.", "Distancia al hueco que rodean las 11 parroquias (cerrado con ±500 m).", "quiza", "Excluida por decisión de diseño: la cercanía a la ciudad no debe ser el criterio. Estoy de acuerdo como regla, pero no es una variable «tonta». Detrás de la ciudad están la fibra troncal, la demanda y la expansión urbana, y sin ella el modelo pierde más al predecir parroquias enteras que no vio (S20)."],
+  dist_centro_cuenca_m: ["excl", "Distancia al Parque Calderón (centro de Cuenca).", "Distancia en línea recta al centro.", "no", "Comparto la exclusión: una torre en Baños no depende de qué tan lejos está del parque central. Es la que más fácil hace que el modelo copie «cerca de la ciudad = torre»."],
+  // hidrografía
+  dist_cauce_m: ["h", "Distancia al río o quebrada más cercano.", "Distancia a las líneas de hidrografía.", "no", "Las quebradas están en todas partes y no hay razón de radio para acercarse o alejarse de ellas. Lo único que dicen es «estoy en un fondo de valle», y eso ya lo dice el TPI."],
+  pct_cuerpo_agua: ["h", "Qué porcentaje de la celda es agua (laguna, embalse).", "Polígonos de agua quemados en la sub-malla de 10 m.", "no", "Casi todas las celdas valen 0, así que barajarla no cambia nada (caída exactamente 0). Sirve como filtro («no se construye en el agua»), no como predictor."],
+};
+const COB_TXT = ["cob", "", "Mapas de cobertura 4G de ARCOTEL (2026 Claro y Movistar, 2025 CNT), normalizados a bandas.", "no",
+  "<b>Fuga:</b> la señal es fuerte junto a una torre porque la torre está ahí. Como variable, el modelo «encuentra» las torres sin entender nada (S15). Se usa solo al final, para filtrar los sitios recomendados hacia zonas con déficit."];
+const OPS = { claro: "Claro", movistar: "Movistar", cnt: "CNT" };
+for (const op of Object.keys(OPS)) {
+  for (const [n, t] of [["sin", "sin cobertura 4G"], ["baja", "con cobertura 4G baja"], ["media", "con cobertura 4G media"], ["alta", "con cobertura 4G alta"]])
+    OP[`pct_${n}_${op}`] = [COB_TXT[0], `Qué porcentaje de la celda está ${t} de ${OPS[op]}.`, ...COB_TXT.slice(2)];
+  OP[`pct_deficit_${op}`] = [COB_TXT[0], `Qué porcentaje de la celda tiene déficit (sin señal o baja) de ${OPS[op]}.`, ...COB_TXT.slice(2)];
+}
+OP.pct_deficit_todas = [COB_TXT[0], "Qué porcentaje de la celda tiene déficit con las tres operadoras a la vez.", ...COB_TXT.slice(2)];
+OP.n_operadoras_servicio = [COB_TXT[0], "Cuántas operadoras dan buena señal (media o alta) en la celda, en promedio.", ...COB_TXT.slice(2)];
+OP.control_ruido = ["ctrl", "Un número al azar por celda. No mide nada.", "rng.normal(0, 1) con semilla 42, en modelo_sitios_comun.cargar(). No está en el CSV: se crea al cargar.", "no", "Es la vara de medir de la sección 2. No debe importar, y si importara sería una alarma."];
+
+const GRUPOS = { t: "Terreno", v: "Visibilidad", p: "Población", poi: "Puntos de interés", ctx: "Contexto urbano", h: "Hidrografía",
+  excl: "Excluidas a propósito", cob: "Cobertura 4G (fuga)", et: "Etiqueta y radiobases", id: "Identificación", ctrl: "Control" };
+const VERED = { si: "Sí debería importar", quiza: "Quizá / con matices", no: "No debería importar" };
+let filtro = "todas";
+function estado(c) {
+  if (ELEG.has(c)) return ["dentro", "en el modelo"];
+  if (CANDIDATAS.includes(c)) return ["fuera", "no superó al ruido"];
+  if (D.excluidas.includes(c)) return ["excl", "excluida por diseño"];
+  if (c === RUIDO) return ["excl", "control"];
+  return ["excl", "no es candidata"];
+}
+function fmt(v) { const a = Math.abs(v); return es(v, a >= 1000 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3); }
+function tarjeta(c) {
+  const [g, que, como, ver, opin] = OP[c];
+  const [cls, lbl] = estado(c);
+  const v = D.variables[c];
+  let stats = "";
+  if (v) {
+    const lo = Math.min(v.p10, v.med_torre, v.med_fondo), hi = Math.max(v.p90, v.med_torre, v.med_fondo), X = z => hi > lo ? (z - lo) / (hi - lo) * 100 : 50;
+    stats = `<div class="lbl">Mediana con torre vs. fondo</div>
+      <div class="num"><span style="color:var(--T)">torre ${fmt(v.med_torre)}</span> · <span style="color:var(--N)">fondo ${fmt(v.med_fondo)}</span> · rango p10–p90 ${fmt(v.p10)} a ${fmt(v.p90)}${v.pct_cero > 50 ? ` · ${es(v.pct_cero, 0)} % de celdas en 0` : ""}</div>
+      <div class="barra-mini"><span style="left:${X(v.p10)}%;width:${X(v.p90) - X(v.p10)}%;background:#444"></span>
+        <span style="left:calc(${X(v.med_fondo)}% - 2px);width:4px;background:var(--N)"></span><span style="left:calc(${X(v.med_torre)}% - 2px);width:4px;background:var(--T)"></span></div>`;
+    if (v.par) stats += `<div class="num" style="margin-top:4px">más parecida: <span class="mono">${v.par}</span> (correlación de rango ${es(v.rho, 2)})</div>`;
+  }
+  if (D.caidas[c]) stats += `<div class="lbl">Prueba del ruido (S13)</div><div class="num">caída media ${es(M[c], 4)} ± ${es(S[c], 3)} · umbral ${es(umbral(1), 4)}${c !== RUIDO ? ` · gana al ruido ${GANA[c]}/25` : ""} · Gini ${es(D.gini[c], 4)}</div>`;
+  return `<div class="card" data-c="${c}" data-g="${g}" data-ver="${ver}" data-est="${cls}">
+    <div class="cab"><div><div class="nom">${c}</div><div class="gr">${GRUPOS[g]}</div></div><span class="tag ${cls}">${lbl}</span></div>
+    <div><b>Qué mide:</b> ${que}</div>
+    <div class="nota" style="margin-top:4px"><b>Cómo se calculó:</b> ${como}</div>
+    ${stats}
+    <div class="op ${ver}"><span class="v">Mi opinión · ${VERED[ver]}.</span> ${opin}</div></div>`;
+}
+const COLS = Object.keys(D.variables).concat(Object.keys(OP)).filter((c, i, a) => a.indexOf(c) === i && OP[c]);
+const ORDEN_G = ["t", "v", "p", "poi", "ctx", "h", "excl", "ctrl", "cob", "et", "id"];
+COLS.sort((a, b) => ORDEN_G.indexOf(OP[a][0]) - ORDEN_G.indexOf(OP[b][0]) || (ELEG.has(b) - ELEG.has(a)) || (M[b] ?? -9) - (M[a] ?? -9));
+$("#tarjetas").innerHTML = COLS.map(tarjeta).join("");
+const FILTROS = [["todas", "Todas"], ["dentro", `En el modelo (${D.elegidas.length})`], ["fuera", "No superaron al ruido"], ["excl", "Excluidas / no candidatas"],
+  ["si", "Mi opinión: sí"], ["quiza", "Mi opinión: quizá"], ["no", "Mi opinión: no"]];
+$("#filtros").innerHTML = FILTROS.map(([k, t]) => `<button data-f="${k}">${t}</button>`).join("");
+function filtrar() {
+  const q = $("#buscar").value.trim().toLowerCase();
+  let n = 0;
+  $$(".card").forEach(el => {
+    const ok = (filtro === "todas" || el.dataset.est === filtro || el.dataset.ver === filtro) && (!q || el.textContent.toLowerCase().includes(q));
+    el.style.display = ok ? "" : "none"; n += ok;
+  });
+  $$("#filtros button").forEach(b => b.classList.toggle("on", b.dataset.f === filtro));
+  $("#cuenta").textContent = `${n} de ${COLS.length} columnas`;
+}
+$$("#filtros button").forEach(b => b.onclick = () => { filtro = b.dataset.f; filtrar(); });
+$("#buscar").oninput = filtrar;
+filtrar();
+</script>
+</body>
+</html>
