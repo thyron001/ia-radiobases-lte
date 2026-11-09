@@ -1021,7 +1021,7 @@ El aprendizaje automático ofrece una alternativa frente a estas limitaciones. U
 \definecolor{mlGris}{RGB}{140,140,140}
 \definecolor{mlGrisTexto}{RGB}{102,102,102}
 
-El modelo a ser desarrollado en este Trabajo de Integración Curricular se enfoca en decidir qué zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa decisión se sustenta en técnicas de \gls{IA}, en particular en el algoritmo \gls{RF}. Esta sección presenta los fundamentos necesarios para comprender dicho algoritmo. La Sección~\ref{subsec:aprendizaje_supervisado} introduce el aprendizaje automático supervisado. La Sección~\ref{subsec:arboles_decision} describe los árboles de decisión, que constituyen la pieza básica del método. La Sección~\ref{subsec:ensamble_bagging} explica cómo la combinación de varios modelos mejora la predicción. La Sección~\ref{subsec:random_forest} presenta el funcionamiento de \gls{RF} y sus propiedades. La Sección~\ref{subsec:evaluacion_clasificacion} define las métricas empleadas para evaluar un clasificador. Finalmente, la Sección~\ref{subsec:ml_geoespacial} muestra cómo estas técnicas se aplican sobre datos geoespaciales.
+El modelo a ser desarrollado en este Trabajo de Integración Curricular se enfoca en decidir qué zonas del territorio resultan adecuadas para instalar una nueva radiobase. Esa decisión se sustenta en técnicas de \gls{IA}, en particular en el algoritmo \gls{RF}. Esta sección presenta los fundamentos necesarios para comprender dicho algoritmo. La Sección~\ref{subsec:aprendizaje_supervisado} introduce el aprendizaje automático supervisado. La Sección~\ref{subsec:arboles_decision} describe los árboles de decisión, que constituyen la pieza básica del método. La Sección~\ref{subsec:ensamble_bagging} explica cómo la combinación de varios modelos mejora la predicción. La Sección~\ref{subsec:random_forest} presenta el funcionamiento de \gls{RF} y sus propiedades. La Sección~\ref{subsec:evaluacion_clasificacion} define las métricas empleadas para evaluar un clasificador. La Sección~\ref{subsec:seleccion_variables} explica cómo se mide la importancia de cada variable y cómo se seleccionan las variables. La Sección~\ref{subsec:pu_learning} trata el aprendizaje cuando solo se conocen ejemplos positivos. Finalmente, la Sección~\ref{subsec:ml_geoespacial} muestra cómo estas técnicas se aplican sobre datos geoespaciales.
 
 \subsection{Aprendizaje automático supervisado}
 \label{subsec:aprendizaje_supervisado}
@@ -1263,44 +1263,76 @@ La medida F1 combina las dos métricas anteriores mediante su media armónica, c
 \end{equation}
 La exactitud puede ser engañosa cuando una clase domina el conjunto de datos \cite{james2021}. En esos casos, la precisión, la exhaustividad y la medida F1 describen mejor el comportamiento del modelo.
 
+Las métricas anteriores dependen del umbral con el que la probabilidad del modelo se convierte en una clase. La curva \gls{ROC} evita fijar ese umbral. Representa la tasa de verdaderos positivos frente a la tasa de falsos positivos para todos los umbrales posibles \cite{james2021}. El \gls{AUC} resume la curva en un solo número entre 0 y 1. Un valor de 0.5 corresponde a un clasificador al azar y un valor de 1 a una separación perfecta de las clases \cite{james2021}.
+
+La validación cruzada supone que las particiones son independientes entre sí. En datos geoespaciales esa condición no se cumple, porque las celdas vecinas tienden a tener valores parecidos. Si una celda de prueba tiene vecinas en el entrenamiento, el modelo puede acertarla por cercanía y no por haber aprendido la relación con la respuesta. Así, el desempeño medido resulta optimista \cite{roberts2017}.
+
+La validación cruzada por bloques reduce este problema. El territorio se divide en bloques espaciales y cada bloque completo se asigna a una sola partición \cite{roberts2017}. Además, se puede dejar una franja de separación (\textit{buffer}) alrededor del bloque de prueba, cuyas celdas no se usan para entrenar \cite{roberts2017}.
+
 
 \subsection{Selección de variables y ponderación de criterios}
+\label{subsec:seleccion_variables}
 
-La evaluación del desempeño de los modelos, del apartado anterior, permite determinar su capacidad para realizar predicciones. Pero al momento de realizar esto, surge un problema, cómo seleccionar las variables de entrada  cómo asignar pesos a los criterios empleados en la priorización de ubicaciones. Como se señaló en el apartado 2.4.4, los métodos tradicionales de planificación pueden depender del criterio del planificador para establecer dichos pesos, lo que introduce subjetividad y dificulta verificar que la ponderación represente adecuadamente el problema. El aprendizaje automático puede reducir este problema, si los pesos se obtienen mediante un procedimiento l\'ogico y fundamentado.\\
-La tabla de datos geoespaciales puede incluir numerosas variables, aunque no todas aporten información útil para predecir la respuesta. Incorporar variables irrelevantes o redundantes puede aumentar la complejidad del modelo y dificultar la interpretación de sus resultados \cite{guyon2003, kursa2010}. Por ello, se emplean métodos de selección de variables, cuyo propósito es evaluar la relación entre las características de entrada y la respuesta del modelo.\\
-Estos métodos se agrupan, de forma general, en tres familias \cite{guyon2003}:
+La planificación tradicional asigna a cada criterio un peso que refleja su importancia en la decisión. Ese peso suele fijarlo el planificador, como se señaló en la Sección~\ref{subsec:limitaciones_tradicional}. En la evaluación multicriterio, los pesos se combinan con los valores de los criterios para obtener un puntaje espacial de cada celda \cite{malczewski2004}. Métodos como el Proceso Analítico Jerárquico (\textit{Analytic Hierarchy Process}, AHP) obtienen esos pesos a partir de comparaciones hechas por expertos. Su razón de consistencia detecta contradicciones en los juicios, pero no elimina su carácter subjetivo \cite{saaty1980, saaty1987}.
 
+El \gls{ML} aborda el problema de otra forma. El modelo no recibe pesos fijados de antemano, sino que aprende de los datos cuánto aporta cada variable a la respuesta. Esa contribución se cuantifica con medidas de importancia de variables \cite{breiman2001, strobl2007}. En este Trabajo de Integración Curricular, la ponderación de los criterios se entiende en ese sentido. Cada variable pesa según la importancia que el bosque le asigna y no según un coeficiente elegido por el planificador.
 
-\begin{itemize}
-	\item \textbf{Filtro:} Evalúan las variables mediante criterios estadísticos independientes del algoritmo predictivo y seleccionan aquellas que satisfacen las condiciones establecidas.
-	\item \textbf{\textit{Wrapper:}} Utilizan un modelo de aprendizaje para evaluar subconjuntos de variables según su desempeño o relevancia para la respuesta.
-	\item \textbf{Embebidos:} Realizan la selección durante el propio proceso de ajuste del modelo, por lo que la elección de variables forma parte de su entrenamiento.
-\end{itemize}
-
-Para este trabajo se considera Boruta, un método \textit{wrapper} construido alrededor de Random Forest. Su procedimiento incorpora al conjunto de datos versiones permutadas de las variables originales, denominadas variables sombra. Al permutar sus valores, se rompe su relación con la respuesta, de modo que sirven como referencia para distinguir la importancia de una variable. En cada iteración, Boruta entrena un bosque con las variables originales y las sombras, y compara su desempe\~no. Las variables que resulten superiores a su sombra se confirman como relevantes; las que resultan inferiores se rechazan. El proceso se repite hasta asignar una decisión o alcanzar el límite de iteraciones definido \cite{kursa2010}.\\
-Cabe resaltar que una variable superior no necesariamente es la única necesaria para predecir ni se podr\'ia considerar responsable de la respuesta. Adem\'as, la selección debe realizarse únicamente con los datos de entrenamiento; al seleccionar variables antes de separar los datos puede introducir sesgo en la evaluación \cite{kursa2010}.\\
-La selección de variables no debe confundirse con la asignación de pesos a criterios para construir un índice de idoneidad. Boruta determina cuáles variables muestran relevancia respecto de la respuesta del modelo; no asigna pesos para una suma ponderada ni establece prioridades de planificación.\\
-En la Sección 2.5.2 se explicó cómo el índice de Gini cuantifica la impureza de un nodo y cómo su reducción permite escoger divisiones en un árbol de clasificación. A partir de ese criterio, Random Forest calcula una medida de importancia por impureza, también denominada importancia de Gini, que acumula las reducciones de impureza asociadas a cada variable en los árboles del bosque; es útil para describir cómo se construyen los árboles.\\
-Como alternativa, se emplea la importancia por permutación. Primero se calcula el desempeño del modelo con los datos de evaluación sin alterar. Luego, se permutan los valores de una variable (a la vez) y se vuelve a calcular el desempeño. Si empeora, la variable aportaba información predictiva al modelo; cuanto mayor sea el deterioro, mayor será su importancia bajo este criterio \cite{strobl2007}.\\
-Mientras la importancia por permutaci\'on eval\'ua el desempe\~no con cambios en las variables, una por una, el M\'etodo Boruta utiliza varias sombras en una misma ejecuci\'on.\\
-Respecto a los pesos de las variables, consiste en asignar pesos a los criterios y combinarlos para obtener un puntaje espacial \cite{malczewski2004}. Los métodos de ponderación pueden basarse en juicios expertos o en los datos.
+La tabla de datos geoespaciales puede incluir numerosas variables, aunque no todas aporten información útil para predecir la respuesta. Incorporar variables irrelevantes o redundantes aumenta la complejidad del modelo y dificulta la interpretación de sus resultados \cite{guyon2003}. Por ello se emplean métodos de selección de variables. Estos métodos se agrupan, de forma general, en tres familias \cite{guyon2003}.
 
 \begin{itemize}
-	\item \textbf{AHP (Analytic Hierarchy Process):} El Proceso Anal\'itico Jer\'arquico obtiene los pesos a partir de comparaciones por expertos. Su razón de consistencia permite detectar contradicciones en esos juicios, pero no elimina su carácter subjetivo \cite{saaty1980, saaty1987}.
-	\item \textbf{Entropía:} Calcula los pesos a partir de la distribución de los valores observados; refleja cuánto diferencian los datos a las alternativas \cite{odu2019, zeleny1982}.
-	\item \textbf{CRITIC:} Estima los pesos con base en la variabilidad de cada criterio y su correlación con los demás. \cite{diakoulaki1995}.
+	\item \textbf{Filtro.} Evalúan las variables mediante criterios estadísticos independientes del algoritmo predictivo y seleccionan aquellas que satisfacen las condiciones establecidas.
+	\item \textbf{\textit{Wrapper}.} Utilizan un modelo de aprendizaje para evaluar subconjuntos de variables según su desempeño.
+	\item \textbf{Embebidos.} Realizan la selección durante el propio ajuste del modelo, por lo que la elección de variables forma parte de su entrenamiento.
 \end{itemize}
 
-Ahora, tratando con los m\'etodos de combinaci\'on:
+La primera medida de importancia que ofrece \gls{RF} es la importancia por impureza, también llamada importancia de Gini. La Sección~\ref{subsec:arboles_decision} explicó cómo el índice de Gini mide la impureza de un nodo. Cada vez que una variable divide un nodo, la impureza disminuye. La importancia de Gini suma esas disminuciones para cada variable y las promedia sobre todos los árboles del bosque \cite{breiman2001, james2021}. Se obtiene sin costo adicional durante el entrenamiento.
+
+Sin embargo, la importancia de Gini se calcula con los mismos datos que construyeron los árboles. Por ello favorece a las variables continuas o con muchos valores distintos, que ofrecen más puntos de corte posibles. Esto ocurre aunque esas variables no tengan relación con la respuesta \cite{strobl2007}. En consecuencia, conviene usarla como guía y no como prueba de que una variable es relevante.
+
+La segunda medida es la importancia por permutación. Primero se mide el desempeño del modelo con datos de evaluación sin alterar. Luego se barajan al azar los valores de una sola variable y se vuelve a medir. Al barajar, se rompe la relación de esa variable con la respuesta, pero se conserva su distribución \cite{breiman2001, strobl2007}. Si el desempeño empeora, la variable aportaba información. Si el desempeño se mantiene, el modelo no la necesitaba.
+
+Cuando el desempeño se mide con el \gls{AUC}, presentado en la Sección~\ref{subsec:evaluacion_clasificacion}, la importancia de la variable $j$ se calcula mediante la Ecuación~\eqref{eq:importancia_permutacion}
+\begin{equation}
+    I_j = \mathrm{AUC} - \mathrm{AUC}_j^{\,\mathrm{perm}}
+    \label{eq:importancia_permutacion}
+\end{equation}
+donde $\mathrm{AUC}$ es el valor obtenido con los datos originales y $\mathrm{AUC}_j^{\,\mathrm{perm}}$ es el valor obtenido con la variable $j$ barajada. Como el barajado es aleatorio, el cálculo se repite varias veces y se promedia. A diferencia de la importancia de Gini, esta medida usa datos que no participaron en el entrenamiento \cite{strobl2007}.
+
+Ninguna de las dos medidas indica, por sí sola, a partir de qué valor una variable es relevante. Una variable sin información puede recibir una importancia mayor que cero solo por azar. Para fijar esa referencia se usa una variable de control, también llamada sonda (\textit{probe}) \cite{guyon2003}. La sonda es una columna de números aleatorios, por ejemplo, tomados de una distribución normal. Por construcción, no tiene relación con la respuesta.
+
+La sonda se agrega a los datos y su importancia se mide igual que la de las demás variables. Representa, entonces, la importancia que alcanza el ruido puro. Las variables cuya importancia no supera a la de la sonda se descartan \cite{guyon2003}. Este criterio convierte la medida de importancia en una regla de decisión verificable.
+
+La selección también puede hacerse por pasos. En la eliminación hacia atrás (\textit{backward elimination}) se parte de todas las variables. En cada paso se entrena el modelo, se ordenan las variables por importancia y se quita la menos importante. El proceso se repite hasta dejar pocas variables \cite{guyon2003}. Como el desempeño se registra en cada paso, al final se puede elegir el subconjunto que mejor predice. Este procedimiento tiende a conservar variables que son útiles en conjunto, aunque cada una sea débil por sí sola \cite{guyon2003}.
+
+Cabe resaltar que una variable importante no es necesariamente la causa de la respuesta. Solo indica que el modelo la usa para predecir \cite{guyon2003}. Además, las medidas anteriores suponen que la clase de cada ejemplo es conocida. En el problema de ubicar radiobases esa condición se cumple solo en parte, como se explica en la Sección~\ref{subsec:pu_learning}.
+
+\subsection{Aprendizaje con datos positivos y no etiquetados}
+\label{subsec:pu_learning}
+
+El aprendizaje supervisado, descrito en la Sección~\ref{subsec:aprendizaje_supervisado}, necesita ejemplos de las dos clases. En el problema de este Trabajo de Integración Curricular, los ejemplos positivos son conocidos. Son las celdas donde las operadoras ya instalaron una radiobase. Los ejemplos negativos, en cambio, no existen como tales. Una celda sin radiobase puede ser un mal sitio, pero también puede ser un buen sitio donde todavía no se ha construido.
+
+Este escenario se conoce como aprendizaje con datos \gls{PU} \cite{elkan2008, bekker2020}. Los datos se dividen en un conjunto de positivos etiquetados y un conjunto sin etiqueta. El conjunto sin etiqueta contiene una mezcla de positivos y negativos que no se pueden distinguir \cite{bekker2020}. Este tipo de datos aparece, por ejemplo, en el diagnóstico médico y en la ecología \cite{bekker2020}.
+
+Elkan y Noto demostraron un resultado útil para este escenario \cite{elkan2008}. Suponen que los positivos etiquetados se eligieron al azar entre todos los positivos. Con esa condición, la probabilidad de que un ejemplo esté etiquetado es proporcional a la probabilidad de que sea positivo, según la Ecuación~\eqref{eq:elkan_noto}
+\begin{equation}
+    p(s=1 \mid \mathbf{x}) = c \; p(y=1 \mid \mathbf{x})
+    \label{eq:elkan_noto}
+\end{equation}
+donde $\mathbf{x}$ son las características del ejemplo, $y$ es su clase verdadera, $s$ indica si está etiquetado y $c$ es la fracción constante de positivos que está etiquetada \cite{elkan2008}. Por lo tanto, un clasificador entrenado para separar los ejemplos etiquetados de los no etiquetados ordena los ejemplos igual que uno entrenado con las clases verdaderas. Su probabilidad queda subestimada, pero sirve para priorizar los ejemplos con más opción de ser positivos.
+
+Bekker y Davis agrupan los métodos \gls{PU} en tres familias \cite{bekker2020}.
 
 \begin{itemize}
-	\item \textbf{Combinación Lineal Ponderada:} Multiplica cada criterio estandarizado por su peso y suma los resultados. Es compensatoria: un valor bajo en un criterio puede compensarse con valores altos en otros \cite{malczewski2004, malczewski2006}.
-	\item \textbf{Promedio Ponderado Ordenado:} Combina los valores de los criterios según su orden para cada alternativa espacial. Permite representar distintas reglas de agregación y utiliza pesos de orden además de los pesos de importancia de los criterios \cite{malczewski2006, yager1988}.
-	\item \textbf{Superposición Booleana:} Combina criterios mediante reglas lógicas, como intersección o unión \cite{malczewski2004}.
+	\item \textbf{Aprendizaje sesgado.} Trata todos los ejemplos no etiquetados como negativos, aunque se sabe que algunos son positivos, y los usa con un clasificador común.
+	\item \textbf{Técnicas de dos pasos.} Primero identifican, dentro del conjunto no etiquetado, los ejemplos que con alta seguridad son negativos, llamados negativos confiables. Luego entrenan el clasificador con los positivos y esos negativos.
+	\item \textbf{Incorporación de la proporción de clases.} Usan la fracción de positivos en los datos, conocida o estimada, para corregir el entrenamiento o las probabilidades del clasificador.
 \end{itemize}
 
-Se selecciona el M\'etodo CRITIC para asignar los pesos porque los calcula a partir de los datos de los criterios, sin depender directamente de comparaciones subjetivas entre ellos. Se trabaja en conjunto con la Combinaci\'on Lineal Ponderada (tambi\'en llamada Suma Ponderada) porque permite agregar expl\'icitamente los pesos calculados por CRITIC. Con esta etapa de evaluaci\'on multicriterio, se produce un puntaje espacial que permite priorizar celdas \cite{malczewski2004, diakoulaki1995, malczewski2006}.\\
-La selección de variables permite identificar qué capas se incorporarán al análisis, mientras que la ponderación multicriterio establece cómo integrar sus valores para ordenar en base a un \'indice de priorizaci\'on. Esto ser\'a \'util cuando los datos se enfocan para modelar relaciones entre las características del territorio y la cobertura móvil, cuyo tema se resolver\'a a continuaci\'on.
+La ecología enfrenta el mismo problema al modelar la distribución de especies. Se conocen los sitios donde se observó la especie (presencias), pero casi nunca los sitios donde realmente no está. Para entrenar un clasificador, se toman celdas del fondo del territorio y se tratan como ausencias. Estas celdas se denominan pseudo-ausencias \cite{barbetmassin2012}. Se trata de una forma de aprendizaje sesgado.
+
+Barbet-Massin \textit{et al.} evaluaron cuántas pseudo-ausencias generar y cómo elegirlas \cite{barbetmassin2012}. En las técnicas de clasificación y de \gls{ML}, el número de pseudo-ausencias fue el factor que más influyó en el resultado. Los mejores modelos se obtuvieron al promediar varias corridas, cada una con pocas pseudo-ausencias sorteadas de nuevo \cite{barbetmassin2012}. Los autores también compararon la elección de pseudo-ausencias a una distancia mínima de las presencias. Una pseudo-ausencia muy cercana a una presencia tiene alta probabilidad de ser, en realidad, un sitio adecuado.
+
+La falta de negativos verdaderos afecta también la evaluación. Una celda del fondo con probabilidad alta puede ser un error del modelo o un buen sitio que aún no tiene radiobase \cite{bekker2020}. Por ello, en estos problemas interesa sobre todo que los positivos conocidos ocupen los primeros lugares del orden de probabilidades. La Sección~\ref{subsec:ml_geoespacial} describe cómo este planteamiento se traslada a una malla de celdas sobre el territorio.
 
 \subsection{Aprendizaje automático sobre datos geoespaciales}
 \label{subsec:ml_geoespacial}
