@@ -1,0 +1,55 @@
+{
+ "altitud_media_m": {
+  "correlacion": 0.9997517686281409,
+  "error_abs_medio": 2.555717521635017,
+  "media_guardada": 2698.52855,
+  "media_recalculada": 2698.1014139032914
+ },
+ "tpi_1000m": {
+  "correlacion": 0.9980297278542343,
+  "error_abs_medio": 2.264832859748212,
+  "media_guardada": -4.077540000000001,
+  "media_recalculada": -4.0681976749789435
+ },
+ "prominencia_2km_m": {
+  "correlacion": 0.9991756470283019,
+  "error_abs_medio": 2.5866355390847313,
+  "media_guardada": 180.050875,
+  "media_recalculada": 179.74611233554572
+ },
+ "bajo_cumbre_2km_m": {
+  "correlacion": 0.9975557967033154,
+  "error_abs_medio": 4.035616554011409,
+  "media_guardada": 327.44334999999995,
+  "media_recalculada": 328.3174913322237
+ },
+ "pendiente_media_500m": {
+  "correlacion": 0.9996950784868283,
+  "error_abs_medio": 0.10829420925633684,
+  "media_guardada": 14.883415000000001,
+  "media_recalculada": 14.85694587625198
+ },
+ "long_vias_500m_b_overture_vs_osm": {
+  "correlacion": 0.985932836806754,
+  "cociente_de_sumas": 0.9586662558625175
+ },
+ "long_vias_1km_b_overture_vs_osm": {
+  "correlacion": 0.9921693425028515,
+  "cociente_de_sumas": 0.9626375382867957
+ },
+ "long_vias_2km_b_overture_vs_osm": {
+  "correlacion": 0.9889768103680883,
+  "cociente_de_sumas": 0.9924895919199112
+ },
+ "poblacion_metodo_nuevas_vs_pdot": {
+  "correlacion": 0.6370405716362602,
+  "spearman": 0.8227439011868664,
+  "cociente_de_sumas": 1.0187061391660315
+ },
+ "poblacion_2km_metodo_nuevas_vs_pdot": {
+  "correlacion": 0.9674085315455117
+ },
+ "poblacion_5km_metodo_nuevas_vs_pdot": {
+  "correlacion": 0.9897491406551565
+ }
+}

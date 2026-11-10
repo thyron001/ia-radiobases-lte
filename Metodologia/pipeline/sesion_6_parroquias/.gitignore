@@ -1,0 +1,4 @@
+__pycache__/
+# DEM Copernicus de 30 m (30 MB): se regenera con scripts/descargar_dem_ampliado.py
+datos/dem_canton_utm17s_30m.tif
+# probabilidades por celda de cada repetición (solo las medias se guardan)

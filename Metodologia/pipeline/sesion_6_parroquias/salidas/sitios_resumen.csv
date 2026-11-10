@@ -1,0 +1,5 @@
+﻿escenario,celdas_candidatas,prob_media_top15,parroquias_distintas,coinciden_con_sesion5_1km,coinciden_con_E1_1km,sitios_en_parroquias_nuevas_sin_filtro,prob_media_top15_nuevas
+E1_base,8277,0.5321365316708883,9,14,15,,
+E2_ampliada,8277,0.6418147524197896,8,11,12,15.0,0.4937987486521403
+E3_base_sinNP,8277,0.5406310061613718,8,14,14,,
+E4_ampliada_sinNP,8277,0.6533197283744812,9,11,10,15.0,0.5111119151115417
