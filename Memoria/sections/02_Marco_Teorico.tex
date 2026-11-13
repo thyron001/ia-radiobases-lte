@@ -1289,7 +1289,7 @@ La primera medida de importancia que ofrece \gls{RF} es la importancia por impur
 
 Sin embargo, la importancia de Gini se calcula con los mismos datos que construyeron los árboles. Por ello favorece a las variables continuas o con muchos valores distintos, que ofrecen más puntos de corte posibles. Esto ocurre aunque esas variables no tengan relación con la respuesta \cite{strobl2007}. En consecuencia, conviene usarla como guía y no como prueba de que una variable es relevante.
 
-La segunda medida es la importancia por permutación. Primero se mide el desempeño del modelo con datos de evaluación sin alterar. Luego se barajan al azar los valores de una sola variable y se vuelve a medir. Al barajar, se rompe la relación de esa variable con la respuesta, pero se conserva su distribución \cite{breiman2001, strobl2007}. Si el desempeño empeora, la variable aportaba información. Si el desempeño se mantiene, el modelo no la necesitaba.
+La segunda medida es la importancia por permutación. Primero se mide el desempeño del modelo con datos de evaluación sin alterar. Luego se reordenan al azar los valores de una sola variable y se vuelve a medir. Al realizar esto, se rompe la relación de esa variable con la respuesta, pero se conserva su distribución \cite{breiman2001, strobl2007}. Si el desempeño empeora, la variable aportaba información. Si el desempeño se mantiene, el modelo no la necesitaba.
 
 Cuando el desempeño se mide con el \gls{AUC}, presentado en la Sección~\ref{subsec:evaluacion_clasificacion}, la importancia de la variable $j$ se calcula mediante la Ecuación~\eqref{eq:importancia_permutacion}
 \begin{equation}
