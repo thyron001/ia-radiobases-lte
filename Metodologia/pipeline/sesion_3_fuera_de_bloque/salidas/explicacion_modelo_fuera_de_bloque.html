@@ -269,7 +269,7 @@
     </div>
   </div>
   <div class="panel" style="margin-top:16px">
-    <div class="ctrl"><button class="play" id="sorteo6">▶ Sortear 4 variables y elegir la ganadora</button>
+    <div class="ctrl"><button class="play" id="sorteo6">▶ Sortear <span class="nSqrt"></span> variables y elegir la ganadora</button>
       <span class="nota" style="margin:0">Las barras son la mejor ganancia que logra cada variable en la raíz de este árbol.</span></div>
     <div id="chips6"></div>
     <canvas id="cand6" style="margin-top:8px"></canvas>
@@ -404,15 +404,32 @@
 
 <!-- 13 ────────────────────────────────────────────────────────────── -->
 <section id="s13">
-  <h2><span class="num">13</span> El modelo final guardado (para zonas nuevas)</h2>
+  <h2><span class="num">13</span> Importancia de Gini: qué variables usa más el modelo</h2>
+  <div class="sub">Cada vez que un árbol hace una pregunta con una variable, la impureza de Gini baja. La <b>importancia de Gini</b> de una variable es la suma de esas
+  bajadas en todos los nodos donde se usó (cada una ponderada por la fracción de filas que pasa por el nodo), dividida entre el total de todas las variables, de modo que
+  las barras suman 100 %. Una variable que casi nunca es la mejor pregunta tiene una barra corta. Se puede ver para <b>un solo árbol</b> (el de tu celda, el del paso 8)
+  o para el <b>modelo final</b>, promediando todos sus bosques.</div>
+  <div class="fila">
+    <div class="panel" style="flex:2 1 560px">
+      <div class="ctrl"><span id="modo13"></span></div>
+      <h3 id="tit13"></h3>
+      <canvas id="imp13"></canvas>
+    </div>
+    <div class="panel txt" style="flex:1 1 300px">
+      <h3>Cómo leerla</h3>
+      <div id="lee13"></div>
+      <div class="tu" id="tu13"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ────────────────────────────────────────────────────────────── -->
+<section id="s14">
+  <h2><span class="num">14</span> El modelo final guardado (para zonas nuevas)</h2>
   <div class="sub">Los 200 bosques de arriba existen solo para calificar la zona <b>sin hacer trampa</b>. Además se entrena un <b>modelo final</b> con
   <b>todas</b> las etiquetas (<b class="vFinal"></b> bosques de 300 árboles, cada uno con todos los «1» y otro sorteo de «0»), guardado en
   <span class="mono">modelo_final.joblib</span>. Ese es el que se aplicaría a una parroquia que no está en el estudio, donde ningún bloque fue visto.</div>
   <div class="fila">
-    <div class="panel" style="flex:2 1 560px">
-      <h3>Qué variables usa más el modelo final (importancia de Gini, promedio de los 20 bosques)</h3>
-      <canvas id="imp13"></canvas>
-    </div>
     <div class="panel txt" style="flex:1 1 300px">
       <h3>Resumen de la receta</h3>
       <div id="receta13"></div>
@@ -491,8 +508,8 @@ function marcaCelda(g, esc, win) {
 function rectBloque(g, esc, win, b, color, ancho = 2.5) { const [x0, y0, x1, y1] = cajaBloque(b); g.strokeStyle = color; g.lineWidth = ancho; g.strokeRect((x0 - win[0]) * esc, (y0 - win[1]) * esc, (x1 - x0 + 1) * esc, (y1 - y0 + 1) * esc); }
 
 // ── barra superior, flujo y selector ─────────────────────────────────────
-const PASOS = ["Dataframe", "Bloques 2 km", "Tapar pliegue", "Sorteo de 0", "Bootstrap", "Gini", "Rectángulos", "Árbol real", "300 árboles", "40 bosques", "Mapa", "15 sitios", "Modelo final"];
-const FLUJO = ["25 069 celdas con 21 variables y etiqueta", "110 bloques → 5 pliegues (×4 particiones)", "Se tapa 1 pliegue + 500 m", "Mismo nº de «0» que de «1»", "Muestra con reemplazo por árbol", "Mejor pregunta entre 4 variables", "Pregunta a pregunta → hojas", "La celda baja hasta una hoja", "Promedio de 300 hojas", "Promedio 10 × 4 = prob_sitio", "Percentil en la zona", "Filtro déficit + 1,5 km", "20 bosques con todo"];
+const PASOS = ["Dataframe", "Bloques 2 km", "Tapar pliegue", "Sorteo de 0", "Bootstrap", "Gini", "Rectángulos", "Árbol real", "300 árboles", "40 bosques", "Mapa", "15 sitios", "Importancia de Gini", "Modelo final"];
+const FLUJO = ["25 069 celdas con 21 variables y etiqueta", "110 bloques → 5 pliegues (×4 particiones)", "Se tapa 1 pliegue + 500 m", "Mismo nº de «0» que de «1»", "Muestra con reemplazo por árbol", `Mejor pregunta entre ${Math.floor(Math.sqrt(D.pred.length))} variables`, "Pregunta a pregunta → hojas", "La celda baja hasta una hoja", "Promedio de 300 hojas", "Promedio 10 × 4 = prob_sitio", "Percentil en la zona", "Filtro déficit + 1,5 km", "Qué variables pesan más", "20 bosques con todo"];
 $("#pasos").innerHTML = PASOS.map((p, i) => `<a href="#s${i + 1}">${i + 1}. ${p}</a>`).join("");
 $("#flujo").innerHTML = FLUJO.map((t, i) => `<div class="caja" onclick="location.hash='s${i + 1}'"><b>${i + 1}. ${PASOS[i]}</b>${t}</div>`).join('<span class="fl">→</span>');
 const ETQ = c => c.clase === "T" ? `torre ${c.codigos}` : c.id === D.elegidos[0] ? "sitio recomendado nº 1" : "celda poco probable";
@@ -683,8 +700,8 @@ function s6() {
 }
 $("#sorteo6").onclick = async () => { const t = nuevoToken("s6b"); const a = C().arbol, raiz = a.raiz.f;
   const menores = a.candidatos.filter(c => c.f !== raiz && c.dec <= a.candidatos.find(x => x.f === raiz).dec).map(c => c.f).sort(() => Math.random() - .5);
-  const sort = [raiz, ...menores.slice(0, 3)].sort(() => Math.random() - .5); const chips = document.querySelectorAll("#chips6 .vchip"); chips.forEach(c => c.className = "vchip"); pinta6b([]);
-  for (let r = 0; r < 14; r++) { if (!vivo("s6b", t)) return; chips.forEach(c => c.classList.remove("on")); const al = D.pred.slice().sort(() => Math.random() - .5).slice(0, 4); chips.forEach(c => al.includes(c.dataset.f) && c.classList.add("on")); await sleep(90); }
+  const sort = [raiz, ...menores.slice(0, Math.floor(Math.sqrt(D.pred.length)) - 1)].sort(() => Math.random() - .5); const chips = document.querySelectorAll("#chips6 .vchip"); chips.forEach(c => c.className = "vchip"); pinta6b([]);
+  for (let r = 0; r < 14; r++) { if (!vivo("s6b", t)) return; chips.forEach(c => c.classList.remove("on")); const al = D.pred.slice().sort(() => Math.random() - .5).slice(0, Math.floor(Math.sqrt(D.pred.length))); chips.forEach(c => al.includes(c.dataset.f) && c.classList.add("on")); await sleep(90); }
   chips.forEach(c => { c.classList.toggle("on", sort.includes(c.dataset.f)); }); pinta6b(sort); await sleep(1100); if (!vivo("s6b", t)) return;
   chips.forEach(c => { if (c.dataset.f === raiz) c.classList.add("gana"); }); pinta6b(sort, raiz); ponVar6(raiz, a.raiz.u); };
 
@@ -860,23 +877,38 @@ $("#play12").onclick = async () => { const t = nuevoToken("s12"); E12 = 1; boton
   for (const i of lista) { if (!vivo("s12", t) || sel.length === 15) break; const ok = D.elegidos.includes(i); (ok ? sel : des).push(i); if (ok || des.length % 4 === 0) { pinta12(sel, des, i); await sleep(ok ? 650 : 60); } }
   pinta12(sel, des); };
 
-// ═════ 13. modelo final ═════════════════════════════════════════════════
+// ═════ 13. importancia de Gini ═════════════════════════════════════════
+let M13 = 0;
 function s13() {
-  const imp = Object.entries(D.imp_final).sort((a, b) => b[1] - a[1]), W = 900, H = imp.length * 22 + 10, g = prepararCanvas($("#imp13"), W, H), mx = imp[0][1];
+  botones("#modo13", 2, i => ["Modelo final (promedio de sus bosques)", "Árbol real de tu celda"][i], M13, i => { M13 = i; s13(); });
+  const fuente = M13 ? C().arbol.imp : D.imp_final, tot = Object.values(fuente).reduce((a, b) => a + b, 0) || 1;
+  const imp = Object.entries(fuente).map(([f, v]) => [f, v / tot]).sort((a, b) => b[1] - a[1]), W = 900, H = imp.length * 22 + 10, g = prepararCanvas($("#imp13"), W, H), mx = imp[0][1] || 1;
+  $("#tit13").textContent = M13 ? "Importancia de Gini en el árbol 0 del bosque que califica tu celda" : `Importancia de Gini del modelo final (promedio de ${CFG.final} bosques de ${CFG.n_estimators} árboles)`;
   imp.forEach(([f, v], j) => { const y = 5 + j * 22; g.fillStyle = "#ccc"; g.font = "12px Inter, Arial, sans-serif"; g.textAlign = "right"; g.fillText(nom(f), 250, y + 14); g.textAlign = "left";
-    g.fillStyle = j < 2 ? "#ffd54a" : "#5b8def"; g.fillRect(260, y + 3, 560 * v / mx, 15); g.fillStyle = "#ddd"; g.fillText(fmt(100 * v, 1) + " %", 266 + 560 * v / mx, y + 14); });
+    g.fillStyle = j < 3 ? "#ffd54a" : "#5b8def"; g.fillRect(260, y + 3, 560 * v / mx, 15); g.fillStyle = "#ddd"; g.fillText(fmt(100 * v, 1) + " %", 266 + 560 * v / mx, y + 14); });
+  const top3 = imp.slice(0, 3), suma3 = top3.reduce((a, b) => a + b[1], 0), nulas = imp.filter(x => x[1] < 0.005).length;
+  $("#lee13").innerHTML = `<p>Las tres variables más usadas (amarillo) suman <b>${fmt(100 * suma3, 0)} %</b> de la importancia: ${top3.map(x => nom(x[0])).join(", ")}.</p>
+    <p>${nulas ? `${nulas} de ${imp.length} variables aportan menos de 0,5 %.` : `Ninguna de las ${imp.length} variables queda por debajo de 0,5 %.`}</p>
+    <p class="nota">Es una medida del uso que hace el modelo, no de causalidad: variables parecidas (por ejemplo la población a 1, 2 y 5 km) se reparten el mérito entre sí.
+    Un árbol solo usa unas pocas variables (muchas quedan en 0); promediar cientos de árboles suaviza la medida.</p>`;
+  $("#tu13").innerHTML = M13 ? `este árbol baja con ${nom(C().arbol.raiz.f)} en la raíz y tiene ${fmt(C().arbol.n_hojas)} hojas; su importancia por variable es solo la de <b>este</b> árbol.` :
+    `el modelo final no depende de tu celda: la importancia es la misma para las tres celdas seguidas.`;
+}
+
+// ═════ 14. modelo final ═════════════════════════════════════════════════
+function s14() {
   $("#receta13").innerHTML = `<p><b>Etiqueta:</b> 1 = torre o vecina a ≤ ${CFG.radio_positivo_m} m; 0 = a más de ${CFG.buffer_negativos_m} m de toda radiobase.</p>
     <p><b>Validación / predicción:</b> ${D.n_bloques} bloques de 2 km → ${CFG.pliegues} pliegues, ${CFG.particiones} particiones, franja de ${CFG.buffer} m.</p>
     <p><b>Cada bosque:</b> todos los «1» + igual nº de «0» al azar; ${CFG.n_estimators} árboles, bootstrap, ${CFG.max_features === "sqrt" ? "√21 ≈ 4" : CFG.max_features} variables por nodo, hoja ≥ ${CFG.min_samples_leaf}, sin límite de profundidad.</p>
     <p><b>Nota de una celda:</b> promedio de ${CFG.bosques} bosques × ${CFG.particiones} particiones que no vieron su zona.</p>
     <p><b>Recomendación:</b> déficit 4G ≥ 50 %, &gt; 1 km de una torre, separación 1,5 km → 15 sitios.</p>
-    <p class="nota">La importancia de Gini mide cuánto baja la impureza, en total, cada vez que una variable se usa en una pregunta; las dos amarillas son las del árbol de juguete del paso 7.</p>`;
+    <p class="nota">La importancia de cada variable en este modelo final está en el paso 13.</p>`;
 }
 
 function todo() {
   document.querySelectorAll("#selCelda button").forEach(b => b.classList.toggle("on", +b.dataset.i === CEL));
   Object.keys(tokens).forEach(k => tokens[k]++); PASO8 = -1; K3 = null;
-  s1(); s2(); s3(); s4(); s5(); s6(); s7(); s8(); s9(); s10(); s11(); s12(); s13();
+  s1(); s2(); s3(); s4(); s5(); s6(); s7(); s8(); s9(); s10(); s11(); s12(); s13(); s14();
 }
 todo();
 </script>

@@ -1,0 +1,8 @@
+C:\Users\tymin\OneDrive\Universidad de Cuenca\Tesis\Metodologia\pipeline\sesion_5_con_vias\scripts\modelo_sitios_comun.py:53: DtypeWarning: Columns (20: operadoras_celda, 21: codigos_celda) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(DATASET, encoding="utf-8-sig")
+partición 1/4 lista
+partición 2/4 lista
+partición 3/4 lista
+partición 4/4 lista
+diferencia máxima con prediccion_celdas.csv: 0.0
+C:\Users\tymin\OneDrive\Universidad de Cuenca\Tesis\Metodologia\pipeline\sesion_5_con_vias\salidas\explicacion_modelo_con_vias.html  (1.2 MB)

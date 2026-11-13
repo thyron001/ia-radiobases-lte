@@ -1,0 +1,39 @@
+C:\Users\tymin\OneDrive\Universidad de Cuenca\Tesis\Metodologia\pipeline\sesion_5_con_vias\scripts\modelo_sitios_comun.py:53: DtypeWarning: Columns (20: operadoras_celda, 21: codigos_celda) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(DATASET, encoding="utf-8-sig")
+con_vias n=40 AUC=0.816±0.020 cap10=0.463 Gini min=0.000 (pct_cuerpo_agua) ruido=0.0028479690847765487 · 0.7 min
+con_vias n=39 AUC=0.817±0.021 cap10=0.450 Gini min=0.003 (n_poi_servicios_1km) ruido=None · 1.4 min
+con_vias n=38 AUC=0.818±0.021 cap10=0.456 Gini min=0.006 (n_poi_500m) ruido=None · 2.2 min
+con_vias n=37 AUC=0.816±0.020 cap10=0.444 Gini min=0.006 (n_poi_culto_1km) ruido=None · 3.0 min
+con_vias n=36 AUC=0.821±0.020 cap10=0.450 Gini min=0.006 (desnivel_celda_m) ruido=None · 3.9 min
+con_vias n=35 AUC=0.820±0.020 cap10=0.469 Gini min=0.008 (pendiente_media_deg) ruido=None · 4.7 min
+con_vias n=34 AUC=0.818±0.022 cap10=0.444 Gini min=0.008 (dist_via_m) ruido=None · 5.5 min
+con_vias n=33 AUC=0.819±0.019 cap10=0.444 Gini min=0.009 (dist_poi_m) ruido=None · 6.3 min
+con_vias n=32 AUC=0.821±0.020 cap10=0.431 Gini min=0.009 (pendiente_max_deg) ruido=None · 7.1 min
+con_vias n=31 AUC=0.822±0.020 cap10=0.450 Gini min=0.012 (n_poi_salud_1km) ruido=None · 7.9 min
+con_vias n=30 AUC=0.819±0.021 cap10=0.456 Gini min=0.014 (rugosidad_330m_m) ruido=None · 8.7 min
+con_vias n=29 AUC=0.822±0.022 cap10=0.456 Gini min=0.014 (n_poi_1000m) ruido=None · 9.6 min
+con_vias n=28 AUC=0.822±0.017 cap10=0.469 Gini min=0.014 (n_poi_comercio_1km) ruido=None · 10.3 min
+con_vias n=27 AUC=0.823±0.020 cap10=0.438 Gini min=0.015 (tpi_3000m) ruido=None · 10.9 min
+con_vias n=26 AUC=0.824±0.020 cap10=0.450 Gini min=0.016 (tpi_300m) ruido=None · 11.6 min
+con_vias n=25 AUC=0.824±0.022 cap10=0.456 Gini min=0.017 (dist_cauce_m) ruido=None · 12.2 min
+con_vias n=24 AUC=0.823±0.017 cap10=0.481 Gini min=0.019 (n_poi_recreacion_1km) ruido=None · 12.8 min
+con_vias n=23 AUC=0.826±0.019 cap10=0.488 Gini min=0.020 (area_visible_km2) ruido=None · 13.5 min
+con_vias n=22 AUC=0.825±0.019 cap10=0.512 Gini min=0.020 (n_poi_educacion_1km) ruido=None · 14.1 min
+con_vias n=21 AUC=0.823±0.016 cap10=0.438 Gini min=0.022 (altitud_media_m) ruido=None · 14.7 min
+con_vias n=20 AUC=0.825±0.020 cap10=0.456 Gini min=0.022 (dist_barrio_m) ruido=None · 15.4 min
+con_vias n=19 AUC=0.826±0.022 cap10=0.438 Gini min=0.026 (altitud_min_m) ruido=None · 16.1 min
+con_vias n=18 AUC=0.825±0.021 cap10=0.425 Gini min=0.026 (frac_pob_visible) ruido=None · 16.9 min
+con_vias n=17 AUC=0.824±0.020 cap10=0.425 Gini min=0.031 (poblacion_visible) ruido=None · 17.7 min
+con_vias n=16 AUC=0.822±0.025 cap10=0.425 Gini min=0.032 (n_poi_2000m) ruido=None · 18.5 min
+con_vias n=15 AUC=0.822±0.022 cap10=0.406 Gini min=0.037 (altitud_max_m) ruido=None · 19.4 min
+con_vias n=14 AUC=0.823±0.026 cap10=0.394 Gini min=0.044 (dist_via_arterial_m) ruido=None · 20.2 min
+con_vias n=13 AUC=0.826±0.025 cap10=0.369 Gini min=0.048 (poblacion_1km) ruido=None · 21.0 min
+con_vias n=12 AUC=0.827±0.024 cap10=0.369 Gini min=0.050 (densidad_hab_km2) ruido=None · 21.8 min
+con_vias n=11 AUC=0.832±0.028 cap10=0.375 Gini min=0.050 (pct_plano_500m) ruido=None · 22.6 min
+con_vias n=10 AUC=0.834±0.028 cap10=0.375 Gini min=0.056 (prominencia_2km_m) ruido=None · 23.4 min
+con_vias n= 9 AUC=0.828±0.029 cap10=0.338 Gini min=0.067 (tpi_1000m) ruido=None · 24.2 min
+con_vias n= 8 AUC=0.817±0.018 cap10=0.338 Gini min=0.086 (poblacion) ruido=None · 25.0 min
+con_vias n= 7 AUC=0.825±0.023 cap10=0.369 Gini min=0.097 (bajo_cumbre_2km_m) ruido=None · 25.7 min
+con_vias n= 6 AUC=0.802±0.012 cap10=0.369 Gini min=0.115 (poblacion_5km) ruido=None · 26.4 min
+con_vias n= 5 AUC=0.805±0.016 cap10=0.331 Gini min=0.129 (pendiente_media_500m) ruido=None · 27.2 min
+con_vias n= 4 AUC=0.814±0.024 cap10=0.369 Gini min=0.165 (poblacion_2km) ruido=None · 27.9 min
