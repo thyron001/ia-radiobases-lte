@@ -34,3 +34,6 @@ Marco teorico/Fundamentos de propgacion de senal en redes moviles/Rabanos.pdf
 Memoria/TFG.tex
 /Metodologia/pipeline/.venv
 /Papelera de reciclaje/Conductividad del suelo
+/Metodologia/RadioMobile/dem/
+# Teselas de relieve para Radio Mobile (se regeneran con generar_dem_hgt.py)
+/Metodologia/RadioMobile/dem/
