@@ -13,10 +13,10 @@ Lo común a las tres comparaciones está en esta carpeta. Lo que cambia por sesi
 RadioMobile/
 ├── Prueba1/                        prueba inicial (no se usa en la tesis)
 ├── referencia/referencia.net       Prueba1 con antena y azimut cambiados (para descifrar el .net)
-├── plantilla/plantilla.net         copia de Prueba1/default.net, base de los .net generados ← común
+├── plantilla/plantilla.net         red A guardada por Radio Mobile, base de los .net generados ← común
 ├── dem/                            teselas .hgt (Copernicus GLO-30)        ← común
 ├── antenas/sector65.ant            patrón sectorial                        ← común
-├── mapa/ElValle.map                lo crea Radio Mobile (paso 2)           ← común
+├── mapa/ElValle.map (+ .bmp …)     lo crea Radio Mobile (paso 2)           ← común
 ├── scripts/                                                                 ← común
 ├── escenario_A_actual/             unidades_A.csv, ElValle_A.net, exportación ← común
 ├── RM_sesion2_modelo_final_S16/escenario_B/   unidades_B.csv, ElValle_B_sesion2.net, exportación
@@ -54,11 +54,42 @@ Metodologia\pipeline\.venv\Scripts\python.exe Metodologia\RadioMobile\scripts\ge
 3. **Red.** *File → Open networks*: `escenario_A_actual\ElValle_A.net`. Revisa en *Network
    properties* que estén las unidades, los sistemas `eNB …` con `sector65.ant` y los azimuts.
 4. **Cobertura.** *Tools → Radio coverage → Combined cartesian*:
-   - Centros: todas las unidades de la red.
-   - Sistema del móvil: `Telefono 1.5 m`.
-   - Umbrales de color: −100, −120 y −140 dBm (alta, media y baja).
-   - Exporta la imagen con su georreferencia (`.bmp` + `.geo` + `.kml`) en la carpeta del escenario.
+   - Unidades fijas: todos los sectores (todas menos `Movil`).
+   - Unidad móvil: `Movil`. Es una unidad de la red con el sistema `Telefono 1.5 m`; su
+     posición no influye en el cálculo.
+   - Rango de la señal: dBm, desde −140, con *Arcoiris* para verla en el mapa.
+   - Marca *Grabar datos raster en un archivo*: los niveles alta/media/baja (−100, −120,
+     −140 dBm) se clasifican después en Python a partir de esos datos.
+   - Guarda los datos y la imagen con su georreferencia (`.bmp` + `.geo` + `.kml`) en la
+     carpeta del escenario.
 5. Repite 3 y 4 con `ElValle_B_sesion2.net`, `ElValle_B_sesion3.net` y `ElValle_B_sesion4.net`.
+
+## Validación del Escenario A
+
+`scripts/comparar_A_declarada.py` lee `escenario_A_actual/cobertura_A.txt` (RSRP = −140 + Rx(dB))
+y clasifica cada punto en alta/media/baja/sin, igual que la capa `cobertura4g_claro` declarada.
+Compara en la parroquia El Valle y en la **zona servida**: las celdas de Voronoi de S1394 y
+S2680 entre todos los sitios LTE de Claro. Esta segunda es la comparación justa, porque lo
+declarado incluye todas las torres y bandas de Claro. Resultados en `escenario_A_actual/validacion/`.
+
+Primer resultado (sin calibrar, grilla de 150 m):
+
+- **Patrón espacial: coincide.** La RSRP simulada baja de forma ordenada de alta a sin
+  cobertura declarada (Spearman 0.75 en la zona servida).
+- **Nivel absoluto: la simulación es unos 35 dB más optimista.** El 83 % sale en alta contra el
+  16 % declarado. Longley-Rice no incluye pérdidas por edificios ni vegetación, y no hay tilt.
+
+**Calibración con pérdida fija.** Se prueba restar 0–50 dB a toda la RSRP simulada y se
+elige la pérdida con mayor kappa de nivel en la zona servida: **33 dB**. Se guarda en
+`escenario_A_actual/calibracion.csv` y se aplica igual a A y a los tres B.
+
+| Zona | Coincidencia de nivel | Kappa | Coincidencia de cobertura (≥ −140) |
+|---|---|---|---|
+| Zona servida (ajuste), sin calibrar → calibrado | 20 % → 59 % | 0.00 → 0.39 | 95 % → 90 % |
+| El Valle (control), sin calibrar → calibrado | 17 % → 51 % | 0.00 → 0.32 | 76 % → 80 % |
+
+Con la calibración, la simulación sigue dando media donde Claro declara baja (19 % de la zona
+servida). Una pérdida fija no puede corregirlo sin empeorar la clase alta.
 
 La inclinación (tilt) de las antenas queda en 0°, porque el catastro no la trae. Es un
 parámetro a ajustar si la validación del Escenario A contra lo declarado lo pide.

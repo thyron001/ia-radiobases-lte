@@ -1,0 +1,2 @@
+perdida_extra_db,criterio,uso
+33,máximo kappa de nivel en la zona servida,RSRP calibrada = RSRP de Radio Mobile − perdida_extra_db (A y todos los B)

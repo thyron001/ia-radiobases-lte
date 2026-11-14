@@ -1,10 +1,15 @@
 """Archivos de red de Radio Mobile (.net) para el Escenario A y los tres Escenarios B.
 
 El .net es binario y no tiene documentación pública. Se parte de una plantilla guardada por
-Radio Mobile (plantilla/plantilla.net, copia de Prueba1/default.net, versión 4000) y se
-reescriben solo los campos cuyo lugar se descifró comparando la plantilla con
-referencia/referencia.net (la misma red con la antena de un sistema cambiada a sector65.ant y
-una unidad apuntada a 123° con −4° de elevación):
+Radio Mobile (plantilla/plantilla.net, versión 4000) y se reescriben solo los campos cuyo lugar
+se descifró comparando Prueba1/default.net con referencia/referencia.net (la misma red con la
+antena de un sistema cambiada a sector65.ant y una unidad apuntada a 123° con −4° de elevación).
+
+La plantilla es la red A tal como la guardó Radio Mobile con el mapa de El Valle abierto. La
+primera versión usaba Prueba1/default.net con las dos rutas de imagen vaciadas, y Radio Mobile
+la leyó mal desde las rutas en adelante (antenas omni y azimuts en 0°): el bloque que sigue a
+las rutas cambia de largo según cuáles estén llenas. Por eso ahora se respeta el patrón de
+rutas llenas o vacías de la plantilla y las secciones finales se ubican desde el final.
 
     0        float32   versión (4000)
     4        int16 ×3  n_redes (25), n_unidades (50), n_sistemas (25)
@@ -16,9 +21,9 @@ una unidad apuntada a 123° con −4° de elevación):
     7210     redes     25 × 72 B: f mín, f máx (MHz, float32), polarización (int16),
                        permitividad, conductividad, refractividad (float32), clima (int16),
                        modo, %tiempo, %ubicaciones, %situaciones, ..., nombre (30 car.)
-    9010     76 B de opciones (se copian), luego 3 rutas (int16 largo + texto): mapa,
-             imagen de fondo, imagen
-    ...      bloque fijo (se copia) hasta el contador de sistemas (int16 = 25) y 25 nombres
+    9010     74 B de opciones (se copian), luego 3 rutas (int16 largo + texto): mapa e
+             imágenes
+    ...      bloque de largo variable (se copia) hasta el contador de sistemas (int16 = 25) y 25 nombres
              de antena (int16 largo + texto; vacío = omnidireccional)
     ...      azimut   50 × 25 int16 [unidad][red], décimas de grado
     ...      int16 50 + 50 int16 (se copian)
@@ -37,9 +42,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from definir_escenarios import cota
+
 RADIOMOBILE = Path(__file__).resolve().parents[1]
 PLANTILLA = RADIOMOBILE / "plantilla" / "plantilla.net"
 MAPA = RADIOMOBILE / "mapa" / "ElValle.map"
+IMAGEN_MAPA = RADIOMOBILE / "mapa" / "ElValle.bmp"
 ANTENA = "sector65.ant"
 
 N_REDES, N_UNIDADES, N_SISTEMAS = 25, 50, 25
@@ -56,6 +64,9 @@ UMBRAL_DBM = -140.0
 PERDIDA_LINEA_DB = 0.5
 RECEPTOR = {"nombre": "Telefono 1.5 m", "potencia_w": 0.1, "umbral": UMBRAL_DBM,
             "perdida": 0.0, "ganancia": 0.0, "altura": 1.5, "antena": ""}
+# Unidad móvil: la cobertura cartesiana combinada pide una unidad móvil de la red y usa su
+# sistema (el receptor). Su posición no influye en el cálculo; se pone en el centro del mapa.
+MOVIL = {"unidad": "Movil", "lat": -2.946014, "lon": -78.968315, "azimut_deg": 0.0}
 
 ESCENARIOS = {
     "escenario_A_actual/unidades_A.csv": ("escenario_A_actual/ElValle_A.net", "Claro 700 - A actual"),
@@ -94,23 +105,30 @@ def secciones(d):
         s, o = leer_cadena(d, o)
         rutas.append(s)
     fin_rutas = o
-    # El bloque fijo que sigue a las rutas mide lo mismo que en la plantilla.
-    o += 14582 - 9223
-    assert struct.unpack_from("<h", d, o)[0] == N_SISTEMAS, "no se encontró el contador de antenas"
-    ini_antenas = o
-    o += 2
-    antenas = []
-    for _ in range(N_SISTEMAS):
-        s, o = leer_cadena(d, o)
-        antenas.append(s)
-    ini_azimut = o
-    o += 2 * N_UNIDADES * N_REDES
-    assert struct.unpack_from("<h", d, o)[0] == N_UNIDADES
-    ini_medio = o
-    o += 2 + 2 * N_UNIDADES
-    assert struct.unpack_from("<2h", d, o) == (N_REDES, N_UNIDADES)
-    ini_elev = o + 4
-    fin_elev = ini_elev + 2 * N_UNIDADES * N_REDES
+    # El bloque que sigue a las rutas cambia de largo según qué rutas de imagen estén llenas,
+    # así que las secciones de antena, azimut y elevación se ubican desde el final del archivo:
+    # ... azimut | int16 50 + 50 int16 | int16 25, int16 50 | elevación | int32 4000 + landheight.
+    fin_elev = d.rfind(struct.pack("<i", 4000))
+    ini_elev = fin_elev - 2 * N_UNIDADES * N_REDES
+    assert struct.unpack_from("<2h", d, ini_elev - 4) == (N_REDES, N_UNIDADES), "no se encontró la elevación"
+    ini_medio = ini_elev - 4 - 2 - 2 * N_UNIDADES
+    assert struct.unpack_from("<h", d, ini_medio)[0] == N_UNIDADES, "no se encontró el bloque intermedio"
+    ini_azimut = ini_medio - 2 * N_UNIDADES * N_REDES
+    # Contador de sistemas (int16 = 25) seguido de 25 nombres de antena que terminan en el azimut.
+    for ini_antenas in range(ini_azimut - 2 - 2 * N_SISTEMAS, fin_rutas - 1, -1):
+        if struct.unpack_from("<h", d, ini_antenas)[0] != N_SISTEMAS:
+            continue
+        o, antenas = ini_antenas + 2, []
+        try:
+            for _ in range(N_SISTEMAS):
+                s, o = leer_cadena(d, o)
+                antenas.append(s)
+        except (UnicodeDecodeError, struct.error):
+            continue
+        if o == ini_azimut:
+            break
+    else:
+        raise AssertionError("no se encontraron los nombres de antena")
     return dict(rutas=rutas, fin_rutas=fin_rutas, ini_antenas=ini_antenas, antenas=antenas,
                 ini_azimut=ini_azimut, ini_medio=ini_medio, ini_elev=ini_elev, fin_elev=fin_elev)
 
@@ -130,6 +148,9 @@ def sistemas(u):
 
 
 def generar(plantilla, u, nombre_red):
+    sis = sistemas(u)
+    movil = dict(MOVIL, cota_m=cota(MOVIL["lat"], MOVIL["lon"]))
+    u = pd.concat([u, pd.DataFrame([movil])], ignore_index=True)
     d = bytearray(plantilla)
     s = secciones(plantilla)
     assert len(u) <= N_UNIDADES
@@ -148,7 +169,6 @@ def generar(plantilla, u, nombre_red):
         d[o + 12:o + 24] = estado
 
     # Sistemas.
-    sis = sistemas(u)
     for k in range(N_SISTEMAS):
         o = OFF_SISTEMAS + k * LARGO_SISTEMA
         if k < len(sis):
@@ -164,8 +184,14 @@ def generar(plantilla, u, nombre_red):
         for n in range(N_REDES):
             j = i * N_REDES + n
             miembro = i < len(u) and n == 0
-            d[OFF_ROL + j] = 0x80 if miembro else 0x01
-            k = indice[tuple(u.iloc[i][["ganancia_dbi", "altura_antena_m", "potencia_dbm"]])] if miembro else 1
+            # Como lo guarda Radio Mobile: la primera unidad es de mando, las demás subordinadas.
+            d[OFF_ROL + j] = (0x80 if i == 0 else 0x81) if miembro else 0x01
+            if not miembro:
+                k = 1
+            elif u.iloc[i].unidad == MOVIL["unidad"]:
+                k = len(sis)  # receptor
+            else:
+                k = indice[tuple(u.iloc[i][["ganancia_dbi", "altura_antena_m", "potencia_dbm"]])]
             struct.pack_into("<h", d, OFF_SISTEMA_UR + 2 * j, k)
             if miembro:
                 azimut[j] = round(10 * u.iloc[i].azimut_deg)
@@ -176,10 +202,12 @@ def generar(plantilla, u, nombre_red):
     struct.pack_into("<h", d, o + 22, CLIMA_CONTINENTAL_TEMPLADO)
     d[o + 42:o + 72] = texto(nombre_red, 30)
 
-    # Partes variables: rutas, antenas por sistema, azimut y elevación.
+    # Partes variables: rutas, antenas por sistema, azimut y elevación. Las rutas vacías se
+    # dejan vacías y las llenas, llenas, porque el largo del bloque siguiente depende de eso.
+    rutas = [str(MAPA), str(IMAGEN_MAPA) if s["rutas"][1] else "", s["rutas"][2]]
     antenas = [x["antena"] for x in sis] + [""] * (N_SISTEMAS - len(sis))
     nuevo = (bytes(d[:OFF_RUTAS])
-             + cadena(str(MAPA)) + cadena("") + cadena("")
+             + b"".join(cadena(r) for r in rutas)
              + plantilla[s["fin_rutas"]:s["ini_antenas"]]
              + struct.pack("<h", N_SISTEMAS) + b"".join(cadena(a) for a in antenas)
              + struct.pack(f"<{len(azimut)}h", *azimut)
@@ -217,9 +245,10 @@ def main():
         ruta = RADIOMOBILE / salida
         ruta.write_bytes(nuevo)
         check, s = leer(nuevo)
-        assert len(check) == len(u)
-        assert (check.unidad.values == u.unidad.values).all()
-        assert (abs(check.azimut.values - u.azimut_deg.values) < 0.05).all()
+        assert len(check) == len(u) + 1 and check.unidad.iloc[-1] == MOVIL["unidad"]
+        assert check.sistema.iloc[-1] == RECEPTOR["nombre"]
+        assert (check.unidad.values[:-1] == u.unidad.values).all()
+        assert (abs(check.azimut.values[:-1] - u.azimut_deg.values) < 0.05).all()
         print(f"{salida}: {len(u)} unidades, {len(sis)} sistemas, {len(nuevo)} B, mapa {s['rutas'][0]}")
     print()
     print(leer((RADIOMOBILE / list(ESCENARIOS.values())[-1][0]).read_bytes())[0].to_string(index=False))
