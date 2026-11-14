@@ -62,7 +62,11 @@ Metodologia\pipeline\.venv\Scripts\python.exe Metodologia\RadioMobile\scripts\ge
      −140 dBm) se clasifican después en Python a partir de esos datos.
    - Guarda los datos y la imagen con su georreferencia (`.bmp` + `.geo` + `.kml`) en la
      carpeta del escenario.
-5. Repite 3 y 4 con `ElValle_B_sesion2.net`, `ElValle_B_sesion3.net` y `ElValle_B_sesion4.net`.
+5. Repite 3 y 4 con `ElValle_B_sesion2.net`, `ElValle_B_sesion3.net` y `ElValle_B_sesion4.net`,
+   con el mismo *Tamaño del dibujo* que A (5), y guarda la salida como `cobertura_B` en la
+   carpeta `escenario_B` de cada sesión. Luego corre `scripts/comparar_B_A.py`: aplica la misma
+   pérdida calibrada a A y a B y compara los niveles dentro de El Valle (salida en
+   `RM_sesion*/escenario_B/comparacion/` y el resumen en `comparacion_B_vs_A.csv`).
 
 ## Validación del Escenario A
 
@@ -90,6 +94,23 @@ elige la pérdida con mayor kappa de nivel en la zona servida: **33 dB**. Se gua
 
 Con la calibración, la simulación sigue dando media donde Claro declara baja (19 % de la zona
 servida). Una pérdida fija no puede corregirlo sin empeorar la clase alta.
+
+## Escenarios B frente a A
+
+`scripts/comparar_B_A.py`, en El Valle (42.3 km²), con los 33 dB restados a A y a B:
+
+| | A | B sesión 2 | B sesión 3 | B sesión 4 |
+|---|---|---|---|---|
+| Sitios nuevos | — | 24987 | 19900, 24973, 22463 | 24973, 23237, 16869 |
+| Con cobertura (≥ −140 dBm) | 65.2 % | 77.8 % | 85.0 % | 84.0 % |
+| Media o mejor (≥ −120 dBm) | 52.5 % | 63.4 % | 75.0 % | 72.1 % |
+| Alta (≥ −100 dBm) | 6.6 % | 8.1 % | 12.7 % | 11.7 % |
+| Área que sube de nivel | — | 7.2 km² | 12.7 km² | 11.7 km² |
+| Área que sube, por sitio nuevo | — | 7.2 km² | 4.2 km² | 3.9 km² |
+| RSRP mediana | −117.6 dBm | −113.8 dBm | −109.6 dBm | −111.1 dBm |
+
+En ningún punto B empeora frente a A. En la sesión 3 Radio Mobile no escribió un punto de la
+grilla (−2.95345, −78.98388), que queda fuera de la comparación.
 
 La inclinación (tilt) de las antenas queda en 0°, porque el catastro no la trae. Es un
 parámetro a ajustar si la validación del Escenario A contra lo declarado lo pide.

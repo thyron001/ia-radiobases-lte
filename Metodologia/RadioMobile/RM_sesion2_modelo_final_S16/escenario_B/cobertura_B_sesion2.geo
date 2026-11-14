@@ -1,0 +1,4 @@
+#FILENAME	cobertura_B_sesion2.bmp
+URL	cobertura_B_sesion2.bmp
+TIEPOINT	0	0	-79.0359	-2.878522
+TIEPOINT	499	499	-78.90073	-3.013505

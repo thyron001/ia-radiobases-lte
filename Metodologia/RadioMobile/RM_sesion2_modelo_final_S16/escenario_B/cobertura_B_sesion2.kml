@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<GroundOverlay><name>cobertura_B_sesion2.bmp</name><color>88ffffff</color><Icon>
+<href>cobertura_B_sesion2.bmp</href>
+<viewBoundScale>0.75</viewBoundScale></Icon><LatLonBox>
+<north>-2.878522</north>
+<south>-3.013505</south>
+<east>-78.90073</east>
+<west>-79.0359</west>
+</LatLonBox></GroundOverlay></kml>
