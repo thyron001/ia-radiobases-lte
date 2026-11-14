@@ -112,6 +112,18 @@ servida). Una pérdida fija no puede corregirlo sin empeorar la clase alta.
 En ningún punto B empeora frente a A. En la sesión 3 Radio Mobile no escribió un punto de la
 grilla (−2.95345, −78.98388), que queda fuera de la comparación.
 
+## Reporte
+
+`Reporte_RadioMobile_El_Valle.pdf` resume el proceso y los resultados, con mapas y gráficas.
+Se genera con el Python del sistema, que tiene reportlab (el entorno del pipeline no lo tiene):
+
+```
+python Metodologia\RadioMobile\scripts\reporte_pdf.py
+```
+
+Ese script corre primero `reporte_figuras.py` (figuras en `reporte/figuras/`) y toma las cifras de
+los CSV de validación y comparación.
+
 La inclinación (tilt) de las antenas queda en 0°, porque el catastro no la trae. Es un
 parámetro a ajustar si la validación del Escenario A contra lo declarado lo pide.
 
