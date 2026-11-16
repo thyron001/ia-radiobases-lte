@@ -1,0 +1,16 @@
+,0
+alta_iou,0.6291028446389497
+alta_recall,0.7620941020543406
+alta_precision,0.7828454731109599
+alta_real_km2,15.09
+alta_sim_km2,14.69
+alta+media_iou,0.6602692638212546
+alta+media_recall,0.8449413489736071
+alta+media_precision,0.7513037809647979
+alta+media_real_km2,54.56
+alta+media_sim_km2,61.36
+cobertura total_iou,0.8016676593210245
+cobertura total_recall,0.9227868711971892
+cobertura total_precision,0.859308913893544
+cobertura total_real_km2,116.69
+cobertura total_sim_km2,125.31

@@ -1,0 +1,4 @@
+umbral_dbm,real_km2,simulado_km2,interseccion_km2,iou,recall_real_cubierto,precision
+-100,16.87,248.9,16.87,0.068,1.0,0.068
+-120,68.61,250.72,68.61,0.274,1.0,0.274
+-140,157.73,250.72,157.73,0.629,1.0,0.629

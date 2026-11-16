@@ -1,0 +1,26 @@
+grupo,config,iou_alta,iou_alta_media,iou_total,umb_alta,umb_media,umb_baja
+bandas,700,0.403,0.503,0.735,-23.147,-31.48,-42.425
+bandas,850,0.491,0.537,0.755,-22.083,-31.236,-43.786
+bandas,1900,0.459,0.521,0.746,-29.039,-38.133,-52.88
+bandas,AWS,0.551,0.603,0.786,-29.684,-38.316,-52.32
+bandas,700+850,0.59,0.635,0.789,-21.649,-30.074,-37.423
+bandas,700+850+1900+AWS,0.592,0.638,0.789,-21.649,-30.074,-37.264
+ancho de haz horizontal,45 grados,0.509,0.578,0.773,-22.534,-30.856,-40.97
+ancho de haz horizontal,65 grados,0.592,0.638,0.789,-21.649,-30.074,-37.264
+ancho de haz horizontal,90 grados,0.629,0.66,0.802,-20.373,-28.788,-36.281
+ancho de haz horizontal,120 grados,0.64,0.653,0.807,-20.102,-28.15,-35.908
+ancho de haz horizontal,180 grados,0.628,0.636,0.81,-20.028,-27.713,-35.409
+ancho de haz horizontal,360 grados,0.599,0.619,0.807,-19.64,-27.598,-35.094
+tilt (bw vertical 6.5),0 grados,0.397,0.637,0.799,-23.998,-29.425,-37.184
+tilt (bw vertical 6.5),3 grados,0.551,0.652,0.802,-21.529,-30.158,-38.081
+tilt (bw vertical 6.5),6 grados,0.613,0.648,0.804,-24.758,-35.274,-44.905
+tilt (bw vertical 6.5),9 grados,0.62,0.636,0.804,-32.498,-46.035,-55.685
+modelo ITM / terreno,altura Rx 5 m,0.625,0.658,0.803,-20.388,-28.888,-35.938
+modelo ITM / terreno,altura Rx 10 m,0.619,0.65,0.8,-20.344,-28.555,-35.157
+modelo ITM / terreno,confiabilidad 10%,0.628,0.655,0.802,-19.745,-28.326,-35.12
+modelo ITM / terreno,confiabilidad 90%,0.631,0.662,0.802,-21.305,-29.045,-37.261
+modelo ITM / terreno,clima 5,0.629,0.66,0.802,-20.373,-28.788,-36.281
+modelo ITM / terreno,clima 1,0.629,0.66,0.802,-20.373,-28.788,-36.282
+modelo ITM / terreno,DEM 90 m,0.613,0.653,0.803,-20.772,-28.545,-35.416
+modelo ITM / terreno,DEM 150 m,0.587,0.631,0.79,-21.369,-28.546,-34.837
+modelo ITM / terreno,"base (DEM 30 m, Rx 1.5 m, conf. 50%, clima 2)",0.629,0.66,0.802,-20.373,-28.788,-36.281

@@ -1,0 +1,135 @@
+% Plantilla para reportes - TFG LaTeX LSI:
+% Diseño original: Agustín Borrego <borrego@us.es> 
+%                  Inma Hernández <inmahernandez@us.es>
+
+% Modificado por: Gilson Malo <daniel.malo@ucuenca.edu.ec>
+%                 Eduardo Rivas <eduardo.rivas@ucuenca.edu.ec>
+
+%\title{Plantilla TTI-UCUE}
+%\author{daniel.malo ; eduardo.rivas}
+%\date{January 2022}
+% Su uso y modificación es libre.
+\documentclass[12pt]{report}     % tipo de clase de documento
+\setlength{\marginparwidth}{2cm} 
+\setlength\headheight{48pt}
+%% just to make warning go away. Adjust the value after looking into the warning.
+
+
+
+% Paquetes LaTeX y estilos globales
+\input{etc/pkgs}
+\input{etc/style}
+\input{etc/acro}
+
+% Comienzo del documento
+\begin{document}
+    \hypersetup{linkcolor=black}
+    \hypersetup{citecolor=black}
+    \hypersetup{urlcolor=black}
+
+    %\makeflyleaf
+    \renewcommand{\tablename}{Tabla}
+    \renewcommand{\listtablename}{Índice de tablas}
+    %\renewcommand{\thechapter}{\arabic{chapter}.}
+    
+    % Portada y secciones no numeradas
+    %\input{sections/00_portada_v1}
+    %\input{sections/00_resumen}
+    %\input{sections/00_abstract}
+    \clearpage
+    % Índice del documento y de figuras
+    \begingroup 
+        % Los enlaces son normalmente azules, pero en los índices se configuran a negro
+        % para que no aparezca todo azul
+        \hypersetup{linkcolor=black}
+
+        %\renewcommand{\cfttoctitlefont}{\normalfont\bfseries}
+
+        \renewcommand{\cfttoctitlefont}{\hfill\bfseries\centering}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+        \renewcommand{\cftloftitlefont}{\hfill\bfseries\centering}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+        \renewcommand{\cftlottitlefont}{\hfill\bfseries\centering}
+\renewcommand{\cftafterlottitle}{\hfill}
+        
+        \renewcommand\cftchapfont{\mdseries}
+        \renewcommand\cftchappagefont{\mdseries}
+
+        
+        %\tableofcontents
+        \clearpage
+        %\addcontentsline{toc}{chapter}{\contentsname}
+            
+        %\cleardoublepage
+        %\listoffigures
+        \clearpage
+        %\addcontentsline{toc}{chapter}{\listfigurename}
+            
+        %\cleardoublepage
+        %\listoftables
+        \clearpage
+        %\addcontentsline{toc}{chapter}{\listtablename}
+        
+        % para extractos de código    
+        %\cleardoublepage
+        %\lstlistoflistings
+        %\addcontentsline{toc}{chapter}{\lstlistlistingname}
+    \endgroup
+    
+
+    %\input{sections/00_clausula01Lopez}
+    %\input{sections/00_clausula01Novillo}
+    %\input{sections/00_clausula02Lopez}
+    %\input{sections/00_clausula02Novillo}
+    %\input{sections/00_certifico_tutor} % OJO: actualizar tutor (ver nota)
+    %\input{sections/00_dedicatoria_Lopez}
+    %\input{sections/00_dedicatoria_Novillo}
+    %\input{sections/00_agradecimientos_Lopez}
+    %\input{sections/00_agradecimientos_Novillo}
+    
+    % ABREVIATURAS
+    %\printglossary[title=Abreviaciones y Acrónimos, toctitle=List of terms]
+    %\hypersetup{linkcolor=black}
+    
+    %\printglossary
+
+    % \printglossary [title={Glosario}] % Desactivado: no hay entradas de glosario (solo acrónimos)
+    
+    \hypersetup{linkcolor=black}
+    \hypersetup{citecolor=black}
+    
+    % Cambia el estilo de números de página a normal
+    %\clearpage\pagenumbering{arabic}
+  
+    % Capítulos del trabajo
+    %\input{sections/01_Introduccion}
+    %\input{sections/02_Marco_Teorico}
+    %\input{sections/03_Estado_del_Arte}
+    \setcounter{chapter}{3}
+    \input{sections/04_Metodologia_etapa1}
+    %\input{sections/05_Resultados}
+    %\input{sections/06_Conclusiones}
+    
+ 
+    % Referencias
+    \hypersetup{urlcolor=black}
+    
+    \cleardoublepage
+
+    %\bibliographystyle{acm} % estilo de la bibliografía.
+    %\bibliographystyle{plainnat}
+    \renewcommand{\bibname}{Referencias}
+    \bibliographystyle{etc/IEEEtranEC}
+    %\bibliographystyle{IEEEtran}
+    \bibliography{referencias}
+    %\input{sections/XX_Apendices}
+    \clearpage
+    %\input{sections/XX_Anexos}
+
+
+
+
+% Fin del documento
+\end{document}

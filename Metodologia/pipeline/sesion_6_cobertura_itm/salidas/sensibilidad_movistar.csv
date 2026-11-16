@@ -1,0 +1,6 @@
+supuesto,haz,iou_alta,iou_alta_media,iou_total,umb_alta,umb_media,umb_baja
+3 sectores a 120° (supuesto),65,0.389,0.735,0.8,-24.339,-36.312,-38.368
+3 sectores a 120° (supuesto),90,0.403,0.747,0.808,-23.476,-35.123,-36.965
+solo el sector reportado,65,0.248,0.696,0.781,-29.312,-53.609,-55.763
+solo el sector reportado,90,0.282,0.693,0.782,-27.133,-50.705,-51.404
+"3 sectores, omnidireccional",360,0.412,0.745,0.809,-21.297,-33.779,-35.365
