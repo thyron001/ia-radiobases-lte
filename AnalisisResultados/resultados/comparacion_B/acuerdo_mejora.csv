@@ -1,0 +1,4 @@
+sesion,puntos,suben_en_ambas_km2,solo_rm_km2,solo_itm_km2,ninguna_km2,coincidencia_sube_pct,kappa_sube,iou_sube,pearson_mejora_db,spearman_mejora_db,dif_mediana_mejora_db,puntos_con_mejora
+S2,1908,5.67,1.48,1.09,34.04,93.9,0.779,0.688,0.823,0.741,-1.97,618
+S3,1907,10.22,2.46,1.6,27.99,90.4,0.767,0.716,0.856,0.804,-1.18,1061
+S4,1908,9.44,2.22,1.8,28.83,90.5,0.76,0.702,0.856,0.782,-0.7,1000

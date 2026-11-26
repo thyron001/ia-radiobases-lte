@@ -1,0 +1,4 @@
+zona,puntos,sesgo_medio_db,sesgo_mediano_db,desviacion_db,rmse_db,mae_db,pct_dentro_3db,pct_dentro_6db,pct_dentro_10db,pearson,spearman,sesgo_mediano_calibrado_db,coincidencia_nivel_sin_calibrar_pct,kappa_nivel_sin_calibrar,coincidencia_nivel_calibrado_pct,kappa_nivel_calibrado
+toda_la_grilla,10000,-3.41,-3.31,6.48,7.32,4.77,38.7,78.3,91.5,0.971,0.972,-2.31,83.4,0.747,94.1,0.829
+zona_servida,659,-4.12,-2.05,7.3,8.38,5.25,51.3,67.4,84.2,0.927,0.87,-1.05,90.4,0.706,78.3,0.645
+el_valle,1908,-2.75,-1.33,9.0,9.41,5.47,53.6,69.8,83.6,0.94,0.938,-0.33,82.5,0.704,82.8,0.73

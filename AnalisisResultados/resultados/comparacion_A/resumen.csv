@@ -1,0 +1,9 @@
+herramienta,etapa,perdida_extra_db,zona,puntos,area_km2,coincidencia_nivel_pct,coincidencia_cobertura_pct,kappa_nivel,spearman,rsrp_mediana_dbm,rsrp_mediana_en_alta_dbm,rsrp_mediana_en_media_dbm,rsrp_mediana_en_baja_dbm,rsrp_mediana_en_sin_dbm
+rm,sin_calibrar,0,zona_servida,659,14.6,20.0,94.7,-0.003,0.747,-73.7,-63.3,-71.6,-85.1,-118.4
+rm,calibrado,33,zona_servida,659,14.6,59.2,90.3,0.394,0.747,-106.7,-96.3,-104.6,-118.0,-151.4
+itm,sin_calibrar,0,zona_servida,659,14.6,21.9,94.1,0.008,0.649,-76.3,-69.2,-73.5,-92.6,-121.2
+itm,calibrado,32,zona_servida,659,14.6,55.2,87.1,0.333,0.649,-108.3,-101.2,-105.5,-124.6,-153.2
+rm,sin_calibrar,0,el_valle,1908,42.3,17.3,76.3,0.001,0.652,-84.6,-65.6,-73.9,-82.4,-124.6
+rm,calibrado,33,el_valle,1908,42.3,50.5,80.1,0.322,0.652,-117.6,-98.6,-106.9,-115.4,-157.6
+itm,sin_calibrar,0,el_valle,1908,42.3,19.5,77.3,0.018,0.636,-88.0,-71.1,-75.9,-84.1,-127.7
+itm,calibrado,32,el_valle,1908,42.3,50.4,80.0,0.316,0.636,-120.0,-103.1,-107.9,-116.1,-159.7

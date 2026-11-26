@@ -1,0 +1,11 @@
+zona,fuente,alta,media,baja,sin,cubierto
+zona_servida,declarado,16.2,43.6,35.2,5.0,95.0
+zona_servida,rm_sin_calibrar,83.3,11.8,4.6,0.3,99.7
+zona_servida,rm_calibrado,19.0,56.1,12.9,12.0,88.0
+zona_servida,itm_sin_calibrar,78.6,14.6,5.9,0.9,99.1
+zona_servida,itm_calibrado,10.8,58.7,13.5,17.0,83.0
+el_valle,declarado,7.5,25.9,38.8,27.7,72.3
+el_valle,rm_sin_calibrar,60.6,15.6,18.2,5.6,94.4
+el_valle,rm_calibrado,6.6,45.9,12.7,34.8,65.2
+el_valle,itm_sin_calibrar,57.1,16.5,19.5,6.9,93.1
+el_valle,itm_calibrado,3.9,46.2,11.9,38.0,62.0

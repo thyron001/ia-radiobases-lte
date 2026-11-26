@@ -1,0 +1,7 @@
+configuracion,clima,mdvar,situaciones_pct,diagrama_vertical,perdida_db,kappa_zona_servida,kappa_el_valle,alta_A_el_valle_pct,sube_S2_km2,sube_S3_km2,sube_S4_km2,orden
+Ajustada a Radio Mobile (la del reporte),5,0,70.0,True,32,0.333,0.316,3.9,6.76,11.83,11.24,S3 > S4 > S2
+"Ajustada, sin diagrama vertical",5,0,70.0,False,32,0.402,0.332,7.1,7.69,12.74,12.1,S3 > S4 > S2
+"Ajustada, clima 2",2,0,70.0,True,32,0.333,0.316,3.9,6.76,11.83,11.24,S3 > S4 > S2
+"Ajustada, modo móvil (mdvar 2)",5,2,70.0,True,34,0.328,0.311,4.4,6.91,11.97,11.19,S3 > S4 > S2
+"Ajustada, 50 % de situaciones",5,0,50.0,True,38,0.33,0.31,4.6,6.96,12.08,11.28,S3 > S4 > S2
+"Como la original: clima 2, modo móvil, mediana, sin vertical",2,2,50.0,False,40,0.404,0.333,5.2,7.54,12.43,11.75,S3 > S4 > S2
