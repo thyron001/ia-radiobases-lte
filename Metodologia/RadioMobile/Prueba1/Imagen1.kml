@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<GroundOverlay><name>Imagen1.bmp</name><color>88ffffff</color><Icon>
+<href>Imagen1.bmp</href>
+<viewBoundScale>0.75</viewBoundScale></Icon><LatLonBox>
+<north>-2.675029</north>
+<south>-3.124972</south>
+<east>-78.77474</east>
+<west>-79.22526</west>
+</LatLonBox></GroundOverlay></kml>

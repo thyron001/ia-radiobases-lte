@@ -1,0 +1,4 @@
+sesion,sitios_nuevos,sitios,cubierto_A_pct,cubierto_B_pct,cubierto_gana_km2,alta_A_pct,alta_B_pct,media_o_mejor_A_pct,media_o_mejor_B_pct,sube_de_nivel_pct,sube_de_nivel_km2,rsrp_mediana_A_dbm,rsrp_mediana_B_dbm,mejora_mediana_db,sube_de_nivel_km2_por_sitio
+RM_sesion2_modelo_final_S16,1,R24987,65.2,77.8,5.34,6.6,8.1,52.5,63.4,16.9,7.16,-117.6,-113.8,0.0,7.16
+RM_sesion3_fuera_de_bloque,3,R19900 R24973 R22463,65.2,85.0,8.36,6.6,12.7,52.5,75.0,30.0,12.68,-117.6,-109.6,2.7,4.23
+RM_sesion4_sin_distancias,3,R24973 R23237 R16869,65.2,84.0,7.96,6.6,11.7,52.5,72.1,27.6,11.66,-117.6,-111.1,0.0,3.89
