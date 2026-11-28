@@ -1,0 +1,13 @@
+zona,bloque_m,comparacion,a_favor_red_completa,a_favor_700,veredicto,principal
+el_valle,500,red_completa − itm_700,2,0,sin diferencia demostrable,False
+el_valle,500,red_completa − rm_700,1,1,resultado mixto,False
+el_valle,1000,red_completa − itm_700,1,0,sin diferencia demostrable,True
+el_valle,1000,red_completa − rm_700,0,1,sin diferencia demostrable,True
+el_valle,1500,red_completa − itm_700,0,0,sin diferencia demostrable,False
+el_valle,1500,red_completa − rm_700,0,1,sin diferencia demostrable,False
+zona_servida,500,red_completa − itm_700,1,2,resultado mixto,False
+zona_servida,500,red_completa − rm_700,1,2,resultado mixto,False
+zona_servida,1000,red_completa − itm_700,1,4,resultado mixto,False
+zona_servida,1000,red_completa − rm_700,1,4,resultado mixto,False
+zona_servida,1500,red_completa − itm_700,0,3,la red de 700 MHz se parece más a lo declarado,False
+zona_servida,1500,red_completa − rm_700,0,3,la red de 700 MHz se parece más a lo declarado,False

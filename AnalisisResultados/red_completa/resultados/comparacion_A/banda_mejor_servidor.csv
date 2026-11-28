@@ -1,0 +1,9 @@
+zona,banda_mhz,banda,pct
+el_valle,700,700 MHz,35.8
+el_valle,850,850 MHz,58.9
+el_valle,1700,AWS (1700/2100),0.0
+el_valle,1900,1900 MHz,5.3
+toda,700,700 MHz,30.0
+toda,850,850 MHz,67.2
+toda,1700,AWS (1700/2100),0.1
+toda,1900,1900 MHz,2.7

@@ -1,0 +1,10 @@
+mapa,zona,perdida_db,puntos,coincidencia_nivel_pct,kappa_nivel,kappa_ponderado,coincidencia_cobertura_pct,spearman
+red_completa,el_valle,54,1908,57.39,0.359,0.47,80.451,0.708
+itm_700,el_valle,51,1908,57.862,0.393,0.479,75.262,0.64
+rm_700,el_valle,45,1908,60.535,0.429,0.505,76.468,0.652
+red_completa,zona_servida,54,659,54.173,0.265,0.358,94.841,0.603
+itm_700,zona_servida,51,659,47.8,0.236,0.394,80.577,0.712
+rm_700,zona_servida,45,659,54.173,0.313,0.446,83.612,0.747
+red_completa,toda,54,10000,51.8,0.303,0.448,67.92,0.632
+itm_700,toda,51,10000,64.54,0.25,0.226,68.61,0.329
+rm_700,toda,45,10000,64.56,0.259,0.231,68.51,0.32

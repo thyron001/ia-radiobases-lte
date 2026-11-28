@@ -1,0 +1,36 @@
+{
+ "configuracion": "original",
+ "red": {
+  "f_mhz": 780.5,
+  "pol": 1,
+  "eps": 15.0,
+  "sigma": 0.005,
+  "n0": 301.0,
+  "clima": 2,
+  "mdvar": 2,
+  "tiempo": 50.0,
+  "ubicaciones": 50.0,
+  "situaciones": 50.0,
+  "modo": "TLS",
+  "confianza": 50.0,
+  "confiabilidad": 50.0,
+  "diagrama_vertical": false
+ },
+ "frecuencia_mhz_por_banda": {
+  "700": 780.5,
+  "850": 881.5,
+  "1700": 2132.5,
+  "1900": 1960.0
+ },
+ "subportadoras": 600,
+ "ancho_banda_supuesto_mhz": 10,
+ "perdida_linea_db": 0.5,
+ "altura_receptor_m": 1.5,
+ "ganancia_receptor_dbi": 0.0,
+ "diagrama": {
+  "phi_3db": 65.0,
+  "a_m": 25.0,
+  "vertical": false
+ },
+ "paso_perfil_m": 30.0
+}
