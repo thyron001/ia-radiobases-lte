@@ -180,13 +180,15 @@ def contenido():
         "Longley-Rice (ITM) oficial de NTIA. Las dos usan los mismos sectores, el mismo relieve y los mismos 10 000 "
         "puntos, y se calibran con la misma regla. Cada una entra con su mejor versión: de seis configuraciones de "
         f"Python se eligió la que más se parece a lo declarado ({nombre_conf[elegida].lower()}).",
-        f"<b>Comparación A.</b> Sin calibrar, Python sigue a Radio Mobile punto a punto (correlación "
-        f"{k2(g.pearson)}). Para decidir cuál se parece más a lo declarado se usan cinco métricas, medidas con "
-        f"validación cruzada espacial e intervalos del 95 %. Python acierta algo más el nivel (kappa "
-        f"{k2(cv['itm', 'kappa_nivel'].valor)} frente a {k2(cv['rm', 'kappa_nivel'].valor)}) y Radio Mobile "
-        f"acierta más dónde hay cobertura ({num(cv['itm', 'coincidencia_cobertura_pct'].valor)} % frente a "
-        f"{num(cv['rm', 'coincidencia_cobertura_pct'].valor)} %). Con la regla fijada de antemano el veredicto es "
-        f"<b>{v_itm.veredicto}</b>: ninguna de las dos se parece a lo declarado de forma claramente mejor.",
+        f"<b>Comparación A.</b> Cada herramienta se compara por separado con lo declarado por Claro, con cinco "
+        f"métricas medidas con validación cruzada espacial e intervalos del 95 %. Python acierta algo más el "
+        f"nivel (kappa {k2(cv['itm', 'kappa_nivel'].valor)} frente a {k2(cv['rm', 'kappa_nivel'].valor)} de "
+        f"Radio Mobile) y Radio Mobile acierta más dónde hay cobertura "
+        f"({num(cv['rm', 'coincidencia_cobertura_pct'].valor)} % frente a "
+        f"{num(cv['itm', 'coincidencia_cobertura_pct'].valor)} % de Python). Con la regla fijada de antemano el "
+        f"veredicto es <b>{v_itm.veredicto}</b>: ninguna de las dos se parece a lo declarado de forma claramente "
+        f"mejor. Entre sí, las dos dan casi el mismo mapa (correlación {k2(g.pearson)}), porque simulan la misma "
+        f"red con el mismo modelo, Longley-Rice.",
         f"<b>Comparación B.</b> Cada herramienta compara su B con su propio A. Las dos dan "
         f"{'el mismo orden de las sesiones en todos los indicadores' if mismo_orden else 'órdenes distintos'}: "
         f"la sesión 3 da la mayor mejora ({num(b['rm', 'S3'].sube_de_nivel_km2)} y "
