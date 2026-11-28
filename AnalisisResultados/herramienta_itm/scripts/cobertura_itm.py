@@ -25,8 +25,11 @@ Cambios respecto de la original:
     de antenas/sector65.ant, sin tilt. La original solo aplicaba el horizontal. El ángulo de
     elevación se calcula con la curvatura de la Tierra efectiva que corresponde a 301 N.
  7. Corrección: la DLL de NTIA recibe los porcentajes en 0–100. La original pasaba 0.5 (0.5 % de
-    confiabilidad y de confianza), lo que daba unos 7 dB menos de pérdida que la mediana.
- 8. Un sitio fuera del relieve disponible se informa con un error claro en lugar de fallar al
+    confiabilidad y de confianza), lo que daba menos pérdida que la mediana: unos 7 dB cerca de las torres y
+    unos 49 dB en la mediana del Escenario A.
+ 8. Configurable: ``RED`` admite el modo CR de la original (``"modo": "CR"``) y quitar el diagrama
+    vertical (``"diagrama_vertical": False``), para comparar configuraciones.
+ 9. Un sitio fuera del relieve disponible se informa con un error claro en lugar de fallar al
     desempaquetar el resultado.
 
 Uso (desde la raíz del repositorio):
@@ -64,6 +67,10 @@ RED = {
     "tiempo": 50.0,
     "ubicaciones": 50.0,
     "situaciones": 70.0,
+    "modo": "TLS",         # TLS: tiempo/ubicaciones/situaciones; CR: confianza/confiabilidad (la original)
+    "confianza": 50.0,     # solo modo CR
+    "confiabilidad": 50.0,  # solo modo CR
+    "diagrama_vertical": True,
 }
 SUBPORTADORAS = 600        # 10 MHz
 PERDIDA_LINEA_DB = 0.5
@@ -76,16 +83,18 @@ THETA_3DB, SLA_V = 10.0, 20.0
 
 # ---------------------------------------------------------------- ITM (ctypes)
 class ITM:
-    """Envoltura de ITM_P2P_TLS (tiempo / ubicaciones / situaciones) de la librería de NTIA."""
+    """Envoltura de ITM_P2P_TLS (tiempo / ubicaciones / situaciones) y de ITM_P2P_CR (confianza /
+    confiabilidad, el modo de la original) de la librería de NTIA."""
 
     def __init__(self, dll=AQUI / "lib" / "itm.dll"):
         self.lib = ctypes.CDLL(str(dll))
-        f = self.lib.ITM_P2P_TLS
-        D, I = ctypes.c_double, ctypes.c_int
-        f.argtypes = [D, D, ctypes.POINTER(D), I, D, D, I, D, D, I, D, D, D,
-                      ctypes.POINTER(D), ctypes.POINTER(ctypes.c_long)]
-        f.restype = I
-        self._f = f
+        D, I, P, L = ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_long)
+        self._f = self.lib.ITM_P2P_TLS
+        self._f.argtypes = [D, D, P, I, D, D, I, D, D, I, D, D, D, P, L]
+        self._f.restype = I
+        self._cr = self.lib.ITM_P2P_CR
+        self._cr.argtypes = [D, D, P, I, D, D, I, D, D, I, D, D, P, L]
+        self._cr.restype = I
 
     def perdida_db(self, h_tx, h_rx, elev, paso_m, red=RED):
         """Pérdida básica de transmisión (dB) para un perfil ``elev`` (m) equiespaciado ``paso_m``.
@@ -98,10 +107,13 @@ class ITM:
         pfl[2:] = elev
         a = ctypes.c_double()
         w = ctypes.c_long()
-        rc = self._f(h_tx, h_rx, pfl.ctypes.data_as(ctypes.POINTER(ctypes.c_double)), red["clima"],
-                     red["n0"], red["f_mhz"], red["pol"], red["eps"], red["sigma"], red["mdvar"],
-                     red["tiempo"], red["ubicaciones"], red["situaciones"],
-                     ctypes.byref(a), ctypes.byref(w))
+        comun = (h_tx, h_rx, pfl.ctypes.data_as(ctypes.POINTER(ctypes.c_double)), red["clima"],
+                 red["n0"], red["f_mhz"], red["pol"], red["eps"], red["sigma"], red["mdvar"])
+        if red.get("modo", "TLS") == "CR":
+            rc = self._cr(*comun, red["confianza"], red["confiabilidad"], ctypes.byref(a), ctypes.byref(w))
+        else:
+            rc = self._f(*comun, red["tiempo"], red["ubicaciones"], red["situaciones"],
+                         ctypes.byref(a), ctypes.byref(w))
         # 0 = éxito, 1 = éxito con advertencias (distancia o altura al borde del rango); >1 = error
         return a.value if rc in (0, 1) else np.nan
 
@@ -201,11 +213,12 @@ def perdidas_sitio(itm, relieve, lat0, lon0, h_tx, lats, lons, red=RED):
             "cota_sitio_m": z0}
 
 
-def rsrp_unidades(unidades, lats, lons, itm=None, relieve=None, cache=None, red=RED):
+def rsrp_unidades(unidades, lats, lons, itm=None, relieve=None, cache=None, red=RED, matriz=False):
     """RSRP (dBm) del mejor sector en cada receptor e índice de ese sector en ``unidades``.
 
     La pérdida de propagación no depende del sector, así que se calcula una vez por sitio y
-    altura de antena (``cache`` permite reutilizarla entre escenarios)."""
+    altura de antena (``cache`` permite reutilizarla entre escenarios, con la misma ``red``).
+    Con ``matriz=True`` devuelve además la RSRP de cada sector (sectores × receptores)."""
     itm = itm or ITM()
     if relieve is None:
         relieve = Relieve(min(lats.min(), unidades.lat.min()), max(lats.max(), unidades.lat.max()),
@@ -219,12 +232,14 @@ def rsrp_unidades(unidades, lats, lons, itm=None, relieve=None, cache=None, red=
             cache[clave] = perdidas_sitio(itm, relieve, u.lat, u.lon, float(u.altura_antena_m), lats, lons, red)
         s = cache[clave]
         rsrp[k] = (p_re[k] - PERDIDA_LINEA_DB + u.ganancia_dbi + G_RX_DBI
-                   - atenuacion_h(s["rumbo_deg"] - u.azimut_deg) - atenuacion_v(s["elevacion_deg"])
+                   - atenuacion_h(s["rumbo_deg"] - u.azimut_deg)
+                   - (atenuacion_v(s["elevacion_deg"]) if red.get("diagrama_vertical", True) else 0.0)
                    - s["perdida_db"])
     rsrp = np.where(np.isnan(rsrp), -np.inf, rsrp)
     mejor = np.argmax(rsrp, axis=0)
     valor = rsrp[mejor, np.arange(len(lats))]
-    return np.where(np.isfinite(valor), valor, np.nan), mejor
+    valor = np.where(np.isfinite(valor), valor, np.nan)
+    return (valor, mejor, rsrp) if matriz else (valor, mejor)
 
 
 def leer_grilla_rm(ruta):

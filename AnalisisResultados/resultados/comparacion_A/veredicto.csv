@@ -1,0 +1,19 @@
+bloque_m,zona,comparacion,metricas_a_favor_itm,metricas_a_favor_rm,veredicto,principal
+500,control,itm − rm,0,0,sin diferencia demostrable,False
+500,control,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+500,el_valle,itm − rm,0,0,sin diferencia demostrable,False
+500,el_valle,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+500,zona_servida_cv,itm − rm,3,2,resultado mixto,False
+500,zona_servida_cv,itm_ajustada − rm,0,1,sin diferencia demostrable,False
+1000,control,itm − rm,0,0,sin diferencia demostrable,False
+1000,control,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+1000,el_valle,itm − rm,0,0,sin diferencia demostrable,False
+1000,el_valle,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+1000,zona_servida_cv,itm − rm,0,1,sin diferencia demostrable,True
+1000,zona_servida_cv,itm_ajustada − rm,0,1,sin diferencia demostrable,True
+1500,control,itm − rm,0,0,sin diferencia demostrable,False
+1500,control,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+1500,el_valle,itm − rm,0,0,sin diferencia demostrable,False
+1500,el_valle,itm_ajustada − rm,0,0,sin diferencia demostrable,False
+1500,zona_servida_cv,itm − rm,1,1,resultado mixto,False
+1500,zona_servida_cv,itm_ajustada − rm,0,1,sin diferencia demostrable,False

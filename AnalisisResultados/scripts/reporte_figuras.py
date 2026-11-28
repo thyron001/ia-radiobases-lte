@@ -29,6 +29,7 @@ from comun import (ANALISIS, ESCENARIOS, HERRAMIENTAS, NIVELES, PARROQUIAS, RADI
                    calibracion, rsrp, unidades)
 
 FIG = ANALISIS / "reporte" / "figuras"
+ESTAB = ANALISIS / "resultados" / "estabilidad"
 EXT = (-79.0359, -78.90073, -3.013505, -2.878522)  # mapa de Radio Mobile (oeste, este, sur, norte)
 
 TINTA, TINTA2, TINTA3 = "#0b0b0b", "#52514e", "#8a8984"
@@ -190,8 +191,8 @@ def fig_flujo():
 
     bloque(1, 14, 19, 12, "Entradas comunes\nsectores (unidades_*.csv)\nrelieve .hgt\nparámetros del .net\ngrilla de 100 × 100")
     bloque(27, 25, 18, 11, "Radio Mobile\nLongley-Rice (ITM 1.2.2)\ncobertura cartesiana", borde=COLOR_H["rm"])
-    bloque(27, 4, 18, 11, "Python\nITM de NTIA (itm.dll)\ncobertura_itm.py", borde=COLOR_H["itm"])
-    bloque(52, 14, 20, 12, "Calibración igual\npérdida fija 0–60 dB\nmáx. kappa en la\nzona servida")
+    bloque(27, 4, 18, 11, "Python\nITM de NTIA (itm.dll)\nla mejor de 6 configuraciones", borde=COLOR_H["itm"])
+    bloque(52, 14, 20, 12, "Calibración igual\npérdida fija 0–100 dB\nmáx. kappa en la\nzona servida")
     bloque(79, 25, 20, 11, "Comparación A\ndeclarado vs RM vs ITM\n(Escenario A)", negrita=False)
     bloque(79, 4, 20, 11, "Comparación B\nmejora B − A de cada\nherramienta, y RM vs ITM")
     flecha(20, 20, 27, 30)
@@ -304,7 +305,7 @@ def fig_calibracion(d):
     t = pd.read_csv(RES_A / "desplazamiento.csv")
     fig, ax = plt.subplots(figsize=(7.0, 3.3))
     for h in HERRAMIENTAS:
-        for zona, ls, nombre in (("zona_servida", "-", "zona servida"), ("el_valle", (0, (4, 2)), "El Valle")):
+        for zona, ls, nombre in (("zona_servida", "-", "zona servida"), ("control", (0, (4, 2)), "control")):
             s = t[(t.herramienta == h) & (t.zona == zona)]
             ax.plot(s.perdida_extra_db, s.kappa_nivel, color=COLOR_H[h], lw=2, ls=ls)
         k = t[(t.herramienta == h) & (t.zona == "zona_servida") & (t.perdida_extra_db == d["cal"][h])].kappa_nivel.iloc[0]
@@ -316,14 +317,14 @@ def fig_calibracion(d):
                     arrowprops=dict(arrowstyle="-", color=TINTA3, lw=0.8))
     ax.set_xlabel("Pérdida fija restada a la RSRP simulada (dB)")
     ax.set_ylabel("Kappa de nivel frente a lo declarado")
-    ax.set_xlim(0, 60)
+    ax.set_xlim(0, 70)
     ax.set_ylim(-0.1, 0.5)
     ax.grid(axis="y", color=REJILLA, lw=0.8)
     ax.set_axisbelow(True)
     h = [Line2D([], [], color=COLOR_H[k], lw=2, label=NOMBRE_H[k]) for k in HERRAMIENTAS]
     h += [Line2D([], [], color=TINTA2, lw=2, label="Zona servida (ajuste)"),
-          Line2D([], [], color=TINTA2, lw=2, ls=(0, (4, 2)), label="El Valle (control)")]
-    ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=7.5)
+          Line2D([], [], color=TINTA2, lw=2, ls=(0, (4, 2)), label="Control (El Valle fuera de la zona servida)")]
+    ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=7.5)
     fig.savefig(FIG / "fig05_calibracion.png")
     plt.close(fig)
 
@@ -499,11 +500,8 @@ def fig_cdf(d):
 
 
 def fig_orden_perdida(d):
-    """Área que sube de nivel por sesión según la pérdida restada (resultados/sensibilidad/)."""
-    ruta = ANALISIS / "resultados" / "sensibilidad" / "orden_por_perdida.csv"
-    if not ruta.exists():
-        return
-    t = pd.read_csv(ruta)
+    """Área que sube de nivel por sesión según la pérdida restada (resultados/estabilidad/)."""
+    t = pd.read_csv(ESTAB / "orden_por_perdida.csv")
     fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.2), sharey=True)
     for ax, h in zip(axs, HERRAMIENTAS):
         s = t[t.herramienta == h]
@@ -512,7 +510,7 @@ def fig_orden_perdida(d):
         ax.axvline(d["cal"][h], color=TINTA3, lw=1, ls=":")
         ax.text(d["cal"][h] + 0.8, 0.4, f"calibrada: {d['cal'][h]:g} dB",
                 fontsize=7.2, color=TINTA2)
-        ax.set_xlim(0, 60)
+        ax.set_xlim(0, 100)
         ax.set_xlabel("Pérdida fija restada (dB)")
         ax.grid(axis="y", color=REJILLA, lw=0.8)
         ax.set_axisbelow(True)
@@ -522,6 +520,144 @@ def fig_orden_perdida(d):
     axs[1].legend(loc="lower left", frameon=False, fontsize=7.8)
     fig.subplots_adjust(wspace=0.08)
     fig.savefig(FIG / "fig13_orden_perdida.png")
+    plt.close(fig)
+
+
+COLOR_MAPA = {"rm": COLOR_H["rm"], "itm": COLOR_H["itm"], "itm_ajustada": TINTA3}
+NOMBRE_MAPA = {"rm": "Radio Mobile", "itm": "Python (ITM), elegida", "itm_ajustada": "Python (ITM), ajustada a RM"}
+NOMBRE_METRICA = {"coincidencia_nivel_pct": "Coincidencia\nde nivel (%)", "kappa_nivel": "Kappa de nivel",
+                  "kappa_ponderado": "Kappa ponderado", "coincidencia_cobertura_pct": "Coincidencia\nde cobertura (%)",
+                  "spearman": "Spearman"}
+
+
+def etiqueta_tramo(x):
+    return {"(-1.0, 0.1]": "≤ 0,1", "(0.35, 1.0]": "> 0,35"}.get(
+        x, x.strip("(]").replace(", ", "–").replace(".", ","))
+
+
+def fig_intervalos():
+    """Métricas con intervalo del 95 % (validación cruzada en la zona servida) y diferencias con RM."""
+    i = pd.read_csv(RES_A / "intervalos.csv").query("zona == 'zona_servida_cv'")
+    d = pd.read_csv(RES_A / "diferencias.csv").query("zona == 'zona_servida_cv' and bloque_m == 1000")
+    fig, axs = plt.subplots(2, 5, figsize=(11.4, 4.6), gridspec_kw=dict(height_ratios=[1.25, 1]))
+    mapas = ["rm", "itm", "itm_ajustada"]
+    for k, (met, nombre) in enumerate(NOMBRE_METRICA.items()):
+        ax = axs[0, k]
+        for y, m in enumerate(mapas):
+            f = i[(i.mapa == m) & (i.metrica == met)].iloc[0]
+            ax.plot([f.ic_inf, f.ic_sup], [-y, -y], color=COLOR_MAPA[m], lw=2.2, solid_capstyle="round")
+            ax.scatter([f.valor], [-y], s=42, color=COLOR_MAPA[m], edgecolor="white", linewidth=1.5, zorder=3)
+            ax.text(f.valor, -y + 0.28, f"{f.valor:.2f}" if f.valor < 2 else f"{f.valor:.1f}", ha="center",
+                    fontsize=7, color=TINTA)
+        ax.set_ylim(-2.6, 0.6)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.grid(axis="x", color=REJILLA, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="x", labelsize=7)
+        titulo(ax, nombre)
+        ax = axs[1, k]
+        for y, comp in enumerate(["itm − rm", "itm_ajustada − rm"]):
+            f = d[(d.comparacion == comp) & (d.metrica == met)].iloc[0]
+            c = COLOR_MAPA["itm" if y == 0 else "itm_ajustada"]
+            ax.plot([f.ic_inf, f.ic_sup], [-y, -y], color=c, lw=2.2, solid_capstyle="round")
+            ax.scatter([f.diferencia], [-y], s=42, color=c, edgecolor="white", linewidth=1.5, zorder=3)
+        ax.axvline(0, color=TINTA, lw=1)
+        ax.set_ylim(-1.6, 0.6)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.grid(axis="x", color=REJILLA, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="x", labelsize=7)
+        lim = max(abs(d[d.metrica == met][["ic_inf", "ic_sup"]].values).max() * 1.15, 1e-3)
+        ax.set_xlim(-lim, lim)
+    axs[0, 0].set_ylabel("Valor e\nintervalo 95 %", fontsize=8)
+    axs[1, 0].set_ylabel("Diferencia con\nRadio Mobile", fontsize=8)
+    h = [Line2D([], [], color=COLOR_MAPA[m], lw=2.2, marker="o", mec="white", label=NOMBRE_MAPA[m]) for m in mapas]
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.04), ncol=3, frameon=False, fontsize=8)
+    fig.text(0.5, 0.455, "Fila inferior: a la derecha del 0 favorece a Python; si la barra cruza el 0, "
+             "no hay diferencia demostrable", ha="center", fontsize=7.5, color=TINTA2)
+    fig.subplots_adjust(wspace=0.12, hspace=0.62)
+    fig.savefig(FIG / "fig14_intervalos.png")
+    plt.close(fig)
+
+
+def fig_estabilidad():
+    """Área que sube de nivel por sesión frente al kappa del mapa A, y su dispersión por tramo."""
+    t = pd.read_csv(ESTAB / "mapas.csv")
+    tr = pd.read_csv(ESTAB / "tramos.csv")
+    fig = plt.figure(figsize=(10.4, 4.6))
+    g = fig.add_gridspec(2, 2, width_ratios=[1.7, 1], wspace=0.25, hspace=0.6)
+    ax = fig.add_subplot(g[:, 0])
+    deg = t[t.error_db > 0]
+    sin_error = t[t.error_db == 0]
+    for s in SESIONES:
+        ax.scatter(deg.kappa_nivel_cv, deg[f"sube_{s}_km2"], s=9, color=COLOR_ESC[s], alpha=0.3, linewidth=0)
+        m = sin_error[sin_error.mapa.str.startswith("itm")]
+        ax.scatter(m.kappa_nivel_cv, m[f"sube_{s}_km2"], s=34, marker="D", color=COLOR_ESC[s], edgecolor="white",
+                   linewidth=1, zorder=4)
+        r = sin_error[sin_error.mapa == "rm"]
+        ax.scatter(r.kappa_nivel_cv, r[f"sube_{s}_km2"], s=70, marker="s", color=COLOR_ESC[s], edgecolor=TINTA,
+                   linewidth=1.2, zorder=5)
+        ax.plot(tr.kappa_medio, tr[f"sube_{s}_media_km2"], color=COLOR_ESC[s], lw=2, zorder=3)
+    ax.set_xlabel("Kappa de nivel del mapa A frente a lo declarado (validación cruzada)")
+    ax.set_ylabel("Área de El Valle que sube de nivel (km²)")
+    ax.grid(color=REJILLA, lw=0.8)
+    ax.set_axisbelow(True)
+    h = [Line2D([], [], color=COLOR_ESC[s], lw=2, label=NOMBRE_ESC[s]) for s in SESIONES]
+    h += [Line2D([], [], marker="o", ls="", mfc=TINTA3, mec="none", ms=4, alpha=0.6, label="Mapa degradado"),
+          Line2D([], [], marker="D", ls="", mfc=TINTA3, mec="white", ms=6, label="Configuración de ITM"),
+          Line2D([], [], marker="s", ls="", mfc=TINTA3, mec=TINTA, ms=7, label="Radio Mobile"),
+          Line2D([], [], color=TINTA3, lw=2, label="Media por tramo")]
+    ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=7, frameon=False, ncol=4)
+    etiquetas = [etiqueta_tramo(x) for x in tr.tramo_kappa]
+    x = np.arange(len(tr))
+    ax2 = fig.add_subplot(g[0, 1])
+    w = 0.26
+    for k, s in enumerate(SESIONES):
+        ax2.bar(x + (k - 1) * (w + 0.02), tr[f"sube_{s}_desv_km2"], width=w, color=COLOR_ESC[s])
+    ax2.set_xticks(x, etiquetas, fontsize=6.8)
+    titulo(ax2, "Dispersión del área que sube (desv., km²)")
+    ax2.grid(axis="y", color=REJILLA, lw=0.8)
+    ax2.set_axisbelow(True)
+    ax2.tick_params(axis="y", labelsize=7)
+    ax3 = fig.add_subplot(g[1, 1])
+    ax3.bar(x, tr.pct_orden_referencia, width=0.6, color=COLOR_ESC["S3"])
+    for xi, v, n in zip(x, tr.pct_orden_referencia, tr.mapas):
+        ax3.text(xi, v + 3, f"{v:.0f} %", ha="center", fontsize=7, color=TINTA)
+        ax3.text(xi, 8, f"n={n}", ha="center", fontsize=6.3, color="white")
+    ax3.set_ylim(0, 118)
+    ax3.set_yticks([0, 50, 100])
+    ax3.set_xticks(x, etiquetas, fontsize=6.8)
+    ax3.set_xlabel("Tramo de kappa", fontsize=7.5)
+    titulo(ax3, "Mapas con el orden S3 > S4 > S2")
+    ax3.tick_params(axis="y", labelsize=7)
+    ax3.grid(axis="y", color=REJILLA, lw=0.8)
+    ax3.set_axisbelow(True)
+    fig.savefig(FIG / "fig15_estabilidad.png")
+    plt.close(fig)
+
+
+def fig_estabilidad_metricas():
+    """El mismo resultado con cada métrica de parecido en el eje horizontal."""
+    t = pd.read_csv(ESTAB / "mapas.csv")
+    fig, axs = plt.subplots(1, 5, figsize=(11.6, 2.9), sharey=True)
+    r = t[t.mapa == "rm"]
+    for ax, (met, nombre) in zip(axs, NOMBRE_METRICA.items()):
+        for s in SESIONES:
+            ax.scatter(t[f"{met}_cv"], t[f"sube_{s}_km2"], s=6, color=COLOR_ESC[s], alpha=0.3, linewidth=0)
+            ax.scatter(r[f"{met}_cv"], r[f"sube_{s}_km2"], s=40, marker="s", color=COLOR_ESC[s], edgecolor=TINTA,
+                       linewidth=1, zorder=5)
+        ax.set_xlabel(nombre.replace("\n", " "), fontsize=7.8)
+        ax.grid(color=REJILLA, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelsize=7)
+    axs[0].set_ylabel("Área que sube (km²)", fontsize=8)
+    h = [Line2D([], [], marker="o", ls="", mfc=COLOR_ESC[s], mec="none", ms=6, label=NOMBRE_ESC[s]) for s in SESIONES]
+    h.append(Line2D([], [], marker="s", ls="", mfc=TINTA3, mec=TINTA, ms=7, label="Radio Mobile"))
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, -0.12), ncol=4, frameon=False, fontsize=8)
+    fig.subplots_adjust(wspace=0.08)
+    fig.savefig(FIG / "fig16_estabilidad_metricas.png")
     plt.close(fig)
 
 
@@ -542,6 +678,9 @@ def main():
     fig_acuerdo_mejora(d, sombra)
     fig_cdf(d)
     fig_orden_perdida(d)
+    fig_intervalos()
+    fig_estabilidad()
+    fig_estabilidad_metricas()
     print(f"Figuras en {FIG.relative_to(ANALISIS)}: {', '.join(sorted(p.name for p in FIG.glob('*.png')))}")
 
 
