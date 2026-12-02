@@ -1,0 +1,7 @@
+bloque_m,comparacion,a_favor_red_completa,a_favor_850,veredicto,principal
+500,red_completa − itm,0,0,sin diferencia demostrable,False
+500,red_completa − rm,0,3,los tres sitios a 850 MHz se parecen más a lo declarado,False
+1000,red_completa − itm,0,2,sin diferencia demostrable,True
+1000,red_completa − rm,0,3,los tres sitios a 850 MHz se parecen más a lo declarado,True
+1500,red_completa − itm,0,0,sin diferencia demostrable,False
+1500,red_completa − rm,0,2,sin diferencia demostrable,False

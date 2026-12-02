@@ -1,0 +1,7 @@
+mapa,zona,perdida_db,puntos,coincidencia_nivel_pct,kappa_nivel,kappa_ponderado,coincidencia_cobertura_pct,spearman,rsrp_mediana_en_sin_dbm,rsrp_mediana_en_baja_dbm,rsrp_mediana_en_media_dbm,rsrp_mediana_en_alta_dbm
+red_completa,el_valle,47,1907,57.525,0.363,0.476,80.493,0.709,-138.065,-123.87,-119.445,-110.375
+itm,el_valle,46,1907,58.731,0.399,0.506,78.133,0.674,-168.115,-125.31,-119.92,-110.46
+rm,el_valle,46,1907,61.3,0.435,0.532,79.601,0.694,-165.2,-125.3,-119.1,-109.9
+red_completa,toda,47,9999,51.865,0.307,0.451,67.607,0.632,-140.89,-125.11,-117.305,-105.74
+itm,toda,46,9999,64.316,0.26,0.237,69.037,0.314,-192.41,-163.79,-167.9,-189.09
+rm,toda,46,9999,64.466,0.271,0.245,69.107,0.301,-188.4,-160.0,-164.0,-186.2

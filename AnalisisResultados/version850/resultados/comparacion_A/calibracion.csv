@@ -1,0 +1,4 @@
+herramienta,nombre,configuracion,perdida_extra_db,criterio,uso
+rm,Radio Mobile,red de version850/radiomobile,46,máximo kappa de nivel en El Valle (0–100 dB),RSRP calibrada = RSRP simulada − perdida_extra_db (A y todos los B)
+itm,"Python (ITM), configuración elegida",sin_vertical,46,máximo kappa de nivel en El Valle (0–100 dB),RSRP calibrada = RSRP simulada − perdida_extra_db (A y todos los B)
+itm_ajustada,"Python (ITM), ajustada a Radio Mobile",ajustada,45,máximo kappa de nivel en El Valle (0–100 dB),RSRP calibrada = RSRP simulada − perdida_extra_db (A y todos los B)

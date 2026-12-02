@@ -1,0 +1,8 @@
+configuracion,nombre,candidata,perdida_db,coincidencia_nivel_pct_cv,kappa_nivel_cv,kappa_ponderado_cv,coincidencia_cobertura_pct_cv,spearman_cv,coincidencia_nivel_pct_el_valle,kappa_nivel_el_valle,kappa_ponderado_el_valle,coincidencia_cobertura_pct_el_valle,spearman_el_valle,coincidencia_nivel_pct_toda,kappa_nivel_toda,kappa_ponderado_toda,coincidencia_cobertura_pct_toda,spearman_toda,rsrp_mediana_el_valle_dbm,elegida
+ajustada,Ajustada a Radio Mobile,True,45,57.547,0.38,0.481,78.249,0.664,57.547,0.38,0.481,78.249,0.664,64.08,0.255,0.231,69.04,0.315,-81.37,False
+sin_vertical,"Ajustada, sin diagrama vertical",True,46,58.753,0.399,0.506,78.145,0.674,58.753,0.399,0.506,78.145,0.674,64.32,0.26,0.237,69.04,0.314,-80.21,True
+clima2,"Ajustada, clima 2",True,45,57.547,0.38,0.481,78.249,0.664,57.547,0.38,0.481,78.249,0.664,64.08,0.255,0.231,69.04,0.315,-81.37,False
+mdvar2,"Ajustada, modo móvil (mdvar 2)",True,47,55.922,0.356,0.46,77.935,0.662,57.338,0.378,0.481,78.512,0.662,64.03,0.255,0.232,69.09,0.314,-78.885,False
+sit50,"Ajustada, 50 % de situaciones",True,52,56.289,0.362,0.466,78.145,0.662,57.652,0.38,0.477,78.092,0.662,64.14,0.256,0.229,69.02,0.315,-74.74,False
+original,"Como la original, corregida (clima 2, modo móvil, mediana, sin vertical)",True,52,57.285,0.378,0.49,78.04,0.673,58.333,0.395,0.503,78.302,0.673,64.23,0.259,0.238,69.06,0.314,-73.555,False
+original_error,"La original, con el error de 0,5 % (modo CR)",False,61,54.874,0.318,0.449,76.572,0.723,56.551,0.341,0.468,77.044,0.723,57.5,0.226,0.212,63.77,0.276,-63.755,False
