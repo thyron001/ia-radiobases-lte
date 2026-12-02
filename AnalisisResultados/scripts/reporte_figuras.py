@@ -176,8 +176,8 @@ def titulo(ax, t):
 # ---------------------------------------------------------------- figuras
 def fig_flujo():
     """Esquema del procedimiento: dos herramientas, mismas entradas, misma calibración."""
-    fig, ax = plt.subplots(figsize=(8.6, 3.5))
-    ax.set_xlim(0, 100)
+    fig, ax = plt.subplots(figsize=(9.8, 3.5))
+    ax.set_xlim(0, 114)
     ax.set_ylim(0, 40)
     ax.axis("off")
 
@@ -189,20 +189,20 @@ def fig_flujo():
     def flecha(x0, y0, x1, y1):
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=TINTA2, lw=1.0), zorder=1)
 
-    bloque(1, 14, 19, 12, "Entradas comunes\nsectores (unidades_*.csv)\nrelieve .hgt\nparámetros del .net\ngrilla de 100 × 100")
-    bloque(27, 25, 18, 11, "Radio Mobile\nLongley-Rice (ITM 1.2.2)\ncobertura cartesiana", borde=COLOR_H["rm"])
-    bloque(27, 4, 18, 11, "Python\nITM de NTIA (itm.dll)\nla mejor de 6 configuraciones", borde=COLOR_H["itm"])
-    bloque(52, 14, 20, 12, "Calibración igual\npérdida fija 0–100 dB\nmáx. kappa en la\nzona servida")
-    bloque(79, 25, 20, 11, "Comparación A\ndeclarado vs RM vs ITM\n(Escenario A)", negrita=False)
-    bloque(79, 4, 20, 11, "Comparación B\nmejora B − A de cada\nherramienta, y RM vs ITM")
-    flecha(20, 20, 27, 30)
-    flecha(20, 20, 27, 9.5)
-    flecha(45, 30.5, 52, 22)
-    flecha(45, 9.5, 52, 18)
-    flecha(72, 22, 79, 30)
-    flecha(72, 18, 79, 9.5)
-    ax.text(62, 34, "Cobertura declarada\npor Claro", ha="center", fontsize=7.4, color=TINTA2)
-    flecha(62, 33, 62, 26.3)
+    bloque(1, 13, 23, 14, "Entradas comunes\nsectores (unidades_*.csv)\nrelieve .hgt\nparámetros del .net\ngrilla de 100 × 100")
+    bloque(31, 25, 24, 11, "Radio Mobile\nLongley-Rice (ITM 1.2.2)\ncobertura cartesiana", borde=COLOR_H["rm"])
+    bloque(31, 4, 24, 11, "Python\nITM de NTIA (itm.dll)\nla mejor de\n6 configuraciones", borde=COLOR_H["itm"])
+    bloque(62, 14, 21, 12, "Calibración igual\npérdida fija 0–100 dB\nmáx. kappa en la\nzona servida")
+    bloque(90, 25, 23, 11, "Comparación A\ndeclarado vs RM vs ITM\n(Escenario A)", negrita=False)
+    bloque(90, 4, 23, 11, "Comparación B\nmejora B − A de cada\nherramienta y RM vs ITM")
+    flecha(24, 20, 31, 30)
+    flecha(24, 20, 31, 9.5)
+    flecha(55, 30.5, 62, 22)
+    flecha(55, 9.5, 62, 18)
+    flecha(83, 22, 90, 30)
+    flecha(83, 18, 90, 9.5)
+    ax.text(72.5, 34, "Cobertura declarada\npor Claro", ha="center", fontsize=7.4, color=TINTA2)
+    flecha(72.5, 33, 72.5, 26.3)
     fig.savefig(FIG / "fig01_procedimiento.png")
     plt.close(fig)
 
