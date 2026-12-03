@@ -1,0 +1,3 @@
+zona,puntos,sesgo_medio_db,sesgo_mediano_db,desviacion_db,rmse_db,mae_db,pct_dentro_3db,pct_dentro_6db,pct_dentro_10db,pearson,spearman,sesgo_mediano_calibrado_db,coincidencia_nivel_sin_calibrar_pct,kappa_nivel_sin_calibrar,coincidencia_nivel_calibrado_pct,kappa_nivel_calibrado
+el_valle,1908,-1.9,-0.42,8.7,8.91,4.79,59.0,75.3,86.3,0.941,0.937,-0.42,86.2,0.731,87.1,0.803
+toda,10000,-3.41,-3.4,6.69,7.51,4.86,38.7,76.9,91.0,0.973,0.972,-3.4,84.6,0.766,95.9,0.863

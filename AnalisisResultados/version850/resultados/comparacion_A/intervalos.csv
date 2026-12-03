@@ -1,0 +1,16 @@
+mapa,metrica,valor,ic_inf,ic_sup
+itm,coincidencia_nivel_pct,58.753,52.181,65.029
+itm,kappa_nivel,0.399,0.306,0.477
+itm,kappa_ponderado,0.506,0.415,0.579
+itm,coincidencia_cobertura_pct,78.145,72.676,83.307
+itm,spearman,0.674,0.565,0.753
+itm_ajustada,coincidencia_nivel_pct,57.547,50.99,64.158
+itm_ajustada,kappa_nivel,0.38,0.289,0.459
+itm_ajustada,kappa_ponderado,0.481,0.389,0.558
+itm_ajustada,coincidencia_cobertura_pct,78.249,72.863,83.301
+itm_ajustada,spearman,0.664,0.565,0.733
+rm,coincidencia_nivel_pct,61.321,55.21,67.225
+rm,kappa_nivel,0.435,0.349,0.513
+rm,kappa_ponderado,0.533,0.442,0.607
+rm,coincidencia_cobertura_pct,79.612,74.363,84.758
+rm,spearman,0.695,0.584,0.773

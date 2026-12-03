@@ -1,0 +1,7 @@
+bloque_m,comparacion,metricas_a_favor_itm,metricas_a_favor_rm,veredicto,principal
+500,itm − rm,0,5,Radio Mobile se parece más a lo declarado,False
+500,itm_ajustada − rm,0,5,Radio Mobile se parece más a lo declarado,False
+1000,itm − rm,0,4,Radio Mobile se parece más a lo declarado,True
+1000,itm_ajustada − rm,0,4,Radio Mobile se parece más a lo declarado,False
+1500,itm − rm,0,2,sin diferencia demostrable,False
+1500,itm_ajustada − rm,0,3,Radio Mobile se parece más a lo declarado,False

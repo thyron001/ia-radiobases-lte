@@ -50,7 +50,7 @@ def fig_red(d, sombra):
     d["valle"].boundary.plot(ax=ax, color=rf.TINTA, linewidth=1.1, zorder=5)
     ax.add_patch(plt.Rectangle((d["caja"][0], d["caja"][2]), d["caja"][1] - d["caja"][0],
                                d["caja"][3] - d["caja"][2], fill=False, ec=rf.TINTA3, lw=0.8, ls=":", zorder=3))
-    con700 = s.bandas.str.contains("700")
+    con700 = s.bandas.astype(str).str.split("/").apply(lambda b: "700" in b)  # "1700" (AWS) no cuenta como 700
     ax.scatter(s.lon[~con700], s.lat[~con700], s=22, marker="o", c="white", edgecolor=rf.TINTA2, linewidth=1, zorder=6)
     ax.scatter(s.lon[con700], s.lat[con700], s=26, marker="o", c=rf.TINTA2, edgecolor="white", linewidth=0.8, zorder=6)
     a = d["sitios"]["A"]

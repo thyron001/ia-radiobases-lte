@@ -183,8 +183,8 @@ def contenido():
                  f"<b>El mapa de Radio Mobile no alcanza.</b> El mapa usado mide 15 km y cubre solo la grilla. "
                  f"{len(sitios) - n_dentro} de los {len(sitios)} sitios están fuera, hasta {MARGEN_KM} km, así que "
                  f"habría que extraer un mapa de unos 35 km de lado, que Radio Mobile calcula más lento.",
-                 f"<b>La estabilidad necesita cientos de mapas.</b> La sección 6 usa {len(rc)} mapas de la red "
-                 f"completa. A mano serían imposibles."]),
+                 f"<b>La estabilidad necesita cientos de mapas.</b> La sección 6 usa {len(rc) - 1} mapas degradados de "
+                 f"la red completa, además del original. A mano serían imposibles."]),
           P("A cambio, el análisis de 700 MHz mostró que Python reproduce a Radio Mobile con la misma red: "
             "correlación de 0,97 punto a punto, el mismo orden de las sesiones y las mismas zonas que mejoran "
             "(kappa de 0,77 a 0,78). Por eso se puede usar Python como sustituto validado para la red completa. "
@@ -230,7 +230,7 @@ def contenido():
                  "Figura 4. Banda del mejor servidor en cada punto con la red completa (sin calibrar).", ANCHO * 0.6),
           P("4.1 Lectura", "h2"),
           lista([f"<b>Veredicto.</b> Frente a Python con 700 MHz: {v_itm.veredicto} ({v_itm.a_favor_red_completa} "
-                 f"métricas a favor, {v_itm.a_favor_700} en contra). Frente a Radio Mobile con 700 MHz: "
+                 f"{'métrica' if v_itm.a_favor_red_completa == 1 else 'métricas'} a favor, {v_itm.a_favor_700} en contra). Frente a Radio Mobile con 700 MHz: "
                  f"{v_rm.veredicto} ({v_rm.a_favor_red_completa} a favor, {v_rm.a_favor_700} en contra).",
                  f"<b>Quién da el mejor servidor.</b> En El Valle, la banda de 700 MHz da el mejor servidor en el "
                  f"{num(bv.get(700, 0))} % de los puntos, 850 MHz en el {num(bv.get(850, 0))} %, 1900 MHz en el "
@@ -304,7 +304,8 @@ def contenido():
                  "degradados; líneas: media por tramo."),
           tabla(filas, [2.4 * cm, 1.4 * cm, 2.4 * cm, 1.7 * cm, 2.9 * cm, 2.9 * cm, 2.9 * cm],
                 "Tabla 7. Comparación B por tramo de kappa de la red completa: media ± desviación del área que sube "
-                "y porcentaje de mapas con cada orden."),
+                f"y porcentaje de mapas con cada orden. Los {len(rc)} mapas son los {len(rc) - 1} degradados y el "
+                "de la red completa sin error."),
           figura("fig08_orden_perdida.png",
                  f"Figura 8. Área que sube de nivel en cada sesión según la pérdida fija restada, con la red "
                  f"completa. La pérdida calibrada ({cal['red_completa']:.0f} dB) cae en el tramo de "

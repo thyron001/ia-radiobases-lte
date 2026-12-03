@@ -65,7 +65,13 @@ ANCHO = A4[0] - 4.2 * cm
 
 def P(t, e="p"):
     if e == "h1":
-        return KeepTogether([CondPageBreak(7 * cm), Paragraph(t, E[e])])
+        k = KeepTogether([CondPageBreak(7 * cm), Paragraph(t, E[e])])
+        k.keepWithNext = 1  # el título nunca queda solo al pie de la página
+        return k
+    if e == "h2":
+        p = Paragraph(t, E[e])
+        p.keepWithNext = 1
+        return p
     return Paragraph(t, E[e])
 
 
@@ -114,6 +120,14 @@ def pie_pagina(c, doc):
 def num(x, d=1):
     v = 0.0 if abs(x) < 0.5 * 10 ** -d else x
     return f"{v:.{d}f}".replace("-", "−").replace(".", ",")
+
+
+def num_ic(x, d=1):
+    """Como num, pero con más decimales si el extremo de un intervalo redondea a 0 sin serlo, para que se vea de
+    qué lado del 0 cae."""
+    while x != 0 and abs(x) < 0.5 * 10 ** -d and d < 4:
+        d += 1
+    return num(x, d)
 
 
 def k2(x):
@@ -231,7 +245,7 @@ def contenido():
                  "calibración antes de las comparaciones.", ANCHO * 0.95)]
 
     # ---------------------------------------------------------------- 2. zona y datos
-    h += [PageBreak(), P("2. Zona de estudio y escenarios", "h1"),
+    h += [P("2. Zona de estudio y escenarios", "h1"),
           figura("fig02_zona.png",
                  "Figura 2. El Valle sobre el relieve. Triángulos: torres de Claro con 700 MHz. Estrellas: sitios "
                  "recomendados por sesión (24973 está en las sesiones 3 y 4). Línea discontinua: zona servida por "
@@ -416,7 +430,8 @@ def contenido():
         f = d1.loc[("itm − rm", met)]
         dd = 1 if met.endswith("pct") else 2
         filas.append([et, iv("rm", met), iv("itm", met),
-                      f"{num(f.diferencia, dd)} [{num(f.ic_inf, dd)}; {num(f.ic_sup, dd)}]", sentido[f.resultado]])
+                      f"{num(f.diferencia, dd)} [{num_ic(f.ic_inf, dd)}; {num_ic(f.ic_sup, dd)}]",
+                      sentido[f.resultado]])
     filas_v = [["Bloque", "Python elegida − RM", "Python ajustada − RM"]]
     for lado in sorted(ver.bloque_m.unique()):
         v = ver[(ver.bloque_m == lado) & (ver.zona == "zona_servida_cv")].set_index("comparacion")
@@ -569,14 +584,18 @@ def contenido():
             "el rango de calidad: si el orden se mantiene y la dispersión baja a medida que el mapa mejora, la "
             "conclusión no es un accidente de la herramienta elegida."),
           P("6.1 Mapas", "h2"),
-          lista([f"Radio Mobile y las siete configuraciones de Python de la sección 3.2, sin cambios.",
+          lista([f"Radio Mobile, las seis configuraciones de Python de la sección 3.2 y la versión original, "
+                 f"sin cambios.",
                  f"{(mapas.error_db > 0).sum()} mapas degradados a propósito a partir de dos configuraciones de "
                  f"Python (la elegida y la ajustada a Radio Mobile). A la pérdida de cada sitio se le suma un error "
                  f"aleatorio que varía suavemente en el espacio (longitud de correlación de 1 km), con desviación de "
                  f"2 a 16 dB y 30 repeticiones por nivel. Un sitio que está en A y en B lleva el mismo error en los "
                  f"dos; cada sitio nuevo lleva el suyo. Así se imita un modelo peor sin inventar mejoras.",
                  "Con cada mapa se repite todo: calibración en la zona servida, las cinco métricas con validación "
-                 "cruzada y la Comparación B en El Valle."]),
+                 "cruzada y la Comparación B en El Valle.",
+                 "Para comparar las tres sesiones con los mismos puntos, el punto que Radio Mobile no escribió en la "
+                 "sesión 3 se deja fuera en las tres, no solo en la 3 como en la sección 5. Por eso aquí las "
+                 "sesiones 2 y 4 tienen un punto menos (0,02 km²) que en la tabla 10."]),
           P("6.2 Resultados", "h2"),
           figura("fig15_estabilidad.png",
                  "Figura 14. Izquierda: área de El Valle que sube de nivel en cada sesión frente al kappa del mapa A "
@@ -609,7 +628,8 @@ def contenido():
                  f"{num(t_bajo.sube_S3_desv_km2)} a {num(t_alto.sube_S3_desv_km2)} km², y la media se acerca a "
                  f"{num(t_alto.sube_S3_media_km2)} km² (sesión 3), {num(t_alto.sube_S4_media_km2)} km² (sesión 4) y "
                  f"{num(t_alto.sube_S2_media_km2)} km² (sesión 2). Radio Mobile cae en esa misma zona "
-                 f"({num(rmx.sube_S3_km2)}, {num(rmx.sube_S4_km2)} y {num(rmx.sube_S2_km2)} km²).",
+                 f"({num(rmx.sube_S3_km2)}, {num(rmx.sube_S4_km2)} y {num(rmx.sube_S2_km2)} km², con los "
+                 f"puntos de la sección 6.1).",
                  "<b>Lo mismo pasa con las cinco métricas</b> (figura 15), salvo con la coincidencia de cobertura, "
                  "que casi no distingue mapas buenos de malos porque gran parte de El Valle queda cubierta en todos.",
                  "<b>Alcance:</b> los mapas convergen hacia lo que daría un mapa parecido a lo declarado, que es el "

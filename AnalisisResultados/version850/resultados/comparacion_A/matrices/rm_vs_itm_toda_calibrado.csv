@@ -1,0 +1,5 @@
+radio_mobile,alta,media,baja,sin
+alta,0.1,0.0,0.0,0.0
+media,0.0,4.3,0.7,0.1
+baja,0.0,0.3,10.4,2.1
+sin,0.0,0.1,0.8,81.1

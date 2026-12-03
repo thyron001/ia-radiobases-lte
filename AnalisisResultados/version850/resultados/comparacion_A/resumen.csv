@@ -1,0 +1,13 @@
+herramienta,etapa,perdida_extra_db,zona,puntos,area_km2,coincidencia_nivel_pct,kappa_nivel,kappa_ponderado,coincidencia_cobertura_pct,spearman,rsrp_mediana_dbm,rsrp_mediana_en_alta_dbm,rsrp_mediana_en_media_dbm,rsrp_mediana_en_baja_dbm,rsrp_mediana_en_sin_dbm
+rm,sin_calibrar,0,el_valle,1908,42.3,16.352,0.015,0.131,76.31,0.695,-79.7,-63.9,-73.1,-79.3,-119.1
+rm,calibrado,46,el_valle,1908,42.3,61.321,0.435,0.533,79.612,0.695,-125.7,-109.9,-119.1,-125.3,-165.1
+itm,sin_calibrar,0,el_valle,1908,42.3,18.082,0.027,0.153,76.992,0.674,-80.21,-64.46,-73.92,-79.31,-121.98
+itm,calibrado,46,el_valle,1908,42.3,58.753,0.399,0.506,78.145,0.674,-126.21,-110.46,-119.92,-125.31,-167.98
+itm_ajustada,sin_calibrar,0,el_valle,1908,42.3,18.92,0.036,0.159,77.358,0.664,-81.37,-69.71,-75.08,-79.91,-122.79
+itm_ajustada,calibrado,45,el_valle,1908,42.3,57.547,0.38,0.481,78.249,0.664,-126.37,-114.71,-120.08,-124.91,-167.79
+rm,sin_calibrar,0,toda,10000,221.6,39.31,0.061,0.141,59.14,0.301,-138.7,-140.2,-118.0,-114.0,-142.4
+rm,calibrado,46,toda,10000,221.6,64.47,0.271,0.245,69.11,0.301,-184.7,-186.2,-164.0,-160.0,-188.4
+itm,sin_calibrar,0,toda,10000,221.6,43.21,0.08,0.165,62.17,0.314,-142.54,-143.09,-121.9,-117.79,-146.41
+itm,calibrado,46,toda,10000,221.6,64.32,0.26,0.237,69.04,0.314,-188.54,-189.09,-167.9,-163.79,-192.41
+itm_ajustada,sin_calibrar,0,toda,10000,221.6,43.53,0.081,0.166,62.36,0.315,-142.87,-143.24,-122.625,-118.97,-146.69
+itm_ajustada,calibrado,45,toda,10000,221.6,64.08,0.255,0.231,69.04,0.315,-187.87,-188.24,-167.625,-163.97,-191.69
