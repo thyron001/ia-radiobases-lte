@@ -2,9 +2,17 @@
 \label{cap:metodologia}
 \glsresetall
 
-En este capítulo se describe el procedimiento seguido para construir el modelo que recomienda ubicaciones de nuevas radiobases \gls{LTE}. Primero se presenta el diagrama general con las cinco etapas. Luego, cada etapa se detalla en una sección, desde la Sección~\ref{sec:met_etapa1} hasta la Sección~\ref{sec:met_plataforma}.
-
-La metodología se organiza en cinco etapas. Cada etapa entrega un producto que usa la siguiente. La Figura~\ref{fig:diagrama_metodologia} muestra el flujo completo. Cada color identifica una etapa. Los recuadros con relleno son productos o fuentes de datos, los recuadros blancos son actividades y los rombos son decisiones.
+% [Rev. 16-nov, obs. 1] ANTES (dos párrafos):
+%   En este capítulo se describe el procedimiento seguido para construir el modelo que recomienda
+%   ubicaciones de nuevas radiobases \gls{LTE}. Primero se presenta el diagrama general con las cinco
+%   etapas. Luego, cada etapa se detalla en una sección, desde la Sección~\ref{sec:met_etapa1} hasta
+%   la Sección~\ref{sec:met_plataforma}.
+%   La metodología se organiza en cinco etapas. Cada etapa entrega un producto que usa la siguiente.
+%   La Figura~\ref{fig:diagrama_metodologia} muestra el flujo completo. Cada color identifica una
+%   etapa. Los recuadros con relleno son productos o fuentes de datos, los recuadros blancos son
+%   actividades y los rombos son decisiones.
+% [Rev. 16-nov, obs. 1] DESPUÉS: redacción literal del tutor, un solo párrafo (sin la explicación de recuadros y rombos).
+En este capítulo, se presenta la metodología diseñada para el desarrollo del Trabajo de Integración Curricular enfocado en un modelo que recomienda ubicaciones de nuevas radiobases \gls{LTE}. En la Figura~\ref{fig:diagrama_metodologia}, se esquematiza los diferentes pasos que conllevan el trabajo, el mismo que se organiza en cinco etapas. Cada etapa genera un resultado o producto que es empleada por la siguiente, donde cada color identifica una etapa.
 
 \begin{figure}[!htb]
     \centering
@@ -13,30 +21,44 @@ La metodología se organiza en cinco etapas. Cada etapa entrega un producto que 
     \label{fig:diagrama_metodologia}
 \end{figure}
 
-La Etapa 1 recopila los datos y los deja en una base de datos geoespacial. La Etapa 2 diagnostica la cobertura \gls{4G} de cada operadora. Además, divide el territorio en celdas de 100~m y arma la tabla de entrenamiento, donde cada fila es una celda. La Etapa 3 entrena el modelo \gls{RF}. Luego, el modelo califica cada celda de El Valle y se eligen los sitios recomendados para Claro, Movistar y la \gls{CNT}.
+% [Rev. 16-nov, obs. 2] ANTES: Luego, el modelo califica cada celda de El Valle y se eligen...
+% [Rev. 16-nov, obs. 2] DESPUÉS: Luego, el modelo califica cada celda del escenario objetivo de estudio consistente en la parroquia El Valle y se eligen...
+La Etapa 1 recopila los datos y los deja en una base de datos geoespacial. La Etapa 2 diagnostica la cobertura \gls{4G} de cada operadora. Además, divide el territorio en celdas de 100~m y arma la tabla de entrenamiento, donde cada fila es una celda. La Etapa 3 entrena el modelo \gls{RF}. Luego, el modelo califica cada celda del escenario objetivo de estudio consistente en la parroquia El Valle y se eligen los sitios recomendados para Claro, Movistar y la \gls{CNT}.
 
-En la Etapa 4 se compara el resultado del modelo con la planificación tradicional. Para ello se simula la cobertura de El Valle con el programa \textit{Radio Mobile}, que usa el modelo de propagación \gls{ITM}, también llamado Longley-Rice. Si el modelo no supera a los otros escenarios, el diagrama regresa a la Etapa 3 para reajustarlo. Finalmente, la Etapa 5 publica los resultados en una plataforma web interactiva. La Etapa 1 se describe en la Sección~\ref{sec:met_etapa1}. La Etapa 2 se describe en la Sección~\ref{sec:met_etapa2}.
+% [Rev. 16-nov, obs. 3] ANTES: ...plataforma web interactiva. La Etapa 1 se describe en la Sección~\ref{sec:met_etapa1}. La Etapa 2 se describe en la Sección~\ref{sec:met_etapa2}.
+% [Rev. 16-nov, obs. 3] DESPUÉS: ...plataforma web interactiva. A continuación, se detallan los procedimientos implementados en cada etapa.
+En la Etapa 4 se compara el resultado del modelo con la planificación tradicional. Para ello se simula la cobertura de El Valle con el programa \textit{Radio Mobile}, que usa el modelo de propagación \gls{ITM}, también llamado Longley-Rice. Si el modelo no supera a los otros escenarios, el diagrama regresa a la Etapa 3 para reajustarlo. Finalmente, la Etapa 5 publica los resultados en una plataforma web interactiva. A continuación, se detallan los procedimientos implementados en cada etapa.
 
 \section{Etapa 1: Recopilación y estructuración de datos}
 \label{sec:met_etapa1}
 
-En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. Primero, la Sección~\ref{subsec:met_alcance} define el área de trabajo y explica por qué no se limita a El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y el tipo de archivo con que se obtuvo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
+% [Rev. 16-nov, obs. 4] ANTES: Primero, la Sección~\ref{subsec:met_alcance} define el área de trabajo y explica por qué no se limita a El Valle.
+% [Rev. 16-nov, obs. 4] DESPUÉS: En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle.
+En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y el tipo de archivo con que se obtuvo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
 
 \subsection{Área de trabajo y parroquias periurbanas}
 \label{subsec:met_alcance}
 
 El escenario de evaluación del presente Trabajo de Integración Curricular es la parroquia El Valle. Aun así, el modelo no se entrena solo con los datos de esta parroquia. El motivo es la cantidad de ejemplos. El modelo aprende de las radiobases que ya existen, porque cada una es un lugar donde una operadora decidió instalar una torre. En El Valle hay solo 8 radiobases \gls{LTE}, sumando las tres operadoras. Con tan pocos ejemplos, el modelo no puede identificar qué características tiene un buen sitio.
 
-Por esta razón, el área de entrenamiento se amplió a las 11 parroquias rurales que rodean el área urbana de Cuenca. Se las llama periurbanas y son El Valle, Baños, Turi, Paccha, Nulti, Llacao, Ricaurte, Sidcay, Sinincay, Sayausí y San Joaquín. Todas tienen asentamientos dispersos, relieve andino y cercanía a la ciudad, igual que El Valle. En conjunto suman 57 radiobases \gls{LTE}, más de siete veces los ejemplos de El Valle. Las recomendaciones finales se generan solo para El Valle.
+% [Rev. 16-nov, obs. 5] ANTES: En conjunto suman 57 radiobases \gls{LTE}, más de siete veces los ejemplos de El Valle.
+% [Rev. 16-nov, obs. 5] DESPUÉS: En conjunto suman 57 radiobases \gls{LTE}. (se eliminó la comparación, según el tutor)
+% [Rev. 16-nov, obs. 6] ANTES: Las recomendaciones finales se generan solo para El Valle.
+% [Rev. 16-nov, obs. 6] DESPUÉS: Cabe destacar que las recomendaciones finales se generan solo para la parroquia El Valle.
+Por esta razón, el área de entrenamiento se amplió a las 11 parroquias rurales que rodean el área urbana de Cuenca. Se las llama periurbanas y son El Valle, Baños, Turi, Paccha, Nulti, Llacao, Ricaurte, Sidcay, Sinincay, Sayausí y San Joaquín. Todas tienen asentamientos dispersos, relieve andino y cercanía a la ciudad, igual que El Valle. En conjunto suman 57 radiobases \gls{LTE}. Cabe destacar que las recomendaciones finales se generan solo para la parroquia El Valle.
 
-No se usa la superficie completa de las 11 parroquias. Baños, Sayausí y San Joaquín llegan hasta el páramo del Parque Nacional Cajas. Estas tres parroquias son el 82~\% del área total, pero casi no tienen población ni radiobases. Si se incluyeran completas, la mayoría de los ejemplos serían terrenos vacíos y sin torre.
-
-El modelo aprendería algo obvio, que en el páramo no se instalan torres. Para evitarlo, el área de estudio se limita a la parte habitada con tres criterios.
+% [Rev. 16-nov, obs. 7] ANTES: No se usa la superficie completa de las 11 parroquias. Baños, Sayausí y San Joaquín llegan hasta el páramo...
+% [Rev. 16-nov, obs. 7] DESPUÉS: Por otro lado, es necesario aclarar que no se emplea la superficie completa de las 11 parroquias. En particular, Baños, Sayausí y San Joaquín llegan hasta el páramo...
+% [Rev. 16-nov, obs. 8] ANTES (párrafo aparte): El modelo aprendería algo obvio, que en el páramo no se instalan torres.
+% [Rev. 16-nov, obs. 8] DESPUÉS (unido al párrafo anterior): Es decir que el modelo aprendería algo obvio, que en el páramo no se instalan torres.
+Por otro lado, es necesario aclarar que no se emplea la superficie completa de las 11 parroquias. En particular, Baños, Sayausí y San Joaquín llegan hasta el páramo del Parque Nacional Cajas. Estas tres parroquias son el 82~\% del área total, pero casi no tienen población ni radiobases. Si se incluyeran completas, la mayoría de los ejemplos serían terrenos vacíos y sin torre. Es decir que el modelo aprendería algo obvio, que en el páramo no se instalan torres. Para evitarlo, el área de estudio se limita a la parte habitada con tres criterios.
 
 \begin{enumerate}
     \item Se conservan los terrenos que están a 2~km o menos de un barrio o de un punto de interés (Sección~\ref{subsec:met_poi}).
     \item Se excluyen el Parque Nacional Cajas y las zonas aisladas que no contienen ningún barrio con población.
-    \item En Baños, Sayausí y San Joaquín solo se mantienen los terrenos parecidos a El Valle. Es decir, los que tienen una altitud de 3102~m o menos y están a no más de 1.7~km de un barrio. Ambos valores son los máximos que se observan dentro de El Valle.
+    % [Rev. 16-nov, obs. 9] ANTES: ...solo se mantienen los terrenos parecidos a El Valle. Es decir, los que tienen...
+    % [Rev. 16-nov, obs. 9] DESPUÉS: ...solo se mantienen los terrenos con características geográficas similares a la parroquia El Valle, es decir, los que tienen...
+    \item En Baños, Sayausí y San Joaquín solo se mantienen los terrenos con características geográficas similares a la parroquia El Valle, es decir, los que tienen una altitud de 3102~m o menos y están a no más de 1.7~km de un barrio. Ambos valores son los máximos que se observan dentro de El Valle.
 \end{enumerate}
 
 El resultado es una zona de estudio de 250.7~km$^2$, el 23~\% de los 1069.5~km$^2$ de las 11 parroquias. Esta zona conserva el 99.6~\% de la población y 55 de las 57 radiobases. La Tabla~\ref{tab:met_parroquias} resume cada parroquia. La Figura~\ref{fig:met_mapa_radiobases} muestra la zona de estudio, el contorno de El Valle y las radiobases de las tres operadoras. En ella se ve que El Valle aporta 8 de las 55 radiobases de la zona (15~\%). También se ve que Paccha y Nulti no tienen ninguna.
@@ -77,7 +99,9 @@ El resultado es una zona de estudio de 250.7~km$^2$, el 23~\% de los 1069.5~km$^
 \subsection{Fuentes de información}
 \label{subsec:met_fuentes}
 
-Los datos provienen de entidades públicas, de las operadoras y de fuentes abiertas. Los mapas de cobertura y las ubicaciones de radiobases fueron provistos por la \gls{ARCOTEL}, a partir de la información que le entregan las operadoras. El resto de los datos se obtuvo de fuentes públicas en línea.
+Los datos provienen de entidades públicas, de las operadoras y de fuentes abiertas. Los mapas de cobertura y las ubicaciones de radiobases fueron provistos por la \gls{ARCOTEL}, a partir de la información que le entregan las operadoras. El resto de los datos se obtuvo de fuentes públicas en línea \cite{inec2022,pdot_elvalle2020,pdot_turi2024,pdot_sayausi2026,pdot_banos2022,pdot_sanjoaquin2021,pdot_ricaurte2026,idecuenca2026,osm2026,amie2025,geosalud2026,copdem2026}.
+% [Rev. 16-nov, obs. 10] ANTES: El resto de los datos se obtuvo de fuentes públicas en línea.  (sin citas)
+% [Rev. 16-nov, obs. 10] DESPUÉS: misma frase con las citas de todas las fuentes; también se citan en la columna "Entidad que lo genera" de la Tabla~\ref{tab:met_fuentes}. Se crearon las entradas pdot_* en referencias.bib.
 
 La Tabla~\ref{tab:met_fuentes} indica, para cada dato, quién lo genera, el tipo de archivo en que se obtuvo y a qué fecha corresponde. Las subsecciones siguientes explican cada fuente con más detalle.
 
@@ -92,11 +116,11 @@ La Tabla~\ref{tab:met_fuentes} indica, para cada dato, quién lo genera, el tipo
         \midrule
         Cobertura \acrshort{4G} & CONECEL (Claro), OTECEL (Movistar) y \acrshort{CNT}, entregada a \acrshort{ARCOTEL} & Archivo vectorial (\textit{shapefile}) & Junio 2026, semestre I 2026 y 2025 \\
         Radiobases \acrshort{LTE} & Formularios SMA-RT-008 de las operadoras a \acrshort{ARCOTEL} & Hoja de cálculo (.xlsx y .xlsb) & Junio 2026 \\
-        Población & \acrshort{INEC} (Censo 2022), \acrshort{PDOT} de cada parroquia y \acrshort{GAD} Municipal de Cuenca & Hoja de cálculo, documento PDF y archivo vectorial & Censo 2022, proyectada a 2026 \\
-        Puntos de interés & \acrshort{OSM}, \acrshort{AMIE} del Ministerio de Educación, Deporte y Cultura y GeoSalud del \acrshort{MSP} & Consulta a \acrshort{OSM}, tabla de texto (.csv) y respuesta en formato .json & Octubre 2026 \\
-        Topografía & Copernicus (modelo digital de elevación GLO-30) & Ráster de 30~m & Octubre 2026 \\
-        Hidrografía y vías & \acrshort{OSM} & Consulta a \acrshort{OSM} (líneas y polígonos) & Octubre y noviembre 2026 \\
-        Límites parroquiales & \acrshort{OSM} y \acrshort{GAD} Municipal de Cuenca & Archivo vectorial & Octubre 2026 \\
+        Población & \acrshort{INEC} (Censo 2022) \cite{inec2022}, \acrshort{PDOT} de cada parroquia \cite{pdot_elvalle2020,pdot_turi2024,pdot_sayausi2026,pdot_banos2022,pdot_sanjoaquin2021,pdot_ricaurte2026} y \acrshort{GAD} Municipal de Cuenca \cite{idecuenca2026} & Hoja de cálculo, documento PDF y archivo vectorial & Censo 2022, proyectada a 2026 \\
+        Puntos de interés & \acrshort{OSM} \cite{osm2026}, \acrshort{AMIE} del Ministerio de Educación, Deporte y Cultura \cite{amie2025} y GeoSalud del \acrshort{MSP} \cite{geosalud2026} & Consulta a \acrshort{OSM}, tabla de texto (.csv) y respuesta en formato .json & Octubre 2026 \\
+        Topografía & Copernicus (modelo digital de elevación GLO-30) \cite{copdem2026} & Ráster de 30~m & Octubre 2026 \\
+        Hidrografía y vías & \acrshort{OSM} \cite{osm2026} & Consulta a \acrshort{OSM} (líneas y polígonos) & Octubre y noviembre 2026 \\
+        Límites parroquiales & \acrshort{OSM} \cite{osm2026} y \acrshort{GAD} Municipal de Cuenca \cite{idecuenca2026} & Archivo vectorial & Octubre 2026 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -108,7 +132,9 @@ Los mapas de cobertura son predicciones que calculan las operadoras con sus prop
 
 Los mapas se recibieron como archivos vectoriales de tipo \textit{shapefile}. Este formato es muy usado en los sistemas de información geográfica. Guarda los polígonos y una tabla de atributos en varios archivos con las extensiones .shp, .dbf, .shx y .prj. Existe un conjunto de archivos por provincia y por tecnología. Los tres vienen en el sistema de coordenadas \gls{UTM} zona 17 sur (EPSG:32717).
 
-En cada archivo, los polígonos representan niveles de señal medidos con la \gls{RSRP}. Hay tres niveles, que son alto (desde $-100$~dBm), medio (desde $-120$~dBm) y bajo (desde $-140$~dBm). Las operadoras los codifican de forma distinta, como muestra la Tabla~\ref{tab:met_cobertura_archivos}. En los polígonos disjuntos, cada polígono contiene solo su nivel. En los anidados, el polígono de $-140$~dBm contiene a los otros dos, porque donde la señal es alta también supera $-140$~dBm.
+En cada archivo, los polígonos representan niveles de señal medidos con la \gls{RSRP}. Hay tres niveles, que son alto (desde $-100$~dBm), medio (desde $-120$~dBm) y bajo (desde $-140$~dBm). Las operadoras los codifican de forma distinta, como muestra la Tabla~\ref{tab:met_cobertura_archivos}. En los polígonos disjuntos, cada polígono contiene solo su nivel de señal. En cambio, en los polígonos anidados, cada nivel incluye también a los niveles más fuertes. Por ejemplo, el polígono de $-140$~dBm abarca las zonas de nivel medio y alto, ya que en ellas la señal también supera los $-140$~dBm.
+% [Rev. 16-nov, obs. 11] ANTES: En los polígonos disjuntos, cada polígono contiene solo su nivel. En los anidados, el polígono de $-140$~dBm contiene a los otros dos, porque donde la señal es alta también supera $-140$~dBm.
+% [Rev. 16-nov, obs. 11] DESPUÉS: En los polígonos disjuntos, cada polígono contiene solo su nivel de señal. En cambio, en los polígonos anidados, cada nivel incluye también a los niveles más fuertes. Por ejemplo, el polígono de $-140$~dBm abarca las zonas de nivel medio y alto, ya que en ellas la señal también supera los $-140$~dBm.
 
 \begin{table}[!htb]
     \centering
@@ -131,7 +157,9 @@ El mapa de CNT corresponde al último corte con el que se cuenta, que es de 2025
 \subsection{Ubicación de las radiobases}
 \label{subsec:met_radiobases}
 
-Las ubicaciones salen de formularios que las operadoras reportan periódicamente a ARCOTEL sobre su infraestructura del \gls{SMA}. Son hojas de cálculo de Excel, en formato .xlsx. La tabla de celdas de Movistar viene en formato .xlsb, que es la versión binaria del mismo programa. Los cortes corresponden al segundo trimestre de 2026.
+% [Rev. 16-nov, obs. 12] ANTES: Las ubicaciones salen de formularios que las operadoras reportan...
+% [Rev. 16-nov, obs. 12] DESPUÉS: Las ubicaciones se obtienen a partir de los formularios que las operadoras reportan...
+Las ubicaciones se obtienen a partir de los formularios que las operadoras reportan periódicamente a ARCOTEL sobre su infraestructura del \gls{SMA}. Son hojas de cálculo de Excel, en formato .xlsx. La tabla de celdas de Movistar viene en formato .xlsb, que es la versión binaria del mismo programa. Los cortes corresponden al segundo trimestre de 2026.
 
 Cada operadora entrega dos tablas relacionadas por el código de la estructura. La primera es la tabla de estructuras (formulario SMA-RT-008, parte 1; en Claro, el formulario RNE-1A). Tiene una fila por sitio, con su código, nombre, coordenadas, cota, altura y tipo de estructura. La segunda es la tabla de radiobases (formulario SMA-RT-008, parte 2). Tiene una fila por sector y por banda, con la tecnología, la banda de frecuencia, el número de portadoras y la capacidad.
 
@@ -144,13 +172,22 @@ Cuando dos operadoras comparten una torre, cada una aparece con su propio regist
 \subsection{Población por barrio y comunidad}
 \label{subsec:met_poblacion}
 
-El modelo necesita saber cuántas personas viven en cada punto del territorio. No existe un dato oficial por celda, así que se construyó una tabla de población por barrio o comunidad. Se combinaron tres fuentes.
+% [Rev. 16-nov, obs. 13] ANTES: El modelo necesita saber cuántas personas...   DESPUÉS: El modelo necesita conocer cuántas personas...
+% [Rev. 16-nov, obs. 14] ANTES: ...tabla de población por barrio o comunidad. Se combinaron tres fuentes.
+% [Rev. 16-nov, obs. 14] DESPUÉS: ...tabla de población por barrio o comunidad, para lo cual se combinaron tres fuentes de información.
+El modelo necesita conocer cuántas personas viven en cada punto del territorio. No existe un dato oficial por celda, así que se construyó una tabla de población por barrio o comunidad, para lo cual se combinaron tres fuentes de información.
 
 La primera es el Censo de Población y Vivienda 2022 del \gls{INEC} \cite{inec2022}, que entrega la población total de cada parroquia en una hoja de cálculo y la población de cada sector censal en un archivo vectorial. La segunda son los documentos del \gls{PDOT} de cada parroquia, en PDF, que traen una tabla con la población por comunidad. La tercera es la infraestructura de datos espaciales del \gls{GAD} Municipal de Cuenca \cite{idecuenca2026}, que publica los polígonos de las comunidades y los puntos de los centros poblados.
 
-La tabla del \gls{PDOT} se transcribió a mano, porque está en un PDF. Cuando su año es anterior al Censo 2022, se escala para que la suma de cada parroquia sea igual al total del censo. En cinco parroquias no hay una tabla por comunidad, que son Llacao, Sinincay, Paccha, Nulti y Sidcay. Ahí se repartió la población de los sectores censales entre los polígonos de comunidad, en proporción al área que comparten. Estos valores son estimados, y los demás son oficiales o ajustados al censo.
+La tabla del \gls{PDOT} se transcribió a mano, porque está en un PDF. Cuando su año es anterior al Censo 2022, se escala para que la suma de cada parroquia sea igual al total del censo. En cinco parroquias no hay una tabla por comunidad, que son Llacao, Sinincay, Paccha, Nulti y Sidcay. En estos casos, se distribuyó la población de los sectores censales entre los polígonos de comunidad, en proporción al área que comparten. Estos valores son estimados, y los demás son oficiales o ajustados al censo.
 
-Luego, la población de 2022 se lleva a 2026 con la tasa de crecimiento anual de cada parroquia. Esta tasa se calcula con los censos de 2010 y 2022, según la Ecuación~\eqref{eq:met_tasa}.
+% [Rev. 16-nov, obs. 15] ANTES: Ahí se repartió la población de los sectores censales...   DESPUÉS: En estos casos, se distribuyó la población de los sectores censales...
+% [Rev. 16-nov, obs. 16] ANTES: Luego, la población de 2022 se lleva a 2026 con la tasa de crecimiento anual de cada parroquia.
+% [Rev. 16-nov, obs. 16] DESPUÉS: Además, se realizó una proyección de la población censada del año 2022 hacia la del 2026 mediante la tasa de crecimiento anual de cada parroquia.
+% [Rev. 16-nov, obs. 17] (el tutor pregunta de dónde se obtiene la tasa)
+%   ANTES: Esta tasa se calcula con los censos de 2010 y 2022, según la Ecuación~\eqref{eq:met_tasa}.
+%   DESPUÉS: se indica que P2010 y P2022 vienen de los resultados del Censo 2022 del INEC (cita inec2022), con la población de 2010 ajustada a los límites de 2022.
+Además, se realizó una proyección de la población censada del año 2022 hacia la del 2026 mediante la tasa de crecimiento anual de cada parroquia. Esta tasa se calcula con la población de cada parroquia en los censos de 2010 y 2022. Ambos valores provienen de los resultados del Censo 2022 del \gls{INEC} \cite{inec2022}, que presentan la población de 2010 ajustada a los límites parroquiales de 2022. La tasa se obtiene con la Ecuación~\eqref{eq:met_tasa}.
 \begin{equation}
     r = \left(\frac{P_{2022}}{P_{2010}}\right)^{1/12} - 1
     \label{eq:met_tasa}
@@ -165,24 +202,35 @@ donde $P_{2026}$ es la población proyectada. A cada barrio se le asigna un punt
 \subsection{Puntos de interés}
 \label{subsec:met_poi}
 
-Las operadoras suelen instalar torres cerca de donde la gente se concentra, por ejemplo, en escuelas, centros de salud, iglesias o comercios. Por eso se reunieron los puntos de interés (\gls{PoI}) de las 11 parroquias. Los datos vienen de tres fuentes.
+% [Rev. 16-nov, obs. 18] ANTES: Las operadoras suelen instalar torres cerca de donde la gente se concentra, por ejemplo, en escuelas...
+% [Rev. 16-nov, obs. 18] DESPUÉS: Es importante indicar que usualmente las operadoras instalan la infraestructura en los sitios con alta concentración de población, por ejemplo, escuelas...
+% [Rev. 16-nov, obs. 19] ANTES: Por eso se reunieron...   DESPUÉS: En consecuencia, se reunieron...
+Es importante indicar que usualmente las operadoras instalan la infraestructura en los sitios con alta concentración de población, por ejemplo, escuelas, centros de salud, iglesias o comercios. En consecuencia, se reunieron los puntos de interés (\gls{PoI}) de las 11 parroquias. Los datos vienen de tres fuentes.
 
 La primera es \gls{OSM} \cite{osm2026}, un mapa libre construido por colaboradores, que se consultó con las etiquetas de comercio, culto, educación, recreación, salud, servicios públicos, turismo y asentamientos.
 
 La segunda es el registro \gls{AMIE} del Ministerio de Educación, Deporte y Cultura, año lectivo 2025-2026 \cite{amie2025}, que es una tabla de texto con las instituciones educativas. La tercera es GeoSalud del \gls{MSP} \cite{geosalud2026}, que lista los establecimientos de salud.
 
-Los registros del \gls{AMIE} y del \gls{MSP} no traen coordenadas. Por eso se ubicaron de tres maneras, en este orden. Primero, se buscó el elemento equivalente en \gls{OSM}, con el mismo tipo y un nombre parecido. Si no existía, se geocodificó su nombre con el servicio de búsqueda de \gls{OSM}. Si tampoco se hallaba, se colocó en la comunidad cuyo nombre aparece en el del registro. Solo dos registros oficiales se excluyeron, porque caían a menos de 40~m fuera del límite de la parroquia.
+Los registros del \gls{AMIE} y del \gls{MSP} no traen coordenadas. Por eso se ubicaron de tres maneras, en este orden. Primero, se buscó el elemento equivalente en \gls{OSM}, con el mismo tipo y un nombre similar. Si no existía, se geocodificó su nombre con el servicio de búsqueda de \gls{OSM}. Si tampoco se hallaba, se colocó en la comunidad cuyo nombre aparece en el del registro. Solo dos registros oficiales se excluyeron, porque se encontraban a menos de 40~m fuera del límite de la parroquia.
+% [Rev. 16-nov, obs. 20] ANTES: ...un nombre parecido.   DESPUÉS: ...un nombre similar.
+% [Rev. 16-nov, obs. 21] ANTES: ...porque caían a menos de 40~m...   DESPUÉS: ...porque se encontraban a menos de 40~m...
 
-Después se limpió el conjunto. Se eliminaron los puntos fuera del límite de la parroquia y los que no tenían nombre. También se unieron los duplicados, y entre dos registros del mismo lugar se conservó el oficial. El resultado son 792 \gls{PoI} en las 11 parroquias.
+% [Rev. 16-nov, obs. 22] ANTES: Después se limpió el conjunto. Se eliminaron los puntos fuera del límite de la parroquia y los que no tenían nombre.
+% [Rev. 16-nov, obs. 22] DESPUÉS: A continuación, se limpió el conjunto de datos, eliminando los puntos fuera del límite de la parroquia y los que no tenían nombre.
+A continuación, se limpió el conjunto de datos, eliminando los puntos fuera del límite de la parroquia y los que no tenían nombre. También se unieron los duplicados, y entre dos registros del mismo lugar se conservó el oficial. El resultado son 792 \gls{PoI} en las 11 parroquias.
 
 \subsection{Topografía, hidrografía y vías}
 \label{subsec:met_relieve}
 
-El relieve se obtuvo del \gls{DEM} Copernicus GLO-30 \cite{copdem2026}. Es un ráster, es decir, una cuadrícula de valores, con una celda de 30~m de lado. Se leyó solo la parte que cubre las 11 parroquias más un margen de 1.5~km, y se guardó en el sistema \gls{UTM} zona 17 sur. Con este modelo se generaron las curvas de nivel cada 10 y 25~m. En El Valle, la altitud va de 2483 a 3102~m.
+% [Rev. 16-nov, obs. 23] ANTES: El relieve se obtuvo del...   DESPUÉS: En cuanto al relieve, este se obtuvo del...
+% [Rev. 16-nov, obs. 24] ANTES: En El Valle, la altitud va...   DESPUÉS: En el caso de la parroquia El Valle, la altitud va...
+En cuanto al relieve, este se obtuvo del \gls{DEM} Copernicus GLO-30 \cite{copdem2026}. Es un ráster, es decir, una cuadrícula de valores, con una celda de 30~m de lado. Se leyó solo la parte que cubre las 11 parroquias más un margen de 1.5~km, y se guardó en el sistema \gls{UTM} zona 17 sur. Con este modelo se generaron las curvas de nivel cada 10 y 25~m. En el caso de la parroquia El Valle, la altitud va de 2483 a 3102~m.
 
 La hidrografía y las vías vienen de \gls{OSM}. De la hidrografía se descargaron los ríos, las quebradas, los canales y las lagunas. De las vías se descargaron todas las que tienen la etiqueta de carretera, dentro de la zona de estudio y 1~km a su alrededor. Son 17\,218 tramos, que suman unos 3\,470~km. La mayoría son calles residenciales y vías de servicio.
 
-Los límites de las parroquias también se tomaron de \gls{OSM}. La ubicación de los barrios se comprobó, además, con los límites que publica el \gls{GAD} Municipal de Cuenca. Con los límites de \gls{OSM} se recortan las demás capas.
+Los límites de las parroquias también se tomaron de \gls{OSM}. La ubicación de los barrios se comprobó, además, con los límites que publica el \gls{GAD} Municipal de Cuenca. Finalmente, empleando los límites de \gls{OSM}, se recortan las demás capas.
+% [Rev. 16-nov, obs. 25] ANTES: ...GAD Municipal de Cuenca. Con los límites de \gls{OSM} se recortan las demás capas.
+% [Rev. 16-nov, obs. 25] DESPUÉS: ...GAD Municipal de Cuenca. Finalmente, empleando los límites de \gls{OSM}, se recortan las demás capas.
 
 \subsection{Procesamiento geoespacial}
 \label{subsec:met_procesamiento}
