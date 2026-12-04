@@ -119,7 +119,7 @@ La Tabla~\ref{tab:met_fuentes} indica, para cada dato, quién lo genera, el tipo
         Población & \acrshort{INEC} (Censo 2022) \cite{inec2022}, \acrshort{PDOT} de cada parroquia \cite{pdot_elvalle2020,pdot_turi2024,pdot_sayausi2026,pdot_banos2022,pdot_sanjoaquin2021,pdot_ricaurte2026} y \acrshort{GAD} Municipal de Cuenca \cite{idecuenca2026} & Hoja de cálculo, documento PDF y archivo vectorial & Censo 2022, proyectada a 2026 \\
         Puntos de interés & \acrshort{OSM} \cite{osm2026}, \acrshort{AMIE} del Ministerio de Educación, Deporte y Cultura \cite{amie2025} y GeoSalud del \acrshort{MSP} \cite{geosalud2026} & Consulta a \acrshort{OSM}, tabla de texto (.csv) y respuesta en formato .json & Octubre 2026 \\
         Topografía & Copernicus (modelo digital de elevación GLO-30) \cite{copdem2026} & Ráster de 30~m & Octubre 2026 \\
-        Hidrografía y vías & \acrshort{OSM} \cite{osm2026} & Consulta a \acrshort{OSM} (líneas y polígonos) & Octubre y noviembre 2026 \\
+        Hidrografía & \acrshort{OSM} \cite{osm2026} & Consulta a \acrshort{OSM} (líneas y polígonos) & Octubre 2026 \\
         Límites parroquiales & \acrshort{OSM} \cite{osm2026} y \acrshort{GAD} Municipal de Cuenca \cite{idecuenca2026} & Archivo vectorial & Octubre 2026 \\
         \bottomrule
     \end{tabular}
@@ -219,14 +219,14 @@ Los registros del \gls{AMIE} y del \gls{MSP} no traen coordenadas. Por eso se ub
 % [Rev. 16-nov, obs. 22] DESPUÉS: A continuación, se limpió el conjunto de datos, eliminando los puntos fuera del límite de la parroquia y los que no tenían nombre.
 A continuación, se limpió el conjunto de datos, eliminando los puntos fuera del límite de la parroquia y los que no tenían nombre. También se unieron los duplicados, y entre dos registros del mismo lugar se conservó el oficial. El resultado son 792 \gls{PoI} en las 11 parroquias.
 
-\subsection{Topografía, hidrografía y vías}
+\subsection{Topografía e hidrografía}
 \label{subsec:met_relieve}
 
 % [Rev. 16-nov, obs. 23] ANTES: El relieve se obtuvo del...   DESPUÉS: En cuanto al relieve, este se obtuvo del...
 % [Rev. 16-nov, obs. 24] ANTES: En El Valle, la altitud va...   DESPUÉS: En el caso de la parroquia El Valle, la altitud va...
 En cuanto al relieve, este se obtuvo del \gls{DEM} Copernicus GLO-30 \cite{copdem2026}. Es un ráster, es decir, una cuadrícula de valores, con una celda de 30~m de lado. Se leyó solo la parte que cubre las 11 parroquias más un margen de 1.5~km, y se guardó en el sistema \gls{UTM} zona 17 sur. Con este modelo se generaron las curvas de nivel cada 10 y 25~m. En el caso de la parroquia El Valle, la altitud va de 2483 a 3102~m.
 
-La hidrografía y las vías vienen de \gls{OSM}. De la hidrografía se descargaron los ríos, las quebradas, los canales y las lagunas. De las vías se descargaron todas las que tienen la etiqueta de carretera, dentro de la zona de estudio y 1~km a su alrededor. Son 17\,218 tramos, que suman unos 3\,470~km. La mayoría son calles residenciales y vías de servicio.
+La hidrografía viene de \gls{OSM}. Se descargaron los ríos, las quebradas, los canales y las lagunas.
 
 Los límites de las parroquias también se tomaron de \gls{OSM}. La ubicación de los barrios se comprobó, además, con los límites que publica el \gls{GAD} Municipal de Cuenca. Finalmente, empleando los límites de \gls{OSM}, se recortan las demás capas.
 % [Rev. 16-nov, obs. 25] ANTES: ...GAD Municipal de Cuenca. Con los límites de \gls{OSM} se recortan las demás capas.
@@ -243,7 +243,7 @@ La segunda operación es la reproyección. Todas las capas se llevaron al sistem
 
 La tercera operación es la unificación de la cobertura. Como los polígonos de Claro son disjuntos y los de Movistar y CNT son anidados, no se pueden comparar de forma directa.
 
-Por eso las tres operadoras se llevan a bandas disjuntas con el mismo procedimiento. Primero se ordenan los niveles de la señal más fuerte a la más débil. Luego, a cada polígono se le resta la unión de los que son más fuertes. Así cada banda contiene solo su nivel. La huella total de la operadora es la unión de las tres bandas. En CNT, el polígono \enquote{Sin cobertura 4G} se descarta.
+Por eso las tres operadoras se llevan a zonas de cobertura por nivel con el mismo procedimiento. Primero se ordenan los niveles de la señal más fuerte a la más débil. Luego, a cada polígono se le resta la unión de los que son más fuertes. Así cada zona contiene solo su nivel y no se superpone con las otras. La huella total de la operadora es la unión de las tres zonas. En CNT, el polígono \enquote{Sin cobertura 4G} se descarta.
 
 La última operación es el recorte. La cobertura se recorta a las 11 parroquias más un margen de 1.5~km. La zona de estudio de la Sección~\ref{subsec:met_alcance} se aplica solo a las celdas que entran al modelo. Las variables, como la distancia a la radiobase más cercana, se calculan con todos los datos, incluidos los de fuera de la zona.
 
@@ -256,11 +256,11 @@ La base de datos geoespacial contiene las siguientes capas, todas en el sistema 
 
 \begin{itemize}
     \item Los límites de las 11 parroquias y la zona de estudio.
-    \item La cobertura \gls{4G} de Claro, Movistar y CNT, en bandas disjuntas.
+    \item La cobertura \gls{4G} de Claro, Movistar y CNT, en zonas de cobertura por nivel.
     \item Las radiobases \gls{LTE} de las tres operadoras.
     \item Los 273 barrios con su población proyectada a 2026.
     \item Los 792 \gls{PoI}.
-    \item El \gls{DEM}, las curvas de nivel, la hidrografía y las vías.
+    \item El \gls{DEM}, las curvas de nivel y la hidrografía.
 \end{itemize}
 
 Con estas capas termina la Etapa 1. Con ellas, la Etapa 2 diagnostica la cobertura actual y construye la tabla de entrenamiento (Sección~\ref{sec:met_cobertura_actual}).
@@ -268,18 +268,18 @@ Con estas capas termina la Etapa 1. Con ellas, la Etapa 2 diagnostica la cobertu
 \section{Etapa 2: Diagnóstico 4G y conjunto de entrenamiento}
 \label{sec:met_etapa2}
 
-Esta etapa parte de la base de datos geoespacial de la Etapa 1. Primero se diagnostica la cobertura \gls{4G} que existe hoy en El Valle, como se describe en la Sección~\ref{sec:met_cobertura_actual}. Luego se construye la tabla de entrenamiento, donde cada fila es una celda de 100~m. Esto se detalla en la Sección~\ref{sec:met_procesamiento}.
+La Etapa 2 convierte la base de datos geoespacial de la Etapa 1 en la información que necesita el modelo, y se divide en dos partes. Primero, la Sección~\ref{sec:met_cobertura_actual} diagnostica la cobertura \gls{4G} que ofrecen actualmente las tres operadoras en la parroquia El Valle, con el fin de delimitar el problema que se busca resolver. Luego, la Sección~\ref{sec:met_procesamiento} construye la tabla de entrenamiento del modelo, en la cual cada fila corresponde a una celda de 100~m de la zona de estudio y cada columna, a una variable.
 
 \subsection{Descripción de la cobertura actual de la parroquia El Valle}
 \label{sec:met_cobertura_actual}
 
-Con la base de datos de la Etapa 1 comienza la Etapa 2. Este apartado diagnostica la cobertura \gls{4G} que existe hoy en El Valle. El diagnóstico responde dos preguntas. La primera es qué tan bien sirve cada operadora a la parroquia. La segunda es qué parte del territorio no tiene servicio aceptable de ninguna operadora. La respuesta a la segunda pregunta se usa al final del proceso, como filtro de los sitios recomendados (Sección~\ref{subsec:met_cobertura_celda}).
+En esta sección, se diagnostica la cobertura \gls{4G} que existe actualmente en la parroquia El Valle. El diagnóstico considera dos aspectos. Por un lado, se evalúa el nivel de servicio que ofrece cada operadora en la parroquia y por otro, se identifican las zonas del territorio que no reciben un servicio aceptable de ninguna operadora. Cabe destacar que dichas zonas se aplican al final del proceso como filtro de los sitios recomendados (Sección~\ref{subsec:met_cobertura_celda}).
 
-Los mapas de cada operadora tienen tres niveles de \gls{RSRP}, que son alto (desde $-100$~dBm), medio (desde $-120$~dBm) y bajo (desde $-140$~dBm), como se explicó en la Sección~\ref{subsec:met_cobertura}. En este Trabajo de Integración Curricular se considera que hay déficit de cobertura donde la señal es baja o no existe, es decir, donde la \gls{RSRP} es menor que $-120$~dBm. Este umbral es un criterio adoptado a partir de los tres niveles que entregan las operadoras.
+Como se explicó en la Sección~\ref{subsec:met_cobertura}, los mapas de cada operadora presentan tres niveles de \gls{RSRP}, que son alto (desde $-100$~dBm), medio (desde $-120$~dBm) y bajo (desde $-140$~dBm). En el presente Trabajo de Integración Curricular, se considera que existe déficit de cobertura donde la señal es baja o inexistente, es decir, donde la \gls{RSRP} es menor que $-120$~dBm. Este umbral es un criterio adoptado a partir de los tres niveles que entregan las operadoras.
 
-El diagnóstico usa las bandas disjuntas de la Etapa 1. Cada banda se recorta al límite de El Valle, que tiene 43.0~km$^2$. Luego se mide el área de cada una. El resto de la parroquia queda sin cobertura \gls{4G}, es decir, con una \gls{RSRP} menor que $-140$~dBm.
+Para el diagnóstico, se emplearon las zonas de cobertura por nivel obtenidas en la Etapa 1. Cada zona se recortó al límite de la parroquia El Valle, que tiene una superficie de 43.0~km$^2$, y a continuación se midió el área de cada una. El resto de la parroquia se consideró sin cobertura \gls{4G}, es decir, con una \gls{RSRP} menor que $-140$~dBm.
 
-La Figura~\ref{fig:met_cobertura_elvalle} muestra el resultado para las tres operadoras. Los puntos son las radiobases \gls{LTE} que están dentro de la parroquia. Claro y Movistar tienen tres cada una, y CNT tiene dos. La señal alta se limita a los alrededores de cada radiobase. En el sur de la parroquia, las tres operadoras dejan una zona sin cobertura.
+La Figura~\ref{fig:met_cobertura_elvalle} presenta el resultado para las tres operadoras, junto con las radiobases \gls{LTE} ubicadas dentro de la parroquia. Claro y Movistar cuentan con tres radiobases cada una, mientras que CNT cuenta con dos. Además, en el sur de la parroquia existe una zona sin cobertura de ninguna de las tres operadoras.
 
 \begin{figure}[!htb]
     \centering
@@ -288,7 +288,7 @@ La Figura~\ref{fig:met_cobertura_elvalle} muestra el resultado para las tres ope
     \label{fig:met_cobertura_elvalle}
 \end{figure}
 
-La Tabla~\ref{tab:met_cobertura_elvalle} resume el área de cada nivel. Claro tiene el mayor déficit, con 66.5~\% de la parroquia. Movistar tiene el menor, con 43.8~\%. CNT queda en un punto intermedio, con 56.3~\%.
+La Tabla~\ref{tab:met_cobertura_elvalle} resume el porcentaje del área de la parroquia en cada nivel de señal. Claro presenta el mayor déficit, con el 66.5~\% de la parroquia, y Movistar el menor, con el 43.8~\%. Por su parte, CNT se ubica en un punto intermedio, con el 56.3~\%.
 
 \begin{table}[!htb]
     \centering
@@ -306,94 +306,136 @@ La Tabla~\ref{tab:met_cobertura_elvalle} resume el área de cada nivel. Claro ti
     \end{tabular}
 \end{table}
 
-Para saber dónde falla toda la oferta, se cruzan las tres operadoras. El 36.5~\% del área de El Valle tiene déficit en las tres a la vez. En esa parte del territorio, un usuario no puede obtener servicio aceptable de ninguna operadora. Estas son las zonas donde una nueva radiobase aportaría más.
+Para identificar las zonas donde falla toda la oferta, se cruzaron los mapas de las tres operadoras. El resultado indica que el 36.5~\% del área de la parroquia El Valle presenta déficit en las tres operadoras a la vez. En dicha parte del territorio, un usuario no puede obtener un servicio aceptable de ninguna operadora, por lo que estas son las zonas donde una nueva radiobase tendría mayor beneficio.
 
-Los mapas son predicciones que calculan las operadoras con sus propias herramientas, y no mediciones en campo. Además, el de CNT es de 2025 y tiene menor precisión (Tabla~\ref{tab:met_cobertura_archivos}). Por eso las diferencias entre operadoras deben leerse con cautela. Con el problema ya caracterizado, falta construir la tabla con la que el modelo aprende dónde ubican las operadoras sus radiobases. Eso se describe en la Sección~\ref{sec:met_procesamiento}.
+Es importante indicar que los mapas son predicciones que calculan las operadoras con sus propias herramientas de planificación, y no mediciones en campo. Además, el mapa de CNT corresponde a 2025 y tiene menor precisión (Tabla~\ref{tab:met_cobertura_archivos}). Debido a eso, las diferencias entre operadoras sirven solo como referencia. Una vez identificado el problema, la Sección~\ref{sec:met_procesamiento} describe la construcción de la tabla a partir de la cual el modelo aprende dónde ubican las operadoras sus radiobases.
 
 \subsection{Procesamiento y análisis de capas de información}
 \label{sec:met_procesamiento}
 
-En este apartado se construye la tabla de entrenamiento. Cada fila es una celda de 100~m y cada columna es una variable que el modelo puede usar. Primero, la Sección~\ref{subsec:met_malla} explica cómo se divide la zona de estudio en celdas. Las Secciones~\ref{subsec:met_relieve_var} a~\ref{subsec:met_cobertura_celda} describen cómo se calcula cada grupo de variables, y la Sección~\ref{subsec:met_resumen_variables} las resume en una tabla.
+En esta sección, se describe la construcción de la tabla de entrenamiento, en la cual cada fila corresponde a una celda de 100~m y cada columna es una variable que el modelo puede emplear. En primer lugar, en la Sección~\ref{subsec:met_malla} se explica cómo se dividió la zona de estudio en celdas. A continuación, las Secciones~\ref{subsec:met_relieve_var} a~\ref{subsec:met_cobertura_celda} describen el cálculo de cada grupo de variables, y la Sección~\ref{subsec:met_resumen_variables} las resume en una tabla.
 
-Después, la Sección~\ref{subsec:met_etiquetado} define la etiqueta de cada celda. La Sección~\ref{subsec:met_particion} explica cómo se separan las celdas para validar el modelo sin ventaja. Finalmente, la Sección~\ref{subsec:met_seleccion} describe cómo se eligen las variables que usa el modelo.
+Por otra parte, en la Sección~\ref{subsec:met_etiquetado} se define el criterio para el etiquetado de cada celda, y en la Sección~\ref{subsec:met_particion} se explica cómo se separaron las celdas para probar el modelo en zonas que no vio durante el entrenamiento. Finalmente, la Sección~\ref{subsec:met_seleccion} describe la selección de las variables que emplea el modelo.
 
-Para ilustrar los cálculos se usa una misma celda de ejemplo, ubicada en el centro parroquial de El Valle (identificador 19179). Todos los valores que se muestran son los de esa celda y coinciden con los de la tabla de entrenamiento. La única excepción es la cobertura \gls{4G}, para la cual se usa otra celda con déficit distinto en cada operadora.
+Para ilustrar los cálculos, se emplea una misma celda de ejemplo, ubicada en el centro parroquial de El Valle (identificador 19179). Todos los valores que se presentan corresponden a dicha celda y coinciden con los de la tabla de entrenamiento. La única excepción es la cobertura \gls{4G}, para la cual se emplea otra celda con un déficit distinto en cada operadora.
 
 \subsubsection{Malla de celdas y submalla de 10 m}
 \label{subsec:met_malla}
 
-La zona de estudio (Sección~\ref{subsec:met_alcance}) se cubre con una malla regular de celdas de 100~m de lado. La malla está alineada con el sistema \gls{UTM} zona 17 sur. Una celda entra a la tabla si su centro cae dentro de la zona. Resultan 25\,069 celdas. Cada una es un sitio candidato, porque el modelo califica celdas completas.
+La zona de estudio (Sección~\ref{subsec:met_alcance}) se cubrió con una malla regular de celdas de 100~m de lado, alineada con el sistema \gls{UTM} zona 17 sur. Una celda se incluyó en la tabla si su centro se encuentra dentro de la zona, con lo cual se obtuvieron 25\,069 celdas. Cada celda constituye un sitio candidato, ya que el modelo califica celdas completas.
 
-El tamaño de 100~m es mayor que el error de las coordenadas de las radiobases, que llega a 30~m (Sección~\ref{subsec:met_radiobases}). Así, la ubicación de una torre cae dentro de la celda correcta o en una vecina inmediata.
+El tamaño de 100~m es mayor que el error de las coordenadas de las radiobases, que alcanza los 30~m (Sección~\ref{subsec:met_radiobases}). De esta forma, la ubicación de una torre queda dentro de la celda correcta o en una celda vecina inmediata.
 
-Las variables de relieve salen del \gls{DEM} de 30~m. Un píxel de 30~m no encaja en una celda de 100~m, porque 100 no es múltiplo de 30 y la cuadrícula del \gls{DEM} no coincide con la de las celdas. La Figura~\ref{fig:met_malla_submalla} muestra el caso. El cuadrado negro de la parte (b) corta varios píxeles por la mitad.
+Las variables de relieve se obtienen a partir del \gls{DEM} de 30~m. Sin embargo, un píxel de 30~m no encaja en una celda de 100~m, debido a que el lado de la celda, de 100~m, no es múltiplo entero de la resolución del \gls{DEM}, de 30~m, y la cuadrícula del \gls{DEM} no coincide con la de las celdas. La Figura~\ref{fig:met_malla_submalla} ilustra este caso. En ella, cada malla conserva su color en todas las partes. Las celdas de 100~m van en negro, los píxeles de 30~m en azul y los subpíxeles de 10~m en morado. En la parte (b), el borde negro de la celda corta varios píxeles azules por la mitad.
 
-Para resolverlo, el \gls{DEM} se remuestrea a una submalla de 10~m alineada con las celdas. Cada celda queda con $10 \times 10 = 100$ subpíxeles, como muestra la parte (c). El valor de cada subpíxel se obtiene por interpolación bilineal. Es un promedio de los cuatro píxeles del \gls{DEM} más cercanos, ponderado por la cercanía, según la Ecuación~\eqref{eq:met_bilineal}
+Para resolver este problema, el \gls{DEM} se remuestreó a una submalla de 10~m alineada con las celdas, de modo que cada celda quedó con $10 \times 10 = 100$ subpíxeles, como muestra la parte (c). El valor de cada subpíxel se obtuvo por interpolación bilineal. En este método, el valor de un píxel de 30~m se toma como exacto en su centro. Los puntos azules de la parte (c) marcan esos centros. Cada subpíxel queda rodeado por cuatro de ellos, y su altitud es un promedio de esos cuatro centros, ponderado por la cercanía. Este promedio se calcula mediante la Ecuación~\eqref{eq:met_bilineal}
 \begin{equation}
     z(x,y) = \sum_{i=1}^{4} w_i\, z_i, \qquad w_i = \left(1 - \frac{|x - x_i|}{30}\right)\left(1 - \frac{|y - y_i|}{30}\right)
     \label{eq:met_bilineal}
 \end{equation}
-donde $z_i$ es la altitud del píxel $i$, $(x_i, y_i)$ es el centro de ese píxel, $(x,y)$ es el centro del subpíxel y las distancias están en metros. Los cuatro pesos suman 1. Un subpíxel muy cercano al centro de un píxel toma casi su valor.
+donde $z_i$ es la altitud del píxel $i$, $(x_i, y_i)$ es el centro de dicho píxel, $(x,y)$ es el centro del subpíxel y las distancias están en metros. Los cuatro pesos suman 1, por lo que un subpíxel muy cercano al centro de un píxel toma casi su valor.
+
+La parte (d) de la Figura~\ref{fig:met_malla_submalla} muestra un ejemplo con el subpíxel marcado en la parte (c). Los cuatro puntos azules son los centros de los píxeles de 30~m que lo rodean. Sus altitudes son $z_1 = 2570.58$~m, $z_2 = 2570.50$~m, $z_3 = 2575.87$~m y $z_4 = 2575.36$~m. El centro del subpíxel está a 12.34~m en $x$ y a 26.53~m en $y$ del centro del píxel inferior izquierdo. Por lo tanto, está a 3.47~m en $y$ de los dos centros superiores y a 17.66~m en $x$ de los dos centros de la derecha. Con estas distancias, la Ecuación~\eqref{eq:met_bilineal} da los pesos y la altitud del subpíxel
+\begin{equation*}
+\begin{aligned}
+    w_1 &= \left(1-\tfrac{12.34}{30}\right)\left(1-\tfrac{3.47}{30}\right) = 0.520, &\quad
+    w_2 &= \left(1-\tfrac{17.66}{30}\right)\left(1-\tfrac{3.47}{30}\right) = 0.364,\\
+    w_3 &= \left(1-\tfrac{12.34}{30}\right)\left(1-\tfrac{26.53}{30}\right) = 0.068, &\quad
+    w_4 &= \left(1-\tfrac{17.66}{30}\right)\left(1-\tfrac{26.53}{30}\right) = 0.048,
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+    z = 0.520(2570.58) + 0.364(2570.50) + 0.068(2575.87) + 0.048(2575.36) = 2571.14~\text{m}.
+\end{equation*}
+El píxel superior izquierdo es el más cercano, por lo que aporta más de la mitad del valor. En cambio, el inferior derecho es el más lejano y aporta menos del 5~\%. Los cuatro pesos suman 1, y el resultado coincide con el valor que se obtuvo al construir el conjunto de datos.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_malla_submalla.png}
-    \caption{De la malla de 100~m a la submalla de 10~m. (a) Celdas de 100~m sobre el relieve, con la celda de ejemplo resaltada. (b) Píxeles de 30~m del \acrshort{DEM} bajo la celda. (c) Submalla de 10~m obtenida por interpolación bilineal, con el máximo y el mínimo marcados. Fuente: elaboración propia.}
+    \caption{De la malla de 100~m a la submalla de 10~m. (a) Celdas de 100~m sobre el relieve, con la celda de ejemplo resaltada. (b) Píxeles de 30~m del \acrshort{DEM} bajo la celda, con las tres mallas superpuestas. (c) Submalla de 10~m de la celda, con los centros de los píxeles de 30~m. (d) Subpíxel de ejemplo y los cuatro centros de 30~m que se usan para interpolar su altitud. Fuente: elaboración propia.}
     \label{fig:met_malla_submalla}
 \end{figure}
 
-Con los 100 subpíxeles de cada celda se agrega cada variable. Según la variable, se toma el promedio, el máximo o el mínimo. Por ejemplo, la celda de ejemplo tiene una altitud media de 2575.8~m, una máxima de 2584.8~m y una mínima de 2566.7~m. Su desnivel interno es la diferencia entre las dos últimas, que es 18.1~m.
+A partir de los 100 subpíxeles de cada celda, se obtuvo el promedio, el máximo y el mínimo de esos 100 valores. A modo de ilustración, la celda de ejemplo tiene una altitud media de 2575.8~m, una máxima de 2584.8~m y una mínima de 2566.7~m. Su desnivel interno, que es la diferencia entre las dos últimas, es de 18.1~m.
 
 \subsubsection{Variables de relieve}
 \label{subsec:met_relieve_var}
 
-El relieve condiciona dónde se puede instalar una antena y qué tan lejos llega su señal. Por eso se calculan variables que describen la forma del terreno alrededor de cada celda. Se parte de la hipótesis de que el relieve influye en el sitio que elige una operadora. Todas salen del \gls{DEM} Copernicus de 30~m \cite{copdem2026}.
+El relieve condiciona dónde se puede instalar una antena y qué tan lejos llega su señal. Por esta razón, se parte de la hipótesis de que el relieve influye en el sitio que elige una operadora. Por ello, se calcularon 11 variables que describen la forma del terreno en la celda y a su alrededor. Todas ellas se obtuvieron a partir del \gls{DEM} Copernicus de 30~m \cite{copdem2026}.
 
-La pendiente se calcula en cada píxel del \gls{DEM} con diferencias centrales, según la Ecuación~\eqref{eq:met_pendiente}
+Las cuatro primeras variables se leen de la submalla descrita en la Sección~\ref{subsec:met_malla} y corresponden a la altitud media, la máxima y la mínima de la celda, así como a su desnivel interno. La altitud indica si la celda se encuentra en el fondo del valle o en las partes altas, donde el terreno se vuelve páramo y casi no existe población. Por otra parte, el desnivel indica cuán irregular es el terreno dentro de la celda, lo cual dificulta la construcción de una torre.
+
+La pendiente se calculó en cada píxel del \gls{DEM} mediante diferencias centrales, según la Ecuación~\eqref{eq:met_pendiente}
 \begin{equation}
     \theta = \arctan \sqrt{\left(\frac{z_E - z_O}{60}\right)^{2} + \left(\frac{z_N - z_S}{60}\right)^{2}}
     \label{eq:met_pendiente}
 \end{equation}
-donde $z_E$, $z_O$, $z_N$ y $z_S$ son las altitudes de los píxeles vecinos al este, al oeste, al norte y al sur, y 60~m es la distancia entre los vecinos opuestos. El resultado se interpola a la submalla de 10~m. Se hace en ese orden porque una pendiente calculada sobre la submalla sería casi constante dentro de cada píxel de 30~m. En la celda de ejemplo, la pendiente media es de 10.89° y la máxima de 14.56°. La Figura~\ref{fig:met_terreno}a muestra el valor de cada subpíxel.
+donde $z_E$, $z_O$, $z_N$ y $z_S$ son las altitudes de los píxeles vecinos al este, al oeste, al norte y al sur, y 60~m es la distancia entre los vecinos opuestos. El resultado se interpoló luego a la submalla de 10~m. Se siguió este orden debido a que una pendiente calculada sobre la submalla sería casi constante dentro de cada píxel de 30~m.
 
-El \gls{TPI} mide si un punto está más alto o más bajo que su entorno. Se calcula con la Ecuación~\eqref{eq:met_tpi}
+En la celda de ejemplo, la pendiente media es de 10.89° y la máxima de 14.56°, y la Figura~\ref{fig:met_pendiente_subpixel}b presenta el valor de cada subpíxel. Ambas variables se incluyen ya que un terreno muy inclinado encarece la obra civil y el acceso para construir una torre.
+
+La Figura~\ref{fig:met_pendiente_subpixel} detalla el cálculo de la pendiente para el mismo subpíxel de la Figura~\ref{fig:met_malla_submalla}d. En la parte (a), cada píxel de 30~m muestra su pendiente, y el píxel $p_1$ aparece resaltado junto con sus cuatro vecinos. Las altitudes de dichos vecinos son $z_N = 2563.69$~m, $z_S = 2575.87$~m, $z_E = 2570.50$~m y $z_O = 2570.67$~m. Al reemplazarlas en la Ecuación~\eqref{eq:met_pendiente} se obtiene
+\begin{equation*}
+    \theta_1 = \arctan \sqrt{\left(\frac{2570.50 - 2570.67}{60}\right)^{2} + \left(\frac{2563.69 - 2575.87}{60}\right)^{2}} = 11.48^{\circ}
+\end{equation*}
+La pendiente de $p_1$ se debe casi por completo a la dirección norte a sur, ya que el terreno sube hacia el sur. De la misma forma, los otros tres píxeles que rodean al subpíxel tienen pendientes de $\theta_2 = 10.62^{\circ}$, $\theta_3 = 11.15^{\circ}$ y $\theta_4 = 10.25^{\circ}$. Luego, como muestra la parte (b), estas pendientes se interpolan al subpíxel con la Ecuación~\eqref{eq:met_bilineal} y los mismos pesos del ejemplo de la altitud. En la figura, el grosor de cada línea es proporcional a su peso. Este procedimiento se repite para cada uno de los 100 subpíxeles de la celda.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/met_pendiente_subpixel.png}
+    \caption{Cálculo de la pendiente de un subpíxel de 10~m en la celda de ejemplo. (a) Pendiente de cada píxel de 30~m, con el píxel $p_1$ y sus vecinos al norte, sur, este y oeste resaltados. (b) Pendiente de los 100 subpíxeles e interpolación del subpíxel de ejemplo a partir de los cuatro píxeles más cercanos. Fuente: elaboración propia.}
+    \label{fig:met_pendiente_subpixel}
+\end{figure}
+
+El \gls{TPI} mide si un punto se encuentra más alto o más bajo que su entorno, y se calcula mediante la Ecuación~\eqref{eq:met_tpi}
 \begin{equation}
     \mathrm{TPI}_r = z - \bar{z}_r
     \label{eq:met_tpi}
 \end{equation}
-donde $z$ es la altitud del píxel y $\bar{z}_r$ es la altitud media de una ventana cuadrada centrada en él. Un valor positivo indica una loma y uno negativo indica una hondonada. Se usan ventanas de 630~m y de 2010~m de lado, que dan el \gls{TPI} local y el de la ladera completa. Como muestra la Figura~\ref{fig:met_terreno}c, la celda de ejemplo está 2.5~m sobre su entorno cercano y 14.2~m bajo su entorno de 2010~m. Se calcula también un \gls{TPI} con ventana de 6030~m.
+donde $z$ es la altitud del píxel y $\bar{z}_r$ es la altitud media de una ventana cuadrada centrada en él. Un valor positivo indica una loma, mientras que uno negativo indica un punto más bajo que su entorno, como el fondo de un valle o de una quebrada. Esta variable se incluye debido a que una antena ubicada en una loma domina su entorno y su señal encuentra menos obstáculos.
+
+Se emplearon ventanas de 630~m y de 2010~m de lado, que dan como resultado el \gls{TPI} local (\gls{TPI} a 300~m) y el de la ladera completa (\gls{TPI} a 1000~m). La primera abarca el entorno inmediato de la celda, donde se encuentran los obstáculos más cercanos a la antena, mientras que la segunda abarca una ladera completa. Se emplearon dos escalas debido a que una celda puede estar sobre una pequeña loma y, al mismo tiempo, en la parte baja de una ladera, como ocurre con la celda de ejemplo. La Figura~\ref{fig:met_tpi}a presenta ambas ventanas sobre el relieve. Como muestra la Figura~\ref{fig:met_tpi}b, la celda de ejemplo se encuentra 2.5~m sobre su entorno cercano y 14.2~m bajo su entorno de 2010~m.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth]{fig/met_terreno_variables.png}
-    \caption{Variables de relieve de la celda de ejemplo. (a) Pendiente de cada subpíxel. (b) Ventanas cuadradas de cálculo, con el punto más alto y el más bajo de la ventana de 4020~m. (c) Perfil oeste a este y \acrshort{TPI}. (d) Prominencia y distancia bajo la cumbre. Fuente: elaboración propia.}
-    \label{fig:met_terreno}
+    \includegraphics[width=\textwidth]{fig/met_tpi.png}
+    \caption{\acrshort{TPI} de la celda de ejemplo. (a) Ventanas cuadradas de 630~m y 2010~m de lado sobre el relieve. (b) Perfil oeste a este, con la altitud media de cada ventana y el \acrshort{TPI} resultante. Fuente: elaboración propia.}
+    \label{fig:met_tpi}
 \end{figure}
 
-Otras dos variables miden la posición de la celda en la ventana de 4020~m de lado. La prominencia es la diferencia entre la altitud de la celda y el punto más bajo de la ventana. La distancia bajo la cumbre es la diferencia entre el punto más alto y la altitud de la celda. La Figura~\ref{fig:met_terreno}d las muestra. La celda de ejemplo está 82.2~m sobre el fondo y 236.9~m bajo la cumbre de su ventana.
+Otras dos variables miden la posición de la celda dentro de una ventana de 4020~m de lado. Por un lado, la prominencia es la diferencia entre la altitud de la celda y el punto más bajo de la ventana. Por otro lado, la distancia bajo la cumbre es la diferencia entre el punto más alto de la ventana y la altitud de la celda. En conjunto, ambas indican si la celda domina el valle o si queda a la sombra de un cerro cercano.
 
-La rugosidad es la desviación estándar de la altitud en una ventana de 330~m de lado. Se calcula con la Ecuación~\eqref{eq:met_rugosidad}
+Se empleó una ventana mayor que la del \gls{TPI}, que se extiende unos 2~km a cada lado de la celda, para que abarque el valle completo y los cerros que lo rodean, ya que el cerro que domina una celda puede encontrarse a más de 1~km de ella. Ambas se calculan en cada píxel de 30~m con una ventana centrada en él, y luego se promedian en los 100 subpíxeles de la celda.
+
+La Figura~\ref{fig:met_prominencia}a marca el punto más alto y el más bajo de la ventana de la celda de ejemplo. Estos puntos no se encuentran sobre el perfil oeste a este, por lo que la Figura~\ref{fig:met_prominencia}b indica su nivel con líneas horizontales. Como muestra dicha figura, la celda de ejemplo se encuentra 82.2~m sobre el punto más bajo y 236.9~m bajo el punto más alto de su ventana. Por lo tanto, la celda está más cerca del fondo que de la cumbre, y un cerro cercano la domina.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/met_prominencia.png}
+    \caption{Prominencia y distancia bajo la cumbre de la celda de ejemplo. (a) Ventana cuadrada de 4020~m de lado sobre el relieve, con su punto más alto y su punto más bajo. (b) Perfil oeste a este, con el nivel de ambos puntos, la prominencia y la distancia bajo la cumbre. Fuente: elaboración propia.}
+    \label{fig:met_prominencia}
+\end{figure}
+
+Finalmente, la rugosidad es la desviación estándar de la altitud en una ventana de 330~m de lado, y se calcula mediante la Ecuación~\eqref{eq:met_rugosidad}
 \begin{equation}
     \sigma = \sqrt{\overline{z^{2}} - \bar{z}^{2}}
     \label{eq:met_rugosidad}
 \end{equation}
-donde $\overline{z^{2}}$ es el promedio de los cuadrados de la altitud y $\bar{z}$ es el promedio de la altitud, ambos en la ventana. Mide cuánto relieve hay en 330~m, y una ladera lisa pero empinada también da un valor alto. En la celda de ejemplo vale 17.7~m.
-
-Por último, se calculan dos variables con una ventana de 990~m de lado. Son la pendiente media y el porcentaje de terreno con pendiente menor que 10°. Esta última indica cuánto terreno construible hay alrededor. En la celda de ejemplo valen 9.4° y 61.7~\%, respectivamente.
+donde $\overline{z^{2}}$ es el promedio de los cuadrados de la altitud y $\bar{z}$ es el promedio de la altitud, ambos dentro de la ventana. Esta variable mide cuánto relieve existe en 330~m, por lo que una ladera lisa pero empinada también presenta un valor alto. Un entorno rugoso implica más obstáculos cerca de la antena. En la celda de ejemplo, la rugosidad es de 17.7~m.
 
 \subsubsection{Visibilidad}
 \label{subsec:met_visibilidad}
 
-Una radiobase sirve mejor donde su antena tiene línea de vista con el territorio. Para medirlo, se simula una antena en el centro de cada celda y se calcula qué parte del territorio ve. El resultado es el área y la población que quedan a la vista.
+Una radiobase ofrece un mejor servicio donde su antena tiene línea de vista con el territorio. Para medir esta condición, se simuló una antena en el centro de cada celda y se calculó la parte del territorio visible desde ella. Como resultado, se obtuvieron dos variables, que son el área y la población que quedan a la vista.
 
-La antena se coloca a 27~m sobre el suelo, que es la mediana de la altura de las 289 estructuras \gls{LTE} de la Etapa 1. Desde ella se trazan 360 rayos, uno por grado, de 8~km de largo. Cada rayo lee el \gls{DEM} cada 30~m. A cada punto se le resta la caída por la curvatura de la Tierra, según la Ecuación~\eqref{eq:met_curvatura}
+La antena se ubicó a 27~m sobre el suelo, valor que corresponde a la mediana de la altura de las 289 estructuras \gls{LTE} descritas en la Etapa 1. Desde dicha antena se trazaron 360 rayos de 8~km de longitud, uno por grado, y cada rayo leyó el \gls{DEM} cada 30~m. A cada punto se le restó la caída por la curvatura de la Tierra, que se calcula mediante la Ecuación~\eqref{eq:met_curvatura}
 \begin{equation}
     h_c(d) = \frac{d^{2}}{2\,k\,R}
     \label{eq:met_curvatura}
 \end{equation}
-donde $d$ es la distancia a la antena, $R$ es el radio terrestre y $k = 4/3$ es el factor de radio equivalente, un valor usual en el diseño de radioenlaces \cite{hernando1997}. A 8~km, la caída es de unos 3.8~m.
+donde $d$ es la distancia a la antena, $R$ es el radio terrestre y $k = 4/3$ es el factor de radio equivalente, un valor usual en el diseño de radioenlaces \cite{hernando1997}. A 8~km de la antena, la caída es de aproximadamente 3.8~m.
 
-A lo largo de cada rayo se guarda el ángulo más alto de terreno hallado hasta cada punto. Esa es la línea del horizonte. Un punto es visible si un móvil de 1.5~m de altura queda sobre ese horizonte, como muestra la parte (b) de la Figura~\ref{fig:met_visibilidad}. Si un cerro intermedio es más alto, el punto queda en sombra.
+A lo largo de cada rayo, se registró el ángulo de terreno más alto encontrado hasta cada punto, el cual define la línea del horizonte. Un punto del rayo de 8~km es visible si existe línea de vista directa entre la antena y un móvil ubicado a 1.5~m sobre el suelo en dicho punto, como muestra la parte (b) de la Figura~\ref{fig:met_visibilidad}. En cambio, si un cerro intermedio es más alto, el punto queda en sombra.
 
 \begin{figure}[!htb]
     \centering
@@ -402,23 +444,27 @@ A lo largo de cada rayo se guarda el ángulo más alto de terreno hallado hasta 
     \label{fig:met_visibilidad}
 \end{figure}
 
-Una celda de 100~m cuenta como visible si al menos un punto de algún rayo la ve. El área visible es el número de celdas visibles por 0.01~km$^2$. La población visible es la suma de la población de esas celdas. En la celda de ejemplo, la antena ve 1\,740 celdas, es decir, 17.4~km$^2$ y 17\,220 habitantes. Una tercera variable es la fracción de población visible, que divide la población visible entre la población a 5~km (Sección~\ref{subsec:met_poblacion_var}).
+Una celda de 100~m se consideró visible si al menos un punto de algún rayo la alcanza. El área visible es el número de celdas visibles multiplicado por 0.01~km$^2$ (área de una celda), mientras que la población visible es la suma de la población de dichas celdas. En la celda de ejemplo, la antena alcanza 1\,740 celdas, es decir, 17.4~km$^2$ y 17\,220 habitantes.
 
-Esta variable tiene límites. Mide la línea de vista geométrica, no la cobertura radioeléctrica, porque no incluye pérdidas, potencia ni antenas sectoriales. El \gls{DEM} incluye en parte edificios y árboles. Además, solo cuentan las celdas de la zona de estudio, por lo que las celdas del borde ven menos de lo que verían en un territorio completo.
+Cabe destacar que esta variable tiene limitaciones. En primer lugar, mide la línea de vista geométrica y no la cobertura radioeléctrica, ya que no considera pérdidas, potencia ni antenas sectoriales. Además, el \gls{DEM} incluye en parte edificios y árboles, por lo que estos pueden bloquear algunos rayos como si formaran parte del relieve. Finalmente, solo se consideran las celdas de la zona de estudio, por lo que las celdas del borde alcanzan menos territorio del que alcanzarían en un territorio completo.
 
 \subsubsection{Población}
 \label{subsec:met_poblacion_var}
 
-Una radiobase no sirve solo a la celda donde está, sino a las personas que viven a su alrededor. Por eso se calcula la población de cada celda y la que hay dentro de varios radios. El punto de partida es la tabla de 273 barrios de la Sección~\ref{subsec:met_poblacion}.
+Una radiobase no atiende solo a la celda donde se encuentra, sino a las personas que viven a su alrededor. En consecuencia, se calculó la población de cada celda y la que existe dentro de varios radios, a partir de la tabla de 273 barrios descrita en la Sección~\ref{subsec:met_poblacion}.
 
-La población de un barrio no se conoce por celda. Para repartirla, el territorio de cada parroquia se divide en polígonos de Voronoi, uno por barrio, de modo que cada punto queda asignado al barrio más cercano. Cada polígono se recorta a la zona de estudio de su parroquia y se supone que su población está repartida de forma uniforme. La población de una celda se calcula con la Ecuación~\eqref{eq:met_poblacion_celda}
+La población de un barrio no se conoce por celda. Para distribuirla, el territorio de cada parroquia se dividió en polígonos de Voronoi, uno por barrio, de modo que cada punto quedó asignado al barrio más cercano. Cada polígono se recortó a la zona de estudio de su parroquia, y se asumió que su población está distribuida de forma uniforme. Con estas consideraciones, la población de una celda se calcula mediante la Ecuación~\eqref{eq:met_poblacion_celda}
 \begin{equation}
     p_c = \sum_{b} \frac{P_b}{A_b}\, A_{c \cap b}
     \label{eq:met_poblacion_celda}
 \end{equation}
-donde $P_b$ es la población proyectada del barrio $b$, $A_b$ es el área de su polígono, y $A_{c \cap b}$ es el área de la celda $c$ que cae dentro de ese polígono. Esa última área se mide con la submalla de 10~m, por lo que una celda en el borde entre dos barrios mezcla las dos densidades. La densidad de la celda es $p_c$ dividida entre 0.01~km$^2$. En la celda de ejemplo, $p_c$ es 32.4 habitantes y la densidad es 3\,240~hab/km$^2$.
+donde $P_b$ es la población proyectada del barrio $b$, $A_b$ es el área de su polígono y $A_{c \cap b}$ es el área de la celda $c$ que se encuentra dentro de dicho polígono. Esta última área se midió con la submalla de 10~m, por lo que una celda ubicada en el borde entre dos barrios combina ambas densidades.
 
-La población dentro de un radio $r$ es la suma de $p_c$ de todas las celdas cuyo centro está a $r$ o menos del centro de la celda. Se usan radios de 1, 2 y 5~km, porque no se conoce de antemano qué área de servicio consideran las operadoras. El círculo no respeta los límites de las parroquias. La Figura~\ref{fig:met_poblacion} muestra los polígonos de Voronoi y los tres círculos. La celda de ejemplo tiene 4\,872 habitantes a 1~km, 17\,716 a 2~km y 46\,298 a 5~km. La distancia al punto del barrio más cercano es otra variable, que en esta celda es de 391~m.
+La densidad de la celda es $p_c$ dividida entre 0.01~km$^2$, y expresa la misma demanda por unidad de área. En la celda de ejemplo, $p_c$ es de 32.4 habitantes y la densidad es de 3\,240~hab/km$^2$.
+
+La población dentro de un radio $r$ es la suma de $p_c$ de todas las celdas cuyo centro se encuentra a una distancia $r$ o menor del centro de la celda. Se emplearon radios de 1, 2 y 5~km, ya que no se conoce de antemano el área de servicio que consideran las operadoras. Es importante indicar que el círculo no respeta los límites de las parroquias. La Figura~\ref{fig:met_poblacion} presenta los polígonos de Voronoi y los tres círculos para la celda de ejemplo, que tiene 4\,872 habitantes a 1~km, 17\,716 a 2~km y 46\,298 a 5~km.
+
+Adicionalmente, se calculó la distancia al punto del barrio más cercano, la cual indica si la celda se encuentra junto a un asentamiento o en terreno despoblado. En la celda de ejemplo, esta distancia es de 391~m.
 
 \begin{figure}[!htb]
     \centering
@@ -427,36 +473,54 @@ La población dentro de un radio $r$ es la suma de $p_c$ de todas las celdas cuy
     \label{fig:met_poblacion}
 \end{figure}
 
-Este cálculo tiene dos limitaciones. Primero, la densidad uniforme no refleja que las personas viven junto a las vías y no en las quebradas. Los radios de 1, 2 y 5~km suavizan ese efecto. Segundo, solo se suman las celdas de la zona de estudio, por lo que la ciudad de Cuenca no cuenta. La población de la tabla suma 189\,779 habitantes, el 97.8~\% de la población de la zona. La diferencia son astillas de polígonos que se pierden al pasar a la submalla.
+Este cálculo presenta dos limitaciones. En primer lugar, la densidad uniforme no refleja que las personas viven junto a las vías y no en las quebradas, efecto que se suaviza con los radios de 1, 2 y 5~km. En segundo lugar, solo se suman las celdas de la zona de estudio, por lo que la población de la ciudad de Cuenca no se considera. La población de la tabla suma 189\,779 habitantes, es decir, el 97.8~\% de la población de la zona. La diferencia corresponde a fragmentos de polígonos que se pierden al pasar a la submalla.
 
-\subsubsection{Puntos de interés, hidrografía y vías}
+\subsubsection{Puntos de interés e hidrografía}
 \label{subsec:met_entorno}
 
-Estas variables describen el entorno inmediato de la celda con las capas de la Etapa 1. La Figura~\ref{fig:met_entorno} muestra las tres para la celda de ejemplo. En todos los casos se mide desde el centro de la celda, con distancias en línea recta.
+Las variables de esta sección describen el entorno inmediato de la celda a partir de las capas de la Etapa 1. En todos los casos, las distancias se midieron en línea recta desde el centro de la celda. La Figura~\ref{fig:met_entorno} presenta ambas capas para la celda de ejemplo.
 
-Para los puntos de interés (\gls{PoI}) se calcula la distancia al más cercano y el número de puntos a 500~m, 1~km y 2~km. Además, se cuenta el número de puntos de cada categoría a 1~km. Las categorías son educación, salud, comercio, culto, recreación y servicios públicos. Separarlas permite que el modelo identifique cuáles se asocian con las radiobases. La celda de ejemplo tiene 141~m al \gls{PoI} más cercano, 10 puntos a 500~m, 23 a 1~km y 53 a 2~km. 
+Como se explicó en la Sección~\ref{subsec:met_poi}, los puntos de interés (\gls{PoI}) son lugares con alta concentración de población. Para ellos, se calculó la distancia al punto más cercano, que indica si la celda se encuentra junto a un lugar concurrido. Además, se contó el número de puntos a 500~m, 1~km y 2~km, lo cual mide la actividad que existe alrededor en tres escalas. En la celda de ejemplo, el \gls{PoI} más cercano se encuentra a 141~m, y existen 10 puntos a 500~m, 23 a 1~km y 53 a 2~km.
 
-A 1~km hay 5 puntos de educación, 1 de salud, 4 de comercio, 2 de culto, 4 de recreación y 2 de servicios públicos.
+Por otra parte, se contó el número de puntos a 1~km de cada categoría, que son educación, salud, comercio, culto, recreación y servicios públicos. Separar las categorías permite que el modelo identifique cuáles se asocian con las radiobases. En la celda de ejemplo, a 1~km se encuentran 5 puntos de educación, 1 de salud, 4 de comercio, 2 de culto, 4 de recreación y 2 de servicios públicos.
 
-La hidrografía aporta dos variables. La primera es la distancia al cauce más cercano, que incluye ríos, quebradas, canales y acequias. En la celda de ejemplo es de 294~m. La segunda es el porcentaje de la celda cubierto por cuerpos de agua, que se mide con la submalla de 10~m. En esa celda es 0~\%.
+En cuanto a la hidrografía, se calcularon dos variables. La primera es la distancia al cauce más cercano, que incluye ríos, quebradas, canales y acequias. Esta variable se incluye ya que los cauces corren por el fondo de los valles, donde el relieve encierra la señal, y sus márgenes no suelen ser aptos para ubicar una estación base. En la celda de ejemplo, dicha distancia es de 294~m.
+
+La segunda variable es el porcentaje de la celda cubierto por cuerpos de agua, medido con la submalla de 10~m, ya que un cuerpo de agua no admite una estructura. En la celda de ejemplo, este porcentaje es de 0~\%, y solo 76 de las 25\,069 celdas presentan algo de agua.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_entorno_celda.png}
-    \caption{Entorno de la celda de ejemplo. (a) Puntos de interés por categoría, barrio más cercano y círculos de 500~m, 1 y 2~km. (b) Cauces, cuerpos de agua y vías, con la longitud de vía dentro de cada círculo. Fuente: elaboración propia.}
+    \caption{Entorno de la celda de ejemplo. (a) Puntos de interés por categoría, barrio más cercano y círculos de 500~m, 1 y 2~km. (b) Cauces y cuerpos de agua, con el cauce más cercano. Fuente: elaboración propia.}
     \label{fig:met_entorno}
 \end{figure}
 
-Las vías se miden con la longitud de vía vehicular dentro de círculos de 500~m, 1~km y 2~km. Para calcularla se colocan puntos cada 10~m sobre las vías de \gls{OSM}, se cuentan los que caen en el círculo y se multiplica por 10~m. También se calculan la distancia a la vía más cercana y a la vía arterial más cercana. En la celda de ejemplo hay 8\,410~m de vía a 500~m, 30\,200~m a 1~km y 104\,130~m a 2~km.
+\subsubsection{Contexto urbano}
+\label{subsec:met_contexto}
 
-Se excluyen las sendas, las escaleras y las vías peatonales. Además, en las longitudes se omiten los caminos de servicio, los caminos rurales (\textit{track}), las vías no clasificadas y las calles de convivencia. La razón es que una torre suele tener un acceso cartografiado con alguno de esos tipos. Si se contaran, la variable podría medir el camino que llega a la torre y no el entorno de la celda. Quedan las calles residenciales y las vías jerárquicas.
+Las 11 parroquias rodean el área urbana de Cuenca. Sin embargo, las radiobases periurbanas no se distribuyen de forma uniforme, sino que se concentran en la franja que rodea a la ciudad (Figura~\ref{fig:met_mapa_radiobases}). Por esta razón, se parte de la hipótesis de que el crecimiento urbano avanza desde la ciudad hacia las parroquias que la rodean. Este patrón describe la forma en que se extiende la población, y las operadoras lo consideran al ampliar su red. Por ello, se calcularon dos variables que miden la distancia de cada celda a la ciudad.
+
+La primera variable es la distancia al borde del área urbana. Debido a que las capas de la Etapa 1 no incluyen un límite urbano, este se obtuvo a partir de los límites parroquiales, de modo que el área urbana corresponde al hueco que dejan las 11 parroquias rurales a su alrededor.
+
+La segunda variable es la distancia al centro de Cuenca, que se tomó como el Parque Calderón. Ambas distancias se midieron en línea recta desde el centro de cada celda. La Figura~\ref{fig:met_contexto} presenta las dos distancias para la celda de ejemplo, que se encuentra a 2\,684~m del borde urbano y a 6\,258~m del centro.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/met_contexto_urbano.png}
+    \caption{Contexto urbano de la celda de ejemplo. El área urbana de Cuenca es el hueco que rodean las 11 parroquias. Las líneas marcan la distancia al borde urbano y al Parque Calderón. Fuente: elaboración propia.}
+    \label{fig:met_contexto}
+\end{figure}
+
+Los datos confirman la concentración descrita. La mitad de las celdas con radiobase se encuentra a menos de 1\,020~m del borde urbano, mientras que la mitad de todas las celdas de la zona se encuentra a menos de 2\,784~m. Es necesario aclarar que estas dos variables no describen una condición técnica del sitio, sino el patrón con el que las operadoras han ampliado su red. En consecuencia, el modelo tenderá a preferir las celdas cercanas a la ciudad.
 
 \subsubsection{Cobertura 4G de la celda}
 \label{subsec:met_cobertura_celda}
 
-La cobertura de cada operadora también se lleva a la celda, con el mismo método de la submalla de 10~m. Para cada operadora se asigna a cada subpíxel el mayor nivel de \gls{RSRP} de las bandas que lo cubren. Luego se calcula el porcentaje de subpíxeles de la celda en cada nivel. El déficit de una operadora es el porcentaje de subpíxeles con nivel bajo o sin cobertura.
+La cobertura de cada operadora también se calculó a nivel de celda a través del método de la submalla de 10~m. Para cada operadora, se asignó a cada subpíxel el mayor nivel de \gls{RSRP} de las zonas de cobertura por nivel que lo cubren, y a continuación se calculó el porcentaje de subpíxeles de la celda en cada nivel. El déficit de una operadora es el porcentaje de subpíxeles con nivel bajo o sin cobertura.
 
-Se calculan dos variables que cruzan las operadoras, subpíxel por subpíxel. La primera es el porcentaje de la celda donde las tres operadoras están en déficit al mismo tiempo. La segunda es el número promedio de operadoras con servicio, es decir, con señal media o alta. La Figura~\ref{fig:met_cobertura_celda} ilustra el cálculo con una celda cuyo déficit es de 100~\% en Claro, 36~\% en Movistar y 100~\% en CNT. Como Movistar da servicio en 64 subpíxeles y las otras dos no dan en ninguno, el promedio es de 0.64 operadoras y el déficit de las tres es de 36~\%.
+Además, se calcularon dos variables que cruzan las tres operadoras, subpíxel por subpíxel. La primera es el porcentaje de la celda donde las tres operadoras presentan déficit al mismo tiempo, y la segunda es el número promedio de operadoras con servicio, es decir, con señal media o alta.
+
+La Figura~\ref{fig:met_cobertura_celda} ilustra el cálculo con una celda cuyo déficit es de 100~\% en Claro, 36~\% en Movistar y 100~\% en CNT. Debido a que Movistar ofrece servicio en 64 subpíxeles y las otras dos operadoras en ninguno, el promedio es de 0.64 operadoras y el déficit de las tres es de 36~\%.
 
 \begin{figure}[!htb]
     \centering
@@ -465,84 +529,82 @@ Se calculan dos variables que cruzan las operadoras, subpíxel por subpíxel. La
     \label{fig:met_cobertura_celda}
 \end{figure}
 
-Estas variables no se usan para predecir. La señal es fuerte junto a una radiobase porque la radiobase está ahí. Si el modelo las viera, aprendería que donde hay señal alta hay torre, lo cual es cierto pero no ayuda a encontrar sitios nuevos. Este problema se conoce como fuga de información (\textit{data leakage}). En una prueba preliminar, al agregar la cobertura como predictora, el \gls{AUC} del modelo subió de 0.83 a 0.985. Esa mejora no refleja una mejor capacidad de predicción, sino la respuesta escondida en la variable.
+Es importante indicar que estas variables no se emplean para predecir. La señal es fuerte junto a una radiobase precisamente porque la radiobase se encuentra ahí. Si el modelo las considerara, aprendería que donde existe señal alta existe una torre, lo cual es cierto pero no ayuda a encontrar sitios nuevos. Este problema se conoce como fuga de información (\textit{data leakage}).
 
-Por esa razón la cobertura se reserva para el filtro final. Una celda solo puede ser un sitio recomendado si el déficit de las tres operadoras es de al menos 50~\% y si está a más de 1~km de una radiobase existente. La primera condición usa las variables de este apartado y la segunda usa la distancia a la radiobase más cercana, que se explica en la Sección~\ref{subsec:met_etiquetado}.
+En una prueba preliminar, al agregar la cobertura como variable predictora, el \gls{AUC} del modelo aumentó de 0.85 a 0.985. Dicha mejora no refleja una mejor capacidad de predicción, sino la respuesta oculta en la variable. Por esta razón, la cobertura se reserva para el filtro final. Una celda solo puede ser un sitio recomendado si el déficit de la operadora es de al menos 50~\% y si se encuentra a más de 1~km de una radiobase existente de dicha operadora. La primera condición emplea las variables de esta sección, mientras que la segunda emplea la distancia a la radiobase más cercana, que se explica en la Sección~\ref{subsec:met_etiquetado}.
 
 \subsubsection{Resumen de las variables}
 \label{subsec:met_resumen_variables}
 
-La Tabla~\ref{tab:met_variables} reúne las 40 variables candidatas que se calculan para cada celda. Están agrupadas por tema e indican cómo se obtienen y sobre qué ventana o radio. La última columna marca las 10 que usa el modelo final, que se eligen en la Sección~\ref{subsec:met_seleccion}. Se descartaron de antemano la cobertura \gls{4G} y la distancia a la radiobase más cercana, por la fuga de información que producen. También se descartaron la distancia al área urbana y al centro de Cuenca, porque no se consideran un criterio para ubicar una radiobase.
+La Tabla~\ref{tab:met_variables} reúne las 33 variables candidatas que se calcularon para cada celda, agrupadas por tema, junto con su forma de cálculo y la ventana o radio que emplean. Cabe destacar que la tabla no incluye la cobertura \gls{4G} ni la distancia a la radiobase más cercana, debido a la fuga de información que producen.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{2.3cm} c}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.6cm}}
     \caption{Variables candidatas de la tabla de entrenamiento. Fuente: elaboración propia.}
     \label{tab:met_variables} \\
     \toprule
-    Grupo & Variable & Cálculo & Ventana o radio & Final \\
+    Grupo & Variable & Cálculo & Ventana o radio \\
     \midrule
     \endfirsthead
     \toprule
-    Grupo & Variable & Cálculo & Ventana o radio & Final \\
+    Grupo & Variable & Cálculo & Ventana o radio \\
     \midrule
     \endhead
     \midrule
-    \multicolumn{5}{r}{Continúa en la página siguiente} \\
+    \multicolumn{4}{r}{Continúa en la página siguiente} \\
     \endfoot
     \bottomrule
     \endlastfoot
-    Relieve & Altitud media, máxima y mínima & Estadístico de los 100 subpíxeles & Celda & \\
-    & Desnivel de la celda & Máxima menos mínima & Celda & \\
-    & Pendiente media y máxima & Diferencias centrales en el \acrshort{DEM} & Celda & \\
-    & Pendiente media a 500~m & Promedio de la pendiente & 990~m & $\bullet$ \\
-    & Terreno plano a 500~m & Porcentaje con pendiente menor que 10° & 990~m & \\
-    & \acrshort{TPI} a 300~m & Altitud menos la media de la ventana & 630~m & \\
-    & \acrshort{TPI} a 1000~m & Altitud menos la media de la ventana & 2010~m & $\bullet$ \\
-    & \acrshort{TPI} a 3000~m & Altitud menos la media de la ventana & 6030~m & \\
-    & Prominencia a 2~km & Altitud menos el mínimo de la ventana & 4020~m & $\bullet$ \\
-    & Distancia bajo la cumbre a 2~km & Máximo de la ventana menos la altitud & 4020~m & $\bullet$ \\
-    & Rugosidad & Desviación estándar de la altitud & 330~m & \\
+    Relieve & Altitud media, máxima y mínima & Estadístico de los 100 subpíxeles & Celda \\
+    & Desnivel de la celda & Máxima menos mínima & Celda \\
+    & Pendiente media y máxima & Diferencias centrales en el \acrshort{DEM} & Celda \\
+    & \acrshort{TPI} a 300~m & Altitud menos la media de la ventana & 630~m \\
+    & \acrshort{TPI} a 1000~m & Altitud menos la media de la ventana & 2010~m \\
+    & Prominencia a 2~km & Altitud menos el mínimo de la ventana & 4020~m \\
+    & Distancia bajo la cumbre a 2~km & Máximo de la ventana menos la altitud & 4020~m \\
+    & Rugosidad & Desviación estándar de la altitud & 330~m \\
     \midrule
-    Visibilidad & Área visible & Celdas visibles por 0.01~km$^2$ & 8~km & \\
-    & Población visible & Población de las celdas visibles & 8~km & \\
-    & Fracción de población visible & Población visible entre población a 5~km & 8~km & \\
+    Visibilidad & Área visible & Celdas visibles por 0.01~km$^2$ & 8~km \\
+    & Población visible & Población de las celdas visibles & 8~km \\
     \midrule
-    Población & Población de la celda & Voronoi de los barrios & Celda & $\bullet$ \\
-    & Densidad de la celda & Población entre 0.01~km$^2$ & Celda & \\
-    & Población a 1~km & Suma de la población de las celdas & 1~km & \\
-    & Población a 2~km & Suma de la población de las celdas & 2~km & $\bullet$ \\
-    & Población a 5~km & Suma de la población de las celdas & 5~km & $\bullet$ \\
-    & Distancia al barrio más cercano & Línea recta al punto del barrio & Toda la zona & \\
+    Población & Población de la celda & Voronoi de los barrios & Celda \\
+    & Densidad de la celda & Población entre 0.01~km$^2$ & Celda \\
+    & Población a 1, 2 y 5~km & Suma de la población de las celdas & 1, 2 y 5~km \\
+    & Distancia al barrio más cercano & Línea recta al punto del barrio & Toda la zona \\
     \midrule
-    \acrshort{PoI} & Distancia al \acrshort{PoI} más cercano & Línea recta & Toda la zona & \\
-    & Número de \acrshort{PoI} & Conteo en un círculo & 500~m, 1 y 2~km & \\
-    & Número de \acrshort{PoI} por categoría & Conteo de seis categorías & 1~km & \\
+    \acrshort{PoI} & Distancia al \acrshort{PoI} más cercano & Línea recta & Toda la zona \\
+    & Número de \acrshort{PoI} a 500~m y 2~km & Conteo en un círculo & 500~m y 2~km \\
+    & Número de \acrshort{PoI} a 1~km & Conteo en un círculo & 1~km \\
+    & \acrshort{PoI} de educación, salud y recreación & Conteo por categoría & 1~km \\
+    & \acrshort{PoI} de comercio, culto y servicios públicos & Conteo por categoría & 1~km \\
     \midrule
-    Hidrografía & Distancia al cauce más cercano & Línea recta a ríos y quebradas & Toda la zona & \\
-    & Cuerpo de agua & Porcentaje de la celda & Celda & \\
+    Hidrografía & Distancia al cauce más cercano & Línea recta a ríos y quebradas & Toda la zona \\
+    & Cuerpo de agua & Porcentaje de la celda & Celda \\
     \midrule
-    Vías & Distancia a la vía y a la vía arterial & Línea recta a la vía más cercana & Toda la zona & \\
-    & Longitud de vías & Metros de vía en un círculo & 500~m, 1 y 2~km & $\bullet$ \\
+    Contexto urbano & Distancia al área urbana & Línea recta al borde del hueco urbano & Toda la zona \\
+    & Distancia al centro de Cuenca & Línea recta al Parque Calderón & Toda la zona \\
 \end{longtable}}
 
 \subsubsection{Etiquetado de las celdas}
 \label{subsec:met_etiquetado}
 
-La etiqueta responde una sola pregunta. ¿Hay una radiobase en esta celda? Se construye únicamente con las ubicaciones de las radiobases \gls{LTE} de la Etapa 1. No intervienen pesos ni umbrales fijados por una persona. Así, el modelo aprende cómo deciden las operadoras y no repite una regla propia.
+La etiqueta de cada celda indica si existe una radiobase en ella. Esta etiqueta se construyó únicamente a partir de las ubicaciones de las radiobases \gls{LTE} obtenidas en la Etapa 1. De esta forma, el modelo aprende cómo deciden las operadoras y no repite una regla propia.
 
-Cada radiobase se asigna a la celda que contiene sus coordenadas. En la zona de estudio hay 55 radiobases y 40 celdas con al menos una. Dos radiobases caen en celdas fuera de la malla, por lo que la tabla registra 53. Cuando varias operadoras comparten un predio, sus estructuras caen en la misma celda y la celda cuenta una sola vez.
+Cada radiobase se asignó a la celda que contiene sus coordenadas. En la zona de estudio existen 55 radiobases, distribuidas en 40 celdas con al menos una. Sin embargo, dos radiobases se encuentran en celdas fuera de la malla, por lo que la tabla registra 53. Cuando varias operadoras comparten un predio, sus estructuras se encuentran en la misma celda, y dicha celda se cuenta una sola vez.
 
-Una radiobase no es un punto exacto, porque sus coordenadas tienen un error de unos 30~m. Por eso se usan tres clases de celdas, como muestra la Figura~\ref{fig:met_etiquetado}a.
+Una radiobase no es un punto exacto, ya que sus coordenadas presentan un error de aproximadamente 30~m. Por esta razón, se definieron tres clases de celdas, como muestra la Figura~\ref{fig:met_etiquetado}a.
 
 \begin{enumerate}
-    \item Son positivas (etiqueta 1) las celdas cuyo centro está a 250~m o menos del centro de una celda con radiobase. Son 689.
-    \item Son pseudo-ausencias (etiqueta 0) las celdas cuyo centro está a más de 500~m de toda radiobase. Son 22\,449. La distancia incluye las radiobases fuera de la zona, que son las de la ciudad y las de las parroquias vecinas.
-    \item Las 1\,931 celdas restantes, entre 250 y 500~m, quedan sin etiqueta y no se usan en el entrenamiento.
+    \item Las celdas positivas (etiqueta 1) son aquellas cuyo centro se encuentra a 250~m o menos del centro de una celda con radiobase. En total, son 689.
+    \item Las pseudo-ausencias (etiqueta 0) son las celdas cuyo centro se encuentra a más de 500~m de toda radiobase. En total, son 22\,449. Esta distancia considera también las radiobases fuera de la zona de estudio.
+    \item Las 1\,931 celdas restantes, ubicadas entre 250 y 500~m, quedan sin etiqueta y no se emplean en el entrenamiento.
 \end{enumerate}
 
-Una pseudo-ausencia no es una celda donde no se pueda instalar una radiobase. Solo es una celda donde todavía no hay una. Esta situación se conoce como aprendizaje con datos positivos y no etiquetados (Sección~\ref{subsec:pu_learning}). Las celdas sin etiqueta del anillo intermedio se dejan fuera porque estar cerca de una torre sin tenerla no prueba que el sitio sea malo. Los valores de 250 y 500~m se escogieron tras comparar alternativas en simulaciones previas.
+Es importante indicar que una pseudo-ausencia no es una celda donde no se pueda instalar una radiobase, sino una celda donde todavía no existe una. Esta situación se conoce como aprendizaje con datos positivos y no etiquetados (Sección~\ref{subsec:pu_learning}). Las celdas sin etiqueta del anillo intermedio se excluyen debido a que, si se marcaran como pseudo-ausencias, el modelo vería dos celdas casi iguales con etiquetas opuestas y no podría distinguirlas. Los valores de 250 y 500~m se escogieron tras comparar varias alternativas en simulaciones previas.
 
-Hay 689 positivos frente a 22\,449 pseudo-ausencias. Si se entrenara con todo, el modelo acertaría casi siempre diciendo que no hay radiobase. Por eso cada bosque ve todos los positivos y una muestra al azar de pseudo-ausencias del mismo tamaño, como muestra la Figura~\ref{fig:met_etiquetado}b. Cada bosque usa un sorteo distinto y luego se promedian. Este procedimiento dio los mejores modelos en el estudio de pseudo-ausencias ya citado \cite{barbetmassin2012}. La distancia a la radiobase más cercana solo sirve para definir las pseudo-ausencias y el filtro final. Si fuera un predictor, produciría una fuga directa de información.
+Por otra parte, existen 689 positivos frente a 22\,449 pseudo-ausencias. Si se entrenara con todas las celdas, el modelo acertaría casi siempre al indicar que no existe una radiobase. Para evitarlo, cada bosque emplea todos los positivos y una muestra aleatoria de pseudo-ausencias del mismo tamaño, como muestra la Figura~\ref{fig:met_etiquetado}b. Cada bosque emplea un sorteo distinto, y sus resultados se promedian. Este procedimiento dio los mejores modelos en el estudio sobre pseudo-ausencias \cite{barbetmassin2012}.
+
+Finalmente, la distancia a la radiobase más cercana solo se emplea para definir las pseudo-ausencias y para el filtro final, ya que, como variable predictora, produciría una fuga directa de información.
 
 \begin{figure}[!htb]
     \centering
@@ -554,79 +616,86 @@ Hay 689 positivos frente a 22\,449 pseudo-ausencias. Si se entrenara con todo, e
 \subsubsection{Partición espacial en bloques de 2 km}
 \label{subsec:met_particion}
 
-Para saber si el modelo sirve, hay que preguntarle por celdas que nunca vio. El problema es que las celdas vecinas son casi idénticas, porque comparten altitud, pendiente, población y puntos de interés. Si una celda está en el entrenamiento y su vecina en la prueba, el modelo acierta por memoria de lugar y el resultado queda inflado \cite{roberts2017}. Además, las celdas vecinas de una radiobase también son positivas.
+Para evaluar si el modelo es útil, es necesario consultarlo sobre celdas que no empleó en el entrenamiento. Sin embargo, las celdas vecinas son casi idénticas, ya que comparten altitud, pendiente, población y puntos de interés. Si una celda forma parte del entrenamiento y su vecina de la prueba, el modelo acierta por memoria y el resultado queda sobreestimado \cite{roberts2017}. Además, las celdas vecinas de una radiobase también son positivas.
 
-La Figura~\ref{fig:met_particion_azar} compara dos formas de separar las celdas. En la parte (a) se asignan celdas sueltas a la prueba. Todas las celdas de prueba tienen una vecina de entrenamiento a 150~m o menos. En la parte (b) se asignan bloques completos de 2~km por 2~km. Solo el 14~\% de las celdas de prueba tiene una vecina de entrenamiento, y son las del borde del bloque. Así se imita el uso real, en el que el modelo recomienda sitios en zonas que no conoce.
+La Figura~\ref{fig:met_particion_azar} compara dos formas de separar las celdas. En la parte (a), se asignan celdas sueltas a la prueba, y todas las celdas de prueba tienen una vecina de entrenamiento a 150~m o menos. En cambio, en la parte (b) se asignan bloques completos de 2~km por 2~km, y solo el 14~\% de las celdas de prueba, que corresponden a las del borde del bloque, tiene una vecina en el entrenamiento. De esta forma, se reproduce el uso real del modelo, en el cual se recomiendan sitios en zonas que no conoce.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_particion_azar_bloques.png}
-    \caption{Comparación entre pliegues de celdas sueltas y de bloques de 2~km, en una ventana de 6~km por 6~km. Las líneas grises marcan los bloques. El porcentaje corresponde a toda la zona de estudio. Fuente: elaboración propia.}
+    \caption{Dos formas de separar las celdas. (a) Celdas sueltas. (b) Bloques de 2~km, marcados con líneas grises. El porcentaje corresponde a toda la zona de estudio. Fuente: elaboración propia.}
     \label{fig:met_particion_azar}
 \end{figure}
 
-Cada celda recibe el nombre del bloque que la contiene. El nombre sale de dividir sus coordenadas \gls{UTM} entre 2000~m y redondear hacia abajo. Por eso los números son grandes. La celda de ejemplo pertenece al bloque 363\_4837. La zona tiene 110 bloques con celdas, porque su forma es irregular y muchos cuadrados del rectángulo que la encierra quedan vacíos. El tamaño de 2~km es mayor que el alcance de la mayoría de las variables locales. Algunas, como la prominencia, la población a 5~km y la visibilidad, tienen un alcance mayor, por lo que la separación no es total.
+Cada celda recibe el nombre del bloque que la contiene. Dicho nombre se obtiene al dividir sus coordenadas \gls{UTM} entre 2000~m y redondear hacia abajo, razón por la cual los números son grandes. Así, la celda de ejemplo pertenece al bloque 363\_4837, cuya esquina inferior izquierda se encuentra en las coordenadas de 726~km al este y 9\,674~km al norte (Figura~\ref{fig:met_particion_azar}b). La zona contiene 110 bloques con celdas, ya que su forma es irregular y muchos cuadrados del rectángulo que la encierra quedan vacíos.
 
-Los bloques se sortean entre cinco pliegues (\textit{folds}). Un pliegue es un grupo de bloques que se reserva como examen en una ronda. En cada ronda se elige un pliegue como prueba y los otros cuatro se usan para entrenar. Así, cada celda recibe una calificación de un modelo que no vio su bloque. La Figura~\ref{fig:met_rondas} muestra las cinco rondas.
+El tamaño de 2~km resulta de un compromiso entre dos efectos. Por un lado, un bloque mayor aísla mejor la prueba, ya que reduce las celdas de prueba con una vecina en el entrenamiento. Sin embargo, un bloque mayor deja menos bloques, y algunos pliegues pueden quedar con muy pocas radiobases, lo cual vuelve inestable el \gls{AUC}. Para comprobarlo, se compararon bloques de 1 a 5~km. Al pasar de 1 a 2~km, las celdas de prueba con una vecina de entrenamiento bajan de 29~\% a 15~\%. En cambio, los bloques mayores apenas mejoran este valor, con 10~\% a 3~km y 7~\% a 5~km, y desde 3~km aparecen pliegues sin ninguna radiobase.
+
+Además, la mayoría de las variables locales se calcula hasta 1~km de la celda, que es la distancia entre el centro y el borde de un bloque de 2~km. No obstante, algunas variables, como la prominencia, la población a 5~km y la visibilidad, tienen un alcance mayor, por lo que la separación no es total.
+
+Los bloques se sortearon entre cinco pliegues (\textit{folds}). Un pliegue es un grupo de bloques que sale a prueba al mismo tiempo. La Figura~\ref{fig:met_particion_rondas}a muestra este sorteo. Cada color es un pliegue, y sus bloques quedan repartidos por toda la zona. La validación se hace en cinco rondas. En cada ronda se tapa un pliegue y el modelo se entrena con los otros cuatro. Luego, ese modelo califica las celdas del pliegue tapado.
+
+La Figura~\ref{fig:met_particion_rondas}b muestra que cada pliegue pasa una sola vez por la prueba. Así, al final de las cinco rondas, cada celda tiene una calificación de un modelo que no vio su bloque.
 
 \begin{figure}[!htb]
     \centering
-    \begin{tikzpicture}[x=1.15cm, y=0.62cm, font=\footnotesize]
-        \definecolor{rondaPrueba}{RGB}{192,57,43}
-        \definecolor{rondaEntrena}{RGB}{217,217,217}
-        \node at (3,1.1) {Pliegue};
-        \foreach \c in {1,...,5} {
-            \node at (\c,0.2) {\c};
-        }
-        \foreach \r in {1,...,5} {
-            \node[anchor=east] at (0.45,-\r) {Ronda \r};
-            \foreach \c in {1,...,5} {
-                \ifnum\r=\c
-                    \fill[rondaPrueba] (\c-0.45,-\r-0.3) rectangle (\c+0.45,-\r+0.3);
-                \else
-                    \fill[rondaEntrena] (\c-0.45,-\r-0.3) rectangle (\c+0.45,-\r+0.3);
-                \fi
-            }
-        }
-        \fill[rondaPrueba] (6.2,-1.3) rectangle (6.7,-0.7);
-        \node[anchor=west] at (6.8,-1) {prueba};
-        \fill[rondaEntrena] (6.2,-2.3) rectangle (6.7,-1.7);
-        \node[anchor=west] at (6.8,-2) {entrenamiento};
-    \end{tikzpicture}
-    \caption{Cinco rondas de validación. En cada ronda un pliegue se reserva como prueba y los otros cuatro entrenan el modelo. Fuente: elaboración propia.}
-    \label{fig:met_rondas}
+    \includegraphics[width=\textwidth]{fig/met_particion_rondas.png}
+    \caption{Validación por bloques. (a) Sorteo de los 110 bloques de 2~km en cinco pliegues, en el primero de los cuatro repartos. (b) Las cinco rondas. En cada ronda un pliegue es la prueba, su franja de 500~m queda fuera y el resto entrena el modelo. El punto negro marca la celda de ejemplo. Fuente: elaboración propia.}
+    \label{fig:met_particion_rondas}
 \end{figure}
 
-El resultado depende en parte del sorteo de los bloques. Por eso el reparto se repite cuatro veces con semillas distintas. Además, en cada ronda se borra la etiqueta de todas las celdas a 500~m o menos del pliegue de prueba. Esta franja evita que una radiobase justo al otro lado del borde de un bloque deje vecinas positivas en el entrenamiento \cite{roberts2017}. La Figura~\ref{fig:met_particion_pliegues} muestra el reparto de los 110 bloques y una ronda con su franja.
+Tapar el bloque no basta. Una radiobase puede quedar justo al otro lado del borde de un bloque de prueba. Sus celdas vecinas serían positivas en el entrenamiento y le darían al modelo una pista de la respuesta. Por esta razón, en cada ronda se borró la etiqueta de las celdas ubicadas a 500~m o menos del pliegue de prueba \cite{roberts2017}. Estas celdas no entrenan ni se califican en esa ronda.
+
+La Figura~\ref{fig:met_particion_pliegues}a muestra la ronda 1 de cerca, alrededor del bloque 363\_4837. Este bloque es parte de la prueba y la franja gris lo rodea. En esa ronda, 5\,261 celdas fueron de prueba y 3\,909 quedaron en la franja.
+
+El sorteo de la Figura~\ref{fig:met_particion_rondas}a es solo uno de muchos posibles. Con otro sorteo, cada bloque tendría otros vecinos en el entrenamiento y su calificación podría cambiar. Por esta razón, el reparto se repitió cuatro veces con semillas distintas. La Figura~\ref{fig:met_particion_pliegues}b muestra el bloque de ejemplo en los cuatro repartos. Este bloque cae en los pliegues 1, 4, 5 y 5, y en cada reparto lo rodean bloques de entrenamiento distintos. Así, cada celda recibe cuatro calificaciones y el resultado no depende de un solo sorteo.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_particion_pliegues.png}
-    \caption{Partición espacial. (a) Reparto de los 110 bloques de 2~km en cinco pliegues, en uno de los cuatro repartos. (b) Una ronda de validación, con el pliegue de prueba, la franja de 500~m y las celdas de entrenamiento por clase. Fuente: elaboración propia.}
+    \caption{Franja de exclusión y repetición del reparto. (a) Ronda 1 vista de cerca, con el bloque 363\_4837 en la prueba, la franja de 500~m y las celdas de entrenamiento por clase. (b) Pliegue que recibe el bloque de ejemplo en cada uno de los cuatro repartos. Fuente: elaboración propia.}
     \label{fig:met_particion_pliegues}
 \end{figure}
 
-En cada ronda del modelo final se entrenan 10 bosques con las celdas de entrenamiento. Cada uno ve todos los positivos y un sorteo distinto de pseudo-ausencias. La probabilidad final de una celda es el promedio de los 40 bosques que la calificaron sin haber visto su bloque, que son 10 por cada uno de los cuatro repartos. Esta evaluación se usa para elegir las variables en la sección siguiente y para entrenar el modelo en la Sección~\ref{sec:met_modelo}.
+En cada ronda del modelo final, se entrenan 10 bosques con las celdas de entrenamiento, cada uno con todos los positivos y un sorteo distinto de pseudo-ausencias. La probabilidad final de una celda es el promedio de los 40 bosques que la calificaron sin haber empleado su bloque, es decir, 10 por cada uno de los cuatro repartos. Esta evaluación se emplea para medir el desempeño del modelo final en la Sección~\ref{sec:met_modelo}. Por otra parte, la selección de variables emplea una versión simplificada de la misma partición, la cual se describe en la Sección~\ref{subsec:met_seleccion}.
 
 \subsubsection{Selección de variables}
 \label{subsec:met_seleccion}
 
-La tabla tiene 40 variables candidatas, y muchas miden cosas parecidas. Por ejemplo, la rugosidad, la pendiente y el desnivel están muy correlacionadas, y las tres poblaciones por radio también. Incluirlas todas complica el modelo sin mejorar su capacidad de predecir. Por eso se eligen las variables con la eliminación hacia atrás guiada por la importancia de Gini, que se explicó en la Sección~\ref{subsec:seleccion_variables}.
+La Tabla~\ref{tab:met_variables} contiene 33 variables candidatas, y muchas de ellas miden aspectos similares. Por ejemplo, la rugosidad, la pendiente y el desnivel describen la irregularidad del terreno, y las poblaciones por radio también son similares entre sí. Incluirlas todas aumenta la complejidad del modelo sin mejorar su capacidad de predicción. Además, con solo 40 celdas con radiobase, una variable sin información puede parecer útil por azar. En consecuencia, se conservaron únicamente las variables cuya importancia supera a la del ruido puro.
 
-El procedimiento parte de las 40 variables. En cada paso se entrena el modelo con la partición espacial de la sección anterior y se mide el \gls{AUC} fuera de bloque. Para acelerar el proceso, en esta etapa se usan 3 bosques por ronda en lugar de 10. Luego se mide la importancia de Gini de cada variable y se elimina la de menor valor. Se repite hasta quedar con cuatro variables. En el primer paso se agrega además una variable de control formada por números aleatorios. Su importancia fue de 0.28~\%. Las dos primeras variables eliminadas tenían una importancia igual o menor, con 0.0~\% y 0.27~\%. Eran el porcentaje de cuerpo de agua y el número de servicios públicos a 1~km.
+La medida empleada es la importancia por permutación, explicada en la Sección~\ref{subsec:seleccion_variables}. El \gls{RF} también entrega otra medida, la importancia de Gini. Esta suma cuánto reduce cada variable la impureza en las divisiones de los árboles ya entrenados. No se empleó porque favorece a las variables continuas con muchos valores distintos, aunque no ayuden a predecir \cite{strobl2007}. En cambio, la permutación mide cuánto empeora el modelo, en celdas no empleadas en el entrenamiento, cuando se mezcla aleatoriamente una variable.
 
-La Figura~\ref{fig:met_seleccion}a muestra la trayectoria. El \gls{AUC} se mantiene cerca de 0.82 mientras se eliminan variables, llega a su máximo de 0.834 con 10 y cae con menos. La diferencia con el conjunto completo es pequeña frente a la variación entre repartos, que es de 0.02 a 0.03. Aun así, el conjunto de 10 variables es más simple y obtiene el mayor \gls{AUC}, por lo que se conserva. Con 10 variables, la captura del 10~\% superior es de 37.5~\%, es decir, la proporción de celdas con radiobase que el modelo ubica en el 10~\% de celdas con mayor probabilidad.
+A las 33 variables candidatas se agregó una variable de control, que consiste en una columna de números aleatorios con distribución normal \cite{guyon2003}. Por construcción, esta variable no tiene relación con la presencia de una radiobase, por lo que su importancia representa el nivel que alcanza el ruido puro y sirve como umbral.
+
+Las celdas se repartieron en cinco pliegues de bloques de 2~km, con un solo sorteo y sin la franja de 500~m descrita en la Sección~\ref{subsec:met_particion}. En cada ronda, se entrenó un ensamble de 10 bosques con los otros cuatro pliegues, donde cada bosque tiene 300 árboles y exige al menos 5 celdas por hoja.
+
+En el pliegue de prueba, se calculó el \gls{AUC} con las celdas con radiobase frente a las pseudo-ausencias. A continuación, se mezcló aleatoriamente una variable en dichas celdas y se volvió a calcular el \gls{AUC}. La importancia es la caída del \gls{AUC}, según la Ecuación~\eqref{eq:importancia_permutacion}. Cada variable se mezcla cinco veces en cada uno de los cinco pliegues, lo que da 25 medidas, y su importancia es el promedio de dichas medidas.
+
+Una variable se conservó si su importancia media supera a la de la variable de control más una desviación estándar. La variable de control obtuvo una caída media de 0.03 puntos porcentuales de \gls{AUC}, con una desviación de 0.17 puntos, por lo que el umbral queda en 0.20 puntos. De esta forma, tanto el número de variables como las variables conservadas quedan definidos por los datos y no por un criterio arbitrario.
+
+La Figura~\ref{fig:met_seleccion} presenta el resultado. Las barras rellenas corresponden a las 21 variables que superan el umbral, mientras que las vacías corresponden a las 12 que se descartaron. Por otra parte, las barras grises horizontales muestran la desviación entre las 25 medidas. Esta desviación es grande debido a que cada pliegue de prueba contiene pocas celdas con radiobase, aproximadamente ocho, razón por la cual la regla emplea el promedio y no una sola medida.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_seleccion_variables.png}
-    \caption{Selección de variables por eliminación hacia atrás. (a) \acrshort{AUC} fuera de bloque (con su desviación entre repartos) y captura del 10~\% superior según el número de variables. (b) Importancia de Gini de las 10 variables elegidas. Fuente: elaboración propia.}
+    \caption{Importancia por permutación de las 33 variables candidatas y de la variable de control, medida como la caída del \acrshort{AUC} fuera de bloque. Las barras rellenas son las variables que se conservan. Fuente: elaboración propia.}
     \label{fig:met_seleccion}
 \end{figure}
 
-La Figura~\ref{fig:met_seleccion}b muestra las 10 variables elegidas. Cuatro describen el relieve, que son el \gls{TPI} a 1000~m, la prominencia, la distancia bajo la cumbre y la pendiente media a 500~m. Tres describen la población, a nivel de celda y a 2 y 5~km. Las tres restantes son las longitudes de vías a 500~m, 1 y 2~km. Estas últimas suman 52.7~\% de la importancia. Como una radiobase suele tener un camino de acceso, se adoptó la variante de vías que omite los caminos de servicio, para que la variable no mida ese acceso.
+Las 21 variables conservadas cubren todos los grupos. Del relieve se conservan seis, que son la altitud media, la máxima y la mínima, el \gls{TPI} a 300~m y a 1000~m, y la distancia bajo la cumbre. De la visibilidad se conservan el área y la población visibles, y de la población, sus seis variables. En cuanto a los \gls{PoI}, se conservan cuatro, que son el número de puntos a 1~km y los de educación, salud y recreación. Finalmente, de la hidrografía se conserva la distancia al cauce, y del contexto urbano, las dos distancias.
 
-Con las 10 variables y la etiqueta de la Sección~\ref{subsec:met_etiquetado}, queda lista la tabla de entrenamiento. Tiene una fila por cada una de las 25\,069 celdas de 100~m y sirve de entrada a la Etapa 3. Su diseño y su evaluación se describen en la Sección~\ref{sec:met_modelo}.
+Las variables más importantes son la distancia al área urbana, con 3.4 puntos, el área visible, con 1.9 puntos, y la distancia al centro de Cuenca, con 1.6 puntos. Este resultado coincide con lo observado en la Sección~\ref{subsec:met_contexto}, es decir, las operadoras han ubicado sus radiobases periurbanas cerca de la ciudad y en sitios con amplia visibilidad del territorio.
+
+Las 12 variables descartadas son de tres tipos. El primer tipo corresponde a variables cuya información probablemente ya está contenida en otras. Es el caso de la pendiente media y la máxima, el desnivel y la rugosidad, que describen el relieve local al igual que el \gls{TPI} y la altitud. También es el caso del número de \gls{PoI} a 500~m y a 2~km y de la distancia al \gls{PoI} más cercano, que son similares al conteo a 1~km.
+
+El segundo tipo son las categorías de \gls{PoI} de comercio, culto y servicios públicos, que no muestran relación con la ubicación de las radiobases. Finalmente, el tercer tipo es el cuerpo de agua, cuya importancia es nula debido a que solo 76 celdas contienen agua y ninguna de ellas tiene una radiobase.
+
+En el caso de la prominencia, cabe destacar que presenta la sexta importancia de Gini más alta de las 34 columnas, pero su importancia por permutación es negativa. Es decir, el modelo la emplea con frecuencia para dividir los nodos, pero mezclarla no lo empeora en celdas nuevas. Este caso ilustra el sesgo de la importancia de Gini descrito en la Sección~\ref{subsec:seleccion_variables}.
+
+Por otra parte, la reducción de variables no empeora el modelo. Con las 33 candidatas, el \gls{AUC} de la validación por bloques es de $0.821 \pm 0.019$ en cinco sorteos distintos de los bloques, mientras que con las 21 conservadas es de $0.827 \pm 0.018$. Esta diferencia es menor que la variación entre sorteos, por lo que el modelo con 21 variables predice de forma similar y es más simple.
+
+Finalmente, con las 21 variables y la etiqueta descrita en la Sección~\ref{subsec:met_etiquetado}, queda lista la tabla de entrenamiento. Dicha tabla tiene una fila por cada una de las 25\,069 celdas de 100~m y se emplea para entrenar el modelo de la Etapa 3, cuyo diseño y evaluación se describen en la Sección~\ref{sec:met_modelo}.
 
 \section{Etapa 3: Modelo predictivo \textit{Random Forest}}
 \label{sec:met_modelo}

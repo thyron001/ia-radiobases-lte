@@ -36,7 +36,7 @@ def main():
         ax.set_ylim(miny - 200, maxy + 200)
         ax.set_aspect("equal")
         limpiar(ax)
-        ax.set_title(NOMBRE_OP[op], fontsize=11.4, fontweight="bold", color=OPER[op], pad=3)
+        ax.set_title(NOMBRE_OP[op], fontsize=11.4, fontweight="bold", color=OPER[op], pad=9)
     barra_escala(axs[0], 2000, "2 km", x=0.05, y=0.02)
     manijas = [Patch(facecolor=NIVEL_COLOR[n], label=NIVEL_NOMBRE[n]) for n in (3, 2, 1)]
     manijas += [Patch(facecolor=GRIS_FONDO, edgecolor=GRIS_CLARO, label="Sin cobertura (< −140 dBm)"),

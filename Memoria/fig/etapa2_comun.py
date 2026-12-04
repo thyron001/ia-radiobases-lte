@@ -68,7 +68,7 @@ def guardar(fig, nombre):
 
 def titulo(ax, letra, texto, **kw):
     """Rótulo de panel y título en una sola línea, alineado a la izquierda: (a) texto."""
-    ax.set_title(f"({letra}) {texto}", loc="left", fontsize=10, pad=3, **kw)
+    ax.set_title(f"({letra}) {texto}", loc="left", fontsize=10, pad=9, **kw)
 
 
 def limpiar(ax):

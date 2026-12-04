@@ -1,8 +1,8 @@
-"""Figuras de población, entorno (PoI, barrios, hidrografía, vías) y cobertura 4G de una celda. Sección 4.3.
+"""Figuras de población, entorno (PoI, barrios, hidrografía), contexto urbano y cobertura 4G de una celda. Sección 4.3.
 
 Todas usan la celda 19179 (centro parroquial de El Valle), salvo la de cobertura (celda 16004, con
 déficit distinto en cada operadora). Cada cálculo se compara con el CSV.
-Salidas: met_poblacion.png, met_entorno_celda.png, met_cobertura_celda.png
+Salidas: met_poblacion.png, met_entorno_celda.png, met_contexto_urbano.png, met_cobertura_celda.png
 """
 import geopandas as gpd
 import numpy as np
@@ -101,11 +101,8 @@ def entorno(df, cel):
     barrios = gpd.read_file(BARRIOS, layer="barrios").to_crs(CRS)
     lineas = gpd.read_file(HIDRO, layer="lineas").to_crs(CRS)
     agua = gpd.read_file(HIDRO, layer="poligonos").to_crs(CRS)
-    vias = gpd.read_file(VIAS, layer="vias").to_crs(CRS)
-    ds5 = pd.read_csv(DATASET5, encoding="utf-8-sig", low_memory=False)
-    c5 = ds5.loc[ds5.id_celda == ID_CELDA].iloc[0]
 
-    fig = nueva_fig(4.0)
+    fig = nueva_fig(4.25)
     gs = fig.add_gridspec(1, 2)
     mitad = 2250
     ventana = box(cx - mitad, cy - mitad, cx + mitad, cy + mitad)
@@ -146,50 +143,75 @@ def entorno(df, cel):
     ax.text(0.98, 0.02, f"{n[0]} puntos a 500 m\n{n[1]} puntos a 1 km\n{n[2]} puntos a 2 km", transform=ax.transAxes,
             fontsize=9.0, ha="right", va="bottom", linespacing=1.3, bbox=dict(fc="white", ec=GRIS_CLARO, lw=0.5, pad=2.5), zorder=9)
 
-    # (b) cauces y vías
+    # (b) hidrografía
     ax = fig.add_subplot(gs[1])
     ax.add_patch(Rectangle((cx - mitad, cy - mitad), 2 * mitad, 2 * mitad, fc=GRIS_FONDO, ec="none", zorder=0))
     agua[agua.intersects(ventana)].plot(ax=ax, color="#BFD7EA", zorder=1, edgecolor="none")
-    lv = vias[vias.intersects(ventana)].copy()
-    lv["hw"] = lv.highway.astype(str).str.strip("[]'").str.split("'").str[0]
-    NO_VEH = {"footway", "path", "steps", "pedestrian", "cycleway", "bridleway", "ladder", "construction", "raceway", "corridor", "proposed"}
-    EXCL_B = NO_VEH | {"service", "track", "unclassified", "living_street"}
-    lv[~lv.hw.isin(NO_VEH) & lv.hw.isin(EXCL_B - NO_VEH)].plot(ax=ax, color=GRIS_CLARO, linewidth=0.6, zorder=2)
-    lv[~lv.hw.isin(EXCL_B)].plot(ax=ax, color="#D68910", linewidth=1.0, zorder=3)
     lineas[lineas.intersects(ventana)].plot(ax=ax, color=CNT, linewidth=1.1, zorder=4)
     union_r = lineas.union_all()
     pc, _ = nearest_points(union_r, pt)
     ax.plot([cx, pc.x], [cy, pc.y], color="black", lw=1.2, zorder=6)
-    for r, t, a in ((500, "500 m", 70), (1000, "1 km", 55), (2000, "2 km", 40)):
-        circulo(ax, cx, cy, r, texto=t, ang=a)
     ax.plot(cx, cy, "s", ms=6.5, color=CNT, mec="white", mew=0.9, zorder=8)
     ax.set_xlim(cx - mitad, cx + mitad)
     ax.set_ylim(cy - mitad, cy + mitad)
     ax.set_aspect("equal")
     limpiar(ax)
-    titulo(ax, "b", "hidrografía y vías")
-    pts = []
-    for g in vias[~vias.highway.astype(str).str.strip("[]'").str.split("'").str[0].isin(EXCL_B)].geometry:
-        for linea in (g.geoms if g.geom_type == "MultiLineString" else [g]):
-            m = max(int(linea.length // 10.0), 1)
-            for d in np.linspace(0, linea.length, m + 1):
-                q = linea.interpolate(d)
-                pts.append((q.x, q.y))
-    t = cKDTree(np.array(pts))
-    long_ = [t.query_ball_point([cx, cy], r, return_length=True) * 10 for r in (500, 1000, 2000)]
-    print("vías b:", long_, "csv", c5.long_vias_500m_b, c5.long_vias_1km_b, c5.long_vias_2km_b, "| cauce", round(pt.distance(union_r)), cel.dist_cauce_m)
+    titulo(ax, "b", "hidrografía")
+    print("cauce", round(pt.distance(union_r)), cel.dist_cauce_m)
     man = [Line2D([], [], color=CNT, lw=1.1, label="cauce"),
-           Line2D([], [], color="black", lw=1.2, label=f"cauce más cercano ({cel.dist_cauce_m:.0f} m)"),
-           Line2D([], [], color="#D68910", lw=1.2, label="vía contada (variante b)"),
-           Line2D([], [], color=GRIS_CLARO, lw=1.0, label="vía excluida")]
-    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8.4, columnspacing=1.0,
+           Patch(facecolor="#BFD7EA", label="cuerpo de agua"),
+           Line2D([], [], color="black", lw=1.2, label=f"cauce más cercano ({cel.dist_cauce_m:.0f} m)")]
+    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1, fontsize=8.4, columnspacing=1.0,
               handletextpad=0.4, labelspacing=0.3)
-    ax.text(0.98, 0.02, f"vías a 500 m {long_[0]:,.0f} m\nvías a 1 km {long_[1]:,.0f} m\nvías a 2 km {long_[2]:,.0f} m".replace(",", " "),
-            transform=ax.transAxes, fontsize=9.0, ha="right", va="bottom", linespacing=1.3,
-            bbox=dict(fc="white", ec=GRIS_CLARO, lw=0.5, pad=2.5), zorder=9)
     barra_escala(ax, 1000, "1 km", x=0.04, y=0.04)
     guardar(fig, "met_entorno_celda.png")
 
+
+
+# ---------------------------------------------------------------- contexto urbano
+CENTRO_CUENCA = (-79.00450, -2.89740)   # Parque Calderón (lon, lat), igual que construir_dataset_periurbano.py
+
+
+def contexto_urbano(df, cel):
+    """Área urbana = hueco que rodean las 11 parroquias (cierre morfológico de ±500 m)."""
+    from shapely.geometry import Polygon
+    parr = gpd.read_file(LIMITES).to_crs(CRS)
+    zona = gpd.read_file(ZONA, layer="zona").to_crs(CRS)
+    centro = gpd.GeoSeries(gpd.points_from_xy([CENTRO_CUENCA[0]], [CENTRO_CUENCA[1]]), crs=4326).to_crs(CRS).iloc[0]
+    cerrada = parr.union_all().buffer(500).buffer(-500)
+    urbana = next(Polygon(r) for g in getattr(cerrada, "geoms", [cerrada]) for r in g.interiors
+                  if Polygon(r).contains(centro))
+    pt = Point(cel.x, cel.y)
+    pb, _ = nearest_points(urbana.boundary, pt)
+    print("área urbana km2", round(urbana.area / 1e6, 1), "| dist borde", round(pt.distance(urbana)), cel.dist_area_urbana_m,
+          "| dist centro", round(pt.distance(centro)), cel.dist_centro_cuenca_m)
+
+    fig = nueva_fig(3.6)
+    ax = fig.add_subplot()
+    zona.plot(ax=ax, color=GRIS_FONDO, edgecolor="none", zorder=1)
+    parr.boundary.plot(ax=ax, color=GRIS_CLARO, linewidth=0.5, zorder=2)
+    gpd.GeoSeries([urbana], crs=CRS).plot(ax=ax, color="#F5CBA7", edgecolor=NARANJA, linewidth=1.0, zorder=3)
+    con = df[df.hay_radiobase == 1]
+    ax.scatter(con.x, con.y, s=14, marker="*", color="black", zorder=6)
+    ax.plot([cel.x, pb.x], [cel.y, pb.y], color=NARANJA, lw=1.5, zorder=7)
+    ax.plot([cel.x, centro.x], [cel.y, centro.y], color=MORADO, lw=1.5, ls=(0, (4, 2)), zorder=7)
+    ax.plot(centro.x, centro.y, "D", ms=6, color=MORADO, mec="white", mew=0.8, zorder=8)
+    ax.plot(cel.x, cel.y, "s", ms=6.5, color=CNT, mec="white", mew=0.9, zorder=8)
+    xa, ya, xb, yb = zona.total_bounds
+    ax.set_xlim(xa - 500, xb + 500)
+    ax.set_ylim(ya - 500, yb + 500)
+    ax.set_aspect("equal")
+    limpiar(ax)
+    barra_escala(ax, 5000, "5 km", x=0.04, y=0.04)
+    man = [Patch(facecolor=GRIS_FONDO, label="zona de estudio"),
+           Patch(facecolor="#F5CBA7", edgecolor=NARANJA, label="área urbana de Cuenca"),
+           Line2D([], [], marker="D", color="w", markerfacecolor=MORADO, markersize=6, label="Parque Calderón"),
+           Line2D([], [], marker="s", color="w", markerfacecolor=CNT, markersize=6, label="celda de ejemplo"),
+           Line2D([], [], marker="*", color="w", markerfacecolor="black", markersize=8, label="celda con radiobase"),
+           Line2D([], [], color=NARANJA, lw=1.5, label=f"al borde urbano ({cel.dist_area_urbana_m:,.0f} m)".replace(",", " ")),
+           Line2D([], [], color=MORADO, lw=1.5, ls=(0, (4, 2)), label=f"al centro ({cel.dist_centro_cuenca_m:,.0f} m)".replace(",", " "))]
+    fig.legend(handles=man, loc="outside right center", fontsize=8.4)
+    guardar(fig, "met_contexto_urbano.png")
 
 # ---------------------------------------------------------------- cobertura de la celda
 def cobertura_celda(df):
@@ -218,7 +240,7 @@ def cobertura_celda(df):
         ax.set_aspect("equal")
         limpiar(ax)
         defi = 100 * ((niv <= 1).mean())
-        ax.set_title(NOMBRE_OP[op], fontsize=10.8, fontweight="bold", color=OPER[op], pad=3)
+        ax.set_title(NOMBRE_OP[op], fontsize=10.8, fontweight="bold", color=OPER[op], pad=9)
         ax.set_xlabel(f"déficit {defi:.0f} %", fontsize=9.6, fontweight="bold")
         print(op, "déficit", defi, "csv", cel[f"pct_deficit_{op}"])
     sirve = sum((niveles[op] >= 2).astype(int) for op in niveles)
@@ -232,7 +254,7 @@ def cobertura_celda(df):
     ax.set_ylim(y1 - 100, y1)
     ax.set_aspect("equal")
     limpiar(ax)
-    ax.set_title("Operadoras con servicio", fontsize=10.2, pad=3)
+    ax.set_title("Operadoras con servicio", fontsize=10.2, pad=9)
     todas, nop = 100 * (sirve == 0).mean(), sirve.mean()
     ax.set_xlabel(f"déficit de todas {todas:.0f} %\nmedia {nop:.2f} operadoras", fontsize=9.6, fontweight="bold", linespacing=1.3)
     print("deficit todas", todas, "csv", cel.pct_deficit_todas, "| n_op", round(nop, 2), "csv", cel.n_operadoras_servicio)
@@ -249,6 +271,7 @@ def main():
     cel = df.loc[df.id_celda == ID_CELDA].iloc[0]
     poblacion(df, cel)
     entorno(df, cel)
+    contexto_urbano(df, cel)
     cobertura_celda(df)
 
 

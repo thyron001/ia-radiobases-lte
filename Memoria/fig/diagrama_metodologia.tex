@@ -85,7 +85,7 @@
 % Anchos medidos: las dos columnas de viñetas ocupan 6.39 cm y 6.93 cm
 \node[prod=cDatos, text width=6.45cm, minimum height=1.64cm] (fuentes) at (4.613,-0.95)
   {\listados{Fuentes de información}
-    {\vi Mapas de cobertura 4G\\ \vi Radiobases 4G existentes\\ \vi Topografía e hidrografía\\ \vi Vías de OSM}
+    {\vi Mapas de cobertura 4G\\ \vi Radiobases 4G existentes\\ \vi Topografía e hidrografía}
     {\vi Población por comunidad\\ \vi Infraestructura clave\\ \vi Límite parroquial}};
 \node[caja=cDatos, text width=7.0cm, minimum height=1.64cm] (proc) at (11.964,-0.95)
   {\listados{Procesamiento geoespacial}
@@ -114,7 +114,7 @@
 \node[caja=cCapas, minimum height=1.64cm] (disc) at (\colB,-5.22)
   {\lista{Malla de celdas y variables}
     {\vi Malla regular de 100 m\\ \vi Cada celda es un sitio candidato\\
-     \vi Terreno, visibilidad y población\\ \vi Puntos de interés, vías e hidrografía}};
+     \vi Terreno, visibilidad y población\\ \vi PoI, hidrografía y contexto urbano}};
 \node[caja=cCapas, minimum height=1.64cm] (etq) at (\colC,-5.22)
   {\lista{Etiquetado de las celdas}
     {\vi Presencia: celda con radiobase\\ \vi Pseudo-ausencias sin radiobase}};
@@ -127,7 +127,7 @@
     {\vi Bloques de 2 km\\ \vi Zona de resguardo entre bloques\\ \vi Validación por bloques}};
 \node[caja=cCapas, minimum height=1.36cm] (sel) at (\colB,-7.12)
   {\lista{Selección de variables}
-    {\vi Importancia de Gini por variable\\ \vi Eliminación hacia atrás\\ \vi Evaluación sin fuga espacial}};
+    {\vi Importancia por permutación\\ \vi Comparación con variable de control\\ \vi Evaluación sin fuga espacial}};
 \node[prod=cCapas, minimum height=1.36cm] (tablas) at (\colA,-7.12)
   {\producto{Tabla de entrenamiento}{Una fila por celda de 100 m,\\ con sus variables y etiqueta}};
 \draw[flecha] (etq) -- (part);
