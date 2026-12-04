@@ -1,7 +1,7 @@
 """Figura de la selección de variables por importancia de permutación con variable de control (Sección 4.3).
 
 Lee Metodologia/pipeline/sesion_1_20_simulaciones/salidas/importancia_S13.csv (33 variables candidatas y la
-variable de control, 5 pliegues × 5 barajados = 25 medidas por variable). Es la selección que usa el modelo
+variable de control, 5 pliegues × 5 mezclas aleatorias = 25 medidas por variable). Es la selección que usa el modelo
 final de la sesión 3 (21 variables).
 Salida: met_seleccion_variables.png
 """
@@ -71,7 +71,7 @@ def main():
         if k == "control_ruido":
             t.set_fontweight("bold")
     ax.set_ylim(-0.7, len(imp) - 0.3 + 0.6)
-    ax.set_xlabel("caída del AUC al barajar la variable (puntos porcentuales)")
+    ax.set_xlabel("caída del AUC al mezclar la variable (puntos porcentuales)")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.tick_params(axis="y", length=0)

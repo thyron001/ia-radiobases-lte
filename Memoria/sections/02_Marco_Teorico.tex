@@ -1296,7 +1296,7 @@ Cuando el desempeño se mide con el \gls{AUC}, presentado en la Sección~\ref{su
     I_j = \mathrm{AUC} - \mathrm{AUC}_j^{\,\mathrm{perm}}
     \label{eq:importancia_permutacion}
 \end{equation}
-donde $\mathrm{AUC}$ es el valor obtenido con los datos originales y $\mathrm{AUC}_j^{\,\mathrm{perm}}$ es el valor obtenido con la variable $j$ barajada. Como el barajado es aleatorio, el cálculo se repite varias veces y se promedia. A diferencia de la importancia de Gini, esta medida usa datos que no participaron en el entrenamiento \cite{strobl2007}.
+donde $\mathrm{AUC}$ es el valor obtenido con los datos originales y $\mathrm{AUC}_j^{\,\mathrm{perm}}$ es el valor obtenido con los valores de la variable $j$ reordenados al azar. Como este reordenamiento es aleatorio, el cálculo se repite varias veces y se promedia. A diferencia de la importancia de Gini, esta medida usa datos que no participaron en el entrenamiento \cite{strobl2007}.
 
 Ninguna de las dos medidas indica, por sí sola, a partir de qué valor una variable es relevante. Una variable sin información puede recibir una importancia mayor que cero solo por azar. Para fijar esa referencia se usa una variable de control, también llamada sonda (\textit{probe}) \cite{guyon2003}. La sonda es una columna de números aleatorios, por ejemplo, tomados de una distribución normal. Por construcción, no tiene relación con la respuesta.
 
