@@ -1,7 +1,7 @@
 """Figuras de la malla de 100 m, la submalla de 10 m y las variables de relieve (Sección 4.3).
 
 Usa la celda 19179 del dataset (El Valle, centro parroquial); sus valores coinciden con el CSV.
-Salidas: met_malla_submalla.png, met_pendiente_subpixel.png y met_terreno_variables.png
+Salidas: met_malla_submalla.png, met_pendiente_subpixel.png, met_tpi.png y met_prominencia.png
 """
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, Normalize
