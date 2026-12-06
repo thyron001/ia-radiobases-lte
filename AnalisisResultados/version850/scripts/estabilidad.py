@@ -89,7 +89,7 @@ def campo(forma, filas, cols, sigma_db, rng, paso):
 
 
 def evaluar(dec, km2, valle, g, ok, R):
-    """Calibración, parecido con lo declarado y Comparación B para un juego de mapas A, S2, S3, S4."""
+    """Calibración, parecido con lo declarado y Comparación B para un juego de mapas A, S2, S3, S4, S5."""
     d, _ = calibrar(dec[valle], R["A"][valle])
     cv = perdida_cv(dec, R["A"], valle, g)
     fila = {"perdida_db": d, **{f"{k}_cv": v for k, v in metricas(dec[valle], R["A"][valle], cv[valle]).items()},

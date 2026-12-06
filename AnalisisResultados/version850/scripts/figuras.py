@@ -39,12 +39,12 @@ ETIQUETA_NIVEL = {"alta": "Alta (≥ −100 dBm)", "media": "Media (−120 a −
                   "baja": "Baja (−140 a −120)", "sin": "Sin cobertura (< −140)"}
 COLOR_H = {"rm": "#2a78d6", "itm": "#eb6834"}
 NOMBRE_H = HERRAMIENTAS
-COLOR_ESC = {"A": "#52514e", "S2": "#eb6834", "S3": "#1baf7a", "S4": "#6250d6"}
+COLOR_ESC = {"A": "#52514e", "S2": "#eb6834", "S3": "#1baf7a", "S4": "#6250d6", "S5": "#c2185b"}
 NOMBRE_ESC = {k: v["nombre"] for k, v in ESCENARIOS.items()}
 COLOR_ACUERDO = {"ambas": "#1baf7a", "solo_rm": COLOR_H["rm"], "solo_itm": COLOR_H["itm"]}
 DIVERGENTE = LinearSegmentedColormap.from_list("div", ["#184f95", "#6da7ec", "#f0efec", "#ef8f8e", "#b42d2c"])
 SECUENCIAL = LinearSegmentedColormap.from_list("seq", ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
-DESPLAZA = {"R24973": (-38, 6), "R24987": (7, -11), "R22463": (-40, 4), "R23237": (7, -11)}
+DESPLAZA = {"R24973": (-38, 6), "R19530": (-42, 6), "R16476": (-42, 6), "R19536": (-42, -16), "R24987": (7, -11), "R22463": (-40, 4), "R23237": (7, -11)}
 COLOR_MAPA = {"rm": COLOR_H["rm"], "itm": COLOR_H["itm"], "itm_ajustada": TINTA3, "red_completa": "#1baf7a"}
 NOMBRE_MAPA = {"rm": "Radio Mobile", "itm": "Python, elegida", "itm_ajustada": "Python, ajustada a Radio Mobile",
                "red_completa": "Python, red completa"}
@@ -259,9 +259,13 @@ def fig_zona(d, sombra):
     for r in d["sitios"]["A"].itertuples():
         ax.annotate(r.sitio, (r.lon, r.lat), xytext=(5, 3), textcoords="offset points", fontsize=7, zorder=8,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
+    comparten = {}
+    for k in SESIONES:
+        for x in d["sitios"][k].sitio:
+            comparten.setdefault(x, []).append(k)
     for k in SESIONES:
         s = d["sitios"][k]
-        dx = np.where(s.sitio.eq("R24973"), {"S3": -0.0006, "S4": 0.0006}.get(k, 0), 0)
+        dx = np.array([(comparten[x].index(k) - (len(comparten[x]) - 1) / 2) * 0.0012 for x in s.sitio])
         ax.scatter(s.lon + dx, s.lat, marker="*", s=170, c=COLOR_ESC[k], edgecolor="white", linewidth=1.0, zorder=7)
     vistos = set()
     for k in SESIONES:
@@ -453,7 +457,7 @@ def fig_intervalos():
 
 # ---------------------------------------------------------------- 4. Comparación B
 def fig_escenarios(d, sombra):
-    fig, axs = plt.subplots(2, 4, figsize=(11.6, 6.6))
+    fig, axs = plt.subplots(2, len(ESCENARIOS), figsize=(2.9 * len(ESCENARIOS), 6.6))
     for fila, h in zip(axs, HERRAMIENTAS):
         for ax, e in zip(fila, ESCENARIOS):
             base(ax, d, sombra)
@@ -533,7 +537,7 @@ def fig_ganancia():
 def fig_acuerdo_mejora(d, sombra):
     a = pd.read_csv(RES_B / "acuerdo_mejora.csv").set_index("sesion")
     cmap = ListedColormap([COLOR_ACUERDO["ambas"], COLOR_ACUERDO["solo_rm"], COLOR_ACUERDO["solo_itm"], (0, 0, 0, 0)])
-    fig, axs = plt.subplots(1, 3, figsize=(10.5, 4.3))
+    fig, axs = plt.subplots(1, len(SESIONES), figsize=(3.5 * len(SESIONES), 4.3))
     for ax, s in zip(axs, SESIONES):
         base(ax, d, sombra)
         capa(ax, d, d["acuerdo"][s], cmap=cmap, vmin=-0.5, vmax=3.5, alpha=0.9)
@@ -620,9 +624,10 @@ def panel_estabilidad(t, tr, marcas, leyenda_deg, archivo, xlabel):
     etiquetas = [etiqueta_tramo(x) for x in tr.tramo_kappa]
     x = np.arange(len(tr))
     ax2 = fig.add_subplot(g[0, 1])
-    w = 0.26
+    w = 0.78 / len(SESIONES)
     for k, s in enumerate(SESIONES):
-        ax2.bar(x + (k - 1) * (w + 0.02), tr[f"sube_{s}_desv_km2"], width=w, color=COLOR_ESC[s])
+        ax2.bar(x + (k - (len(SESIONES) - 1) / 2) * (w + 0.02), tr[f"sube_{s}_desv_km2"], width=w,
+                color=COLOR_ESC[s])
     ax2.set_xticks(x, etiquetas, fontsize=6.8)
     titulo(ax2, "Dispersión del área que sube (desv., km²)")
     ax2.grid(axis="y", color=REJILLA, lw=0.8)
@@ -754,7 +759,7 @@ def fig_red_intervalos():
 
 
 def fig_red_escenarios(d, sombra):
-    fig, axs = plt.subplots(1, 4, figsize=(11.6, 3.7))
+    fig, axs = plt.subplots(1, len(ESCENARIOS), figsize=(2.9 * len(ESCENARIOS), 3.7))
     for ax, e in zip(axs, ESCENARIOS):
         base(ax, d, sombra)
         c = clase(d["red_B"][e])

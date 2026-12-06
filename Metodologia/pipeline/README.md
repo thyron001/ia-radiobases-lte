@@ -30,6 +30,23 @@ Las simulaciones S01-S20 **no se vuelven a correr**: desde la sesión 2 todo par
 
 Las sesiones 3 y 4 conservan el reporte PDF ya generado; el script del reporte necesita las simulaciones de la sesión 1.
 
+## Sitios recomendados por operadora (sesiones 2 a 5)
+
+El mapa de probabilidad es uno solo, pero el filtro de recomendación se aplica por operadora
+(`comun/recomendacion_operadora.py`). Para Claro, Movistar y CNT por separado, una celda es candidata si
+tiene déficit 4G de esa operadora en al menos la mitad de la celda y está a más de 1 km de toda radiobase
+de esa misma operadora. Cada sesión escribe `salidas/sitios_recomendados_claro.csv`,
+`sitios_recomendados_movistar.csv` y `sitios_recomendados_cnt.csv`, con 15 sitios cada uno. La lista
+conjunta anterior (`sitios_recomendados.csv`, con déficit de las tres operadoras a la vez) ya no se genera.
+
+Para rehacer solo las recomendaciones y el mapa final, sin volver a entrenar (desde la carpeta `scripts/`
+de la sesión; los mapas se importan de la sesión 1):
+
+```powershell
+$env:PYTHONPATH = "..\..\sesion_1_20_simulaciones\scripts"; $env:PYTHONIOENCODING = "utf-8"
+..\..\.venv\Scripts\python.exe finalizar_modelo_sitios.py --solo-recomendar
+```
+
 ## Entorno de Python
 
 Python 3.11. El entorno virtual está en `pipeline/.venv` (ignorado por git).

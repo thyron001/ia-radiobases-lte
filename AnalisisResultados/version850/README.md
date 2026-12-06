@@ -4,7 +4,8 @@ Un solo análisis, con un solo reporte ([`Reporte_Analisis_850MHz.pdf`](Reporte_
 
 - **Escenario A:** los tres sitios de Claro en El Valle (S1394, S2680 y S3825) con sus celdas de **850 MHz**, la
   banda que tienen los tres (la de 700 MHz falta en S3825).
-- **Escenarios B:** A más los sitios recomendados por las sesiones 2, 3 y 4, a 850 MHz.
+- **Escenarios B:** A más los sitios recomendados para Claro (`sitios_recomendados_claro.csv`: déficit 4G de Claro y a más de
+  1 km de toda radiobase de Claro) por las sesiones 2, 3, 4 y 5, a 850 MHz.
 - **Dos herramientas:** Radio Mobile y Python (copia modificada de la herramienta ITM de la sesión 6).
 - **Comparación A:** lo declarado por Claro frente a Radio Mobile, lo declarado frente a Python y las dos
   herramientas entre sí, calibradas con la misma regla **en El Valle** (con los tres sitios ya no hay zona de
@@ -51,7 +52,7 @@ Metodologia\pipeline\.venv\Scripts\python.exe AnalisisResultados\version850\scri
 Metodologia\pipeline\.venv\Scripts\python.exe AnalisisResultados\version850\scripts\generar_redes_rm.py
 ```
 
-Luego las cuatro coberturas en Radio Mobile (`radiomobile/README.md`), y:
+Luego las cinco coberturas en Radio Mobile (`radiomobile/README.md`), y:
 
 ```
 Metodologia\pipeline\.venv\Scripts\python.exe AnalisisResultados\version850\scripts\simular_itm.py
@@ -75,15 +76,16 @@ del sistema (tiene reportlab) y genera primero las figuras.
 | Pérdida calibrada en El Valle | 46 dB | 46 dB |
 | Kappa frente a lo declarado (validación cruzada) | 0,43 [0,35; 0,51] | 0,40 [0,31; 0,48] |
 | Coincidencia de cobertura (validación cruzada) | 79,6 % | 78,1 % |
-| Área que sube de nivel: sesión 2 / 3 / 4 | 4,0 / 10,0 / 8,2 km² | 4,3 / 9,8 / 8,2 km² |
-| Orden de las sesiones (área que sube) | 3 > 4 > 2 | 3 > 4 > 2 |
+| Área que sube de nivel: sesión 2 / 3 / 4 / 5 | 6,9 / 12,8 / 10,4 / 5,4 km² | 7,0 / 13,1 / 10,5 / 5,9 km² |
+| Orden de las sesiones (área que sube) | 3 > 4 > 2 > 5 | 3 > 4 > 2 > 5 |
 
 - **Comparación A:** veredicto con bloques de 1 km: Radio Mobile se parece más a lo declarado (4 de 5 métricas),
   con una diferencia pequeña; las dos herramientas dan casi el mismo mapa (correlación 0,94, kappa 0,80).
-- **Comparación B:** mismo orden en todos los indicadores; las zonas que mejoran coinciden con kappa de 0,75 a 0,77.
-- **Estabilidad (428 mapas):** la sesión 2 queda última en casi todos y el orden 3 > 4 > 2 aparece en el 91 %.
+- **Comparación B:** las dos herramientas dan el mismo orden por área que sube; en los otros indicadores solo se
+  intercambian 3 y 4 o 2 y 5. Las zonas que mejoran coinciden con kappa de 0,69 a 0,80.
+- **Estabilidad (428 mapas):** la sesión 5 queda última en el 93 % y el orden 3 > 4 > 2 > 5 aparece en el 85 %.
 - **Red completa (106 sitios, 1325 celdas):** no se parece más a lo declarado (kappa 0,34); la mejora es menor
-  (2,3 / 5,7 / 5,4 km²) pero con el mismo orden 3 > 4 > 2.
+  (3,2 / 7,9 / 6,4 / 3,7 km²) y el orden es 3 > 4 > 5 > 2: solo se intercambian las sesiones 2 y 5, de mejora parecida.
 - En El Valle, según Python, S3825 sirve el 44 % de la parroquia: por eso se usa 850 MHz y no 700 MHz.
 
 ## Supuestos

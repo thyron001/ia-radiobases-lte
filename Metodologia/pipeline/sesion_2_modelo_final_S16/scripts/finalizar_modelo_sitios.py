@@ -3,15 +3,20 @@
 1. Entrena el ensamble final con todas las celdas etiquetadas (configuración elegida en el
    reporte) y lo guarda en salidas/modelo_final.joblib con sus metadatos.
 2. Predice la probabilidad de sitio para las 25 069 celdas (prob_sitio).
-3. Recomienda sitios nuevos: celdas con déficit 4G de las tres operadoras (RSRP < −120 dBm, nivel
-   de la norma) en la mayor parte de la celda, a más de 1 km de toda radiobase existente,
-   ordenadas por probabilidad y separadas al menos 1,5 km entre sí (supresión de no máximos).
+3. Recomienda sitios nuevos por operadora (Claro, Movistar, CNT), con el mismo mapa de probabilidad:
+   celdas con déficit 4G de esa operadora (RSRP < −120 dBm, nivel de la norma) en la mayor parte
+   de la celda, a más de 1 km de toda radiobase de esa operadora, ordenadas por probabilidad y
+   separadas al menos 1,5 km entre sí (supresión de no máximos). Ver comun/recomendacion_operadora.py.
 4. Genera los mapas HTML (mismo estilo que mapa_radiobases_periurbanas.html).
 
 Uso:  python finalizar_modelo_sitios.py
+      python finalizar_modelo_sitios.py --solo-recomendar   (rehace solo las recomendaciones y el mapa
+      final con la probabilidad ya guardada en salidas/prediccion_celdas.csv, sin volver a entrenar)
 """
 import json
+import sys
 import time
+from pathlib import Path
 
 import geopandas as gpd
 import joblib
@@ -22,6 +27,8 @@ from sklearn.ensemble import RandomForestClassifier
 
 from mapas_modelo_sitios import capa, guardar_mapa
 from modelo_sitios_comun import METODOLOGIA, SALIDAS, SEMILLA, cargar, etiquetar
+sys.path.append(str(Path(__file__).resolve().parents[2] / "comun"))
+import recomendacion_operadora as ro  # noqa: E402
 
 CONFIG = json.loads((SALIDAS / "config_final.json").read_text(encoding="utf-8"))
 MAPAS = SALIDAS / "mapas"
@@ -50,23 +57,6 @@ def entrenar_final(df):
                  "fecha": time.strftime("%Y-%m-%d %H:%M"), "n_pos": int(len(pos)), "n_neg_total": int(len(neg))},
                 SALIDAS / "modelo_final.joblib", compress=3)
     return prob
-
-
-def recomendar(df, prob, n=15, separacion_m=1500):
-    cand = df[(df.pct_deficit_todas >= 50) & (df.dist_radiobase_m > 1000)].copy()
-    cand["prob_sitio"] = prob[cand.index]
-    cand = cand.sort_values("prob_sitio", ascending=False)
-    elegidos = []
-    for i, r in cand.iterrows():
-        if all(np.hypot(r.x - df.x[j], r.y - df.y[j]) >= separacion_m for j in elegidos):
-            elegidos.append(i)
-        if len(elegidos) == n:
-            break
-    rec = df.loc[elegidos].copy()
-    rec["prob_sitio"] = prob[elegidos]
-    rec["percentil_zona"] = [float((prob <= p).mean() * 100) for p in rec.prob_sitio]
-    rec.insert(0, "rango", range(1, len(rec) + 1))
-    return rec, len(cand)
 
 
 def puntos_torres(df, prob, sitios):
@@ -116,22 +106,29 @@ def main():
     zona = gpd.read_file(METODOLOGIA / "Zona de Estudio" / "zona_estudio.gpkg", layer="zona").to_crs(32717).union_all()
     sitios = sitios[sitios.to_crs(32717).within(zona)]
 
-    prob = entrenar_final(df)
+    solo = "--solo-recomendar" in sys.argv
+    if solo:  # el modelo no cambia: se reutiliza la probabilidad ya guardada
+        pred = pd.read_csv(SALIDAS / "prediccion_celdas.csv")
+        assert (pred.id_celda.to_numpy() == df.id_celda.to_numpy()).all()
+        prob = pred.prob_sitio.to_numpy()
+    else:
+        prob = entrenar_final(df)
     df["prob_sitio"] = prob.round(5)
-    rec, n_cand = recomendar(df, prob)
-    cols = ["rango", "id_celda", "parroquia", "lat", "lon", "prob_sitio", "percentil_zona", "pct_deficit_todas",
-            "dist_radiobase_m", "altitud_media_m", "pendiente_media_deg", "tpi_300m", "poblacion_2km",
-            "poblacion_visible", "barrio_cercano", "dist_barrio_m"]
-    rec[cols].to_csv(SALIDAS / "sitios_recomendados.csv", index=False, encoding="utf-8-sig")
-    df[["id_celda", "x", "y", "lon", "lat", "parroquia", "prob_sitio", "pct_deficit_todas", "hay_radiobase"]].to_csv(
-        SALIDAS / "prediccion_celdas.csv", index=False, encoding="utf-8-sig")
-    (SALIDAS / "resumen_final.json").write_text(json.dumps({"n_candidatas": int(n_cand), "n_recomendados": len(rec)}),
-                                                encoding="utf-8")
-    print(f"modelo final guardado; {n_cand} celdas candidatas (déficit ≥ 50 % y > 1 km de una torre)")
-    print(rec[cols].to_string(index=False))
+    if not solo:
+        df[["id_celda", "x", "y", "lon", "lat", "parroquia", "prob_sitio", "pct_deficit_todas", "hay_radiobase"]].to_csv(
+            SALIDAS / "prediccion_celdas.csv", index=False, encoding="utf-8-sig")
+        print("modelo final guardado")
+    ro.agregar_distancias(df)
+    descriptivas = ["altitud_media_m", "pendiente_media_deg", "tpi_300m", "poblacion_2km",
+                    "poblacion_visible", "barrio_cercano", "dist_barrio_m"]
+    recs, n_cand = ro.recomendar_todas(df, prob, SALIDAS, descriptivas)
+    (SALIDAS / "sitios_recomendados.csv").unlink(missing_ok=True)  # la lista conjunta ya no existe
+    (SALIDAS / "resumen_final.json").write_text(json.dumps(
+        {"filtro": "por operadora", "n_candidatas": n_cand,
+         "n_recomendados": {op: len(r) for op, r in recs.items()}}), encoding="utf-8")
 
     # --- Mapas de simulaciones ---------------------------------------------
-    for nombre, titulo, texto in CONFIG["mapas"]:
+    for nombre, titulo, texto in ([] if solo else CONFIG["mapas"]):
         mapa_simulacion(df, nombre, titulo, texto, sitios)
         print("mapa", nombre)
 
@@ -142,26 +139,17 @@ def main():
         pts.append({"lat": s.lat, "lon": s.lon, "grupo": f"Radiobase {s.operadora.capitalize()}",
                     "color": COLOR_OP[s.operadora], "r": 5,
                     "texto": f"<b>{s.operadora.capitalize()} {s.codigo}</b><br>{s.nombre}"})
-    for _, r in rec.iterrows():
-        pts.append({"lat": r.lat, "lon": r.lon, "grupo": "Sitio recomendado", "color": "#ffd54a", "r": 9,
-                    "texto": f"<b>Sitio recomendado #{r.rango}</b><br>{r.parroquia} · cerca de {r.barrio_cercano}<br>"
-                             f"Probabilidad {r.prob_sitio:.3f} (percentil {r.percentil_zona:.0f})<br>"
-                             f"Déficit 4G {r.pct_deficit_todas:.0f} % · a {r.dist_radiobase_m:.0f} m de la torre más cercana<br>"
-                             f"Altitud {r.altitud_media_m:.0f} m · pendiente {r.pendiente_media_deg:.1f}° · "
-                             f"población a 2 km {r.poblacion_2km:.0f}"})
-    filas = "".join(f"<div class='kv'><span class='k'>#{r.rango} {r.parroquia} ({r.barrio_cercano})</span>"
-                    f"<b>{r.prob_sitio:.2f}</b></div>" for _, r in rec.iterrows())
+    pts += ro.puntos_recomendados(recs)
     panel = ("<h3>Modelo final</h3><p>Probabilidad de que una celda se parezca a los lugares donde Claro, "
              "Movistar y CNT ya instalaron radiobases LTE, según su terreno, visibilidad, población, PoI y "
              "contexto urbano. Las capas de cobertura no entran al modelo: solo se usan para filtrar.</p>"
-             f"<h3>Sitios recomendados ({len(rec)})</h3><p>Celdas con déficit 4G de las tres operadoras "
-             "(RSRP &lt; −120 dBm) en al menos la mitad de la celda, a más de 1 km de toda radiobase, "
-             "ordenadas por probabilidad y separadas 1,5 km.</p>" + filas)
+             + ro.panel_recomendados(recs))
     capas = [capa(df, "Percentil de probabilidad (modelo final)", rango_pct(prob), "magma", 0, 100, "{:.0f}"),
-             capa(df, "Percentil solo donde hay déficit 4G", rango_pct(prob), "magma", 0, 100, "{:.0f}",
-                  mascara=df.pct_deficit_todas.to_numpy() >= 50),
              capa(df, "Probabilidad de sitio (modelo final)", prob, "magma", 0, float(np.quantile(prob, 0.995))),
-             capa(df, "Déficit 4G de las tres operadoras (%)", df.pct_deficit_todas, "Blues", 0, 100, "{:.0f}"),
+             *[capa(df, f"Percentil donde {op.capitalize()} es candidata", rango_pct(prob), "magma", 0, 100,
+                    "{:.0f}", mascara=ro.candidatas(df, op)) for op in ro.OPERADORAS],
+             *[capa(df, f"Déficit 4G de {op.capitalize()} (%)", df[f"pct_deficit_{op}"], "Blues", 0, 100,
+                    "{:.0f}") for op in ro.OPERADORAS],
              capa(df, "Altitud (m)", df.altitud_media_m, "terrain", None, None, "{:.0f}"),
              capa(df, "Pendiente media (°)", df.pendiente_media_deg, "viridis", 0, 35, "{:.0f}"),
              capa(df, "Población a 2 km", df.poblacion_2km, "inferno", 0, float(df.poblacion_2km.quantile(0.99)), "{:.0f}"),

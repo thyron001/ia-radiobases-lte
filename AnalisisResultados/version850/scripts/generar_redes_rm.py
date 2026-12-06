@@ -29,7 +29,8 @@ grm.F_MIN, grm.F_MAX = F_MIN_MHZ, F_MAX_MHZ
 ARCHIVOS = {"A": ("ElValle_A_850.net", "Claro 850 - A actual"),
             "S2": ("ElValle_B_sesion2_850.net", "Claro 850 - B sesion 2"),
             "S3": ("ElValle_B_sesion3_850.net", "Claro 850 - B sesion 3"),
-            "S4": ("ElValle_B_sesion4_850.net", "Claro 850 - B sesion 4")}
+            "S4": ("ElValle_B_sesion4_850.net", "Claro 850 - B sesion 4"),
+            "S5": ("ElValle_B_sesion5_850.net", "Claro 850 - B sesion 5")}
 
 
 def main():

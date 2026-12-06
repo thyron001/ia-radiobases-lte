@@ -9,8 +9,8 @@ RFE-1A no lo informa. En cada punto la RSRP es la del mejor servidor entre todas
 La pérdida de propagación se calcula una vez por sitio, altura de antena y frecuencia, y se reutiliza.
 
 Salidas en resultados/red_completa/simulaciones/:
-    cobertura_<A|S2|S3|S4>.csv   lat, lon, rsrp_dbm (sin calibrar), mejor_unidad, mejor_sitio, banda_mhz
-    sitios_<A|S2|S3|S4>.npz      RSRP del mejor servidor de cada sitio (sitios × puntos), para la estabilidad
+    cobertura_<A|S2|S3|S4|S5>.csv   lat, lon, rsrp_dbm (sin calibrar), mejor_unidad, mejor_sitio, banda_mhz
+    sitios_<A|S2|S3|S4|S5>.npz      RSRP del mejor servidor de cada sitio (sitios × puntos), para la estabilidad
     parametros.json              parámetros de ITM y supuestos
 
 Uso (desde la raíz del repositorio, después de elegir_configuracion.py; tarda unos minutos):

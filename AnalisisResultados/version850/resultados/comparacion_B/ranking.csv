@@ -1,9 +1,9 @@
-metrica,herramienta,puesto_S2,puesto_S3,puesto_S4,orden
-sube_de_nivel_km2,rm,3,1,2,S3 > S4 > S2
-sube_de_nivel_km2,itm,3,1,2,S3 > S4 > S2
-sube_de_nivel_km2_por_sitio,rm,1,2,3,S2 > S3 > S4
-sube_de_nivel_km2_por_sitio,itm,1,2,3,S2 > S3 > S4
-cubierto_B_pct,rm,3,1,2,S3 > S4 > S2
-cubierto_B_pct,itm,3,1,2,S3 > S4 > S2
-media_o_mejor_B_pct,rm,3,1,2,S3 > S4 > S2
-media_o_mejor_B_pct,itm,3,1,2,S3 > S4 > S2
+metrica,herramienta,puesto_S2,puesto_S3,puesto_S4,puesto_S5,orden
+sube_de_nivel_km2,rm,3,1,2,4,S3 > S4 > S2 > S5
+sube_de_nivel_km2,itm,3,1,2,4,S3 > S4 > S2 > S5
+sube_de_nivel_km2_por_sitio,rm,3,2,1,4,S4 > S3 > S2 > S5
+sube_de_nivel_km2_por_sitio,itm,3,1,2,4,S3 > S4 > S2 > S5
+cubierto_B_pct,rm,3,2,1,4,S4 > S3 > S2 > S5
+cubierto_B_pct,itm,3,1,1,4,S3 > S4 > S2 > S5
+media_o_mejor_B_pct,rm,3,1,2,4,S3 > S4 > S2 > S5
+media_o_mejor_B_pct,itm,4,1,2,3,S3 > S4 > S5 > S2

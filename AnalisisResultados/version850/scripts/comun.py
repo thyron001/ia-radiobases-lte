@@ -59,8 +59,10 @@ ESCENARIOS = {
            "sesion": "sesion_3_fuera_de_bloque"},
     "S4": {"carpeta": "escenario_B_sesion4", "cobertura": "cobertura_B_sesion4", "nombre": "B sesión 4",
            "sesion": "sesion_4_sin_distancias"},
+    "S5": {"carpeta": "escenario_B_sesion5", "cobertura": "cobertura_B_sesion5", "nombre": "B sesión 5",
+           "sesion": "sesion_5_con_vias"},
 }
-SESIONES = ["S2", "S3", "S4"]
+SESIONES = ["S2", "S3", "S4", "S5"]
 
 # Configuraciones de la herramienta ITM (cambios sobre cobertura_itm.RED). Todas se simulan; para el
 # análisis se elige la candidata con mayor kappa de nivel en El Valle (elegir_configuracion.py).

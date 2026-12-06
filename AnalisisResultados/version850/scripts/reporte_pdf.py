@@ -156,7 +156,9 @@ def minus(v):
 
 
 def frase_orden(o):
-    return o.replace("S2", "2").replace("S3", "3").replace("S4", "4")
+    for s in SESIONES:
+        o = o.replace(s, s[1:])
+    return o
 
 
 # ---------------------------------------------------------------- contenido
@@ -201,6 +203,16 @@ def contenido():
     mismo_orden = all(rk[rk.metrica == m].orden.nunique() == 1 for m in rk.metrica.unique())
     dif_sube = [pct_dif(b["rm", s].sube_de_nivel_km2, b["itm", s].sube_de_nivel_km2) for s in SESIONES]
     primera = ref.split(" > ")[0]
+    ref_s = ref.split(" > ")
+    cambio_arriba = (mapas.orden == " > ".join([ref_s[1], ref_s[0]] + ref_s[2:])).mean()
+    cambio_abajo = (mapas.orden == " > ".join(ref_s[:2] + [ref_s[3], ref_s[2]])).mean()
+    por_sitio = rk[rk.metrica == "sube_de_nivel_km2_por_sitio"].set_index("herramienta").orden
+    sitios_ses = {}
+    for s in SESIONES:
+        for x in unidades(s).query("origen != 'claro'").sitio.unique():
+            sitios_ses.setdefault(x.lstrip("R"), []).append(s[1:])
+    compartidos = "; ".join(f"{x} está en las sesiones {' y '.join(v)}" for x, v in sitios_ses.items() if len(v) > 1)
+    compartidos = f" ({compartidos})" if compartidos else ""
     valle_pts = int(puntos.el_valle.sum())
     tres_pts = int((puntos.el_valle & puntos.tres_sitios).sum())
     nombre_conf = {c: f.nombre for c, f in conf.iterrows()}
@@ -226,6 +238,8 @@ def contenido():
     tramos_red = pd.read_csv(REc / "tramos.csv")
     orp_red = pd.read_csv(REc / "orden_por_perdida.csv")
     deg_red = mapas_red[mapas_red.mapa.str.startswith("red_completa_error")]
+    o_red = rbr.orden_sube.iloc[0]
+    cambian_red = [s for s, x in zip(ref.split(" > "), o_red.split(" > ")) if s != x]
 
     def veredicto_texto(v):
         return {"Radio Mobile se parece más a lo declarado": "Radio Mobile se parece más a lo declarado",
@@ -235,7 +249,7 @@ def contenido():
     # ---------------------------------------------------------------- portada y resumen
     h += [P("Cobertura LTE de Claro a 850 MHz en El Valle", "titulo"),
           P("Radio Mobile y Python (ITM) frente a lo declarado por Claro, mejora con los sitios recomendados por "
-            "las sesiones 2, 3 y 4, estabilidad de los resultados y extensión a la red LTE completa", "subtitulo"),
+            "las sesiones 2, 3, 4 y 5, estabilidad de los resultados y extensión a la red LTE completa", "subtitulo"),
           P(f"Reporte de proceso y resultados · {FECHA}", "subtitulo"), Spacer(1, 8)]
     v_red_itm, v_red_rm = ver_red_p.get("red_completa − itm", ""), ver_red_p.get("red_completa − rm", "")
     h += [caja([
@@ -319,7 +333,7 @@ def contenido():
                 "Tabla 1. Bandas LTE de los tres sitios de Claro en El Valle (SMA-RT-008.2 y RFE-1A de CONECEL).")]
     h += [figura("fig02_zona.png",
                  "Figura 2. El Valle sobre el relieve. Triángulos: sitios de Claro con 850 MHz. Estrellas: sitios "
-                 "recomendados por sesión (24973 está en las sesiones 3 y 4). Línea discontinua: la parte de la "
+                 f"recomendados por sesión{compartidos}. Línea discontinua: la parte de la "
                  "grilla más cercana a uno de los tres sitios que a cualquier otro sitio de Claro. Línea punteada: "
                  "extensión de la grilla común de cálculo.", ANCHO * 0.8)]
     filas = [["Sector", "Sitio", "Azimut", "Ganancia", "Altura antena", "Potencia"]]
@@ -332,16 +346,20 @@ def contenido():
           tabla(filas, [2.6 * cm, 1.7 * cm, 1.7 * cm, 2.2 * cm, 2.6 * cm, 2.2 * cm],
                 "Tabla 2. Sectores del Escenario A (los mismos en las dos herramientas).")]
     filas = [["Sesión", "Sitios en El Valle (celda, rango)", "Sectores en B"]]
-    nombres_ses = {"S2": "2 – modelo final S16", "S3": "3 – fuera de bloque", "S4": "4 – sin distancias"}
+    nombres_ses = {"S2": "2 – modelo final S16", "S3": "3 – fuera de bloque", "S4": "4 – sin distancias", "S5": "5 – con vías"}
     for s in SESIONES:
         u = unidades(s)
         nuevos = u[u.origen != "claro"].drop_duplicates("sitio")
         txt = ", ".join(f"{x.sitio.lstrip('R')} ({x.origen.split('rango ')[-1].rstrip(')')})" for x in nuevos.itertuples())
         filas.append([nombres_ses[s], txt, f"{len(ua)} + {len(u) - len(ua)} = {len(u)}"])
     h += [P("2.3 Escenarios B", "h2"),
-          P("A más los sitios recomendados dentro de El Valle por la simulación S16 de cada sesión. Como no tienen "
-            "operadora, se les dio la configuración típica de Claro en El Valle a 850 MHz: tres sectores a 0°, 120° y "
-            "240°, panel de 16 dBi a 25 m y 43 dBm por sector."),
+          P("A más los sitios recomendados para Claro dentro de El Valle por el modelo de cada sesión. El modelo "
+            "da un solo mapa de probabilidad, pero la recomendación se filtra por operadora: una celda es candidata "
+            "para Claro si tiene déficit 4G de Claro (RSRP &lt; −120 dBm) en al menos la mitad de la celda y está a más "
+            "de 1 km de toda radiobase de Claro; después se eligen 15 sitios en toda la zona, ordenados por "
+            "probabilidad y separados 1,5 km. Así, los sitios nuevos mejoran la cobertura de Claro y no se descartan "
+            "zonas donde solo otra operadora da buena señal. Se les dio la configuración típica de Claro en El Valle "
+            "a 850 MHz: tres sectores a 0°, 120° y 240°, panel de 16 dBi a 25 m y 43 dBm por sector."),
           tabla(filas, [3.8 * cm, 7.0 * cm, 3.6 * cm], "Tabla 3. Sitios recomendados por sesión.")]
     dec_valle = n["el_valle", "declarado"]
     h += [P("2.4 Zona de análisis y cobertura declarada", "h2"),
@@ -524,7 +542,7 @@ def contenido():
         filas.append([nm] + [f"{num(getattr(b['rm', s], k), d)} / {num(getattr(b['itm', s], k), d)}" for s in SESIONES])
     filas.insert(1, ["Con cobertura en A (%)"] + [f"{num(b['rm', s].cubierto_A_pct)} / {num(b['itm', s].cubierto_A_pct)}"
                                                  for s in SESIONES])
-    h += [tabla(filas, [5.4 * cm, 3.7 * cm, 3.7 * cm, 3.7 * cm],
+    h += [tabla(filas, [5.4 * cm] + [(ANCHO - 5.4 * cm) / len(SESIONES)] * len(SESIONES),
                 "Tabla 9. Escenarios B frente a A en El Valle, con Radio Mobile y con Python."),
           figura("fig11_ganancia.png", "Figura 11. Mejora de cada sesión según cada herramienta.", ANCHO)]
     filas = [["Indicador", "Radio Mobile", "Python"]]
@@ -537,8 +555,9 @@ def contenido():
                 "cada indicador."),
           P(("Las dos herramientas dan el mismo orden en todos los indicadores. " if mismo_orden else
              "El orden coincide en algunos indicadores y no en otros (tabla 10). ")
-            + f"Por área total que sube de nivel, la sesión {primera[1]} da la mayor mejora; por sitio nuevo rinde más "
-            "la sesión 2, que propone un solo sitio. Además de cuánto, las dos coinciden en dónde mejora: kappa de "
+            + f"Por área total que sube de nivel, la sesión {primera[1]} da la mayor mejora y la sesión {ultima[1]} la "
+            f"menor; por sitio nuevo, Radio Mobile da {frase_orden(por_sitio['rm'])} y Python "
+            f"{frase_orden(por_sitio['itm'])}. Además de cuánto, las dos coinciden en dónde mejora: kappa de "
             f"{k2(am.kappa_sube.min())} a {k2(am.kappa_sube.max())} entre los mapas de «sube de nivel» de las dos "
             "herramientas (figura 12)."),
           figura("fig12_acuerdo_mejora.png",
@@ -573,7 +592,7 @@ def contenido():
                       f"{t.pct_ultima_igual:.0f} %"]
                      + [f"{num(getattr(t, f'sube_{s}_media_km2'))} ± {num(getattr(t, f'sube_{s}_desv_km2'))}"
                         for s in SESIONES])
-    h += [tabla(filas, [2.4 * cm, 1.4 * cm, 2.4 * cm, 2.4 * cm, 2.6 * cm, 2.6 * cm, 2.6 * cm],
+    h += [tabla(filas, [2.4 * cm, 1.4 * cm, 2.4 * cm, 2.4 * cm] + [(ANCHO - 8.6 * cm) / len(SESIONES)] * len(SESIONES),
                 "Tabla 11. Resultados de B por tramo de kappa del mapa A (media ± desviación del área que sube)."),
           P(f"En los {len(mapas)} mapas, la sesión {ultima[1]} queda última en el {100 * mapas.ultima_igual.mean():.0f} % "
             f"y la sesión {primera[1]} primera en el {100 * mapas.primera_igual.mean():.0f} %. El orden completo "
@@ -581,9 +600,10 @@ def contenido():
             f"{t_bajo.pct_orden_referencia:.0f} % de los que tienen kappa {figuras.etiqueta_tramo(t_bajo.tramo_kappa)} "
             f"y en el {t_alto.pct_orden_referencia:.0f} % de los que tienen kappa "
             f"{figuras.etiqueta_tramo(t_alto.tramo_kappa)} (los tramos con menos de 10 mapas no se comparan). Cuando "
-            "el orden cambia, casi siempre es porque las sesiones 3 y 4 se intercambian: la diferencia entre ellas es menor que "
-            "entre cualquiera de las dos y la sesión 2. El resultado se mantiene con cualquiera de las cinco "
-            "métricas de parecido (figura 16)."),
+            f"el orden cambia, casi siempre es porque se intercambian las dos primeras (sesiones {ref_s[0][1]} y "
+            f"{ref_s[1][1]}, {100 * cambio_arriba:.0f} % de los mapas) o las dos últimas (sesiones {ref_s[2][1]} y "
+            f"{ref_s[3][1]}, {100 * cambio_abajo:.0f} %): cada par está más cerca entre sí que del otro. El resultado "
+            "se mantiene con cualquiera de las cinco métricas de parecido (figura 16)."),
           figura("fig16_estabilidad_metricas.png",
                  "Figura 16. El mismo resultado con cada métrica de parecido en el eje horizontal.", ANCHO)]
 
@@ -643,11 +663,16 @@ def contenido():
     fr = {s: b["itm", s].sube_de_nivel_km2 for s in SESIONES}
     h += [P("7.2 Comparación B con la red completa", "h2"),
           figura("fig21_red_escenarios.png", "Figura 21. Nivel calibrado con la red completa en A y en cada B.", ANCHO),
-          tabla(filas, [6.4 * cm, 3.3 * cm, 3.3 * cm, 3.3 * cm],
+          tabla(filas, [6.4 * cm] + [(ANCHO - 6.4 * cm) / len(SESIONES)] * len(SESIONES),
                 "Tabla 13. Mejora de la cobertura LTE total de Claro en El Valle con los sitios recomendados."),
           figura("fig22_red_frente_850.png",
                  "Figura 22. Mejora con la red completa frente a la mejora con los tres sitios a 850 MHz.", ANCHO),
-          P(f"Con la red completa el orden es {frase_orden(rbr.orden_sube.iloc[0])}. La mejora es menor que con los "
+          P(f"Con la red completa el orden es {frase_orden(o_red)}"
+            + ("." if o_red == ref else
+               f", distinto del de los tres sitios a 850 MHz ({frase_orden(ref)}): cambian de lugar las sesiones "
+               f"{' y '.join(s[1] for s in cambian_red)}, cuya mejora es parecida "
+               f"({' y '.join(num(rbr.loc[s, 'sube_de_nivel_km2']) + ' km²' for s in cambian_red)}).")
+            + " La mejora es menor que con los "
             f"tres sitios (por ejemplo, {num(rbr.loc[primera, 'sube_de_nivel_km2'])} km² frente a "
             f"{num(fr[primera])} km² en la sesión {primera[1]} con Python), porque parte de El Valle ya recibe señal de "
             "otras bandas y sitios vecinos: los sitios nuevos mejoran menos lugares que antes estaban sin cobertura."),
@@ -683,8 +708,10 @@ def contenido():
                  f"sitios a 850 MHz (frente a Python: {v_red_itm}; frente a Radio Mobile: {v_red_rm}). Los tres sitios "
                  "a 850 MHz son una base suficiente para el análisis.",
                  f"<b>Con la red completa, la mejora de los sitios recomendados es menor</b>, porque parte de El Valle "
-                 f"ya la cubren otras bandas y sitios, pero el orden de las sesiones es el mismo: "
-                 f"{frase_orden(rbr.orden_sube.iloc[0])}."])]
+                 "ya la cubren otras bandas y sitios"
+                 + (f", pero el orden de las sesiones es el mismo: {frase_orden(o_red)}." if o_red == ref else
+                    f". El orden es {frase_orden(o_red)}: solo cambian de lugar las sesiones "
+                    f"{' y '.join(s[1] for s in cambian_red)}, que dan una mejora parecida.")])]
     h += [P("9. Supuestos y limitaciones", "h1"),
           lista(["Las antenas no tienen inclinación (tilt), porque el catastro no la trae.",
                  "Los sitios recomendados tienen una configuración genérica (3 sectores, 16 dBi, 25 m, 43 dBm, 850 MHz).",
@@ -697,7 +724,7 @@ def contenido():
                  "En la red completa, todas las bandas usan 10 MHz de ancho de banda."])]
     h += [P("Anexo: cómo se reproduce", "h1"),
           P("Desde la raíz del repositorio, con el entorno del pipeline (<i>Metodologia\\pipeline\\.venv</i>), en "
-            "este orden: <i>definir_escenarios.py</i>, <i>generar_redes_rm.py</i>, las cuatro coberturas en Radio "
+            "este orden: <i>definir_escenarios.py</i>, <i>generar_redes_rm.py</i>, las cinco coberturas en Radio "
             "Mobile (<i>radiomobile/README.md</i>), <i>simular_itm.py</i>, <i>elegir_configuracion.py</i>, "
             "<i>comparacion_A.py</i>, <i>comparacion_B.py</i>, <i>estabilidad.py</i>, <i>red_simular.py</i>, "
             "<i>red_comparar.py</i>, <i>red_estabilidad.py</i>; y con el Python del sistema, <i>reporte_pdf.py</i>. "
@@ -706,10 +733,11 @@ def contenido():
           P("Radio Mobile escribió "
             + ", ".join(f"{x.en_grilla:,} puntos en {NOMBRE_ESC[x.escenario]}".replace(",", " ")
                         for x in grilla_rm.itertuples())
-            + " de los 10 000 de la grilla común. En la sesión 3 omitió un punto dentro de El Valle (−2,95345; "
-            "−78,98388); ese punto (0,05 % de la parroquia, unos "
-            "0,02 km²) se deja fuera de la Comparación B, de la estabilidad y de la red completa, con las dos "
-            "herramientas, para que todo se compare en los mismos puntos.")]
+            + " de los 10 000 de la grilla común. "
+            + ("Los puntos omitidos dentro de El Valle se dejan fuera de la Comparación B, de la estabilidad y de "
+               "la red completa, con las dos herramientas, para que todo se compare en los mismos puntos."
+               if grilla_rm.faltan_en_el_valle.sum() else
+               "Los puntos omitidos están fuera de El Valle, así que no afectan a ninguna comparación."))]
     return h
 
 

@@ -10,7 +10,8 @@ Escenario A (Radio Mobile y Python): las celdas de 850 MHz de los tres sitios de
 (S1394, S2680 y S3825), un sector = una unidad.
 
 Escenarios B (uno por sesión): A más los sitios recomendados en El Valle por la simulación S16 de cada sesión.
-Como no tienen operadora, se les da la configuración típica de Claro en El Valle a 850 MHz: 3 sectores a
+Para Claro (sitios_recomendados_claro.csv: déficit 4G de Claro y a más de 1 km de toda radiobase de
+Claro). Se les da la configuración típica de Claro en El Valle a 850 MHz: 3 sectores a
 0/120/240°, panel de 16 dBi a 25 m, 43 dBm.
 
 Red completa (solo Python): todas las celdas LTE de Claro (todas las bandas) de los sitios dentro de la grilla o
@@ -112,7 +113,7 @@ def escenario_a(red):
 
 
 def recomendados(sesion):
-    s = pd.read_csv(METODOLOGIA / "pipeline" / sesion / "salidas" / "sitios_recomendados.csv")
+    s = pd.read_csv(METODOLOGIA / "pipeline" / sesion / "salidas" / "sitios_recomendados_claro.csv")
     s = s[s.parroquia == PARROQUIA]
     filas = []
     for r in s.itertuples():
