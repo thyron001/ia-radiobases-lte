@@ -1,0 +1,2 @@
+sitios,celdas,azimuts_S1391,perdida_db,kappa_ajuste,kappa_con_azimuts_2020,coincidencia_nivel_pct_cv,kappa_nivel_cv,kappa_ponderado_cv,coincidencia_cobertura_pct_cv,spearman_cv,pct_valle_cota_aws,pct_valle_cambia_nivel_aws
+55,193,100/195/315,44,0.578,0.5526,68.0294,0.5444,0.6424,89.2034,0.8212,0.2096,0.0

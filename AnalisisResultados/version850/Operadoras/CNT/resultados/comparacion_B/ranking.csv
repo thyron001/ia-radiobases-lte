@@ -1,0 +1,13 @@
+mapa,metrica,orden
+barrido,sube_de_nivel_km2,S4 > S3 > S2 > S5
+rfe2020,sube_de_nivel_km2,S4 > S3 > S2 > S5
+generico,sube_de_nivel_km2,S4 > S3 > S2 > S5
+barrido,sube_de_nivel_km2_por_sitio,S2 > S4 > S3 > S5
+rfe2020,sube_de_nivel_km2_por_sitio,S2 > S4 > S3 > S5
+generico,sube_de_nivel_km2_por_sitio,S2 > S4 > S3 > S5
+barrido,cubierto_B_pct,S4 > S3 > S2 > S5
+rfe2020,cubierto_B_pct,S4 > S3 > S2 > S5
+generico,cubierto_B_pct,S4 > S3 > S2 > S5
+barrido,media_o_mejor_B_pct,S4 > S3 > S2 > S5
+rfe2020,media_o_mejor_B_pct,S4 > S3 > S2 > S5
+generico,media_o_mejor_B_pct,S4 > S3 > S2 > S5

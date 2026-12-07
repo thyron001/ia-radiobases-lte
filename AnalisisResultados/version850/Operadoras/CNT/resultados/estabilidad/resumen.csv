@@ -1,0 +1,8 @@
+grupo,mapas,pct_orden_referencia,pct_misma_primera,pct_misma_ultima,sube_S2_p2_5,sube_S2_mediana,sube_S2_p97_5,sube_S3_p2_5,sube_S3_mediana,sube_S3_p97_5,sube_S4_p2_5,sube_S4_mediana,sube_S4_p97_5,sube_S5_p2_5,sube_S5_mediana,sube_S5_p97_5,otro_orden_mas_frecuente,orden_referencia
+todas las ternas,16872,99.41,100.0,100.0,8.73,9.84,12.34,9.88,11.26,13.61,12.06,13.45,15.29,1.31,1.73,2.84,S4 > S2 > S3 > S5,S4 > S3 > S2 > S5
+ternas equivalentes,5562,98.9,100.0,100.0,9.11,10.13,12.1,9.66,11.64,13.85,12.52,13.43,14.98,1.31,1.86,2.97,S4 > S2 > S3 > S5,S4 > S3 > S2 > S5
+configuraciones de ITM,6,100.0,100.0,100.0,8.23,8.89,9.2,9.33,9.93,10.59,11.19,12.06,12.63,1.35,1.45,1.51,,S4 > S3 > S2 > S5
+error por sitio (2–16 dB),210,73.81,91.43,100.0,7.43,10.04,14.71,8.72,11.36,16.09,10.68,13.03,18.79,1.42,2.98,6.07,S4 > S2 > S3 > S5,S4 > S3 > S2 > S5
+error por sitio y azimut sorteado,210,70.0,85.71,100.0,8.37,11.24,17.37,9.27,12.69,18.51,11.42,14.2,19.34,1.47,3.41,6.89,S4 > S2 > S3 > S5,S4 > S3 > S2 > S5
+pérdida fija 0–100 dB,101,65.35,73.27,85.15,0.04,7.2,10.8,0.04,8.05,11.39,0.02,9.97,14.86,0.04,1.29,2.95,S3 > S4 > S2 > S5,S4 > S3 > S2 > S5
+pérdida calibrada ± 10 dB (44),21,100.0,100.0,100.0,6.69,8.16,9.01,7.8,9.06,10.44,8.89,11.19,12.71,1.48,1.99,2.86,,S4 > S3 > S2 > S5

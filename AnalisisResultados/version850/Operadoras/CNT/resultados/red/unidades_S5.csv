@@ -1,0 +1,7 @@
+unidad,sitio,origen,rango,barrio,lat,lon,altura_antena_m,azimut_deg,ganancia_dbi,potencia_dbm,f_mhz,clave
+R16330 000,R16330,recomendado,6,Guncay,-2.921749,-78.958254,30.0,0.0,15.2,45.3,780.5,R16330|30|780.5
+R16330 120,R16330,recomendado,6,Guncay,-2.921749,-78.958254,30.0,120.0,15.2,45.3,780.5,R16330|30|780.5
+R16330 240,R16330,recomendado,6,Guncay,-2.921749,-78.958254,30.0,240.0,15.2,45.3,780.5,R16330|30|780.5
+R15512 000,R15512,recomendado,8,El Cisne (Mal Paso),-2.916373,-78.985241,30.0,0.0,15.2,45.3,780.5,R15512|30|780.5
+R15512 120,R15512,recomendado,8,El Cisne (Mal Paso),-2.916373,-78.985241,30.0,120.0,15.2,45.3,780.5,R15512|30|780.5
+R15512 240,R15512,recomendado,8,El Cisne (Mal Paso),-2.916373,-78.985241,30.0,240.0,15.2,45.3,780.5,R15512|30|780.5

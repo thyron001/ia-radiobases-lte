@@ -1,0 +1,7 @@
+unidad,sitio,origen,rango,barrio,lat,lon,altura_antena_m,azimut_deg,ganancia_dbi,potencia_dbm,f_mhz,clave
+R21227 000,R21227,recomendado,12,Paraíso Alto,-2.946168,-78.962706,30.0,0.0,15.2,45.3,780.5,R21227|30|780.5
+R21227 120,R21227,recomendado,12,Paraíso Alto,-2.946168,-78.962706,30.0,120.0,15.2,45.3,780.5,R21227|30|780.5
+R21227 240,R21227,recomendado,12,Paraíso Alto,-2.946168,-78.962706,30.0,240.0,15.2,45.3,780.5,R21227|30|780.5
+R15288 000,R15288,recomendado,15,El Cisne (Mal Paso),-2.914555,-78.979849,30.0,0.0,15.2,45.3,780.5,R15288|30|780.5
+R15288 120,R15288,recomendado,15,El Cisne (Mal Paso),-2.914555,-78.979849,30.0,120.0,15.2,45.3,780.5,R15288|30|780.5
+R15288 240,R15288,recomendado,15,El Cisne (Mal Paso),-2.914555,-78.979849,30.0,240.0,15.2,45.3,780.5,R15288|30|780.5

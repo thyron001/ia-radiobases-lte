@@ -1,0 +1,6 @@
+metrica,diferencia,ic_inf,ic_sup,resultado
+coincidencia_nivel_pct,1.6247,-1.0594,4.1221,incluye_0
+kappa_nivel,0.0171,-0.0161,0.0499,incluye_0
+kappa_ponderado,0.0088,-0.0185,0.037,incluye_0
+coincidencia_cobertura_pct,3.3019,0.1144,6.7268,favorece_red_completa
+spearman,-0.0047,-0.0174,0.0086,incluye_0
