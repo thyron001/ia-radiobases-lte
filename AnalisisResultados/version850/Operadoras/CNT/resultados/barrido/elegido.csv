@@ -1,2 +1,0 @@
-configuracion,nombre,az1,az2,az3,perdida_db,coincidencia_nivel_pct_cv,kappa_nivel_cv,kappa_ponderado_cv,coincidencia_cobertura_pct_cv,spearman_cv,coincidencia_nivel_pct_ajuste,kappa_nivel_ajuste,kappa_ponderado_ajuste,coincidencia_cobertura_pct_ajuste,spearman_ajuste,elegida
-sin_vertical,"Ajustada, sin diagrama vertical",100,195,315,44,66.405,0.527,0.634,85.901,0.826,68.449,0.556,0.654,85.901,0.831,True

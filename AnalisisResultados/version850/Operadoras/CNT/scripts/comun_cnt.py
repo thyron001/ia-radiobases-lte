@@ -2,7 +2,7 @@
 
 Las métricas, la calibración, los bloques y la herramienta ITM son los del análisis de Claro: se importan de
 version850/scripts/comun.py y version850/herramienta_itm/scripts/cobertura_itm.py, que no se modifican. Aquí solo
-está lo propio de CNT: cobertura declarada, red, frecuencia y barrido de azimuts.
+está lo propio de CNT: cobertura declarada, red, frecuencia y barrido de azimuts (solo como comprobación).
 """
 import itertools
 import math
@@ -22,7 +22,7 @@ import comun as cl  # noqa: E402  (funciones del análisis de Claro)
 
 DATOS = CNT / "datos"
 RES = CNT / "resultados"
-RES_RED, RES_P, RES_Z = RES / "red", RES / "perdidas", RES / "barrido"
+RES_RED, RES_P, RES_F, RES_Z = RES / "red", RES / "perdidas", RES / "configuracion", RES / "barrido"
 RES_A, RES_B, RES_E, RES_C = RES / "comparacion_A", RES / "comparacion_B", RES / "estabilidad", RES / "red_completa"
 RFE = DATOS / "rfe1a_cnt.csv"
 CATASTRO = cl.DATOS / "radiobases_lte_periurbanas.gpkg"
@@ -30,7 +30,11 @@ CATASTRO = cl.DATOS / "radiobases_lte_periurbanas.gpkg"
 # Centro del enlace de bajada de cada banda, las mismas frecuencias de la red completa de Claro.
 FRECUENCIA_MHZ = {700: 780.5, 1700: 2132.5}
 BANDA_MHZ = 700
-FIJO, BARRIDO = "S1913", "S1391"  # con azimut declarado / sin azimut para sus celdas actuales
+# S1913 declaró sus azimuts con los Cell ID actuales; S1391, en febrero de 2020 y con los Cell ID anteriores. El análisis
+# usa los declarados en los dos. Solo para comprobar que el resultado no depende de ellos, los de S1391 también se barren.
+FIJO, BARRIDO = "S1913", "S1391"
+PRINCIPAL = "rfe2020"                             # azimuts de S1391 del análisis
+ALTERNATIVAS = ("barrido", "generico")            # comprobaciones: los del barrido y 0/120/240°
 NOMBRES_SITIOS = {"S1913": "AZU_CUE_EL_AGUACATE", "S1391": "VALLE"}
 SESIONES = cl.SESIONES
 ESCENARIOS = cl.ESCENARIOS
@@ -198,9 +202,14 @@ def orden(v):
 
 
 def elegido():
-    """Configuración, azimuts y pérdida que salen del barrido."""
-    t = pd.read_csv(RES_Z / "elegido.csv").iloc[0]
-    return t.configuracion, [t.az1, t.az2, t.az3], float(t.perdida_db)
+    """Configuración de ITM y pérdida calibrada del análisis (configuracion.py)."""
+    t = pd.read_csv(RES_F / "configuraciones.csv").query("elegida").iloc[0]
+    return t.configuracion, float(t.perdida_db)
+
+
+def terna_barrido():
+    """Azimuts de S1391 que encuentra el barrido (barrido.py)."""
+    return [int(a) for a in pd.read_csv(RES_Z / "comprobacion.csv").set_index("sitio").barrido[BARRIDO].split("/")]
 
 
 def guardar(t, ruta, dec=3):

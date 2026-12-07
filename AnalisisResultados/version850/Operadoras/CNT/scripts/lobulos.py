@@ -1,4 +1,4 @@
-"""Comprobación externa: ¿qué azimuts delata la forma de la cobertura «alta» que declara CNT alrededor de cada sitio?
+"""¿Siguen vigentes los azimuts de 2020? Los que delata la forma de la cobertura «alta» declarada alrededor de cada sitio.
 
 Cerca de un sitio, la zona de nivel alto se estira hacia donde apuntan sus sectores. Para cada sitio de 700 MHz con tres
 sectores se mide, cada 5° de rumbo, la longitud de zona «alta» declarada en un radio de 1,5 km, y se busca la terna cuyo
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 from shapely.geometry import LineString
 
-from comun_cnt import (BANDA_MHZ, BARRIDO, CATASTRO, FIJO, RES_RED, RES_Z, ci, cl, elegido, error_azimut, guardar,
+from comun_cnt import (BANDA_MHZ, BARRIDO, CATASTRO, FIJO, RES_RED, RES_Z, ci, cl, error_azimut, guardar, terna_barrido,
                        trios)
 
 RADIO_M = 1500
@@ -61,7 +61,7 @@ def main():
         if cod in (FIJO, BARRIDO):
             perfiles[cod] = v
         if cod == BARRIDO:
-            az = [int(a) for a in elegido()[1]]
+            az = terna_barrido()
             print(f"{BARRIDO}: correlación de los lóbulos con la terna del barrido "
                   f"{r[T.tolist().index(az)]:.2f}, con la de 2020 {filas[-1]['correlacion_rfe']:.2f}")
             filas[-1]["correlacion_barrido"] = r[T.tolist().index(az)]

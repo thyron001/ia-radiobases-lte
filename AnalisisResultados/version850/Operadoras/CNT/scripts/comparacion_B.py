@@ -1,14 +1,14 @@
 """Comparación B: mejora de la cobertura de CNT con los sitios recomendados por cada sesión, a 700 MHz.
 
-Se parte del mapa y la configuración de la Comparación A (azimuts del barrido, pérdida calibrada). B es ese mismo mapa
-más los sitios recomendados para CNT en El Valle, con la misma pérdida; la diferencia B − A es el efecto de los sitios
-nuevos. Las métricas son las del análisis de Claro.
+Se parte del mapa y la configuración de la Comparación A (azimuts declarados por CNT, pérdida calibrada). B es ese mismo
+mapa más los sitios recomendados para CNT en El Valle, con la misma pérdida; la diferencia B − A es el efecto de los
+sitios nuevos. Las métricas son las del análisis de Claro.
 
-Para ver si el resultado depende del barrido, todo se repite con los otros dos mapas de A (azimuts declarados en 2020
+Para ver si el resultado depende de los azimuts de S1391, todo se repite con los otros dos mapas de A (azimuts del barrido
 y 0/120/240°), cada uno con su propia pérdida, y se mide si mejoran los mismos lugares.
 
-Salidas en resultados/comparacion_B/: resumen.csv, ranking.csv, acuerdo_mejora.csv, niveles.csv, transicion_<S>.csv
-y puntos_B.gpkg (una capa por sesión).
+Salidas en resultados/comparacion_B/: resumen.csv, ranking.csv, acuerdo_mejora.csv, niveles.csv, transicion_<S>.csv,
+cobertura.csv y puntos_B.gpkg (una capa por sesión).
 
 Uso: Metodologia\\pipeline\\.venv\\Scripts\\python.exe AnalisisResultados\\version850\\Operadoras\\CNT\\scripts\\comparacion_B.py
 """
@@ -16,7 +16,8 @@ import numpy as np
 import pandas as pd
 
 from comparacion_A import redes
-from comun_cnt import NIVELES, RES_A, RES_B, SESIONES, base, cl, elegido, guardar, mejora, orden, senal, unidades
+from comun_cnt import (ALTERNATIVAS, NIVELES, PRINCIPAL, RES_A, RES_B, SESIONES, base, cl, elegido, guardar, mejora, orden,
+                       senal, unidades)
 
 
 def main():
@@ -32,7 +33,7 @@ def main():
     def anotar(esc, r):
         n = pd.Series(cl.nivel(r[V])).value_counts().reindex(NIVELES, fill_value=0)
         niveles.extend({"escenario": esc, "nivel": k, "pct": 100 * v / len(V), "km2": v * km2} for k, v in n.items())
-    anotar("A", A["barrido"])
+    anotar("A", A[PRINCIPAL])
     for x in SESIONES:
         u = unidades(x)
         n = u.sitio.nunique()
@@ -41,19 +42,19 @@ def main():
         for m in A:
             resumen.append({"mapa": m, "sesion": x, "sitios_nuevos": n, "sitios": " ".join(u.sitio.unique()),
                             "puntos": len(V), **mejora(A[m][V], B[m][V], km2, n)})
-        anotar(x, B["barrido"])
+        anotar(x, B[PRINCIPAL])
         sube = {m: cl.codigo(B[m][V]) > cl.codigo(A[m][V]) for m in A}
-        for m in ("rfe2020", "generico"):
-            t = pd.crosstab(sube["barrido"], sube[m]).reindex(index=[False, True], columns=[False, True], fill_value=0)
-            acuerdo.append({"sesion": x, "frente_a": m, "coincidencia_pct": 100 * (sube["barrido"] == sube[m]).mean(),
+        for m in ALTERNATIVAS:
+            t = pd.crosstab(sube[PRINCIPAL], sube[m]).reindex(index=[False, True], columns=[False, True], fill_value=0)
+            acuerdo.append({"sesion": x, "frente_a": m, "coincidencia_pct": 100 * (sube[PRINCIPAL] == sube[m]).mean(),
                             "kappa_sube": cl.kappa(t)})
-        na, nb = cl.nivel(A["barrido"][V]), cl.nivel(B["barrido"][V])
+        na, nb = cl.nivel(A[PRINCIPAL][V]), cl.nivel(B[PRINCIPAL][V])
         (100 * cl.matriz(na, nb, ("A", "B")) / len(V)).round(1).to_csv(RES_B / f"transicion_{x}.csv", encoding="utf-8")
         p.iloc[V][["lat", "lon", "geometry"]].assign(
-            rsrp_A=A["barrido"][V], rsrp_B=B["barrido"][V], nivel_A=na, nivel_B=nb, sube=sube["barrido"]).to_file(
+            rsrp_A=A[PRINCIPAL][V], rsrp_B=B[PRINCIPAL][V], nivel_A=na, nivel_B=nb, sube=sube[PRINCIPAL]).to_file(
             RES_B / "puntos_B.gpkg", layer=x, driver="GPKG")
-        p[f"rsrp_{x}"] = B["barrido"]
-    p.drop(columns="geometry").assign(rsrp_A=A["barrido"])[["lat", "lon", "rsrp_A", *[f"rsrp_{x}" for x in SESIONES]]]\
+        p[f"rsrp_{x}"] = B[PRINCIPAL]
+    p.drop(columns="geometry").assign(rsrp_A=A[PRINCIPAL])[["lat", "lon", "rsrp_A", *[f"rsrp_{x}" for x in SESIONES]]]\
         .round(5).to_csv(RES_B / "cobertura.csv", index=False, encoding="utf-8")
     r = pd.DataFrame(resumen)
     guardar(r, RES_B / "resumen.csv", 2)

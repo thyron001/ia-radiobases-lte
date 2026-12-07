@@ -1,44 +1,37 @@
-"""Barrido de los azimuts que faltan (S1391) para que el mapa de Python sea lo más parecido a lo declarado por CNT.
+"""Comprobación: ¿cambiaría el mapa con otros azimuts en S1391? Barrido de todas las ternas posibles.
 
-Con S1913 fijo en sus azimuts declarados, se prueban todas las ternas de azimuts de S1391 cada 5°, con al menos 60°
-entre sectores vecinos, y con cada terna todas las pérdidas fijas de 0 a 100 dB. Gana la terna con el mayor kappa de
-nivel frente a lo declarado en El Valle: la misma regla con que se calibró el análisis de Claro. Se repite con las seis
-configuraciones candidatas de ITM.
-
-La terna ganadora se elige mirando lo declarado, así que su kappa es optimista. Por eso la configuración se elige y se
-informa con validación cruzada espacial anidada: para evaluar cada bloque de 1 km se repite el barrido completo (terna
-y pérdida) sin ese bloque.
+El análisis usa los azimuts que CNT declaró en 2020. Como esa declaración lleva los Cell ID anteriores, aquí se buscan sin
+usarla: con S1913 fijo, se prueban todas las ternas de azimuts de S1391 cada 5°, con al menos 60° entre sectores vecinos,
+y con cada una todas las pérdidas fijas de 0 a 100 dB. Gana la terna con el mayor kappa de nivel en El Valle. Se usa la
+configuración de ITM elegida en configuracion.py.
 
 Dos comprobaciones de si el barrido encuentra los azimuts físicos o solo unos que dan un mapa parecido:
-  1. S1391: la terna del barrido frente a la que CNT declaró en 2020 para el mismo sitio y banda (no se usa al barrer).
-  2. Prueba a ciegas con S1913: se esconden sus azimuts, que sí se conocen, y se buscan con el mismo barrido.
+  1. S1391: la terna del barrido frente a la que CNT declaró en 2020.
+  2. Prueba a ciegas con S1913: se esconden sus azimuts, declarados con los Cell ID actuales, y se buscan igual.
 
 También se marcan las ternas «equivalentes» a la ganadora: aquellas en que el intervalo del 95 % de la diferencia de
-kappa (2000 réplicas bootstrap por bloques de 1 km) incluye el 0. La Comparación B se repite con todas ellas
-(estabilidad.py).
+kappa (2000 réplicas bootstrap por bloques de 1 km) incluye el 0. Son las que lo declarado no permite descartar, y la
+Comparación B se repite con todas ellas (estabilidad_cnt.py).
 
-Salidas en resultados/barrido/: configuraciones.csv, combinaciones.csv, elegido.csv, comprobacion.csv,
-combinaciones_S1913.csv, seleccion_cv.csv.
+Salidas en resultados/barrido/: combinaciones.csv, combinaciones_S1913.csv, comprobacion.csv y seleccion_cv.csv.
 
-Uso (después de perdidas.py; unos minutos):
+Uso (después de configuracion.py; unos minutos):
     Metodologia\\pipeline\\.venv\\Scripts\\python.exe AnalisisResultados\\version850\\Operadoras\\CNT\\scripts\\barrido.py
 """
 import numpy as np
 import pandas as pd
 
-from comun_cnt import (BARRIDO, BLOQUE_M, CONFIG, FIJO, PASO_AZ, RES_Z, SEMILLA, barrer, base, cl, error_azimut,
-                       guardar, indice_bloque, kappas, senal, trios, unidades)
+from comun_cnt import (BARRIDO, BLOQUE_M, FIJO, PASO_AZ, RES_Z, SEMILLA, barrer, base, cl, elegido, error_azimut, guardar,
+                       indice_bloque, kappas, senal, trios, unidades)
 
 REPLICAS = 2000
 
 
-def preparar(s, u, sitio, filas, azimuts_otro):
+def preparar(s, u, sitio, filas):
     """RSRP del otro sitio (fijo) y de ``sitio`` apuntando a cada azimut, en los puntos ``filas``."""
-    otro = u[u.sitio != sitio].copy()
-    otro["azimut_deg"] = otro[azimuts_otro]
     f = u[u.sitio == sitio].iloc[0]
     sect = {a: s.sector(f.clave, f.potencia_dbm, f.ganancia_dbi, a)[filas] for a in range(0, 360, PASO_AZ)}
-    return s.unidades(otro).max(axis=0)[filas], sect
+    return s.unidades(u[u.sitio != sitio]).max(axis=0)[filas], sect
 
 
 def mapa(fijo, sect, terna):
@@ -79,51 +72,31 @@ def comprobar(prueba, sitio, real, T, k, eq, d):
             "perdida_barrido_db": d[i], "perdida_real_db": d[r]}, e
 
 
+def barrer_sitio(prueba, sitio, s, u, V, dec, b, T, archivo):
+    """Barre los azimuts de ``sitio`` con el otro en los declarados, y los compara con los que declaró."""
+    fijo, sect = preparar(s, u, sitio, V)
+    k, d, m, mejor = barrer(fijo, sect, T, dec, b)
+    i = int(np.argmax(k))
+    assert np.isclose(cl.metricas(dec, mapa(fijo, sect, T[i]), d[i])["kappa_nivel"], k[i])  # igual que la métrica de Claro
+    eq = equivalentes(m, k)
+    f, e = comprobar(prueba, sitio, u[u.sitio == sitio].azimut_deg.values, T, k, eq, d)
+    guardar({"az1": T[:, 0], "az2": T[:, 1], "az3": T[:, 2], "perdida_db": d, "kappa": k, "equivalente": eq,
+             "error_frente_declarado_deg": e}, RES_Z / archivo, 5)
+    return f, mejor
+
+
 def main():
     p, _ = base()
     V = np.flatnonzero(p.el_valle.values)
     dec, b = cl.codigo_declarado(p)[V], indice_bloque(p.iloc[V])
-    T, u = trios(), unidades("A")
+    T, u, s = trios(), unidades("A"), senal(elegido()[0])
     print(f"El Valle: {len(V)} puntos en {b.max() + 1} bloques de {BLOQUE_M} m; {len(T)} ternas × 101 pérdidas\n")
-
-    conf, guardado = [], {}
-    for c in CONFIG:
-        fijo, sect = preparar(senal(c), u, BARRIDO, V, "azimut_deg")
-        k, d, m, mejor = barrer(fijo, sect, T, dec, b)
-        i = int(np.argmax(k))
-        rcv, dcv = mapa_cv(fijo, sect, T, mejor, b)
-        cv, aj = cl.metricas(dec, rcv, dcv), cl.metricas(dec, mapa(fijo, sect, T[i]), d[i])
-        assert np.isclose(aj["kappa_nivel"], k[i])          # el barrido rápido coincide con la métrica de Claro
-        conf.append({"configuracion": c, "nombre": CONFIG[c]["nombre"], "az1": T[i][0], "az2": T[i][1],
-                     "az3": T[i][2], "perdida_db": d[i], **{f"{x}_cv": v for x, v in cv.items()},
-                     **{f"{x}_ajuste": v for x, v in aj.items()}})
-        guardado[c] = (k, d, m, mejor)
-        print(f"{c:13s} {'/'.join(map(str, T[i])):12s} pérdida {d[i]} dB, kappa {k[i]:.3f} (validación cruzada "
-              f"{cv['kappa_nivel']:.3f})", flush=True)
-    conf = pd.DataFrame(conf)
-    c = conf.loc[conf.kappa_nivel_cv.idxmax(), "configuracion"]
-    conf["elegida"] = conf.configuracion == c
-    guardar(conf, RES_Z / "configuraciones.csv")
-    guardar(conf[conf.elegida], RES_Z / "elegido.csv")
-
-    k, d, m, mejor = guardado[c]
-    eq = equivalentes(m, k)
-    real = u[u.sitio == BARRIDO].azimut_rfe_deg.values
-    f1, e = comprobar("azimuts declarados en 2020 (otros Cell ID)", BARRIDO, real, T, k, eq, d)
-    guardar({"az1": T[:, 0], "az2": T[:, 1], "az3": T[:, 2], "perdida_db": d, "kappa": k, "equivalente": eq,
-             "error_frente_2020_deg": e}, RES_Z / "combinaciones.csv", 5)
+    f1, mejor = barrer_sitio("declarados en 2020 (Cell ID anteriores)", BARRIDO, s, u, V, dec, b, T, "combinaciones.csv")
+    f2, _ = barrer_sitio("a ciegas (Cell ID actuales)", FIJO, s, u, V, dec, b, T, "combinaciones_S1913.csv")
+    guardar([f1, f2], RES_Z / "comprobacion.csv")
     sel = pd.Series(["/".join(map(str, T[i])) for i, _ in mejor]).value_counts()
     sel.rename_axis("terna").rename("bloques").to_csv(RES_Z / "seleccion_cv.csv", encoding="utf-8")
-
-    # Prueba a ciegas: S1391 con los azimuts de 2020 y S1913 como si no se conociera.
-    fijo, sect = preparar(senal(c), u, FIJO, V, "azimut_rfe_deg")
-    k, d, m, _ = barrer(fijo, sect, T, dec, b)
-    eq = equivalentes(m, k)
-    f2, e = comprobar("a ciegas (azimuts actuales escondidos)", FIJO, u[u.sitio == FIJO].azimut_deg.values, T, k, eq, d)
-    guardar({"az1": T[:, 0], "az2": T[:, 1], "az3": T[:, 2], "perdida_db": d, "kappa": k, "equivalente": eq,
-             "error_frente_real_deg": e}, RES_Z / "combinaciones_S1913.csv", 5)
-    guardar([f1, f2], RES_Z / "comprobacion.csv")
-    print(f"\nElegida: {c}\n{sel.head(6).to_string()}\n\n{pd.DataFrame([f1, f2]).T.to_string()}")
+    print(f"{sel.head(6).to_string()}\n\n{pd.DataFrame([f1, f2]).T.to_string()}")
 
 
 if __name__ == "__main__":

@@ -22,11 +22,14 @@ COL = {"nombre": 1, "banda": 2, "tecnologia": 3, "sector": 4, "cell_id": 5, "cod
        "azimut_deg": 11, "ganancia_dbi": 12, "altura_antena_m": 13, "equipo": 14, "potencia_dbm": 15}
 
 
-def leer(ruta):
+def mes(ruta):
+    """«2020-02» a partir del nombre del archivo."""
     m = re.search(r"4G ([A-Z]+) ?(\d+)$", ruta.stem)
-    anio = int(m[2]) if int(m[2]) > 2000 else 2000 + int(m[2])
-    fecha = f"{anio}-{MES[m[1][:3]]:02d}"
-    filas = []
+    return f"{int(m[2]) if int(m[2]) > 2000 else 2000 + int(m[2])}-{MES[m[1][:3]]:02d}"
+
+
+def leer(ruta):
+    fecha, filas = mes(ruta), []
     for hoja in openpyxl.load_workbook(ruta, read_only=True, data_only=True):
         hoja.reset_dimensions()
         cabecera, vacias = "", 0

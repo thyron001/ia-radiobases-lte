@@ -1,13 +1,15 @@
-"""Red LTE de CNT, azimuts declarados y faltantes, y unidades de los Escenarios A y B a 700 MHz.
+"""Red LTE de CNT, azimuts declarados y unidades de los Escenarios A y B a 700 MHz.
 
 Azimuts: cada sitio y banda del catastro (junio de 2026) se busca en todos los RFE-1A de CNT (extraer_rfe.py):
     actual            el RFE-1A trae el azimut de las celdas actuales (mismo Cell ID)
     cellid_anterior   el RFE-1A trae el azimut del mismo sitio y la misma banda, pero con otros Cell ID
     sin_reporte       ningún RFE-1A trae el sitio en esa banda
 
-Escenario A: los dos sitios LTE de CNT en El Valle, S1913 y S1391, con sus celdas de 700 MHz (su única banda). S1913
-tiene azimut declarado. Las celdas actuales de S1391 no lo tienen: su azimut queda vacío y lo busca barrido.py. Los
-azimuts que declaró en 2020 con otros Cell ID se guardan aparte, para comprobar el barrido.
+Un Cell ID anterior no indica que las antenas hayan cambiado: CNT renumeró las celdas de 700 MHz, que antes terminaban en
+1, 2 y 3 como las de AWS y ahora terminan en 7, 8 y 9. El script comprueba que todas cambiaron en +6.
+
+Escenario A: los dos sitios LTE de CNT en El Valle, S1913 y S1391, con sus celdas de 700 MHz (su única banda) y los
+azimuts que CNT declaró: los de S1913 en diciembre de 2020 y los de S1391 en febrero de 2020, con los Cell ID anteriores.
 
 Escenarios B: A más los sitios recomendados para CNT en El Valle por cada sesión (sitios_recomendados_cnt.csv), con la
 configuración típica de CNT en la parroquia.
@@ -101,12 +103,16 @@ def main():
     print(f"Azimuts múltiplos de {PASO_AZ}° en las {len(con)} celdas con azimut; separación mínima entre sectores "
           f"{min(sep):.0f}° (mediana {np.median(sep):.0f}°) en {len(sep)} sitios de tres sectores")
 
-    assert set(v.sitio) == {FIJO, BARRIDO} and set(v.banda_mhz) == {BANDA_MHZ}
-    a = v.assign(origen="cnt", azimut_rfe_deg=v.azimut_deg, unidad=v.sitio + " " + v.sector)
-    a.loc[a.azimut != "actual", "azimut_deg"] = np.nan
-    assert a[a.azimut_deg.isna()].sitio.unique().tolist() == [BARRIDO]
-    cols = ["unidad", "sitio", "origen", "cell_id", "lat", "lon", "altura_antena_m", "azimut_deg", "azimut_rfe_deg",
-            "ganancia_dbi", "potencia_dbm", "f_mhz", "clave"]
+    # Los Cell ID anteriores son una renumeración: +6 en todas las celdas.
+    ant = d[d.azimut == "cellid_anterior"]
+    assert (ant.cell_id.astype(int) - ant.cell_id_rfe.astype(int) == 6).all()
+    print(f"Cell ID anterior: {len(ant)} celdas de {ant.sitio.nunique()} sitios, todas con +6")
+    print(pd.crosstab(d.banda_mhz, d.cell_id.astype(int) % 10).to_string())
+
+    assert set(v.sitio) == {FIJO, BARRIDO} and set(v.banda_mhz) == {BANDA_MHZ} and v.azimut_deg.notna().all()
+    a = v.assign(origen="cnt", unidad=v.sitio + " " + v.sector)
+    cols = ["unidad", "sitio", "origen", "cell_id", "cell_id_rfe", "fecha_rfe", "lat", "lon", "altura_antena_m",
+            "azimut_deg", "ganancia_dbi", "potencia_dbm", "f_mhz", "clave"]
     a = unidades(a, FRECUENCIA_MHZ[BANDA_MHZ])[cols]
     a.to_csv(RES_RED / "unidades_A.csv", index=False, encoding="utf-8")
     for s in SESIONES:

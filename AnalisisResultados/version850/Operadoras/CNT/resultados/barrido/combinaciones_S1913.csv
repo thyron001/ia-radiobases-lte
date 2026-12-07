@@ -1,4 +1,4 @@
-az1,az2,az3,perdida_db,kappa,equivalente,error_frente_real_deg
+az1,az2,az3,perdida_db,kappa,equivalente,error_frente_declarado_deg
 0,60,120,32,0.44166,True,56.66667
 0,60,125,32,0.44478,True,55.0
 0,60,130,32,0.44897,True,53.33333

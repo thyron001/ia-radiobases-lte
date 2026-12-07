@@ -1,3 +1,3 @@
 prueba,sitio,real,barrido,error_medio_deg,error_azar_deg,pct_ternas_al_azar_mejores,kappa_barrido,kappa_real,puesto_real,ternas,kappa_min,kappa_mediana,equivalentes,real_es_equivalente,perdida_barrido_db,perdida_real_db
-azimuts declarados en 2020 (otros Cell ID),S1391,10/95/240,100/195/315,35.0,37.162,42.508,0.556,0.531,2053,16872,0.425,0.501,5562,True,44,44
-a ciegas (azimuts actuales escondidos),S1913,30/130/230,115/195/255,58.333,37.576,93.628,0.537,0.531,577,16872,0.437,0.509,11622,True,45,44
+declarados en 2020 (Cell ID anteriores),S1391,10/95/240,100/195/315,35.0,37.162,42.508,0.556,0.531,2053,16872,0.425,0.501,5562,True,44,44
+a ciegas (Cell ID actuales),S1913,30/130/230,115/195/255,58.333,37.576,93.628,0.537,0.531,577,16872,0.437,0.509,11622,True,45,44

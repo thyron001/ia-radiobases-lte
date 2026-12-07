@@ -1,25 +1,26 @@
-"""¿Depende la Comparación B de los azimuts del barrido, del modelo o de la calidad del mapa de A?
+"""¿Depende la Comparación B de los azimuts de S1391, del modelo o de la calidad del mapa de A?
 
 Se repite la Comparación B con:
     ternas      las 16 872 ternas de azimuts de S1391, cada una con su pérdida calibrada. Interesan sobre todo las
-                «equivalentes» a la ganadora (barrido.py): lo declarado no permite descartarlas
-    modelos     las seis configuraciones de ITM, cada una con su propio barrido
-    error       el mapa elegido degradado a propósito, como en el análisis de Claro: un error por sitio que varía
-                suavemente en el espacio (1 km) con desviación de 2 a 16 dB, 30 repeticiones por nivel; un sitio lleva
-                el mismo error en A y en B
+                «equivalentes» (barrido.py): lo declarado no permite descartarlas
+    modelos     las seis configuraciones de ITM, cada una con su pérdida, con los azimuts declarados
+    error       el mapa del análisis degradado a propósito, como con Claro: un error por sitio que varía suavemente en el
+                espacio (1 km) con desviación de 2 a 16 dB, 30 repeticiones por nivel; un sitio lleva el mismo error en
+                A y en B
     error_az    igual, pero en cada repetición los azimuts de S1391 se sortean entre las ternas equivalentes
-    pérdida     el mapa elegido con cada pérdida fija de 0 a 100 dB
+    pérdida     el mapa del análisis con cada pérdida fija de 0 a 100 dB
 
 Salidas en resultados/estabilidad/: ternas.csv, mapas.csv, resumen.csv y orden_por_perdida.csv.
 
-Uso: Metodologia\\pipeline\\.venv\\Scripts\\python.exe AnalisisResultados\\version850\\Operadoras\\CNT\\scripts\\estabilidad_cnt.py
+Uso (después de comparacion_B.py):
+    Metodologia\\pipeline\\.venv\\Scripts\\python.exe AnalisisResultados\\version850\\Operadoras\\CNT\\scripts\\estabilidad_cnt.py
 """
 import numpy as np
 import pandas as pd
 
 from barrido import mapa, preparar
-from comun_cnt import (BARRIDO, CONFIG, FIJO, PASO_AZ, PERDIDAS, RES_B, RES_E, RES_Z, SEMILLA, SESIONES, base, cl,
-                       elegido, guardar, indice_bloque, orden, senal, unidades)
+from comun_cnt import (BARRIDO, FIJO, PERDIDAS, PRINCIPAL, RES_B, RES_E, RES_F, RES_Z, SEMILLA, SESIONES, base, cl, elegido,
+                       guardar, indice_bloque, orden, senal, unidades)
 from estabilidad import ERRORES_DB, REPETICIONES, campo, posicion  # los mismos errores del análisis de Claro
 
 
@@ -39,11 +40,12 @@ def main():
     dec, b = cl.codigo_declarado(p)[V], indice_bloque(p.iloc[V])
     g = [np.flatnonzero(b == j) for j in range(b.max() + 1)]
     u, rec = unidades("A"), {s: unidades(s) for s in SESIONES}
-    config, az, perd = elegido()
+    config, perd = elegido()
+    az = u[u.sitio == BARRIDO].azimut_deg.values
     s = senal(config)
-    fijo, sect = preparar(s, u, BARRIDO, V, "azimut_deg")
+    fijo, sect = preparar(s, u, BARRIDO, V)
     nuevos = {x: s.unidades(r).max(axis=0)[V] for x, r in rec.items()}
-    ref = pd.read_csv(RES_B / "ranking.csv").query("mapa == 'barrido' and metrica == 'sube_de_nivel_km2'").orden.iloc[0]
+    ref = pd.read_csv(RES_B / "ranking.csv").set_index(["metrica", "mapa"]).orden["sube_de_nivel_km2", PRINCIPAL]
 
     # ---- todas las ternas
     t = pd.read_csv(RES_Z / "combinaciones.csv")
@@ -52,12 +54,11 @@ def main():
     guardar(t, RES_E / "ternas.csv", 4)
     print("ternas: listo", flush=True)
 
-    # ---- configuraciones de ITM, cada una con su barrido
+    # ---- configuraciones de ITM
     mapas = []
-    for c in pd.read_csv(RES_Z / "configuraciones.csv").itertuples():
+    for c in pd.read_csv(RES_F / "configuraciones.csv").itertuples():
         sc = senal(c.configuracion)
-        f, q = preparar(sc, u, BARRIDO, V, "azimut_deg")
-        v = sube(mapa(f, q, (c.az1, c.az2, c.az3)), {x: sc.unidades(r).max(axis=0)[V] for x, r in rec.items()},
+        v = sube(sc.unidades(u).max(axis=0)[V], {x: sc.unidades(r).max(axis=0)[V] for x, r in rec.items()},
                  c.perdida_db, km2)
         mapas.append({"origen": "modelos", "mapa": c.configuracion, "error_db": 0, "perdida_db": c.perdida_db,
                       "kappa_cv": c.kappa_nivel_cv, **fila(v)})
@@ -67,15 +68,13 @@ def main():
     filas, cols = posicion(p, paso)
     forma = (filas.max() + 1, cols.max() + 1)
     eq = t[t.equivalente][["az1", "az2", "az3"]].values
-    f1 = u[u.sitio == BARRIDO].iloc[0]
     for origen in ("error", "error_az"):
         for sigma in ERRORES_DB:
             for k in range(REPETICIONES):
                 e = {x: campo(forma, filas, cols, sigma, rng, paso)[V]
                      for x in [FIJO, BARRIDO, *sorted({y for r in rec.values() for y in r.sitio})]}
                 terna = az if origen == "error" else eq[rng.integers(len(eq))]
-                a = np.maximum(fijo - e[FIJO],
-                               np.max([sect[int(x) // PASO_AZ * PASO_AZ] for x in terna], axis=0) - e[f1.sitio])
+                a = np.maximum(fijo - e[FIJO], np.max([sect[int(x)] for x in terna], axis=0) - e[BARRIDO])
                 n = {x: (s.unidades(r)[:, V] - np.array([e[y] for y in r.sitio])).max(axis=0) for x, r in rec.items()}
                 d = cl.calibrar(dec, a)[0]
                 kcv = cl.kappa(cl.confusion(dec, cl.codigo(a - cl.perdida_cv(dec, a, np.arange(len(V)), g))))
