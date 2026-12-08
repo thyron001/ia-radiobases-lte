@@ -1,0 +1,7 @@
+configuracion,nombre,S2021_B,S2021_C,S3017_B,S3017_C,S3430_B,S3430_C,perdida_db,empatadas,coincidencia_nivel_pct_cv,kappa_nivel_cv,kappa_ponderado_cv,coincidencia_cobertura_pct_cv,spearman_cv,coincidencia_nivel_pct_ajuste,kappa_nivel_ajuste,kappa_ponderado_ajuste,coincidencia_cobertura_pct_ajuste,spearman_ajuste,elegida
+ajustada,Ajustada a Radio Mobile,290,50,260,340,70,270,27,5,55.398,0.341,0.486,79.979,0.663,59.434,0.394,0.513,80.084,0.662,False
+sin_vertical,"Ajustada, sin diagrama vertical",180,290,240,330,30,90,30,7,55.294,0.335,0.471,78.931,0.656,61.268,0.418,0.524,79.822,0.686,False
+clima2,"Ajustada, clima 2",290,50,260,340,70,270,27,5,55.398,0.341,0.486,79.979,0.663,59.434,0.394,0.513,80.084,0.662,False
+mdvar2,"Ajustada, modo móvil (mdvar 2)",290,60,260,340,70,270,30,5,58.857,0.385,0.505,79.979,0.66,59.644,0.394,0.509,79.979,0.66,True
+sit50,"Ajustada, 50 % de situaciones",290,60,260,340,70,270,34,5,58.753,0.384,0.506,80.084,0.66,59.644,0.395,0.511,80.084,0.661,False
+original,"Como la original, corregida (clima 2, modo móvil, mediana, sin vertical)",180,290,120,240,80,170,37,1,57.075,0.356,0.478,79.245,0.676,61.321,0.418,0.52,79.874,0.699,False

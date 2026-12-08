@@ -1,0 +1,5 @@
+metrica,orden
+sube_de_nivel_km2,S4 > S2 > S3 > S5
+sube_de_nivel_km2_por_sitio,S5 > S3 > S2 > S4
+cubierto_B_pct,S4 > S2 > S3 > S5
+media_o_mejor_B_pct,S4 > S2 > S3 > S5

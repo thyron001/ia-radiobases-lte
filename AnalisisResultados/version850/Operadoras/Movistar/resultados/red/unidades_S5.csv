@@ -1,0 +1,4 @@
+unidad,sitio,origen,rango,barrio,lat,lon,altura_antena_m,azimut_deg,ganancia_dbi,potencia_dbm,f_mhz,clave
+R20264 000,R20264,recomendado,10,San Miguel,-2.940778,-78.981601,24.0,0.0,15.3,44.8,780.5,R20264|24|780.5
+R20264 120,R20264,recomendado,10,San Miguel,-2.940778,-78.981601,24.0,120.0,15.3,44.8,780.5,R20264|24|780.5
+R20264 240,R20264,recomendado,10,San Miguel,-2.940778,-78.981601,24.0,240.0,15.3,44.8,780.5,R20264|24|780.5
