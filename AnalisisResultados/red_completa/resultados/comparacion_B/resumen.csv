@@ -1,4 +1,0 @@
-sesion,sitios_nuevos,puntos,cubierto_A_pct,cubierto_B_pct,cubierto_gana_km2,alta_A_pct,alta_B_pct,media_o_mejor_A_pct,media_o_mejor_B_pct,sube_de_nivel_pct,sube_de_nivel_km2,sube_de_nivel_km2_por_sitio,baja_de_nivel_pct,rsrp_mediana_A_dbm,rsrp_mediana_B_dbm,mejora_media_db,orden_sube
-S2,1,1907,82.01,86.31,1.82,0.47,0.63,24.54,26.74,5.72,2.42,2.42,0.0,-124.61,-124.09,3.0,S3 > S4 > S2
-S3,3,1907,82.01,87.36,2.26,0.47,0.89,24.54,36.6,15.1,6.38,2.13,0.0,-124.61,-122.24,5.06,S3 > S4 > S2
-S4,3,1907,82.01,88.25,2.64,0.47,0.94,24.54,34.19,13.69,5.78,1.93,0.0,-124.61,-122.89,4.99,S3 > S4 > S2

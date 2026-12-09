@@ -1,3 +1,0 @@
-herramienta,nombre,configuracion,perdida_extra_db,criterio,uso
-rm,Radio Mobile,red de Metodologia/RadioMobile,33,máximo kappa de nivel en la zona servida (0–100 dB),RSRP calibrada = RSRP simulada − perdida_extra_db (A y todos los B)
-itm,Python (ITM),original,40,máximo kappa de nivel en la zona servida (0–100 dB),RSRP calibrada = RSRP simulada − perdida_extra_db (A y todos los B)

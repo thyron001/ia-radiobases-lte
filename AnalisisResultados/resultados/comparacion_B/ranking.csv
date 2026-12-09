@@ -1,9 +1,0 @@
-metrica,herramienta,puesto_S2,puesto_S3,puesto_S4,orden
-sube_de_nivel_km2,rm,3,1,2,S3 > S4 > S2
-sube_de_nivel_km2,itm,3,1,2,S3 > S4 > S2
-sube_de_nivel_km2_por_sitio,rm,1,2,3,S2 > S3 > S4
-sube_de_nivel_km2_por_sitio,itm,1,2,3,S2 > S3 > S4
-cubierto_B_pct,rm,3,1,2,S3 > S4 > S2
-cubierto_B_pct,itm,3,1,2,S3 > S4 > S2
-media_o_mejor_B_pct,rm,3,1,2,S3 > S4 > S2
-media_o_mejor_B_pct,itm,3,1,2,S3 > S4 > S2

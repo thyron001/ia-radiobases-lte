@@ -1,3 +1,0 @@
-codigo,radiobase,banda_texto,banda_mhz,sector,cell_id,portadoras,tipo_radiobase,capacidad_kbps,mimo,azimut_deg,ganancia_dbi,altura_antena_m,potencia_dbm,pire_w
-S2884,R2AZePLAZACUENCA,1900,1900,E,51473443,1,OUTDOOR,100,MMO,0.0,7.0,0.0,43.0,100.0
-S2884,R2AZePLAZACUENCA,AWS-18312,1700,V,51473423,1,INDOOR,100,SISO,0.0,7.0,0.0,43.0,100.0
