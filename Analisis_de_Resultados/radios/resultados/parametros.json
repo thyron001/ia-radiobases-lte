@@ -1,0 +1,61 @@
+{
+ "escenario": "S3",
+ "configuracion_itm": "sin_vertical",
+ "perdida_fija_db": 46.0,
+ "red": {
+  "f_mhz": 881.5,
+  "pol": 1,
+  "eps": 15.0,
+  "sigma": 0.005,
+  "n0": 301.0,
+  "clima": 5,
+  "mdvar": 0,
+  "tiempo": 50.0,
+  "ubicaciones": 50.0,
+  "situaciones": 70.0,
+  "modo": "TLS",
+  "confianza": 50.0,
+  "confiabilidad": 50.0,
+  "diagrama_vertical": false
+ },
+ "distancias_m": [
+  30,
+  50,
+  60,
+  71,
+  100,
+  150,
+  200,
+  300,
+  500,
+  1000
+ ],
+ "direcciones_deg": [
+  0,
+  30,
+  60,
+  90,
+  120,
+  150,
+  180,
+  210,
+  240,
+  270,
+  300,
+  330
+ ],
+ "umbrales": {
+  "coincidencia_nivel_pct": 87.1,
+  "iou_aporte": 0.705
+ },
+ "area_punto_km2": 0.0225,
+ "sitios": [
+  "R19530",
+  "R16476",
+  "R14157",
+  "R22149",
+  "R17999"
+ ],
+ "altura_antena_m": 25.0,
+ "sitios_recomendados_referencia": 134
+}
