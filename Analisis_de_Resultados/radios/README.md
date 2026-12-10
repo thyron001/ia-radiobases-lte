@@ -70,7 +70,7 @@ El **radio admisible** es la mayor distancia que cumple el umbral junto con toda
 | Pendiente media | No | 9 a 59 |
 | Rugosidad | No | 5 a 63 |
 
-Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la visibilidad, pero **ninguno está en el 40 % más empinado** de los sitios recomendados. Para un sitio de Nulti o Paccha con más desnivel o pendiente que el percentil 60, conviene correr esta misma prueba antes de extenderle el resultado.
+Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la visibilidad, pero **ninguno está en el 41 % más empinado** de los sitios recomendados. Para un sitio de Nulti o Paccha con más desnivel o pendiente que el percentil 59, conviene correr esta misma prueba antes de extenderle el resultado.
 
 ## Limitaciones
 
@@ -82,8 +82,10 @@ Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la v
 
 ## Archivos
 
+- `Reporte_Desplazamiento.pdf`: el reporte completo (7 páginas), con el método, los resultados, la regla de los 60 y 100 m y la generalización.
 - `scripts/desplazamiento.py`: simula y calcula las métricas. Con `--sin-simular`, recalcula las métricas desde `rsrp.npz` (la simulación tarda unos 9 minutos).
 - `scripts/figuras_radios.py`: las figuras.
+- `scripts/reporte_radios.py`: el reporte. Genera antes las figuras. Necesita reportlab, que no está en el entorno del pipeline: se corre con el Python del sistema.
 - `resultados/`: `desplazamientos.csv` (una fila por posición), `resumen_radios.csv` (por sitio y distancia), `radio_admisible.csv`, `descriptores.csv`, `posiciones.csv`, `comprobacion.csv`, `rsrp.npz` y `parametros.json`.
 - `figuras/`: `fig01_huella`, `fig02_aporte`, `fig03_direcciones` y `fig04_mapas` (el sitio más sensible a 100 m, movido en su peor dirección).
 
@@ -95,4 +97,8 @@ Uso, desde `Analisis_de_Resultados`:
 
 ```powershell
 ..\Metodologia\pipeline\.venv\Scripts\python.exe radios\scripts\figuras_radios.py
+```
+
+```powershell
+python radios\scripts\reporte_radios.py
 ```
