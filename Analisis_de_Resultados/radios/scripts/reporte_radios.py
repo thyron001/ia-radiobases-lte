@@ -30,6 +30,7 @@ RES = RADIOS / "resultados"
 FIG = figuras_radios.FIG
 SALIDA = RADIOS / "Reporte_Desplazamiento.pdf"
 FECHA = "10 de diciembre de 2026"
+AREA_PUNTO = 0.0225  # km² por punto de la grilla (150 m × 150 m)
 SESION3 = METODOLOGIA / "pipeline" / "sesion_3_fuera_de_bloque" / "salidas"
 DATASET = METODOLOGIA / "Dataset" / "dataset_periurbano_100m.csv"
 NOMBRE_VAR = {"altitud_media_m": "Altitud media (m)", "altitud_min_m": "Altitud mínima (m)",
@@ -115,6 +116,24 @@ def contenido():
     nulos = r300[r300.iou_aporte < 0.005].index.astype(int).tolist()
     baja_cota = r300.loc[nulos, "cambio_cota_m"]
     tope = max(pct.desnivel_celda_m.max(), pct.pendiente_media_deg.max())
+
+    # Acuerdo entre Radio Mobile y Python, del que salen los umbrales.
+    claro = RADIOS.parent / "Operadoras" / "Claro" / "resultados"
+    ah = pd.read_csv(claro / "comparacion_A" / "acuerdo_herramientas.csv").set_index("zona").loc["el_valle"]
+    am = pd.read_csv(claro / "comparacion_B" / "acuerdo_mejora.csv").set_index("sesion").loc[p["escenario"]]
+
+    # Ejemplo del aporte: el primer sitio movido 30 m hacia el norte. Los puntos compartidos salen de la IoU.
+    ea = t[(t.sitio == sitios[0]) & (t.distancia_m == 30) & (t.direccion_deg == 0)].iloc[0]
+    ea_o, ea_m = round(ea.aporte_original_km2 / AREA_PUNTO), round(ea.aporte_movido_km2 / AREA_PUNTO)
+    ea_i = round(ea.iou_aporte * (ea_o + ea_m) / (1 + ea.iou_aporte))
+    ea_u = ea_o + ea_m - ea_i
+
+    # Ejemplo de la dirección típica: a 100 m, el primer sitio cuya huella falla en la dirección típica y cuyo
+    # aporte pasa incluso en la peor.
+    r100 = r[r.distancia_m == 100].set_index("sitio")
+    ed = r100[(r100.coincidencia_nivel_pct_mediana < um_c) & (r100.iou_aporte_min >= um_a)].index[0]
+    ed_t = t[(t.sitio == ed) & (t.distancia_m == 100)].set_index("direccion_deg")
+    ed_peor = int(ed_t.coincidencia_nivel_pct.idxmin())
     c = []
 
     # ------------------------------------------------------------------ portada y resumen
@@ -190,14 +209,25 @@ def contenido():
             "reproduce la de la Sesión 3 (diferencia máxima "
             f"{'menor que 0.0001' if comp.dif_max_db.max() < 1e-4 else num(comp.dif_max_db.max(), 4)} dB)."),
           P("2.4 Qué se compara", "h2"),
-          lista(["<b>Huella del sitio.</b> El sitio solo, con sus tres sectores, en toda la grilla (10 000 puntos "
-                 "cada 150 m). Se mide la <i>coincidencia de nivel</i> (alta, media, baja o sin cobertura) en los "
-                 "puntos que tienen cobertura en el original o en el movido. Fuera de esa zona los dos mapas dan "
-                 "«sin cobertura», y contarla inflaría la coincidencia.",
-                 "<b>Aporte a la red.</b> En la red de la Sesión 3 (red actual más los cinco sitios), dentro de El "
-                 "Valle, los puntos donde el nivel es mejor con el sitio que sin él. Se mide la <i>intersección "
-                 "sobre la unión</i> del aporte original y del movido (1 si es el mismo, 0 si no comparten nada). "
-                 "Comparar el mapa entero de la red diluiría el cambio en lo que cubren los otros sitios."]),
+          P("Cada posición movida se compara con la original de dos maneras."),
+          lista([f"<b>Huella del sitio.</b> Es lo que cubre el sitio solo, con sus tres sectores, como si no "
+                 f"existiera ninguna otra antena. Se simula en toda la grilla (10 000 puntos cada 150 m) y se mide la "
+                 f"<i>coincidencia de nivel</i>: el porcentaje de puntos que quedan en el mismo nivel (alta, media, "
+                 f"baja o sin cobertura) antes y después de mover el sitio. Solo se cuentan los puntos con cobertura "
+                 f"en al menos uno de los dos mapas. Lejos del sitio, los dos dan «sin cobertura», y contar esos "
+                 f"puntos inflaría la coincidencia.",
+                 f"<b>Aporte a la red.</b> Es lo que el sitio mejora dentro de la red real. Se simula la red de la "
+                 f"Sesión 3 (la red actual más los {n_sitios} sitios) con el sitio y sin él. El aporte son los puntos "
+                 f"de El Valle donde el nivel es mejor con el sitio; por ejemplo, donde pasa de baja a media. Es lo "
+                 f"que interesa al recomendar un sitio, porque buena parte de su huella ya la cubren otros."]),
+          P(f"Para comparar el aporte original con el movido se usa la <i>intersección sobre la unión</i>: los "
+            f"puntos que el sitio mejora en las dos posiciones, divididos para los que mejora en al menos una. "
+            f"Vale 1 si mejora exactamente los mismos lugares y 0 si no comparte ninguno. Por ejemplo, {sitios[0]} "
+            f"mejora {ea_o} puntos en su lugar ({num(ea.aporte_original_km2, 2)} km²). Movido 30 m hacia el norte, "
+            f"mejora {ea_m}: {ea_i} son los mismos, {ea_o - ea_i} se pierden y {ea_m - ea_i} son nuevos. La "
+            f"intersección sobre la unión es {ea_i}/{ea_u} = {num(ea.iou_aporte, 2)}. En las tablas aparece como "
+            f"«aporte compartido». Comparar el mapa completo de la red, en cambio, diluiría el cambio entre lo que "
+            f"cubren los otros sitios."),
           P(f"<b>Por qué no el kappa.</b> La huella de un sitio es casi toda de nivel bajo: en {sens}, {baja_n} de sus "
             f"{huella_n} puntos con cobertura. Con un nivel tan dominante, el acuerdo esperado por azar es alto y "
             f"el kappa sale bajo aunque los mapas coincidan: movido solo 30 m, {sens} coincide en el "
@@ -205,17 +235,49 @@ def contenido():
             f"{num(r30.kappa_nivel_mediana, 2)}. Es la paradoja del kappa. Por eso se usa la coincidencia, y el "
             "kappa queda en los CSV solo como referencia."),
           P("2.5 Umbral", "h2"),
-          P("Un desplazamiento «no altera» la cobertura si cambia el mapa menos de lo que lo cambia pasar de Radio "
-            "Mobile a Python. Las dos herramientas simulan el mismo modelo (ITM) con la misma red de Claro, así que "
-            "su diferencia es una medida del error que ya se acepta en el análisis."),
+          P("Al mover un sitio, el mapa nunca sale idéntico; hace falta decidir cuánto cambio es poco. No hay una "
+            "cifra de referencia para esto, así que se toma una del propio análisis. En el reporte de Claro, la "
+            "misma red de El Valle se simuló con Radio Mobile y con la herramienta en Python. Las dos aplican "
+            "ITM con los mismos sectores, relieve y puntos, pero no dan mapas idénticos, y esa diferencia ya se "
+            "acepta: con ella se justificó usar solo Python con CNT y Movistar."),
+          P("La regla es entonces la siguiente. Si mover el sitio cambia el mapa menos que cambiar de herramienta, "
+            "el movimiento no altera la cobertura más allá de un error que el análisis ya acepta. Si lo cambia más, "
+            "conviene volver a simular el sitio en su nueva posición."),
+          lista([f"<b>Huella.</b> Radio Mobile y Python dan el mismo nivel en el {num(um_c, 1)} % de los "
+                 f"{int(ah.puntos)} puntos de El Valle, con la pérdida calibrada. Un sitio movido pasa si su "
+                 f"coincidencia de nivel es de al menos {num(um_c, 1)} %.",
+                 f"<b>Aporte.</b> En la Sesión 3, las dos herramientas marcan que el nivel sube en "
+                 f"{num(am.suben_en_ambas_km2, 2)} km²; solo Radio Mobile, en {num(am.solo_rm_km2, 2)} km², y solo "
+                 f"Python, en {num(am.solo_itm_km2, 2)} km². Su intersección sobre la unión es "
+                 f"{num(am.suben_en_ambas_km2, 2)}/{num(am.suben_en_ambas_km2 + am.solo_rm_km2 + am.solo_itm_km2, 2)}"
+                 f" = {num(um_a, 3)}. Un sitio movido pasa si su aporte compartido es de al menos {num(um_a, 3)}."]),
           tabla([["Medida", "Umbral", "Origen"],
                  ["Coincidencia de nivel de la huella", f"{num(um_c, 1)} %",
                   "Radio Mobile frente a Python, El Valle, calibrado (comparacion_A/acuerdo_herramientas.csv)"],
                  ["Intersección sobre la unión del aporte", num(um_a, 3),
                   "Zona que sube de nivel en la Sesión 3, Radio Mobile frente a Python (comparacion_B/acuerdo_mejora.csv)"]],
                 [5.2 * cm, 1.8 * cm, ANCHO - 7 * cm],
-                "Tabla 2. Umbrales. El radio admisible es la mayor distancia que cumple el umbral junto con todas las "
-                "menores, con la mediana de las 12 direcciones (dirección típica) y con la peor.")]
+                "Tabla 2. Umbrales: el cambio que se acepta al pasar de Radio Mobile a Python."),
+          P("<b>Dirección típica y peor dirección.</b> Cada distancia se prueba en 12 direcciones, y cada una da un "
+            "resultado distinto, sobre todo según si el sitio sube o baja de cota. Las 12 se resumen con dos "
+            "valores. La <i>dirección típica</i> es la mediana de las 12: lo que pasa normalmente si el sitio se "
+            "mueve hacia un lado cualquiera. La <i>peor dirección</i> es el mínimo: lo que pasa si se mueve hacia "
+            f"el lado más desfavorable. La Tabla 3 lo muestra con {ed} movido 100 m."),
+          tabla([["Dirección (°)"] + [str(int(d)) for d in ed_t.index],
+                 ["Coincidencia (%)"] + [num(v, 1) for v in ed_t.coincidencia_nivel_pct],
+                 ["Aporte compartido"] + [num(v, 2) for v in ed_t.iou_aporte],
+                 ["Cambio de cota (m)"] + [num(v, 0) for v in ed_t.cambio_cota_m]],
+                [3.2 * cm] + [(ANCHO - 3.2 * cm) / len(ed_t)] * len(ed_t),
+                f"Tabla 3. {ed} movido 100 m en cada dirección."),
+          P(f"Con la dirección típica, la coincidencia de {ed} es {num(r100.at[ed, 'coincidencia_nivel_pct_mediana'], 1)} %, "
+            f"menor que el umbral: a 100 m su huella ya cambia más de lo aceptado incluso en el caso normal. La "
+            f"peor dirección, {ed_peor}°, da {num(ed_t.coincidencia_nivel_pct.min(), 1)} %; hacia ella el sitio baja "
+            f"{num(-ed_t.at[ed_peor, 'cambio_cota_m'], 0)} m de cota. Su aporte compartido, en cambio, pasa el umbral "
+            f"en las dos: {num(r100.at[ed, 'iou_aporte_mediana'], 2)} en la dirección típica y "
+            f"{num(r100.at[ed, 'iou_aporte_min'], 2)} en la peor."),
+          P("El <i>radio admisible</i> de un sitio es la mayor distancia que cumple el umbral, siempre que todas las "
+            "distancias menores también lo cumplan. Se calcula con la dirección típica y con la peor, para la "
+            "huella y para el aporte, así que cada sitio tiene cuatro radios.")]
 
     # ------------------------------------------------------------------ 3. resultados
     filas = [["Distancia (m)"] + [str(d) for d in dist],
@@ -235,15 +297,20 @@ def contenido():
                  "logarítmica). La franja verde va de la peor a la mejor de las 12 direcciones; la gris marca las "
                  "distancias en que el sitio sigue dentro de su celda."),
           tabla(filas, [4.2 * cm] + [ancho_d] * len(dist),
-                f"Tabla 3. Mediana de las {len(t)} posiciones por distancia. El aporte compartido es la intersección "
+                f"Tabla 4. Mediana, en cada distancia, de las {n_sitios * n_dir} posiciones ({n_sitios} sitios por {n_dir} direcciones). El aporte compartido es la intersección "
                 "sobre la unión del aporte a la red; la diferencia de RSRP se mide en la zona con cobertura."),
           P("3.2 Aporte a la red", "h2"),
-          P("El aporte resiste más que la huella, probablemente porque la huella incluye puntos de nivel bajo lejos "
-            "del sitio, que cambian con poco, mientras que el aporte se concentra donde el sitio mejora a la red, "
-            "más cerca de él. "
-            f"Con la mediana, el aporte cruza el umbral entre 150 y 200 m ({num(med.iou_aporte[150], 2)} y "
-            f"{num(med.iou_aporte[200], 2)}). A 1 km comparte {num(med.iou_aporte[1000], 2)}, y en la peor "
-            f"dirección {num(rng.a_min[1000], 2)}."),
+          P(f"El aporte aguanta más el desplazamiento que la huella. Con la mediana de las {n_sitios * n_dir} "
+            f"posiciones de cada distancia ({n_sitios} sitios por {n_dir} direcciones), el aporte compartido sigue sobre el umbral hasta 150 m ({num(med.iou_aporte[150], 2)}) y lo cruza "
+            f"antes de 200 m ({num(med.iou_aporte[200], 2)}). La huella, en cambio, lo cruza entre 71 y 100 m. "
+            "En la práctica, aunque cambie el mapa del sitio solo, las zonas de la parroquia que el sitio mejora "
+            "dentro de la red siguen siendo casi las mismas."),
+          P("La explicación más probable es dónde está cada uno. La huella incluye muchos puntos de nivel bajo, "
+            "lejos del sitio, cerca del límite de cobertura: ahí la señal es débil y un movimiento pequeño basta "
+            "para que un punto cambie de nivel. El aporte se concentra más cerca del sitio, donde la señal es "
+            "fuerte y cambia menos con el movimiento."),
+          P(f"Con la distancia, el sitio termina mejorando otros lugares. A 1 km, el aporte compartido es "
+            f"{num(med.iou_aporte[1000], 2)} en la mediana, y {num(rng.a_min[1000], 2)} en la peor posición."),
           figura("fig02_aporte.png",
                  "Figura 2. Intersección sobre la unión del aporte del sitio a la red de la Sesión 3 en El Valle, "
                  "movido frente a original."),
@@ -253,7 +320,7 @@ def contenido():
         a = adm.loc[s]
         filas.append([s, a.huella_mediana_m, a.huella_peor_m, a.aporte_mediana_m, a.aporte_peor_m])
     c += [tabla(filas, [2.4 * cm] + [3.0 * cm] * 4,
-                "Tabla 4. Radio admisible (m): mayor distancia que cumple el umbral junto con todas las menores. "
+                "Tabla 5. Radio admisible (m): mayor distancia que cumple el umbral junto con todas las menores. "
                 "«Típica» es la mediana de las 12 direcciones; «peor», la dirección con menos coincidencia."),
           P(f"En la dirección típica, cuatro sitios mantienen su huella hasta 60 o 71 m. La excepción es {plano}, "
             f"que solo aguanta {adm.at[plano, 'huella_mediana_m']} m (sección 5). En la peor dirección, la huella "
@@ -299,7 +366,7 @@ def contenido():
                  ["Hay un radio donde ya no se parece en nada",
                   f"Hacia 1 km: coincidencia de {num(med.coincidencia_nivel_pct[1000], 0)} % y aporte compartido de "
                   f"{num(med.iou_aporte[1000], 2)}. En la peor dirección puede pasar ya a 300 m."]],
-                [5.0 * cm, ANCHO - 5.0 * cm], "Tabla 5. La práctica habitual frente a los resultados."),
+                [5.0 * cm, ANCHO - 5.0 * cm], "Tabla 6. La práctica habitual frente a los resultados."),
           P("La condición que la regla no dice es la dirección. Un desplazamiento de 60 m suele ser seguro si no "
             "baja la antena por una ladera ni la pone detrás de un obstáculo respecto de la zona que se quiere cubrir. "
             "Si lo hace, conviene volver a simular aunque la distancia sea corta.")]
@@ -320,16 +387,16 @@ def contenido():
             "que el modelo descartó. Las descartadas se incluyen porque esta prueba responde a otra pregunta: el "
             "modelo eligió variables para predecir dónde ponen torres las operadoras, y aquí importa qué afecta a "
             "la propagación. Además, la pendiente, el desnivel y la rugosidad no las recoge ninguna variable de relieve "
-            f"del modelo: su correlación con ellas no pasa de {num(pend.relieve.max(), 2)} (Tabla 6, en las "
+            f"del modelo: su correlación con ellas no pasa de {num(pend.relieve.max(), 2)} (Tabla 7, en las "
             f"{n_celdas} celdas). La más alta es con la población a 1 km ({num(pend.todas.min(), 2)} a "
             f"{num(pend.todas.max(), 2)}), que no describe el relieve: solo indica que las zonas empinadas están "
             "menos pobladas. La prominencia, en cambio, sí la recoge en buena parte la altitud."),
           tabla(filas_rho, [4.4 * cm, 5.6 * cm, ANCHO - 10.0 * cm],
-                f"Tabla 6. Mayor correlación de Spearman, en valor absoluto, de cada variable descartada con las de "
+                f"Tabla 7. Mayor correlación de Spearman, en valor absoluto, de cada variable descartada con las de "
                 f"relieve que conserva el modelo final (altitudes, TPI, bajo la cumbre y área visible) y con "
                 f"cualquiera de sus {n_pred} variables."),
           tabla(filas, [4.6 * cm, 1.8 * cm] + [(ANCHO - 6.4 * cm) / n_sitios] * n_sitios,
-                f"Tabla 7. Percentil de cada sitio entre las {p['sitios_recomendados_referencia']} celdas distintas "
+                f"Tabla 8. Percentil de cada sitio entre las {p['sitios_recomendados_referencia']} celdas distintas "
                 "que recomiendan las sesiones 2 a 5 para las tres operadoras en las 11 parroquias "
                 "(radios/resultados/descriptores.csv, que trae también los valores)."),
           P("5.2 Qué terreno es más sensible", "h2"),
@@ -348,7 +415,7 @@ def contenido():
             f"percentil {num(tope, 0)} en desnivel ni en pendiente media: el {num(100 - tope, 0)} % más empinado de "
             "los sitios recomendados no está representado."),
           lista(["Un sitio nuevo (de otra operadora, sesión o parroquia) dentro de ese rango puede usar los radios de "
-                 "la Tabla 4 sin volver a simular.",
+                 "la Tabla 5 sin volver a simular.",
                  "Uno más empinado, por ejemplo en Nulti o Paccha, necesita esta misma prueba: el script "
                  "desplazamiento.py sirve con otra lista de sitios."])]
 
@@ -372,11 +439,11 @@ def contenido():
                  ["resultados/desplazamientos.csv", "Una fila por posición: punto, cota, si sigue en la celda y "
                   "métricas."],
                  ["resultados/resumen_radios.csv", "Por sitio y distancia: mediana, mínimo y máximo de cada métrica."],
-                 ["resultados/radio_admisible.csv", "Tabla 4."],
-                 ["resultados/descriptores.csv", "Variables de terreno y percentiles (Tabla 7)."],
+                 ["resultados/radio_admisible.csv", "Tabla 5."],
+                 ["resultados/descriptores.csv", "Variables de terreno y percentiles (Tabla 8)."],
                  ["resultados/rsrp.npz", "RSRP calibrada del sitio solo en cada posición."],
                  ["resultados/parametros.json", "Configuración, umbrales y sitios."]],
-                [5.4 * cm, ANCHO - 5.4 * cm], "Tabla 8. Archivos de Analisis_de_Resultados/radios.")]
+                [5.4 * cm, ANCHO - 5.4 * cm], "Tabla 9. Archivos de Analisis_de_Resultados/radios.")]
     return c
 
 
