@@ -1,0 +1,7 @@
+operadora,etapa,sitios,puntos,area_parroquia_km2,con_cobertura_pct,con_cobertura_km2,medio_o_mejor_pct,medio_o_mejor_km2,alta_pct,media_pct,baja_pct,sin_pct,cobertura_por_sitio_km2,rsrp_media_cubierto_dbm
+claro,recomendados,0,1214,27.32,0.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,,
+claro,con_comparticion,0,1214,27.32,0.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,,
+cnt,recomendados,1,1214,27.32,21.5,5.87,9.8,2.68,0.58,9.23,11.7,78.5,5.87,-121.57
+cnt,con_comparticion,1,1214,27.32,27.84,7.6,14.0,3.82,0.58,13.43,13.84,72.16,7.6,-120.49
+movistar,recomendados,1,1214,27.32,27.76,7.58,18.62,5.08,4.04,14.58,9.14,72.24,7.58,-114.55
+movistar,con_comparticion,1,1214,27.32,34.18,9.34,25.62,7.0,7.33,18.29,8.57,65.82,9.34,-111.34

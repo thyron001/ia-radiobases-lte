@@ -21,8 +21,8 @@ Analisis_de_Resultados/
 │   ├── CNT/                    700 MHz, con Python
 │   └── Movistar/               700 MHz, con Python
 └── Periurbanas/
-    ├── Nulti/                  todavía sin análisis
-    └── Paccha/                 todavía sin análisis
+    ├── Nulti/                  cobertura de los sitios recomendados, sin red actual (README de Periurbanas)
+    └── Paccha/                 lo mismo
 ```
 
 Cada operadora tiene su README, su reporte en PDF, sus `scripts/`, sus `resultados/` y las figuras en `reporte/figuras/`. Claro tiene además `radiomobile/`, con las redes y las coberturas de Radio Mobile. CNT y Movistar tienen `datos/`, con lo extraído de sus formularios RFE-1A.

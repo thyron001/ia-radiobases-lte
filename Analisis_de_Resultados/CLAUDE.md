@@ -17,7 +17,7 @@ Lee los tres reportes completos y en este orden, porque cada uno se apoya en el 
 
 No uses como resultado:
 
-- `Periurbanas/`, que todavía no tiene análisis.
+- `Periurbanas/` como parte de El Valle: es otro análisis, sin red actual ni comparación con lo declarado (véase `Periurbanas/README.md`).
 - El análisis de Claro a 700 MHz que queda en el historial de git. Lo reemplaza el de 850 MHz.
 - `Metodologia/pipeline/sesion_6_cobertura_itm`, la primera versión de la herramienta en Python, que tiene un error en los porcentajes de variabilidad.
 - Las filas `itm_ajustada` de los CSV de Claro (una configuración descartada) y las filas `barrido` y `generico` de los de CNT (comprobaciones con otros azimuts).

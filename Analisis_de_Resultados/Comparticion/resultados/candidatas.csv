@@ -1,0 +1,4 @@
+operadora,sitio,barrio,estructura,duenas,dist_m,dist_propia_m,sube_con_sitio_km2,sube_con_estructura_km2,sustituye
+claro,14157,Reina Del Cisne,S3017/S1913,cnt/movistar,639,1214,13.16,13.9,True
+cnt,16012,Castilla Cruz,S2680/S3430,claro/movistar,922,1209,10.28,9.28,False
+cnt,20084,San Isidro,S340,claro,1479,1458,10.28,11.32,True

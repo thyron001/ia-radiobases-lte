@@ -1,0 +1,3 @@
+operadora,id_celda,recomendado_a,barrio,deficit_pct,dist_radiobase_m,pasa_filtro,dist_sitio_elegido_m,agregado
+cnt,12383,movistar,Naranjos,100.0,2099,True,1171,False
+cnt,13842,movistar,Reina Del Cisne,100.0,1048,True,1903,True

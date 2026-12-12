@@ -1,0 +1,3 @@
+operadora,id_celda,recomendado_a,barrio,deficit_pct,dist_radiobase_m,pasa_filtro,dist_sitio_elegido_m,agregado
+claro,8239,cnt,Allpayacu,0.0,320,False,,False
+claro,8461,movistar,Allpayacu,0.0,355,False,,False
