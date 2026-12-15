@@ -1,0 +1,45 @@
+% Validación por bloques (mismo contenido que el diagrama del documento compartido, sin título interno)
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    caja/.style={draw=black!60, rounded corners=2pt, inner sep=5pt, align=left, font=\scriptsize, anchor=north west},
+    media/.style={caja, text width=6.9cm},
+    prueba/.style={draw=blue!60!black, thick, fill=blue!25, rounded corners=1pt},
+    entrena/.style={draw=black!60, rounded corners=1pt},
+    texto/.style={font=\scriptsize, anchor=west, inner sep=0pt},
+    flecha/.style={->, >=latex, draw=black!60}]
+  \node[media] (a) at (0,0) {\textbf{Bloques de $2 \times 2$~km}\\ 110 bloques con celdas en la zona de estudio\\ Aíslan la prueba de las celdas vecinas};
+  \node[media] (b) at (8.1,0) {\textbf{Sorteo en cinco pliegues}\\ Cada pliegue reúne bloques de toda la zona\\ Cada pliegue se emplea una vez como prueba};
+
+  \draw[draw=black!60, rounded corners=2pt] (0,-1.85) rectangle (15.45,-5.95);
+  \node[texto] at (0.2,-2.15) {\textbf{Cinco rondas de validación en cada reparto}};
+  \foreach \c in {1,...,5} \node[font=\scriptsize] at ({1.55+1.1*\c},-2.65) {P\c};
+  \foreach \r in {1,...,5} {
+    \node[texto] at (0.25,{-2.60-0.55*\r}) {Ronda \r};
+    \foreach \c in {1,...,5} {
+      \ifnum\r=\c
+        \draw[prueba] ({1.1+1.1*\c},{-2.40-0.55*\r}) rectangle ++(0.9,-0.4);
+      \else
+        \draw[entrena] ({1.1+1.1*\c},{-2.40-0.55*\r}) rectangle ++(0.9,-0.4);
+      \fi
+    }
+  }
+  \draw[prueba] (8.6,-2.55) rectangle ++(0.35,-0.25);
+  \node[texto] at (9.1,-2.68) {Pliegue de prueba};
+  \draw[entrena] (8.6,-3.00) rectangle ++(0.35,-0.25);
+  \node[texto] at (9.1,-3.13) {Pliegues de entrenamiento};
+  \node[texto] at (8.6,-3.90) {El pliegue de prueba solo se califica};
+  \node[texto] at (8.6,-4.35) {La franja de 500~m queda sin etiqueta};
+  \node[texto] at (8.6,-4.80) {Los otros cuatro pliegues entrenan};
+  \node[texto] at (8.6,-5.25) {10 bosques, cada uno con un sorteo};
+  \node[texto] at (8.6,-5.60) {distinto de pseudo-ausencias};
+
+  \node[media] (c) at (0,-6.50) {\textbf{Cuatro repartos}\\ El sorteo de pliegues se repite cuatro veces\\ con semillas distintas\\ Cada celda se califica una vez por reparto};
+  % [Rev. 8-dic, obs. 6] ANTES: ...los 40 bosques que no vieron el bloque de la celda
+  % [Rev. 8-dic, obs. 6] DESPUÉS: ...los 40 bosques que no emplearon el bloque de la celda
+  \node[media, thick, draw=blue!60!black, fill=blue!8] (d) at (8.1,-6.50) {\textbf{Probabilidad final de la celda}\\ Promedio de los 40 bosques que no emplearon\\ el bloque de la celda\\ 10 bosques por cada uno de los cuatro repartos};
+
+  \draw[flecha] (a.east) -- (a.east -| b.west);
+  \draw[flecha] (b.south) -- (b.south |- 0,-1.85);
+  \draw[flecha] (c.north |- 0,-5.95) -- (c.north);
+  \draw[flecha] (c.east) -- (c.east -| d.west);
+\end{tikzpicture}

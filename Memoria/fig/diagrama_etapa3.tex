@@ -1,0 +1,115 @@
+% ==========================================================================================
+% Diagrama secuencial de la Etapa 3 (Capítulo 4): entrenamiento, evaluación y selección.
+% Detalla el bloque morado del diagrama general (diagrama_metodologia.tex), con su mismo estilo.
+% Pedido en la revisión de diciembre: diagramas por etapa con más detalle que la Figura 4.1
+% para reducir el texto.
+%
+% Compilar:              pdflatex diagrama_etapa3.tex
+% Incluir en la memoria: \includegraphics[width=\textwidth]{fig/diagrama_etapa3.pdf}
+% ==========================================================================================
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\frenchspacing
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta}
+
+\definecolor{cModelo}{RGB}{112,48,160}
+\definecolor{cCapas}{RGB}{39,134,66}
+\definecolor{cGris}{RGB}{90,90,90}
+\colorlet{cVineta}{cModelo}
+
+\newcommand{\colA}{2.4}
+\newcommand{\colB}{7.9}
+\newcommand{\colC}{13.4}
+\newcommand{\vi}{\textcolor{cVineta}{\textbullet}\enspace}
+\newcommand{\lista}[2]{\textbf{#1}\\[1.5pt]\begin{tabular}{@{}l@{}}#2\end{tabular}}
+\newcommand{\producto}[2]{\textbf{#1}\\[1pt]#2}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+    caja/.style={draw=#1, line width=0.7pt, fill=white, rounded corners=2pt, align=center,
+                 font=\scriptsize, inner xsep=3pt, inner ysep=3pt, text width=4.55cm,
+                 minimum height=1.75cm,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    prod/.style={caja=#1, fill=#1!20},
+    dec/.style={diamond, draw=#1, line width=0.7pt, fill=#1!10, aspect=2.2, inner sep=0.5pt,
+                align=center, font=\scriptsize},
+    flecha/.style={-{Stealth[length=2mm,width=1.6mm]}, line width=0.7pt, black!65},
+    lbl/.style={font=\scriptsize\bfseries, text=black!75, inner sep=1.5pt},
+    nota/.style={font=\scriptsize, text=cGris, inner sep=1.5pt}]
+
+% ---- Fila 1: datos y partición --------------------------------------------------------------
+\node[prod=cCapas] (tabla) at (\colA,0)
+  {\producto{Tabla de entrenamiento}{Celdas de 100 m con 21 variables\\ y su etiqueta (Etapa 2)}};
+\node[caja=cModelo] (part) at (\colB,0)
+  {\lista{Partición en bloques}
+    {\vi Bloques de 2 km\\ \vi Cuatro repartos en cinco pliegues\\ \vi 20 rondas en total}};
+\node[caja=cModelo] (ronda) at (\colC,0)
+  {\lista{Ronda de entrenamiento}
+    {\vi Un pliegue queda como prueba\\ \vi Franja de 500 m sin etiquetas\\ \vi El resto se usa para entrenar}};
+\draw[flecha] (tabla) -- (part);
+\draw[flecha] (part) -- (ronda);
+
+% ---- Fila 2: un bosque ----------------------------------------------------------------------
+\node[caja=cModelo] (sorteo) at (\colC,-2.45)
+  {\lista{Sorteo de pseudo-ausencias}
+    {\vi Todos los positivos de la ronda\\ \vi Una pseudo-ausencia por positivo\\
+     \vi Sorteo distinto en cada bosque}};
+\node[caja=cModelo, line width=1.2pt] (bosque) at (\colB,-2.45)
+  {\lista{Bosque de 300 árboles}
+    {\vi Muestra \textit{bootstrap} por árbol\\ \vi Cuatro variables sorteadas por nodo\\
+     \vi División con mayor ganancia de Gini\\ \vi Hojas de al menos 5 celdas}};
+\node[caja=cModelo] (calif) at (\colA,-2.45)
+  {\lista{Calificación del pliegue de prueba}
+    {\vi Cada árbol entrega la fracción\\ \quad de positivos de su hoja\\
+     \vi El bosque promedia sus árboles\\ \vi Se repite con 10 bosques}};
+\draw[flecha] (ronda) -- (sorteo);
+\draw[flecha] (sorteo) -- (bosque);
+\draw[flecha] (bosque) -- (calif);
+
+% ---- Fila 3: rondas y probabilidad ----------------------------------------------------------
+\node[dec=cModelo] (d) at (\colA,-4.75) {¿Quedan\\ rondas?};
+\draw[flecha] (calif) -- (d);
+\draw[flecha] (d.west) -- (0.0,-4.75) -- (0.0,1.35) -- (\colC,1.35) -- (ronda.north);
+\node[lbl, anchor=south] at (0.3,-4.75) {Sí};
+\node[prod=cModelo] (prob) at (\colB,-4.75)
+  {\producto{Probabilidad fuera de bloque}{Promedio de los 40 bosques que\\ calificaron cada celda}};
+\draw[flecha] (d) -- (prob) node[lbl, midway, above] {No};
+\node[caja=cModelo] (eval) at (\colC,-4.75)
+  {\lista{Evaluación del modelo}
+    {\vi AUC y captura de radiobases\\ \vi Prueba de torres ocultas\\ \vi Ajuste de hiperparámetros}};
+\draw[flecha] (prob) -- (eval);
+
+% ---- Fila 4: idoneidad y sitios -------------------------------------------------------------
+\node[prod=cModelo] (ido) at (\colC,-7.05)
+  {\producto{Mapa de idoneidad}{Percentil de la probabilidad\\ en la zona de estudio}};
+\node[caja=cModelo] (sel) at (\colB,-7.05)
+  {\lista{Selección por operadora}
+    {\vi Déficit 4G de la operadora\\ \vi Lejos de sus radiobases\\
+     \vi Orden por probabilidad y separación\\ \vi Solo el 10 \% superior de la zona}};
+\node[prod=cModelo] (sitios) at (\colA,-7.05)
+  {\producto{Sitios recomendados}{Claro, Movistar y CNT\\ en El Valle (Capítulo 5)}};
+\draw[flecha] (eval) -- (ido);
+\draw[flecha] (ido) -- (sel);
+\draw[flecha] (sel) -- (sitios);
+
+% ---- Simbología -----------------------------------------------------------------------------
+\begin{scope}[shift={(0,-8.55)}]
+  \node[draw=black!55, fill=white, line width=0.6pt, rounded corners=2pt,
+        minimum width=0.8cm, minimum height=0.38cm] at (3.3,0) {};
+  \node[font=\scriptsize, anchor=west] at (3.8,0) {actividad};
+  \node[draw=black!55, fill=black!12, line width=0.6pt, rounded corners=2pt,
+        minimum width=0.8cm, minimum height=0.38cm] at (5.9,0) {};
+  \node[font=\scriptsize, anchor=west] at (6.4,0) {producto o dato};
+  \node[diamond, draw=black!55, fill=black!8, line width=0.6pt, aspect=1.8,
+        minimum width=0.62cm, minimum height=0.38cm, inner sep=0pt] at (9.3,0) {};
+  \node[font=\scriptsize, anchor=west] at (9.7,0) {decisión};
+  \node[draw=cCapas, fill=cCapas!20, line width=0.6pt, rounded corners=2pt,
+        minimum width=0.8cm, minimum height=0.38cm] at (11.6,0) {};
+  \node[font=\scriptsize, anchor=west] at (12.1,0) {producto de la Etapa 2};
+\end{scope}
+\end{tikzpicture}
+\end{document}

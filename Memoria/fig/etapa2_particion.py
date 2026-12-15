@@ -53,7 +53,7 @@ def etiquetado(df):
     print("positivos", n_pos, "pseudo-ausencias", n_neg, "sin etiqueta", n_exc)
     x0, y1, ncol, nfil = malla_geom(df)
 
-    fig = nueva_fig(3.2)
+    fig = nueva_fig(3.45)
     gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.05])
     ax = fig.add_subplot(gs[0])
     t = df[df.hay_radiobase == 1].iloc[5]
@@ -77,7 +77,7 @@ def etiquetado(df):
     ax.legend(handles=[Patch(facecolor=POS, label="positivo"), Patch(facecolor=EXC, label="sin etiqueta"),
                        Patch(facecolor=NEG, label="pseudo-ausencia"),
                        Line2D([], [], marker="*", color="w", markerfacecolor="black", markersize=9, label="radiobase LTE")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8.4, columnspacing=1.0)
+              loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=2, fontsize=8.4, columnspacing=1.0)
 
     ax = fig.add_subplot(gs[1])
     nombres = ["positivos", "pseudo-ausencias\ndisponibles", "sin etiqueta", "pseudo-ausencias\nde un bosque"]
@@ -223,7 +223,7 @@ def rondas(df):
         mapa(ax, df, est, cm, 0.5, 3.5, geom)
         ax.plot(t.x, t.y, "o", ms=3.2, color="black", mec="white", mew=0.5, zorder=6)
         ax.set_title(f"ronda {k + 1}", fontsize=9, pad=3)
-    abajo.suptitle("(b) cinco rondas", x=0.005, ha="left", fontsize=10)
+    abajo.supxlabel("(b)", fontsize=10.5)
     guardar(fig, "met_particion_rondas.png")
 
 
@@ -255,7 +255,7 @@ def pliegues(df, clase):
     ax.scatter(s.geometry.x, s.geometry.y, s=45, marker="*", color="black", edgecolor="white", linewidth=0.5, zorder=6)
     ax.add_patch(Rectangle((bx, by), 2000, 2000, fc="none", ec="black", lw=1.6, zorder=7))
     ax.plot(t.x, t.y, "o", ms=5, color="black", mec="white", mew=0.8, zorder=8)
-    izq.suptitle(f"(a) ronda {k_ej + 1} vista de cerca", x=0.02, ha="left", fontsize=10)
+    izq.supxlabel("(a)", fontsize=10.5)
     barra_escala(ax, 1000, "1 km", x=0.05, y=0.04)
     izq.legend(handles=[Patch(facecolor=PRUEBA, label="prueba"),
                        Patch(facecolor="#8C8C8C", label="franja de 500 m"),
@@ -266,7 +266,7 @@ def pliegues(df, clase):
                        Line2D([], [], color="black", lw=1.6, label="bloque 363_4837"),
                        Line2D([], [], marker="o", color="w", markerfacecolor="black", markersize=6,
                               label="celda de ejemplo")],
-               loc="outside lower center", ncol=2, fontsize=7.8, columnspacing=1.2,
+               loc="outside upper center", ncol=2, fontsize=7.8, columnspacing=1.2,
                labelspacing=0.35, handlelength=1.6)
 
     minis = der.subplots(2, 2)
@@ -283,9 +283,9 @@ def pliegues(df, clase):
         k = int(a[df.id_celda == ID_CELDA][0])
         ax.set_title(f"reparto {p + 1}: pliegue {k + 1}", fontsize=8.6, pad=4)
         print(f"reparto {p + 1}: bloque de la celda de ejemplo en el pliegue {k + 1}")
-    der.suptitle("(b) cuatro repartos", x=0.02, ha="left", fontsize=10)
+    der.supxlabel("(b)", fontsize=10.5)
     der.legend(handles=[Patch(facecolor=PLIEGUE_COLOR[i], label=f"pliegue {i + 1}") for i in range(5)],
-               loc="outside lower center", ncol=3, fontsize=7.8, columnspacing=0.7, handlelength=1.4)
+               loc="outside upper center", ncol=3, fontsize=7.8, columnspacing=0.7, handlelength=1.4)
     guardar(fig, "met_particion_pliegues.png")
 
 

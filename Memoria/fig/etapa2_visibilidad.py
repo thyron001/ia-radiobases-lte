@@ -86,7 +86,7 @@ def main():
                        Patch(facecolor="#D68910", alpha=0.85, label="celda visible"),
                        Line2D([], [], color=MORADO, lw=1.3, label="rayo del perfil (b)"),
                        Line2D([], [], color="black", lw=0.8, ls=(0, (4, 3)), label="radio de 8 km")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8.4, columnspacing=1.0)
+              loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8.4, columnspacing=1.0)
     ax.text(0.97, 0.03, f"{len(vis):,} celdas\n{area:.1f} km²\n{pob:,.0f} habitantes".replace(",", " "),
             transform=ax.transAxes, ha="right", va="bottom", fontsize=9.0, fontweight="bold", linespacing=1.35,
             bbox=dict(fc="white", ec=GRIS_CLARO, lw=0.5, pad=3), zorder=9)

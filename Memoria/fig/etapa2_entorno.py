@@ -102,7 +102,7 @@ def entorno(df, cel):
     lineas = gpd.read_file(HIDRO, layer="lineas").to_crs(CRS)
     agua = gpd.read_file(HIDRO, layer="poligonos").to_crs(CRS)
 
-    fig = nueva_fig(4.25)
+    fig = nueva_fig(5.4)
     gs = fig.add_gridspec(1, 2)
     mitad = 2250
     ventana = box(cx - mitad, cy - mitad, cx + mitad, cy + mitad)
@@ -138,7 +138,7 @@ def entorno(df, cel):
     man = [Line2D([], [], marker=mk, color="w", markerfacecolor=col, markersize=5.5, label=nom) for _, (nom, col, mk) in CAT.items()]
     man += [Line2D([], [], color=CLARO, lw=1.2, label=f"punto más cercano ({cel.dist_poi_m:.0f} m)"),
             Line2D([], [], color="black", lw=1.2, label=f"barrio más cercano ({cel.dist_barrio_m:.0f} m)")]
-    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8.4, columnspacing=1.0,
+    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8.4, columnspacing=1.0,
               handletextpad=0.4, labelspacing=0.3)
     ax.text(0.98, 0.02, f"{n[0]} puntos a 500 m\n{n[1]} puntos a 1 km\n{n[2]} puntos a 2 km", transform=ax.transAxes,
             fontsize=9.0, ha="right", va="bottom", linespacing=1.3, bbox=dict(fc="white", ec=GRIS_CLARO, lw=0.5, pad=2.5), zorder=9)
@@ -161,7 +161,7 @@ def entorno(df, cel):
     man = [Line2D([], [], color=CNT, lw=1.1, label="cauce"),
            Patch(facecolor="#BFD7EA", label="cuerpo de agua"),
            Line2D([], [], color="black", lw=1.2, label=f"cauce más cercano ({cel.dist_cauce_m:.0f} m)")]
-    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1, fontsize=8.4, columnspacing=1.0,
+    ax.legend(handles=man, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=1, fontsize=8.4, columnspacing=1.0,
               handletextpad=0.4, labelspacing=0.3)
     barra_escala(ax, 1000, "1 km", x=0.04, y=0.04)
     guardar(fig, "met_entorno_celda.png")

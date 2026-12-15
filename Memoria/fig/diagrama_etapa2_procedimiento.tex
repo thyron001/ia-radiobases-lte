@@ -1,0 +1,27 @@
+% Procedimiento de la Etapa 2 (mismo contenido que el diagrama del documento compartido)
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    caja/.style={draw=black!60, rounded corners=2pt, inner sep=5pt, align=left, font=\scriptsize, anchor=north west},
+    izq/.style={caja, text width=8.0cm},
+    der/.style={caja, text width=5.8cm},
+    flecha/.style={->, >=latex, draw=black!60}]
+  \node[caja, text width=15.2cm] (in) at (0,0) {\textbf{Capas de la Etapa 1 (Sección~\ref{sec:met_etapa1})}\\
+    DEM de 30~m, radiobases LTE, barrios, PoI, hidrografía, límites parroquiales y mapas de cobertura};
+
+  \node[izq] (s1) at (0,-1.45) {\textbf{Malla de celdas (\ref{subsec:met_malla})}\\ 25\,069 celdas de 100~m\\ Submalla de 10~m, con 100 subpíxeles por celda\\ Base de las variables de relieve, población y cobertura};
+  \node[izq] (s2) at (0,-3.50) {\textbf{Variables candidatas (\ref{subsec:met_candidatas})}\\ 33 variables en seis grupos\\ Relieve, visibilidad, población, PoI, hidrografía y contexto urbano};
+  \node[izq] (s3) at (0,-5.55) {\textbf{Etiquetado de las celdas (\ref{subsec:met_etiquetado})}\\ 689 positivas, a 250~m o menos de una radiobase\\ 22\,449 pseudo-ausencias, a más de 500~m\\ 1\,931 sin etiqueta, entre 250 y 500~m};
+  \node[izq] (s4) at (0,-7.60) {\textbf{Partición en bloques de 2~km (\ref{subsec:met_particion})}\\ 110 bloques sorteados en cinco pliegues\\ Franja de 500~m sin etiqueta alrededor de la prueba\\ Cuatro repartos con semillas distintas};
+  \node[izq] (s5) at (0,-9.65) {\textbf{Selección de variables (\ref{subsec:met_seleccion})}\\ Importancia por permutación fuera de bloque\\ Umbral igual a la variable de control más una desviación\\ 21 variables conservadas y 12 descartadas};
+  \node[izq, thick, draw=blue!60!black, fill=blue!8] (out) at (0,-11.70) {\textbf{Tabla de entrenamiento}\\ 25\,069 filas, 21 variables y la etiqueta, hacia la Etapa 3};
+
+  \node[der] (d) at (9.4,-1.45) {\textbf{Diagnóstico de cobertura (\ref{sec:met_cobertura_actual})}\\ Déficit si la RSRP es menor que $-120$~dBm\\ Déficit en las tres operadoras a la vez\\ en el 36.5~\% de la parroquia El Valle};
+  \node[der] (c) at (9.4,-3.50) {\textbf{Cobertura 4G por celda (\ref{subsec:met_candidatas})}\\ Porcentaje de subpíxeles por nivel\\ Fuera del modelo por fuga de información\\ Se reserva para el filtro final};
+  \node[der] (f) at (9.4,-11.70) {\textbf{Filtro de los sitios recomendados}\\ Déficit $\geq$ 50~\% y radiobase a más de 1~km};
+
+  \draw[flecha] (in.south -| s1.north) -- (s1.north);
+  \draw[flecha] (in.south -| d.north) -- (d.north);
+  \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/out, d/c, c/f}
+    \draw[flecha] (\a.south) -- (\b.north);
+  \draw[flecha] (s2.east) -- (s2.east -| c.west);
+\end{tikzpicture}

@@ -36,7 +36,7 @@ VIAS = S5 / "datos" / "vias_osm.gpkg"
 # Colores del documento (ESTILO_FIGURAS.md)
 CLARO, MOVISTAR, CNT = "#C0392B", "#278642", "#2E75B6"
 OPER = {"claro": CLARO, "movistar": MOVISTAR, "cnt": CNT}
-NOMBRE_OP = {"claro": "Claro", "movistar": "Movistar", "cnt": "CNT"}
+NOMBRE_OP = {"claro": "Claro", "movistar": "Movistar (Tigo)", "cnt": "CNT"}
 NARANJA, MORADO, CIAN = "#D68910", "#7D3C98", "#148F77"
 GRIS, GRIS_CLARO, GRIS_OSC, GRIS_FONDO = "#8C8C8C", "#B3B3B3", "#666666", "#F0F0F0"
 # niveles de cobertura (semáforo, consistente entre mapas)
@@ -61,14 +61,21 @@ def nueva_fig(alto, **kw):
 def guardar(fig, nombre):
     """Se guarda sin recortar para que todas midan lo mismo y la letra tenga el mismo tamaño."""
     ruta = FIG / nombre
+    for ax, letra in getattr(fig, "_rotulos", []):  # rótulos (a), (b)... debajo de cada panel (Rev. 8-dic)
+        if ax.axison:  # va como segunda línea del rótulo del eje x, para que el diseño automático deje el espacio
+            xl = ax.get_xlabel()
+            ax.set_xlabel((xl + chr(10) if xl else "") + f"({letra})")
+        else:
+            ax.text(0.5, -0.02, f"({letra})", transform=ax.transAxes, ha="center", va="top", fontsize=10.5, clip_on=False)
     fig.savefig(ruta, dpi=300)
     plt.close(fig)
     print("guardado", ruta.name)
 
 
-def titulo(ax, letra, texto, **kw):
-    """Rótulo de panel y título en una sola línea, alineado a la izquierda: (a) texto."""
-    ax.set_title(f"({letra}) {texto}", loc="left", fontsize=10, pad=9, **kw)
+def titulo(ax, letra, texto="", **kw):
+    """Rótulo de panel debajo de cada imagen, centrado: (a). La descripción va en el caption (Rev. 8-dic)."""
+    raiz = ax.figure.figure  # figura raíz (los ejes de una subfigura apuntan a la subfigura)
+    raiz._rotulos = getattr(raiz, "_rotulos", []) + [(ax, letra)]
 
 
 def limpiar(ax):

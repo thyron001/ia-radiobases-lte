@@ -64,28 +64,11 @@ def malla_submalla(df, z, tr):
     zs = sum(v[2] * v[3] for v in vec)
     print("subpíxel", zs, "rasterio", s10[i, j])
 
-    fig = nueva_fig(6.5)
-    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
+    fig = nueva_fig(3.7)
+    gs = fig.add_gridspec(1, 2)   # recorte del 10-dic: sin vista general ni ejemplo numérico
     
-    # (a) malla de 100 m
+    # (a) píxeles de 30 m bajo la celda, con las tres mallas
     ax = fig.add_subplot(gs[0, 0])
-    mitad = 450
-    sub, ext = ventana_dem(z, tr, cx, cy, mitad + 60)
-    ax.imshow(sombreado(sub, res), extent=ext, cmap="Greys", vmin=0, vmax=1.15, alpha=0.9, interpolation="bilinear")
-    rejilla(ax, cx - mitad, cx + mitad, cy - mitad, cy + mitad, 100, x0, y1, color=C100, lw=0.45, zorder=3)
-    ax.add_patch(Rectangle((x0, y1 - 100), 100, 100, fc=NARANJA, ec=C100, lw=1.6, alpha=0.85, zorder=4))
-    ax.set_xlim(cx - mitad, cx + mitad)
-    ax.set_ylim(cy - mitad, cy + mitad)
-    ax.set_aspect("equal")
-    limpiar(ax)
-    ax.annotate("celda de ejemplo", (cx, cy + 50), xytext=(cx - 150, cy + 330), fontsize=9.0, ha="center",
-                fontweight="bold", arrowprops=dict(arrowstyle="-", color="black", lw=0.7), zorder=9,
-                bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
-    barra_escala(ax, 300, "300 m", x=0.55, y=0.05)
-    titulo(ax, "a", "malla de celdas de 100 m")
-
-    # (b) píxeles de 30 m bajo la celda, con las tres mallas
-    ax = fig.add_subplot(gs[0, 1])
     m = 80
     sub, ext = ventana_dem(z, tr, cx, cy, m + 30)
     vis, _ = ventana_dem(z, tr, cx, cy, m)
@@ -99,10 +82,10 @@ def malla_submalla(df, z, tr):
     ax.set_ylim(cy - m, cy + m)
     ax.set_aspect("equal")
     limpiar(ax)
-    titulo(ax, "b", "píxeles de 30 m del DEM")
+    titulo(ax, "a", "píxeles de 30 m del DEM")
 
-    # (c) submalla de 10 m: píxeles de 30 m (bordes) y red que une sus centros
-    ax = fig.add_subplot(gs[1, 0])
+    # (b) submalla de 10 m: píxeles de 30 m (bordes) y red que une sus centros
+    ax = fig.add_subplot(gs[0, 1])
     ax.imshow(s10, extent=[x0, x0 + 100, y1 - 100, y1], cmap="YlOrBr", norm=norm, interpolation="nearest")
     rejilla(ax, x0, x0 + 100, y1 - 100, y1, 10, x0, y1, color=C10, lw=0.6, zorder=3)
     rejilla(ax, x0 - 15, x0 + 115, y1 - 115, y1 + 15, res, tr.c, tr.f, color=C30, lw=1.3, zorder=4)
@@ -111,64 +94,24 @@ def malla_submalla(df, z, tr):
     gx, gy = np.meshgrid(cxs, cys)
     ax.plot(gx.ravel(), gy.ravel(), "o", ms=3.4, color=C30, mec="white", mew=0.5, zorder=5)
     ax.add_patch(Rectangle((x0, y1 - 100), 100, 100, fc="none", ec=C100, lw=2.0, zorder=6))
-    ax.add_patch(Rectangle((xs - 5, ys - 5), 10, 10, fc="none", ec=C10, lw=2.2, zorder=7))
-    for xc, yc, _, _ in vec:
-        ax.plot([xs, xc], [ys, yc], color="black", lw=0.8, zorder=6)
-    ax.plot(xs, ys, "o", ms=3, color="black", zorder=8)
     ax.set_xlim(x0 - 12, x0 + 112)
     ax.set_ylim(y1 - 112, y1 + 12)
     ax.set_aspect("equal")
     limpiar(ax)
-    titulo(ax, "c", "submalla de 10 m")
+    titulo(ax, "b", "submalla de 10 m")
 
-    # (d) ejemplo: los cuatro píxeles de 30 m que rodean al subpíxel
-    ax = fig.add_subplot(gs[1, 1])
-    xa, ya = min(v[0] for v in vec), min(v[1] for v in vec)   # centro del píxel inferior izquierdo
-    for xc, yc, zc, _ in vec:
-        ax.add_patch(Rectangle((xc - xa - res / 2, yc - ya - res / 2), res, res, fc=plt.get_cmap("YlOrBr")(norm(zc)),
-                               ec=C30, lw=1.4, zorder=1))
-    px, py = xs - xa, ys - ya
-    rejilla(ax, -15, res + 15, -15, res + 15, 10, x0 - xa, y1 - ya, color=C10, lw=0.5, alpha=0.45, zorder=2)
-    ax.add_patch(Rectangle((0, 0), res, res, fc="none", ec=C30, lw=0.8, ls=(0, (2, 2)), zorder=3))
-    ax.add_patch(Rectangle((px - 5, py - 5), 10, 10, fc="none", ec=C10, lw=2.0, zorder=4))
-    rot = {0: "$z_1$", 1: "$z_2$", 2: "$z_3$", 3: "$z_4$"}
-    for k, (xc, yc, _, _) in enumerate(vec):
-        qx, qy = xc - xa, yc - ya
-        ax.plot([px, qx], [py, qy], color="black", lw=0.8, zorder=4)
-        ax.plot(qx, qy, "o", ms=6, color=C30, mec="white", mew=0.8, zorder=5)
-        ax.text(qx + (-1.5 if qx < px else 1.5), qy + (-1.5 if qy < py else 1.5), rot[k], fontsize=10,
-                ha="right" if qx < px else "left", va="top" if qy < py else "bottom", zorder=6,
-                bbox=dict(fc="white", ec="none", alpha=0.8, pad=0.6))
-    ax.plot(px, py, "o", ms=3.5, color="black", zorder=6)
-    ax.annotate("", (0, -6), (px, -6), arrowprops=dict(arrowstyle="<->", lw=0.8), zorder=6)
-    ax.text(px / 2, -7, f"{px:.1f} m", fontsize=8.6, ha="center", va="top", zorder=6,
-            bbox=dict(fc="white", ec="none", alpha=0.8, pad=0.4))
-    ax.annotate("", (-6, 0), (-6, py), arrowprops=dict(arrowstyle="<->", lw=0.8), zorder=6)
-    ax.text(-7, py / 2, f"{py:.1f} m", fontsize=8.6, ha="right", va="center", rotation=90, zorder=6,
-            bbox=dict(fc="white", ec="none", alpha=0.8, pad=0.4))
-    ax.plot([px, px], [-6, py], color="black", lw=0.5, ls=":", zorder=4)
-    ax.plot([-6, px], [py, py], color="black", lw=0.5, ls=":", zorder=4)
-    ax.set_xlim(-res / 2 - 1, res * 1.5 + 1)
-    ax.set_ylim(-res / 2 - 1, res * 1.5 + 1)
-    ax.set_aspect("equal")
-    limpiar(ax)
-    titulo(ax, "d", "ejemplo de un subpíxel")
-
-    cb = fig.colorbar(im, ax=fig.axes[1], orientation="vertical", fraction=0.05, pad=0.03, aspect=25)
+    cb = fig.colorbar(im, ax=fig.axes[:2], orientation="vertical", fraction=0.05, pad=0.02, aspect=25)
     cb.set_label("altitud (m)")
     cb.outline.set_linewidth(0.4)
     man = [Line2D([], [], color=C100, lw=1.6, label="celdas de 100 m"),
            Line2D([], [], color=C30, lw=1.3, label="píxeles de 30 m del DEM"),
-           Line2D([], [], color=C30, lw=0.9, ls=(0, (3, 2)), marker="o", ms=3.5, mec="white",
-                  label="centros de los píxeles de 30 m\ny líneas entre ellos"),
+           Line2D([], [], color=C30, ls="none", marker="o", ms=4, mec="white",
+                  label="centros de los píxeles de 30 m"),
            Line2D([], [], color=C10, lw=1.2, label="subpíxeles de 10 m")]
     fig.legend(handles=man, loc="outside lower center", ncol=2, fontsize=8.6, frameon=False)
     guardar(fig, "met_malla_submalla.png")
     print("celda de ejemplo: media", round(np.nanmean(s10), 1), "máx", round(np.nanmax(s10), 1), "mín", round(np.nanmin(s10), 1))
-    for k, v in enumerate(vec):
-        print(f"z{k+1}: centro ({v[0]-xa:.3f}, {v[1]-ya:.3f}) z={v[2]:.3f} dx={abs(xs-v[0]):.3f} dy={abs(ys-v[1]):.3f} w={v[3]:.4f}")
     print("z subpíxel", zs, "suma pesos", sum(v[3] for v in vec))
-    print("vecinos", [(round(v[0] - xa, 1), round(v[1] - ya, 1), round(v[2], 2), round(v[3], 4)) for v in vec], "sub", px, py)
 
 
 def pendiente_subpixel(df, z, tr):

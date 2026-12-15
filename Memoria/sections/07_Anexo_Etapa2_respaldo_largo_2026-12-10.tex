@@ -1,0 +1,264 @@
+% Anexo A: detalle de los cálculos de la Etapa 2 (versión del documento compartido, 10-dic)
+\glsresetall
+\chapter{Detalle de los cálculos de la Etapa 2}
+\label{anx:etapa2}
+
+En este anexo, se detallan los cálculos de la Etapa 2 que la Sección~\ref{sec:met_procesamiento} resume. Para ilustrarlos, se emplea una misma celda de ejemplo, ubicada en el centro parroquial de El Valle (identificador 19179), cuyos valores coinciden con los de la tabla de entrenamiento. La única excepción es la cobertura \acrshort{4G}, para la cual se emplea otra celda con un déficit distinto en cada operadora.
+
+\section{Submalla de 10 m e interpolación bilineal}
+\label{anx:malla}
+
+En este apartado, se detalla el remuestreo del \gls{DEM} a la submalla de 10~m descrito en la Sección~\ref{subsec:met_malla}.
+
+La Figura~\ref{fig:met_malla_submalla} ilustra el uso de la interpolación bilineal. Las celdas de 100~m van en negro, los píxeles de 30~m en azul y los subpíxeles de 10~m en morado. En la parte (b), el borde negro de la celda corta varios píxeles azules por la mitad.
+
+Debido a que un píxel del \gls{DEM} puede quedar repartido entre dos celdas, el \gls{DEM} se remuestreó a una submalla de 10~m alineada con las celdas, de modo que cada celda quedó con $10 \times 10 = 100$ subpíxeles, como muestra la parte (c). El valor de cada subpíxel se obtuvo por interpolación bilineal. En este método, el valor de un píxel de 30~m se toma como exacto en su centro. Los puntos azules de la parte (c) marcan esos centros. Cada subpíxel queda rodeado por cuatro de ellos, y su altitud es un promedio de esos cuatro centros, ponderado por la cercanía. Este promedio se calcula mediante la Ecuación~\eqref{eq:met_bilineal}
+\begin{equation}
+    z(x,y) = \sum_{i=1}^{4} w_i\, z_i, \qquad w_i = \left(1 - \frac{|x - x_i|}{30}\right)\left(1 - \frac{|y - y_i|}{30}\right)
+    \label{eq:met_bilineal}
+\end{equation}
+donde $z_i$ es la altitud del píxel $i$, $(x_i, y_i)$ es el centro de dicho píxel, $(x,y)$ es el centro del subpíxel y las distancias están en metros. Los cuatro pesos suman 1, por lo que un subpíxel muy cercano al centro de un píxel toma casi su valor.
+
+La parte (d) de la Figura~\ref{fig:met_malla_submalla} muestra un ejemplo con el subpíxel marcado en la parte (c). Los cuatro puntos azules son los centros de los píxeles de 30~m que lo rodean. Sus altitudes son $z_1 = 2570.58$~m, $z_2 = 2570.50$~m, $z_3 = 2575.87$~m y $z_4 = 2575.36$~m. El centro del subpíxel está a 12.34~m en $x$ y a 26.53~m en $y$ del centro del píxel inferior izquierdo. Por lo tanto, está a 3.47~m en $y$ de los dos centros superiores y a 17.66~m en $x$ de los dos centros de la derecha. Con estas distancias, la Ecuación~\eqref{eq:met_bilineal} da los pesos y la altitud del subpíxel
+\begin{equation*}
+\begin{aligned}
+    w_1 &= \left(1-\tfrac{12.34}{30}\right)\left(1-\tfrac{3.47}{30}\right) = 0.520, &\quad
+    w_2 &= \left(1-\tfrac{17.66}{30}\right)\left(1-\tfrac{3.47}{30}\right) = 0.364,\\
+    w_3 &= \left(1-\tfrac{12.34}{30}\right)\left(1-\tfrac{26.53}{30}\right) = 0.068, &\quad
+    w_4 &= \left(1-\tfrac{17.66}{30}\right)\left(1-\tfrac{26.53}{30}\right) = 0.048,
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+    z = 0.520(2570.58) + 0.364(2570.50) + 0.068(2575.87) + 0.048(2575.36) = 2571.14~\text{m}.
+\end{equation*}
+El píxel superior izquierdo es el más cercano, por lo que aporta más de la mitad del valor. En cambio, el inferior derecho es el más lejano y aporta menos del 5~\%. Los cuatro pesos suman 1, y el resultado coincide con el valor que se obtuvo al construir el conjunto de datos.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_malla_submalla.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_malla_submalla.png}
+    \caption{De la malla de 100~m a la submalla de 10~m. (a) Celdas de 100~m sobre el relieve, con la celda de ejemplo resaltada. (b) Píxeles de 30~m del \acrshort{DEM} bajo la celda, con las tres mallas superpuestas. (c) Submalla de 10~m de la celda, con los centros de los píxeles de 30~m. (d) Subpíxel de ejemplo y los cuatro centros de 30~m que se usan para interpolar su altitud. Fuente: elaboración propia.}
+    \label{fig:met_malla_submalla}
+\end{figure}
+
+A partir de los 100 subpíxeles de cada celda, se obtuvo el promedio, el máximo y el mínimo de esos 100 valores. A modo de ilustración, la celda de ejemplo tiene una altitud media de 2575.8~m, una máxima de 2584.8~m y una mínima de 2566.7~m. Su desnivel interno, que es la diferencia entre las dos últimas, es de 18.1~m.
+
+\section{Variables de relieve}
+\label{anx:relieve}
+
+En este apartado, se detalla el cálculo de las variables de relieve de la Tabla~\ref{tab:met_variables}, todas obtenidas a partir del \gls{DEM} Copernicus de 30~m \cite{copdem2026}.
+
+La pendiente se calculó en cada píxel del \gls{DEM} mediante diferencias centrales, según la Ecuación~\eqref{eq:met_pendiente}
+\begin{equation}
+    \theta = \arctan \sqrt{\left(\frac{z_E - z_O}{60}\right)^{2} + \left(\frac{z_N - z_S}{60}\right)^{2}}
+    \label{eq:met_pendiente}
+\end{equation}
+donde $z_E$, $z_O$, $z_N$ y $z_S$ son las altitudes de los píxeles vecinos al este, al oeste, al norte y al sur, y 60~m es la distancia entre los vecinos opuestos. El resultado se interpoló luego a la submalla de 10~m. Se siguió este orden debido a que una pendiente calculada sobre la submalla sería casi constante dentro de cada píxel de 30~m.
+
+En la celda de ejemplo, la pendiente media es de 10.89° y la máxima de 14.56°, y la Figura~\ref{fig:met_pendiente_subpixel}b presenta el valor de cada subpíxel. Ambas variables se incluyen ya que un terreno muy inclinado encarece la obra civil y el acceso para construir una torre.
+
+La Figura~\ref{fig:met_pendiente_subpixel} detalla el cálculo de la pendiente para el mismo subpíxel de la Figura~\ref{fig:met_malla_submalla}d. En la parte (a), cada píxel de 30~m muestra su pendiente, y el píxel $p_1$ aparece resaltado junto con sus cuatro vecinos. Las altitudes de dichos vecinos son $z_N = 2563.69$~m, $z_S = 2575.87$~m, $z_E = 2570.50$~m y $z_O = 2570.67$~m. Al reemplazarlas en la Ecuación~\eqref{eq:met_pendiente} se obtiene
+\begin{equation*}
+    \theta_1 = \arctan \sqrt{\left(\frac{2570.50 - 2570.67}{60}\right)^{2} + \left(\frac{2563.69 - 2575.87}{60}\right)^{2}} = 11.48^{\circ}
+\end{equation*}
+La pendiente de $p_1$ se debe casi por completo a la dirección norte a sur, ya que el terreno sube hacia el sur. De la misma forma, los otros tres píxeles que rodean al subpíxel tienen pendientes de $\theta_2 = 10.62^{\circ}$, $\theta_3 = 11.15^{\circ}$ y $\theta_4 = 10.25^{\circ}$. Luego, como muestra la parte (b), estas pendientes se interpolan al subpíxel con la Ecuación~\eqref{eq:met_bilineal} y los mismos pesos del ejemplo de la altitud. En la figura, el grosor de cada línea es proporcional a su peso. Este procedimiento se repite para cada uno de los 100 subpíxeles de la celda.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_pendiente_subpixel.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_pendiente_subpixel.png}
+    \caption{Cálculo de la pendiente de un subpíxel de 10~m en la celda de ejemplo. (a) Pendiente de cada píxel de 30~m, con el píxel $p_1$ y sus vecinos al norte, sur, este y oeste resaltados. (b) Pendiente de los 100 subpíxeles e interpolación del subpíxel de ejemplo a partir de los cuatro píxeles más cercanos. Fuente: elaboración propia.}
+    \label{fig:met_pendiente_subpixel}
+\end{figure}
+
+El \gls{TPI} mide si un punto se encuentra más alto o más bajo que su entorno, y se calcula mediante la Ecuación~\eqref{eq:met_tpi}
+\begin{equation}
+    \mathrm{TPI}_r = z - \bar{z}_r
+    \label{eq:met_tpi}
+\end{equation}
+donde $z$ es la altitud del píxel y $\bar{z}_r$ es la altitud media de una ventana cuadrada centrada en él. Un valor positivo indica una loma, mientras que uno negativo indica un punto más bajo que su entorno, como el fondo de un valle o de una quebrada. Esta variable se incluye debido a que una antena ubicada en una loma domina su entorno y su señal encuentra menos obstáculos.
+
+Se emplearon ventanas de 630~m y de 2010~m de lado, que dan como resultado el \gls{TPI} local (\gls{TPI} a 300~m) y el de la ladera completa (\gls{TPI} a 1000~m). La primera abarca el entorno inmediato de la celda, donde se encuentran los obstáculos más cercanos a la antena, mientras que la segunda abarca una ladera completa. Se emplearon dos escalas debido a que una celda puede estar sobre una pequeña loma y, al mismo tiempo, en la parte baja de una ladera, como ocurre con la celda de ejemplo. La Figura~\ref{fig:met_tpi}a presenta ambas ventanas sobre el relieve. Como muestra la Figura~\ref{fig:met_tpi}b, la celda de ejemplo se encuentra 2.5~m sobre su entorno cercano y 14.2~m bajo su entorno de 2010~m.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_tpi.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_tpi.png}
+    \caption{\acrshort{TPI} de la celda de ejemplo. (a) Ventanas cuadradas de 630~m y 2010~m de lado sobre el relieve. (b) Perfil oeste a este, con la altitud media de cada ventana y el \acrshort{TPI} resultante. Fuente: elaboración propia.}
+    \label{fig:met_tpi}
+\end{figure}
+
+Otras dos variables miden la posición de la celda dentro de una ventana de 4020~m de lado. Por un lado, la prominencia es la diferencia entre la altitud de la celda y el punto más bajo de la ventana. Por otro lado, la distancia bajo la cumbre es la diferencia entre el punto más alto de la ventana y la altitud de la celda. En conjunto, ambas indican si la celda domina el valle o si queda a la sombra de un cerro cercano. Se empleó una ventana mayor que la del \gls{TPI}, que se extiende unos 2~km a cada lado de la celda, para que abarque el valle completo y los cerros que lo rodean, ya que el cerro que domina una celda puede encontrarse a más de 1~km de ella. Ambas se calculan en cada píxel de 30~m con una ventana centrada en él, y luego se promedian en los 100 subpíxeles de la celda. La Figura~\ref{fig:met_prominencia}a marca el punto más alto y el más bajo de la ventana de la celda de ejemplo. Estos puntos no se encuentran sobre el perfil oeste a este, por lo que la Figura~\ref{fig:met_prominencia}b indica su nivel con líneas horizontales. Como muestra dicha figura, la celda de ejemplo se encuentra 82.2~m sobre el punto más bajo y 236.9~m bajo el punto más alto de su ventana. Por lo tanto, la celda está más cerca del fondo que de la cumbre, y un cerro cercano la domina.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_prominencia.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_prominencia.png}
+    \caption{Prominencia y distancia bajo la cumbre de la celda de ejemplo. (a) Ventana cuadrada de 4020~m de lado sobre el relieve, con su punto más alto y su punto más bajo. (b) Perfil oeste a este, con el nivel de ambos puntos, la prominencia y la distancia bajo la cumbre. Fuente: elaboración propia.}
+    \label{fig:met_prominencia}
+\end{figure}
+
+Finalmente, la rugosidad es la desviación estándar de la altitud en una ventana de 330~m de lado, y se calcula mediante la Ecuación~\eqref{eq:met_rugosidad}
+\begin{equation}
+    \sigma = \sqrt{\overline{z^{2}} - \bar{z}^{2}}
+    \label{eq:met_rugosidad}
+\end{equation}
+donde $\overline{z^{2}}$ es el promedio de los cuadrados de la altitud y $\bar{z}$ es el promedio de la altitud, ambos dentro de la ventana. Esta variable mide cuánto relieve existe en 330~m, por lo que una ladera lisa pero empinada también presenta un valor alto. Un entorno rugoso implica más obstáculos cerca de la antena. En la celda de ejemplo, la rugosidad es de 17.7~m.
+
+\section{Visibilidad}
+\label{anx:visibilidad}
+
+Para medir la visibilidad, se simuló una antena en el centro de cada celda y se calculó la parte del territorio visible desde ella, de lo cual se obtienen el área y la población visibles.
+
+La antena se ubicó a 27~m sobre el suelo, valor que corresponde a la mediana de la altura de las 289 estructuras \gls{LTE} descritas en la Etapa 1. Desde dicha antena se trazaron 360 rayos de 8~km de longitud, uno por grado, y cada rayo leyó el \gls{DEM} cada 30~m. A cada punto se le restó la caída por la curvatura de la Tierra, que se calcula mediante la Ecuación~\eqref{eq:met_curvatura}
+\begin{equation}
+    h_c(d) = \frac{d^{2}}{2\,k\,R}
+    \label{eq:met_curvatura}
+\end{equation}
+donde $d$ es la distancia a la antena, $R$ es el radio terrestre y $k = 4/3$ es el factor de radio equivalente, un valor usual en el diseño de radioenlaces \cite{hernando1997}. A 8~km de la antena, la caída es de aproximadamente 3.8~m.
+
+A lo largo de cada rayo, se registró el ángulo de terreno más alto encontrado hasta cada punto, el cual define la línea del horizonte. Un punto del rayo de 8~km es visible si existe línea de vista directa entre la antena y un móvil ubicado a 1.5~m sobre el suelo en dicho punto, como muestra la parte (b) de la Figura~\ref{fig:met_visibilidad}. En cambio, si un cerro intermedio es más alto, el punto queda en sombra.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_visibilidad.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_visibilidad.png}
+    \caption{Visibilidad desde una antena de 27~m en la celda de ejemplo. (a) Celdas visibles dentro de la zona de estudio y radio de 8~km. (b) Perfil de un rayo, con el horizonte de la antena y los tramos visibles. Fuente: elaboración propia.}
+    \label{fig:met_visibilidad}
+\end{figure}
+
+Una celda de 100~m se consideró visible si al menos un punto de algún rayo la alcanza. El área visible es el número de celdas visibles multiplicado por 0.01~km$^2$ (área de una celda), mientras que la población visible es la suma de la población de dichas celdas. En la celda de ejemplo, la antena alcanza 1\,740 celdas, es decir, 17.4~km$^2$ y 17\,220 habitantes.
+
+Cabe destacar que esta variable tiene limitaciones. En primer lugar, mide la línea de vista geométrica y no la cobertura radioeléctrica, ya que no considera pérdidas, potencia ni antenas sectoriales. Además, el \gls{DEM} incluye en parte edificios y árboles, por lo que estos pueden bloquear algunos rayos como si formaran parte del relieve. Finalmente, solo se consideran las celdas de la zona de estudio, por lo que las celdas del borde alcanzan menos territorio del que alcanzarían en un territorio completo.
+
+\section{Población}
+\label{anx:poblacion}
+
+La población de cada celda se obtuvo a partir de la tabla de 273 barrios descrita en la Sección~\ref{subsec:met_poblacion}.
+
+La población de un barrio no se conoce por celda. Para distribuirla, el territorio de cada parroquia se dividió en polígonos de Voronoi, uno por barrio, de modo que cada punto quedó asignado al barrio más cercano. Cada polígono se recortó a la zona de estudio de su parroquia, y se asumió que su población está distribuida de forma uniforme. Con estas consideraciones, la población de una celda se calcula mediante la Ecuación~\eqref{eq:met_poblacion_celda}
+\begin{equation}
+    p_c = \sum_{b} \frac{P_b}{A_b}\, A_{c \cap b}
+    \label{eq:met_poblacion_celda}
+\end{equation}
+donde $P_b$ es la población proyectada del barrio $b$, $A_b$ es el área de su polígono y $A_{c \cap b}$ es el área de la celda $c$ que se encuentra dentro de dicho polígono. Esta última área se midió con la submalla de 10~m, por lo que una celda ubicada en el borde entre dos barrios combina ambas densidades.
+
+La densidad de la celda es $p_c$ dividida entre 0.01~km$^2$, y expresa la misma demanda por unidad de área. En la celda de ejemplo, $p_c$ es de 32.4 habitantes y la densidad es de 3\,240~hab/km$^2$.
+
+La población dentro de un radio $r$ es la suma de $p_c$ de todas las celdas cuyo centro se encuentra a una distancia $r$ o menor del centro de la celda. Se emplearon radios de 1, 2 y 5~km, ya que no se conoce de antemano el área de servicio que consideran las operadoras. Es importante indicar que el círculo no respeta los límites de las parroquias. La Figura~\ref{fig:met_poblacion} presenta los polígonos de Voronoi y los tres círculos para la celda de ejemplo, que tiene 4\,872 habitantes a 1~km, 17\,716 a 2~km y 46\,298 a 5~km.
+
+Adicionalmente, se calculó la distancia al punto del barrio más cercano, la cual indica si la celda se encuentra junto a un asentamiento o en terreno despoblado. En la celda de ejemplo, esta distancia es de 391~m.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_poblacion.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_poblacion.png}
+    \caption{Población de la celda de ejemplo. (a) Polígonos de Voronoi de los barrios, con su densidad, y círculos de 1, 2 y 5~km. (b) Población dentro de cada círculo. Fuente: elaboración propia.}
+    \label{fig:met_poblacion}
+\end{figure}
+
+Este cálculo presenta dos limitaciones. En primer lugar, la densidad uniforme no refleja que las personas viven junto a las vías y no en las quebradas, efecto que se suaviza con los radios de 1, 2 y 5~km. En segundo lugar, solo se suman las celdas de la zona de estudio, por lo que la población de la ciudad de Cuenca no se considera. La población de la tabla suma 189\,779 habitantes, es decir, el 97.8~\% de la población de la zona. La diferencia corresponde a fragmentos de polígonos que se pierden al pasar a la submalla.
+
+\section{Puntos de interés e hidrografía}
+\label{anx:entorno}
+
+Las variables de este apartado describen el entorno inmediato de la celda a partir de las capas de la Etapa 1. En todos los casos, las distancias se midieron en línea recta desde el centro de la celda. La Figura~\ref{fig:met_entorno} presenta ambas capas para la celda de ejemplo.
+
+Como se explicó en la Sección~\ref{subsec:met_poi}, los puntos de interés (\acrshort{PoI}) son lugares con alta concentración de población. Para ellos, se calculó la distancia al punto más cercano, que indica si la celda se encuentra junto a un lugar concurrido. Además, se contó el número de puntos a 500~m, 1~km y 2~km, lo cual mide la actividad que existe alrededor en tres escalas. En la celda de ejemplo, el \acrshort{PoI} más cercano se encuentra a 141~m, y existen 10 puntos a 500~m, 23 a 1~km y 53 a 2~km.
+
+Por otra parte, se contó el número de puntos a 1~km de cada categoría, que son educación, salud, comercio, culto, recreación y servicios públicos. Separar las categorías permite que el modelo identifique cuáles se asocian con las radiobases. En la celda de ejemplo, a 1~km se encuentran 5 puntos de educación, 1 de salud, 4 de comercio, 2 de culto, 4 de recreación y 2 de servicios públicos.
+
+En cuanto a la hidrografía, se calcularon dos variables. La primera es la distancia al cauce más cercano, que incluye ríos, quebradas, canales y acequias. Esta variable se incluye ya que los cauces corren por el fondo de los valles, donde el relieve encierra la señal, y sus márgenes no suelen ser aptos para ubicar una estación base. En la celda de ejemplo, dicha distancia es de 294~m.
+
+La segunda variable es el porcentaje de la celda cubierto por cuerpos de agua, medido con la submalla de 10~m, ya que un cuerpo de agua no admite una estructura. En la celda de ejemplo, este porcentaje es de 0~\%, y solo 76 de las 25\,069 celdas presentan algo de agua.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_entorno_celda.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_entorno_celda.png}
+    \caption{Entorno de la celda de ejemplo. (a) Puntos de interés por categoría, barrio más cercano y círculos de 500~m, 1 y 2~km. (b) Cauces y cuerpos de agua, con el cauce más cercano. Fuente: elaboración propia.}
+    \label{fig:met_entorno}
+\end{figure}
+
+\section{Contexto urbano}
+\label{anx:contexto}
+
+La primera variable es la distancia al borde del área urbana. Debido a que las capas de la Etapa 1 no incluyen un límite urbano, este se obtuvo a partir de los límites parroquiales, de modo que el área urbana corresponde al hueco que dejan las 11 parroquias rurales a su alrededor.
+
+La segunda variable es la distancia al centro de Cuenca, que se tomó como el Parque Calderón. Ambas distancias se midieron en línea recta desde el centro de cada celda. La Figura~\ref{fig:met_contexto} presenta las dos distancias para la celda de ejemplo, que se encuentra a 2\,684~m del borde urbano y a 6\,258~m del centro.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/met_contexto_urbano.png}
+    \caption{Contexto urbano de la celda de ejemplo. El área urbana de Cuenca es el hueco que rodean las 11 parroquias. Las líneas marcan la distancia al borde urbano y al Parque Calderón. Fuente: elaboración propia.}
+    \label{fig:met_contexto}
+\end{figure}
+
+\section{Cobertura 4G de la celda}
+\label{anx:cobertura}
+
+La cobertura de cada operadora también se calculó a nivel de celda a través del método de la submalla de 10~m. Para cada operadora, se asignó a cada subpíxel el mayor nivel de \gls{RSRP} de las zonas de cobertura por nivel que lo cubren, y a continuación se calculó el porcentaje de subpíxeles de la celda en cada nivel. El déficit de una operadora es el porcentaje de subpíxeles con nivel bajo o sin cobertura.
+
+Además, se calcularon dos variables que cruzan las tres operadoras, subpíxel por subpíxel. La primera es el porcentaje de la celda donde las tres operadoras presentan déficit al mismo tiempo, y la segunda es el número promedio de operadoras con servicio, es decir, con señal media o alta.
+
+La Figura~\ref{fig:met_cobertura_celda} ilustra el cálculo con una celda cuyo déficit es de 100~\% en Claro, 36~\% en Movistar y 100~\% en CNT. Debido a que Movistar ofrece servicio en 64 subpíxeles y las otras dos operadoras en ninguno, el promedio es de 0.64 operadoras y el déficit de las tres es de 36~\%.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 4] ANTES: la leyenda/título de la figura decía "Movistar".
+    % [Rev. 8-dic, obs. 4] DESPUÉS: la figura se regeneró con "Movistar (Tigo)" (fig/met_cobertura_celda.png).
+    \includegraphics[width=\textwidth]{fig/met_cobertura_celda.png}
+    \caption{Cobertura \acrshort{4G} de una celda de El Valle por subpíxel de 10~m. Los tres primeros cuadros muestran el nivel de cada operadora y el último cuenta cuántas operadoras dan servicio. Fuente: elaboración propia.}
+    \label{fig:met_cobertura_celda}
+\end{figure}
+
+\section{Partición espacial en bloques de 2 km}
+\label{anx:particion}
+
+En este apartado, se detalla la partición espacial de la Sección~\ref{subsec:met_particion}, con los bloques y los pliegues que corresponden a la celda de ejemplo.
+
+La Figura~\ref{fig:met_particion_azar} compara dos formas de separar las celdas. En la parte (a), se asignan celdas sueltas a la prueba, y todas las celdas de prueba tienen una vecina de entrenamiento a 150~m o menos. En cambio, en la parte (b) se asignan bloques completos de 2~km por 2~km, y solo el 14~\% de las celdas de prueba, que corresponden a las del borde del bloque, tiene una vecina en el entrenamiento. De esta forma, se reproduce el uso real del modelo, en el cual se recomiendan sitios en zonas que no conoce.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_particion_azar_bloques.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_particion_azar_bloques.png}
+    \caption{Dos formas de separar las celdas. (a) Celdas sueltas. (b) Bloques de 2~km, marcados con líneas grises. El porcentaje corresponde a toda la zona de estudio. Fuente: elaboración propia.}
+    \label{fig:met_particion_azar}
+\end{figure}
+
+Cada celda recibe el nombre del bloque que la contiene. Dicho nombre se obtiene al dividir sus coordenadas \gls{UTM} entre 2000~m y redondear hacia abajo, razón por la cual los números son grandes. Así, la celda de ejemplo pertenece al bloque 363\_4837, cuya esquina inferior izquierda se encuentra en las coordenadas de 726~km al este y 9\,674~km al norte (Figura~\ref{fig:met_particion_azar}b). La zona contiene 110 bloques con celdas, ya que su forma es irregular y muchos cuadrados del rectángulo que la encierra quedan vacíos.
+
+El tamaño de 2~km resulta de un compromiso entre dos efectos. Por un lado, un bloque mayor aísla mejor la prueba, ya que reduce las celdas de prueba con una vecina en el entrenamiento. Sin embargo, un bloque mayor deja menos bloques, y algunos pliegues pueden quedar con muy pocas radiobases, lo cual vuelve inestable el \gls{AUC}. Para comprobarlo, se compararon bloques de 1 a 5~km. Al pasar de 1 a 2~km, las celdas de prueba con una vecina de entrenamiento bajan de 29~\% a 15~\%. En cambio, los bloques mayores apenas mejoran este valor, con 10~\% a 3~km y 7~\% a 5~km, y desde 3~km aparecen pliegues sin ninguna radiobase. Además, la mayoría de las variables locales se calcula hasta 1~km de la celda, que es la distancia entre el centro y el borde de un bloque de 2~km. No obstante, algunas variables, como la prominencia, la población a 5~km y la visibilidad, tienen un alcance mayor, por lo que la separación no es total.
+
+Los bloques se sortearon entre cinco pliegues (\textit{folds}). Un pliegue es un grupo de bloques que sale a prueba al mismo tiempo. La Figura~\ref{fig:met_particion_rondas}a muestra este sorteo. Cada color es un pliegue, y sus bloques quedan repartidos por toda la zona. La validación se hace en cinco rondas. En cada ronda se tapa un pliegue y el modelo se entrena con los otros cuatro. Luego, ese modelo califica las celdas del pliegue tapado. La Figura~\ref{fig:met_particion_rondas}b muestra que cada pliegue pasa una sola vez por la prueba. Así, al final de las cinco rondas, cada celda tiene una calificación de un modelo que no vio su bloque.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_particion_rondas.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_particion_rondas.png}
+    \caption{Validación por bloques. (a) Sorteo de los 110 bloques de 2~km en cinco pliegues, en el primero de los cuatro repartos. (b) Las cinco rondas. En cada ronda un pliegue es la prueba, su franja de 500~m queda fuera y el resto entrena el modelo. El punto negro marca la celda de ejemplo. Fuente: elaboración propia.}
+    \label{fig:met_particion_rondas}
+\end{figure}
+
+Tapar el bloque no basta. Una radiobase puede quedar justo al otro lado del borde de un bloque de prueba. Sus celdas vecinas serían positivas en el entrenamiento y le darían al modelo una pista de la respuesta. Por esta razón, en cada ronda se borró la etiqueta de las celdas ubicadas a 500~m o menos del pliegue de prueba \cite{roberts2017}. Estas celdas no entrenan ni se califican en esa ronda. La Figura~\ref{fig:met_particion_pliegues}a muestra la ronda 1 de cerca, alrededor del bloque 363\_4837. Este bloque es parte de la prueba y la franja gris lo rodea. En esa ronda, 5\,261 celdas fueron de prueba y 3\,909 quedaron en la franja.
+
+El sorteo de la Figura~\ref{fig:met_particion_rondas}a es solo uno de muchos posibles. Con otro sorteo, cada bloque tendría otros vecinos en el entrenamiento y su calificación podría cambiar. Por esta razón, el reparto se repitió cuatro veces con semillas distintas. La Figura~\ref{fig:met_particion_pliegues}b muestra el bloque de ejemplo en los cuatro repartos. Este bloque cae en los pliegues 1, 4, 5 y 5, y en cada reparto lo rodean bloques de entrenamiento distintos. Así, cada celda recibe cuatro calificaciones y el resultado no depende de un solo sorteo.
+
+\begin{figure}[!htb]
+    \centering
+    % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
+    % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_particion_pliegues.png regenerada).
+    \includegraphics[width=\textwidth]{fig/met_particion_pliegues.png}
+    \caption{Franja de exclusión y repetición del reparto. (a) Ronda 1 vista de cerca, con el bloque 363\_4837 en la prueba, la franja de 500~m y las celdas de entrenamiento por clase. (b) Pliegue que recibe el bloque de ejemplo en cada uno de los cuatro repartos. Fuente: elaboración propia.}
+    \label{fig:met_particion_pliegues}
+\end{figure}

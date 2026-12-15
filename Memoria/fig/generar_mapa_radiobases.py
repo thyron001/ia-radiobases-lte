@@ -24,7 +24,7 @@ RADIOBASES = MET / "pipeline" / "00_preparacion" / "datos" / "radiobases_lte_per
 SALIDA = Path(__file__).resolve().parent / "mapa_radiobases_periurbanas.png"
 
 COLOR = {"claro": "#C0392B", "movistar": "#278642", "cnt": "#2E75B6"}
-NOMBRE = {"claro": "Claro", "movistar": "Movistar", "cnt": "CNT"}
+NOMBRE = {"claro": "Claro", "movistar": "Movistar (Tigo)", "cnt": "CNT"}
 MARCA = {"claro": "o", "movistar": "s", "cnt": "^"}
 
 plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]
