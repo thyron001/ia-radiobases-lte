@@ -93,6 +93,14 @@ def unico(t, viejo, nuevo):
 def adaptar(t, nav):
     """Marca las piezas del tablero con clases (visor.css las vuelve fluidas) y mete el mapa en cajas
     de 1312 x 780 que se escalan dentro de la ventana."""
+    # Fuera el título grande con su texto y las notas de diseño del lienzo (solo eran referencia)
+    a = t.index('<div style="display: flex; flex-direction: column; gap: 16px">')
+    b = t.index('</p>', a)
+    b = t.index('</div>', b) + len('</div>')
+    t = t[:a] + t[b:]
+    a = t.index('<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">')
+    b = t.rindex('</div>')          # cierre de la raíz del tablero
+    t = t[:a] + t[b:]
     t = unico(t, '<div class="tc" ref="{{ winRef }}"', '<div class="tc ventana" ref="{{ winRef }}"')
     t = unico(t, '<div style="display: flex; align-items: center; gap: 20px; height: 44px">',
               '<div class="cab" style="display: flex; align-items: center; gap: 20px; height: 44px">')

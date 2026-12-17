@@ -10,7 +10,6 @@ body { overflow-x: hidden; }
   box-sizing: border-box !important; display: block !important;
   padding: calc(var(--cab) + var(--mar)) var(--mar) calc(var(--pie) + var(--mar)) !important;
 }
-#app > div > :nth-child(2) { display: none !important; }      /* título grande y texto del tablero */
 .ventana ~ * { display: none !important; }                     /* notas de diseño del lienzo */
 
 /* Encabezado fijo: logo y título */
