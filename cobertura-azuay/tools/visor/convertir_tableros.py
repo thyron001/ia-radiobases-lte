@@ -1,0 +1,143 @@
+"""Convierte los tableros del lienzo de diseño (*.dc.html) en páginas del visor para la app Flask.
+
+Cada tablero trae su plantilla (con {{ }}, <sc-for>, <sc-if> y onX="{{ fn }}") y su clase de lógica
+(DCLogic con state, setState y renderVals). Aquí la plantilla se pasa a sintaxis de Vue 3 y la página
+la ejecuta con static/visor/dc.js. Las imágenes /_blob/<id> se reemplazan por archivos de static/visor/.
+
+Uso:  python tools/visor/convertir_tableros.py <carpeta con los .dc.html> <carpeta de imágenes>
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[2]
+TPL = APP / "templates"
+EST = APP / "static" / "visor"
+
+# /_blob/<id> del lienzo -> nombre del archivo local
+BLOBS = {
+    "6720756a260d9be36d551646658f99ad": "satelite.jpg",
+    "9b0e8147bf55243d09de07ddadbcc487": "satelite_amplio.jpg",
+    "c20fc452ba33995978fdd0ba582a9474": "bordes.svg",
+    "517c04791bcb298e8f9592b473da3d9d": "relieve_noche_iso.svg",
+    "1036c4b166f98b1cfe4b0ada1240a105": "relieve_noche_2d.svg",
+    "869452950690227a4b8d248c966c006c": "relieve_atlas_iso.svg",
+    "8b3a59125b4eba1ba252a0d727453d0e": "relieve_atlas_2d.svg",
+    "6447a731cec368a9bc98cb6a6722e989": "logo_azul.png",
+    "5ddd3c9e885cb84613c7cf5eb3c94633": "logo_blanco.png",
+    "096ead124082f7e4a9f656f91632963f": "cobertura_claro.png",
+    "4a853b73a06c5192a4d51e55e74a66ca": "cobertura_movistar.png",
+    "ef238e18bc0f40924cc1d956c24629dd": "cobertura_cnt.png",
+    "951b2e62d0374b19746c9fb8dabfa37b": "cobertura_todas.png",
+    "4d77a02a0d7b477d9f4e97e1e6756f8b": "cobertura_prop_claro.png",
+    "60830570cd6c785e08819b0732f2eeb5": "cobertura_prop_tigo.png",
+    "9122f63e3c20a116de3e62662e4c41d3": "cobertura_prop_cnt.png",
+    "f63ac5c9a37eed1c0012a093923e1f22": "cobertura_prop_todas.png",
+    "90f7273a6a0d669882fdb9aae6a3e05c": "ganancia_claro.png",
+    "6657ffe3221b7637a041df28707f7cc6": "ganancia_tigo.png",
+    "c13426f9b3f699dd1afdad6242495776": "ganancia_cnt.png",
+    "3dc8c52b54184f5d3d45d8ad47334d95": "ganancia_todas.png",
+}
+CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4", "60816f746dbb845b670a543b56bf4466",
+         "228c3bb42f06b41d6a233752aee4fd3c", "c0f960d85a340b5414d0c6ca12e6d6b4", "4e7857b0def2c283c8952bfa78394f72",
+         "a7fa2267e7808816908aa503cf6c67a0", "d6aca19fc707b4a3d6ccb70b80c04549", "d3accab1f898ab3477583fa757d84a06",
+         "f823fa915a1613e663015d7356995db0", "bf44a53a200c8f747858129e7753fcf0", "969a73e5faf65d0ac271cbb785870ace"]
+BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
+
+HOLE = re.compile(r"\{\{\s*(.*?)\s*\}\}", re.S)
+
+
+def attr_valor(nombre, valor):
+    """Atributo con {{ }} -> enlace de Vue."""
+    m = HOLE.fullmatch(valor.strip())
+    if m:
+        return f':{nombre}="{m.group(1)}"'
+    partes, pos = [], 0
+    for h in HOLE.finditer(valor):
+        partes.append(valor[pos:h.start()].replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${"))
+        partes.append("${" + h.group(1) + "}")
+        pos = h.end()
+    partes.append(valor[pos:].replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${"))
+    return f':{nombre}="`{"".join(partes)}`"'
+
+
+def a_vue(t):
+    t = re.sub(r'<sc-for list="\{\{\s*(.*?)\s*\}\}" as="(\w+)"[^>]*>', r'<template v-for="\2 in (\1)">', t)
+    t = t.replace("</sc-for>", "</template>")
+    t = re.sub(r'<sc-if value="\{\{\s*(.*?)\s*\}\}"[^>]*>', r'<template v-if="\1">', t)
+    t = t.replace("</sc-if>", "</template>")
+    t = re.sub(r'\son([A-Z]\w*)="\{\{\s*(.*?)\s*\}\}"', lambda m: f' @{m.group(1).lower()}="{m.group(2)}"', t)
+
+    def etiqueta(m):
+        tag = m.group(0)
+        return re.sub(r'(?<=\s)([\w:-]+)="([^"]*\{\{[^"]*)"', lambda a: attr_valor(a.group(1), a.group(2)), tag)
+    t = re.sub(r"<[a-zA-Z][^<>]*>", etiqueta, t)
+    for b, f in BLOBS.items():
+        t = t.replace(f"/_blob/{b}", f"/static/visor/{f}")
+    return t
+
+
+def convertir(src, nombre, titulo, nav):
+    s = src.read_text(encoding="utf-8")
+    hel = s[s.index("<helmet>") + 8:s.index("</helmet>")]
+    cuerpo = s[s.index("</helmet>") + 9:s.index("</x-dc>")]
+    logica = s[s.index("data-dc-script"):]
+    logica = logica[logica.index(">") + 1:logica.rindex("</script>")]
+    for b, f in BLOBS.items():
+        logica = logica.replace(f"/_blob/{b}", f"/static/visor/{f}")
+        hel = hel.replace(f"/_blob/{b}", f"/static/visor/{f}")
+    plantilla = a_vue(cuerpo)
+    faltan = sorted(set(re.findall(r"/_blob/([0-9a-f]+)", plantilla + logica + hel)))
+    if faltan:
+        sys.exit(f"{src.name}: imágenes sin archivo local: {faltan}")
+    html = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+{hel}
+<style>html,body{{margin:0;background:#F4F6F9;overflow-x:hidden}}#app{{width:1440px;transform-origin:0 0}}#app>div{{height:auto!important;padding-bottom:96px!important}}#app>div>:nth-child(n+4){{display:none!important}}
+.navvis{{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(10,45,94,.82);backdrop-filter:blur(14px);font:600 13px Inter,sans-serif}}
+.navvis a{{color:#fff;text-decoration:none;padding:8px 12px;border-radius:11px;transition:background-color .25s}}.navvis a:hover{{background:rgba(255,255,255,.16);color:#fff}}.navvis a.on{{background:rgba(255,255,255,.22)}}</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="navvis" aria-label="Vistas del visor">{nav}</nav>
+<script type="text/x-template" id="tpl">{plantilla}</script>
+<script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="/static/visor/dc.js"></script>
+<script>
+{logica}
+DCRun(Component, document.getElementById("tpl").innerHTML, document.getElementById("app"));
+</script>
+</body>
+</html>
+"""
+    (TPL / nombre).write_text(html, encoding="utf-8")
+    print(nombre, len(html))
+
+
+def main():
+    tableros, imagenes = Path(sys.argv[1]), Path(sys.argv[2])
+    EST.mkdir(parents=True, exist_ok=True)
+    for f in set(BLOBS.values()):
+        origen = next((p for p in [imagenes / f, imagenes.parent / "estilo2" / f] if p.exists()), None)
+        if origen is None and f == "cobertura_movistar.png":
+            origen = imagenes / "cobertura_movistar.png"
+        if origen is None:
+            alias = {"relieve_noche_iso.svg": "relieve_nochea_iso.svg", "relieve_noche_2d.svg": "relieve_nochea_2d.svg"}
+            origen = imagenes / alias.get(f, f)
+        shutil.copy2(origen, EST / f)
+    nav1 = '<a class="on" href="/">Visor</a><a href="/resultados">Resultados en 4 pasos</a>'
+    nav2 = '<a href="/">Visor</a><a class="on" href="/resultados">Resultados en 4 pasos</a>'
+    convertir(tableros / "Rediseno.dc.html", "visor.html", "Visor de radiobases LTE · Cuenca", nav1)
+    convertir(tableros / "Pasos.dc.html", "resultados.html", "Resultados en 4 pasos · Visor de radiobases LTE", nav2)
+
+
+if __name__ == "__main__":
+    main()

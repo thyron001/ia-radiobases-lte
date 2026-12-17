@@ -1,19 +1,4 @@
-# Los shapefiles crudos (data/raw/*.shp, .dbf, .shx, .prj) SÍ se versionan: el Dockerfile
-# los necesita para construir en Dokploy. Pero se ignoran los datos regenerables:
-
-# Descarga de límites GADM (se baja en el build)
-data/raw/gadm/
-data/raw/*.zip
-
-# Artefactos generados por preprocess.py / make_tiles.py (los crea el build)
-data/processed/
-
-# Python
 __pycache__/
 *.pyc
 .venv/
-venv/
-
-# Sistema
-.DS_Store
-Thumbs.db
+tools/salidas/

@@ -1,0 +1,479 @@
+"""Artboard del rediseño: modo claro/oscuro, vistas Mapa 2D, Relieve 3D y Satélite."""
+import json, math, os, sys
+R = os.path.dirname(os.path.abspath(__file__))
+OUTP = os.path.join(R, "canvas", "project"); os.makedirs(OUTP, exist_ok=True)
+B = json.load(open(os.path.join(R, "blobs.json")))
+marks = json.load(open(os.path.join(R, "marks.json")))
+sat = json.load(open(os.path.join(R, "sat_meta.json"), encoding="utf-8"))
+data = json.load(open(os.path.join(R, "..", "estilo", "data.json"), encoding="utf-8"))
+
+OPK = {"claro": "claro", "movistar": "tigo", "cnt": "cnt"}
+OPN = {"claro": "Claro", "tigo": "Tigo", "cnt": "CNT"}
+
+# ---------- posiciones ----------
+lo0, la0, lo1, la1 = sat["bounds"]
+my = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+def satxy(lat, lon):
+    return round((lon - lo0) / (lo1 - lo0) * 100, 2), round((my(la1) - my(lat)) / (my(la1) - my(la0)) * 100, 2)
+M = []
+ri = ei = 0
+for a, b in zip(marks["iso"], marks["d2"]):
+    sx, sy = satxy(a["lat"], a["lon"])
+    rc = a["t"] == "rc"
+    M.append([a["x"], a["y"], b["x"], b["y"], sx, sy, 1 if rc else 0, OPK[a["op"]], a["rk"] or 0, ri if rc else ei])
+    if rc: ri += 1
+    else: ei += 1
+
+# ---------- fichas ----------
+def miles(n):
+    n = int(round(n))
+    return str(n) if n < 10000 else f"{n:,}".replace(",", " ")
+def dec(x, n=1): return f"{x:.{n}f}".replace(".", ",")
+SMALL = {"de", "del", "la", "las", "los", "y", "el", "en", "a"}
+def nice(s):
+    w = s.replace("_", " ").split()
+    out = []
+    for i, t in enumerate(w):
+        if t.isupper() and len(t) > 1:
+            t = t.lower()
+            t = t if (i and t in SMALL) else t[:1].upper() + t[1:]
+        out.append(t)
+    r = " ".join(out)
+    return r[:1].upper() + r[1:]
+CAT = {"residencial/barrio": ("Barrio", "casa"), "culto": ("Culto", "culto"), "recreación/deporte": ("Deporte y recreación", "deporte"),
+       "educación": ("Educación", "educacion"), "turismo": ("Turismo", "turismo"), "comercio": ("Comercio", "comercio"),
+       "servicios públicos": ("Servicio público", "servicio"), "salud": ("Salud", "salud")}
+IC = {
+ "casa": "M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5",
+ "culto": "M12 2v5M10 4h4M6 21v-9l6-5 6 5v9M4 21h16M10 21v-4a2 2 0 0 1 4 0v4",
+ "deporte": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0ZM12 7.5l4 3-1.5 4.5h-5L8 10.5ZM12 3v4.5M16 10.5l4.5-1.5M14.5 15l2.5 4M9.5 15 7 19M8 10.5 3.5 9",
+ "educacion": "M2 9.5 12 5l10 4.5L12 14ZM6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15",
+ "turismo": "M4 8h3l2-3h6l2 3h3v11H4ZM8.5 13.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0Z",
+ "comercio": "M5 8h14l-1 12H6ZM9 8V6.5a3 3 0 0 1 6 0V8",
+ "servicio": "M3 9l9-5 9 5M5 10.5v7M9.5 10.5v7M14.5 10.5v7M19 10.5v7M3 20h18",
+ "salud": "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5Z",
+}
+REC = []
+for r in data["rec"]:
+    op = OPK[r["op"]]
+    top = 100 - r["pct"]
+    topTxt = "Entre el 1 % más alto de la zona" if top <= 1 else f"Entre el {math.ceil(top)} % más alto de la zona"
+    REC.append(dict(
+        op=op, opName=OPN[op], rk=r["rk"], kind=f"sitio recomendado n.º {r['rk']}", title=r["par"], sub=f"Barrio {r['bar']}", isRec=True, isEx=False,
+        pctTxt=dec(r["p"] * 100) + " %", barW=f"{r['p']*100:.1f}%", topTxt=topTxt,
+        kv=[{"k": "Personas a 2 km", "v": miles(r["pob"])}, {"k": "Personas que lo ven", "v": miles(r["vis"])},
+            {"k": "Altitud", "v": f"{miles(r['alt'])} m"}, {"k": "Pendiente", "v": dec(r["pen"]) + "°"},
+            {"k": "Radiobase más cercana", "v": f"{miles(r['dop'])} m"}, {"k": "Zona sin 4G", "v": f"{round(r['def_'])} %"}],
+        poi=[{"n": nice(p[0]), "c": CAT[p[1]][0], "d": f"{miles(p[2])} m", "ic": IC[CAT[p[1]][1]]} for p in r["poi"]],
+    ))
+
+# radiobases actuales (mismo orden que en marks.json)
+import csv
+RBF = "C:/Users/tymin/OneDrive/Universidad de Cuenca/Tesis/Metodologia/pipeline/00_preparacion/datos/radiobases_lte_periurbanas.csv"
+rows = {(r["operadora"], r["codigo"]): r for r in csv.DictReader(open(RBF, encoding="utf-8-sig"))}
+ESTR = {"O (MONOPOLO)": "Monopolo", "O (Monopolo)": "Monopolo", "Monopolo": "Monopolo", "Torre Autosoportada": "Torre autosoportada",
+        "Torreta": "Torreta", "O (Torreta)": "Torreta", "Mastiles": "Mástil", "Torre": "Torre"}
+def num(v):
+    try: return float(v)
+    except (TypeError, ValueError): return None
+def rose(az):
+    out = []
+    for a in az:
+        p = []
+        for t in (a - 22, a + 22):
+            r_ = math.radians(t); p.append((60 + 50 * math.sin(r_), 60 - 50 * math.cos(r_)))
+        out.append(f"M60 60L{p[0][0]:.1f} {p[0][1]:.1f}A50 50 0 0 1 {p[1][0]:.1f} {p[1][1]:.1f}Z")
+    return "".join(out)
+EXD = []
+for e in [e for e in data["ex"] if e["par"] != "fuera"]:
+    r = rows[(e["op"], e["cod"])]; op = OPK[e["op"]]
+    kv = []
+    add = lambda k, v, wide=False: kv.append({"k": k, "v": v, "span": "grid-column: span 2" if wide else ""})
+    if r["tipo_estructura"] in ESTR: add("Estructura", ESTR[r["tipo_estructura"]])
+    if num(r["altura_estructura_m"]): add("Altura de la estructura", f"{dec(num(r['altura_estructura_m']), 1).replace(',0', '')} m")
+    if num(r["altura_antena_m"]): add("Altura de antena", f"{dec(num(r['altura_antena_m']), 1).replace(',0', '')} m")
+    if num(r["cota_m"]): add("Altitud", f"{miles(num(r['cota_m']))} m")
+    if num(r["n_celdas_lte"]): add("Celdas LTE", str(int(num(r["n_celdas_lte"]))))
+    if num(r["n_sectores"]): add("Sectores", str(int(num(r["n_sectores"]))))
+    if r["bandas_mhz"]: add("Bandas", r["bandas_mhz"].replace("/", " · ") + " MHz", True)
+    az = [int(float(x)) for x in r["azimuts_deg"].split("/")] if r["azimuts_deg"] else []
+    if az: add("Azimuts", ", ".join(f"{a}°" for a in az), True)
+    if r["mimo"] and r["mimo"] != "MMO": add("MIMO", r["mimo"].replace("/", " · "), True)
+    if num(r["pire_max_w"]): add("PIRE máxima", f"{miles(num(r['pire_max_w']))} W")
+    if num(r["ganancia_max_dbi"]): add("Ganancia máxima", dec(num(r["ganancia_max_dbi"])) + " dBi")
+    if num(r["potencia_max_dbm"]): add("Potencia máxima", f"{dec(num(r['potencia_max_dbm'])).replace(',0', '')} dBm")
+    n1 = 0
+    for it in kv:
+        if it["span"]:
+            if n1 % 2: kv[kv.index(it) - 1]["span"] = "grid-column: span 2"
+            n1 = 0
+        else: n1 += 1
+    if n1 % 2: kv[-1]["span"] = "grid-column: span 2"
+    EXD.append(dict(op=op, opName=OPN[op], kind=f"radiobase actual {r['codigo']}", title=nice(r["nombre"]),
+                    sub=f"Parroquia {r['parroquia_zona']}", isRec=False, isEx=True, kv=kv, rose=rose(az), hasRose=bool(az),
+                    roseTxt=f"{len(az)} direcciones de antena" if az else ""))
+
+LAY = [("Modelo", "Percentil de probabilidad"), ("Modelo", "Probabilidad de sitio"),
+       ("Por operadora", "Claro candidata"), ("Por operadora", "Tigo candidata"), ("Por operadora", "CNT candidata"),
+       ("Por operadora", "Sin 4G · Claro"), ("Por operadora", "Sin 4G · Tigo"), ("Por operadora", "Sin 4G · CNT"),
+       ("Terreno y población", "Altitud"), ("Terreno y población", "Pendiente"), ("Terreno y población", "Población a 2 km"), ("Terreno y población", "Población visible")]
+UNIT = ["percentil", "probabilidad", "percentil", "percentil", "percentil", "% de la celda", "% de la celda", "% de la celda", "m", "grados", "habitantes", "habitantes"]
+LAYERS = []
+for i, (g, n) in enumerate(LAY):
+    c = sat["capas"][i]
+    LAYERS.append(dict(g=g, n=n, url=B["capas"][i], grad=c["grad"], mn=c["mn"].replace(".", ","), mx=c["mx"].replace(".", ","), u=UNIT[i]))
+LABELS = sat["labels"]
+COV = [dict(op="claro", n="Claro", url="/_blob/096ead124082f7e4a9f656f91632963f"), dict(op="tigo", n="Tigo", url="/_blob/4a853b73a06c5192a4d51e55e74a66ca"),
+       dict(op="cnt", n="CNT", url="/_blob/ef238e18bc0f40924cc1d956c24629dd")]
+SAT_WIDE = "/_blob/9b0e8147bf55243d09de07ddadbcc487"
+
+# ---------- tokens ----------
+TL = dict(bg="#FAF8F5", surf="rgba(255,255,255,0.80)", solid="#FFFFFF", ink="#0A1B33", mute="#5C6678", line="rgba(10,27,51,0.09)",
+          acc="#0A2D5E", accInk="#FFFFFF", halo="#53AAFF", win="#EEF3F6", seg="#FFFFFF", dock="rgba(10,27,51,0.78)", shadow="0 30px 80px -30px rgba(10,27,51,0.30)",
+          claro="#DA291C", tigo="#00843D", cnt="#0062B8", chipInk="#FFFFFF", exRing="#FFFFFF", track="rgba(10,27,51,0.10)")
+TD = dict(bg="#050E1C", surf="rgba(11,26,48,0.74)", solid="#0B1A30", ink="#E3ECF7", mute="#8DA2BD", line="rgba(140,190,255,0.13)",
+          acc="#53AAFF", accInk="#04101F", halo="#9CD0FF", win="#071426", seg="rgba(83,170,255,0.18)", dock="rgba(11,26,48,0.82)", shadow="0 30px 80px -30px rgba(0,0,0,0.80)",
+          claro="#FF5A4E", tigo="#34D27B", cnt="#4DA3FF", chipInk="#04101F", exRing="#071426", track="rgba(140,190,255,0.14)")
+for t, logo, iso, d2 in ((TL, B["logo_l"], B["iso_l"], B["d2_l"]), (TD, B["logo_d"], B["iso_d"], B["d2_d"])):
+    t["logo"] = logo
+VARS = ["bg", "surf", "solid", "ink", "mute", "line", "acc", "accInk", "halo", "win", "seg", "dock", "shadow", "claro", "tigo", "cnt", "chipInk", "exRing", "track"]
+
+EASE = "cubic-bezier(.22,1,.36,1)"
+EXPO = "cubic-bezier(.19,1,.22,1)"
+TOWER = "M10.4 8.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM8 4.6a5.6 5.6 0 0 0 0 8M16 4.6a5.6 5.6 0 0 1 0 8M12 10.4v10.6M12 10.4 8.6 21M12 10.4 15.4 21M9.6 17h4.8"
+X = "M6 6l12 12M18 6 6 18"
+def svg(d, size=20, sw=1.8, extra=""):
+    return f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"{extra}><path d="{d}"></path></svg>'
+DOCK = [("Centrar", "M12 3v4M12 17v4M3 12h4M17 12h4M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z", "center"),
+        ("Capas", "M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5", "layers")]
+SUN = "M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z"
+MOON = "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
+
+W_ = 1312; H_ = 780; CX, CY = W_ / 2, H_ / 2
+BOX = {"3d": [96, 118, 1120, 603], "sat": [144, 30, 1025, 720]}
+EXT = [144 - 512, 30 - 360, 2050, 1440]  # satélite ampliado: el doble de la zona, centrado
+
+css = f"""<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{{margin:0}}
+a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
+.tc{{transition:background-color .5s {EASE},color .5s {EASE},border-color .5s {EASE},box-shadow .5s {EASE}}}
+.w{{display:inline-block;animation:rise .9s {EASE} backwards}}
+@keyframes rise{{from{{opacity:0;transform:translateY(.25em);filter:blur(6px)}}}}
+.fx{{transition:opacity .5s {EASE}}}
+.view{{transition:opacity .9s {EASE},transform .9s {EASE},filter .9s {EASE}}}
+.stage{{transition:transform .7s {EASE}}}.stage.dr{{transition:none}}.stage.wh{{transition:transform .18s ease-out}}
+.mk{{transform:translate(-50%,-50%);transition:left .7s {EASE},top .7s {EASE},opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}.mk.dr{{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
+.mk.wh{{transition:left .18s ease-out,top .18s ease-out,opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
+.mk.rc:hover{{transform:translate(-50%,-50%) scale(1.18)}}.mk.ex:hover{{transform:translate(-50%,-50%) scale(1.3)}}
+.ck{{transition:background-color .25s,border-color .25s}}.ckrow{{background-color:transparent;transition:background-color .25s}}.ckrow:hover{{background-color:var(--line)}}
+.card{{transition:opacity .55s {EXPO},transform .55s {EXPO},filter .55s {EXPO},background-color .5s,border-color .5s,color .5s}}
+.card.off{{transition-duration:.4s}}
+.chip,.seg,.lay,.tg,.xb{{transition:background-color .3s {EASE},color .3s {EASE},border-color .3s,transform .3s {EASE},box-shadow .3s}}
+.chip:hover,.tg:hover{{transform:translateY(-2px)}}.chip:active,.seg:active,.btn:active,.xb:active,.tile:active{{transform:scale(.97);transition-duration:.12s}}
+.lay{{background-color:transparent}}.lay:hover{{background-color:var(--line)}}.xb{{background-color:transparent}}.xb:hover{{background-color:var(--line);transform:rotate(90deg)}}
+.poi{{transition:background-color .25s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}.poi:hover{{background-color:var(--line);transform:translateX(3px)}}
+.dk{{position:relative;background-color:rgba(255,255,255,0.08);width:44px;height:44px;transition:width .35s {EASE},height .35s {EASE},background-color .25s}}
+.dk svg{{transition:transform .35s {EASE}}}
+.dk:hover{{width:54px;height:54px;background-color:rgba(255,255,255,0.18)}}.dk:hover svg{{transform:scale(1.15)}}
+.dk:hover+.dk,.dk:has(+.dk:hover){{width:48px;height:48px}}
+.dk .lb{{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);opacity:0;white-space:nowrap;pointer-events:none;transition:opacity .25s,transform .35s {EASE}}}
+.dk:hover .lb{{opacity:1;transform:translate(-50%,0)}}
+.knob{{transition:transform .5s {EXPO},background-color .5s}}
+.tile{{transition:transform .45s cubic-bezier(.2,.8,.2,1.15),box-shadow .35s}}.tile img{{transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .35s}}
+.tile:hover{{transform:translateY(-7px) rotate(-.7deg) scale(1.025);box-shadow:0 18px 28px -12px rgba(10,27,51,.45);z-index:2}}
+.tile:nth-child(2n):hover{{transform:translateY(-7px) rotate(.7deg) scale(1.025)}}.tile:hover img{{transform:scale(1.13);filter:brightness(1.06)}}
+.btn{{transition:transform .45s cubic-bezier(.2,.8,.2,1.15),box-shadow .35s,background-color .5s,color .5s}}.btn:hover{{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(10,27,51,.5)}}
+.rng{{width:100%;accent-color:var(--acc)}}
+.scr{{scrollbar-width:thin;overscroll-behavior:contain}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
+</style>"""
+
+def words(ws, d0):
+    return "".join(f'<span class="w" style="animation-delay: {d0 + i*40}ms">{w}</span> ' for i, w in enumerate(ws))
+
+tiles = "".join(
+    f'<a href="#" class="tile tc" style="display: block; position: relative; flex: 1 1 0; height: 150px; border-radius: 18px; overflow: hidden; background: var(--solid); border: 1px solid var(--line)">'
+    f'<img src="{{{{ d2img }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {pos}">'
+    f'<span class="tc" style="position: absolute; left: 12px; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: var(--surf); backdrop-filter: blur(12px); font-size: 13px; font-weight: 600; color: var(--ink)">{lab}</span></a>'
+    for pos, lab in [("10% 20%", "Sayausí"), ("60% 30%", "Sinincay"), ("85% 40%", "Ricaurte"), ("40% 80%", "Baños"), ("75% 85%", "El Valle")])
+
+def sw(c, n, r):
+    return (f'<div class="tc" style="display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--solid); border: 1px solid var(--line)">'
+            f'<div style="height: 52px; background: {c}; box-shadow: inset 0 0 0 1px rgba(127,127,127,0.18)"></div>'
+            f'<div style="padding: 8px 10px; font-size: 12px; line-height: 1.35"><b style="display: block; font-size: 13px; font-weight: 600">{n}</b><span style="color: var(--mute)">{c} · {r}</span></div></div>')
+SWL = [("#0A2D5E", "Azul UCuenca", "marca, sitios"), ("#53AAFF", "Celeste", "halo, acento"), ("#BFD8A8", "Valle", "relieve bajo"), ("#E6CFA0", "Ladera", "relieve medio"), ("#FAF8F5", "Páramo", "fondo"), ("#0A1B33", "Tinta", "texto")]
+SWD = [("#050E1C", "Abismo", "fondo"), ("#0B1A30", "Marino", "tarjetas"), ("#1D4673", "Ladera", "relieve alto"), ("#53AAFF", "Celeste", "acento, curvas"), ("#9CD0FF", "Hielo", "halo"), ("#E3ECF7", "Bruma", "texto")]
+swl = "".join(sw(*x) for x in SWL); swd = "".join(sw(*x) for x in SWD)
+
+MOT = [("Entrada del título", "Las dos líneas entran igual: palabra por palabra, sube 0,25 em y se aclara un desenfoque de 6 px, 0,9 s, 40 ms entre palabras."),
+       ("Ficha", "Aparece solo al tocar un sitio recomendado o una radiobase actual: llega 24 px desde la derecha con desenfoque en 0,55 s. La X la cierra con el mismo gesto al revés, en 0,4 s."),
+       ("Cambio de vista", "Mapa 2D a Relieve 3D: el mapa satelital se inclina y se desvanece mientras el relieve se posa, 0,9 s. Los marcadores viajan a su sitio en 0,7 s."),
+       ("Zoom y arrastre", "La rueda del mouse acerca o aleja alrededor del cursor, de 1× a 4×, con una transición corta de 0,18 s. Arrastrar mueve el mapa."),
+       ("Claro y oscuro", "Fondo, texto y bordes cruzan en 0,5 s; el relieve claro y el oscuro se funden uno en otro, y el interruptor desliza su perilla."),
+       ("Dock", "El icono bajo el cursor pasa de 44 a 54 px y sus vecinos a 48 px. El dock se ensancha con ellos, así que nada se encima ni se corta; el nombre aparece encima.")]
+motl = "".join(f'<div class="tc" style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45"><b style="font-weight: 600">{a}</b><span style="color: var(--mute)">{b}</span></div>' for a, b in MOT)
+icons = "".join(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--mute); text-align: center"><span class="tc" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--line); color: var(--acc)">{svg(IC[k], 20)}</span>{n}</div>'
+                for n, k in [("Barrio", "casa"), ("Culto", "culto"), ("Deporte", "deporte"), ("Educación", "educacion"), ("Turismo", "turismo"), ("Comercio", "comercio"), ("Servicio público", "servicio"), ("Salud", "salud")])
+
+dock = "".join(f'<button class="dk tc" aria-label="{n}" onClick="{{{{ {h} }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF">{svg(d, 22)}<span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{n}</span></button>' for n, d, h in DOCK)
+dock += f'<button class="dk tc" aria-label="Cambiar a {{{{ otherTheme }}}}" onClick="{{{{ toggleTheme }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{{{ themeIcon }}}}"></path></svg><span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{{{{ otherThemeCap }}}}</span></button>'
+
+ROOT_H = 2280
+
+html = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rediseño del visor de radiobases</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+{css}
+</helmet>
+<div class="tc" style="width: 1440px; height: {ROOT_H}px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; {{{{ vars }}}}">
+<div style="display: flex; align-items: center; gap: 20px; height: 44px">
+<span style="position: relative; display: block; width: 104px; height: 31px">
+<img class="fx" src="{TL['logo']}" alt="Universidad de Cuenca" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; opacity: {{{{ lightOp }}}}">
+<img class="fx" src="{TD['logo']}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; opacity: {{{{ darkOp }}}}">
+</span>
+<span class="tc" style="width: 1px; height: 24px; background: var(--line)"></span>
+<span style="font-size: 15px; font-weight: 600">Rediseño · Visor de radiobases LTE</span>
+<span style="flex: 1"></span>
+<span style="font-size: 14px; color: var(--mute)">{{{{ themeName }}}}</span>
+<button class="tc" role="switch" aria-checked="{{{{ isDark }}}}" aria-label="Modo oscuro" onClick="{{{{ toggleTheme }}}}" style="position: relative; width: 76px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 99px; padding: 0; cursor: pointer; background: var(--track)">
+<span class="knob" style="position: absolute; left: 4px; top: 3px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--solid); color: var(--acc); box-shadow: 0 2px 8px rgba(0,0,0,0.25); transform: {{{{ knobTf }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{{{ themeIconNow }}}}"></path></svg></span>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; max-width: 1000px"><span style="display: block">{words(["Sitios", "recomendados", "para", "LTE"], 200)}</span><span class="tc" style="display: block; color: var(--mute)">{words(["en", "las", "parroquias", "de", "Cuenca"], 360)}</span></h1>
+<p style="margin: 0; max-width: 780px; font-size: 19px; line-height: 1.5; color: var(--mute)">Toca un sitio recomendado o una radiobase actual para ver su ficha. Cambia entre el mapa satelital, con las capas del modelo y la cobertura, y el relieve en 3D. Acerca o aleja con la rueda del mouse.</p>
+</div>
+<div class="tc" ref="{{{{ winRef }}}}" style="position: relative; height: {H_}px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
+<div class="stage {{{{ dragCls }}}}" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px; transform: {{{{ stageTf }}}}">
+<div class="view" style="position: absolute; left: {EXT[0]}px; top: {EXT[1]}px; width: {EXT[2]}px; height: {EXT[3]}px; opacity: {{{{ satOp }}}}; transform: {{{{ satTf }}}}">
+<img src="{SAT_WIDE}" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{{{ covers }}}}" as="c" hint-placeholder-count="3"><img class="fx" src="{{{{ c.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ c.op }}}}"></sc-for>
+<div style="position: absolute; left: 25%; top: 25%; width: 50%; height: 50%">
+<sc-for list="{{{{ rasters }}}}" as="r" hint-placeholder-count="12"><img class="fx" src="{{{{ r.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ r.op }}}}"></sc-for>
+<img class="fx" src="{B['bordes']}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ limOp }}}}">
+</div>
+</div>
+<div class="view" style="position: absolute; left: {BOX['3d'][0]}px; top: {BOX['3d'][1]}px; width: {BOX['3d'][2]}px; height: {BOX['3d'][3]}px; opacity: {{{{ isoOp }}}}; transform: {{{{ isoTf }}}}">
+<img class="fx" src="{B['iso_l']}" alt="Relieve 3D con curvas de nivel" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ lightOp }}}}">
+<img class="fx" src="{B['iso_d']}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ darkOp }}}}">
+</div>
+</div>
+<div aria-hidden="true" onPointerDown="{{{{ pdown }}}}" onPointerMove="{{{{ pmove }}}}" onPointerUp="{{{{ pup }}}}" onPointerLeave="{{{{ pup }}}}" style="position: absolute; inset: 0; cursor: {{{{ cursor }}}}; touch-action: none"></div>
+<sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><span class="mk {{{{ dragCls }}}}" style="position: absolute; padding: 3px 9px; border-radius: 99px; background: rgba(5,14,28,0.62); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; {{{{ l.style }}}}">{{{{ l.n }}}}</span></sc-for>
+<sc-for list="{{{{ marks }}}}" as="p" hint-placeholder-count="40">
+<sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><button class="mk rc {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
+<sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><button class="mk ex {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
+</sc-for>
+<div style="position: absolute; left: 24px; top: 24px; right: 400px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<div class="tc" style="display: flex; padding: 4px; border-radius: 14px; background: var(--surf); backdrop-filter: blur(20px) saturate(180%); border: 1px solid var(--line)">
+<sc-for list="{{{{ views }}}}" as="b" hint-placeholder-count="3"><button class="seg" onClick="{{{{ b.go }}}}" style="border: 0; cursor: pointer; padding: 9px 16px; border-radius: 10px; font: 600 14px Inter, sans-serif; {{{{ b.style }}}}">{{{{ b.n }}}}</button></sc-for>
+</div>
+<sc-for list="{{{{ chips }}}}" as="c" hint-placeholder-count="3"><button class="chip" aria-pressed="{{{{ c.on }}}}" onClick="{{{{ c.go }}}}" style="cursor: pointer; padding: 9px 16px; border-radius: 99px; font: 600 14px Inter, sans-serif; backdrop-filter: blur(20px); {{{{ c.style }}}}">{{{{ c.n }}}}</button></sc-for>
+<button class="chip tc" aria-pressed="{{{{ exOn }}}}" onClick="{{{{ toggleEx }}}}" style="cursor: pointer; padding: 9px 16px; border-radius: 99px; font: 600 14px Inter, sans-serif; backdrop-filter: blur(20px); border: 1px solid var(--line); {{{{ exStyle }}}}">Radiobases actuales</button>
+</div>
+<div class="card tc scr {{{{ panelCls }}}}" style="position: absolute; left: 24px; top: 84px; bottom: 24px; width: 276px; display: flex; flex-direction: column; gap: 12px; padding: 16px; box-sizing: border-box; border-radius: 22px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); overflow-y: auto; {{{{ panelStyle }}}}">
+<b style="font-family: Outfit, sans-serif; font-size: 18px; font-weight: 600">Capas</b>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{{{ layerList }}}}" as="g" hint-placeholder-count="15">
+<sc-if value="{{{{ g.head }}}}" hint-placeholder-val="{{{{ false }}}}"><span style="display: block; margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--mute)">{{{{ g.g }}}}</span></sc-if>
+<button class="ckrow" role="checkbox" aria-checked="{{{{ g.on }}}}" onClick="{{{{ g.go }}}}" style="display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; cursor: pointer; padding: 5px 8px; border-radius: 9px; font: 500 14px Inter, sans-serif; color: var(--ink)"><span class="ck" style="display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 5px; color: #FFFFFF; {{{{ g.box }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{{{ g.tick }}}}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{{{{ g.n }}}}</button>
+</sc-for>
+</div>
+<div class="tc" style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line)">
+<sc-for list="{{{{ legends }}}}" as="l" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600">{{{{ l.n }}}}</span>
+<div style="height: 8px; border-radius: 4px; background: {{{{ l.grad }}}}"></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--mute)"><span>{{{{ l.mn }}}}</span><span>{{{{ l.u }}}}</span><span>{{{{ l.mx }}}}</span></div>
+</div></sc-for>
+<sc-if value="{{{{ covOn }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600">Cobertura 4G</span>
+<div style="display: flex; gap: 12px; font-size: 12px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: var(--ink); opacity: 0.8"></i>Alta</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: var(--ink); opacity: 0.55"></i>Media</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: var(--ink); opacity: 0.3"></i>Baja</span></div>
+</div></sc-if>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mute)">Opacidad de las capas · {{{{ opTxt }}}}<input class="rng" type="range" min="0" max="100" value="{{{{ opVal }}}}" onInput="{{{{ setOp }}}}"></label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" checked="{{{{ limOn }}}}" onChange="{{{{ toggleLim }}}}" style="accent-color: var(--acc)">Límites parroquiales</label>
+</div>
+</div>
+<div class="card tc {{{{ cardCls }}}}" style="position: absolute; right: 20px; top: 20px; bottom: 20px; width: 360px; display: flex; flex-direction: column; border-radius: 24px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.35); overflow: hidden; color: var(--ink); {{{{ cardStyle }}}}">
+<div class="tc" style="position: relative; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line)">
+<span style="font-size: 13px; color: var(--mute)"><b style="color: {{{{ s.col }}}}; font-weight: 700">{{{{ s.opName }}}}</b> · {{{{ s.kind }}}}</span>
+<b style="font-family: Outfit, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; padding-right: 36px">{{{{ s.title }}}}</b>
+<span style="font-size: 13px; color: var(--mute)">{{{{ s.sub }}}}</span>
+<button class="xb" aria-label="Cerrar ficha" onClick="{{{{ close }}}}" style="position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: var(--ink)">{svg(X, 18, 2)}</button>
+</div>
+<sc-if value="{{{{ s.isEx }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="scr" style="flex: 1; min-height: 0; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+<sc-if value="{{{{ s.hasRose }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="display: flex; align-items: center; gap: 16px">
+<svg role="img" aria-label="Direcciones de las antenas" viewBox="0 0 120 120" width="112" height="112" style="flex: none"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="1.5"></circle><circle cx="60" cy="60" r="25" fill="none" stroke="var(--line)" stroke-width="1"></circle><path d="{{{{ s.rose }}}}" fill="{{{{ s.col }}}}" fill-opacity="0.22" stroke="{{{{ s.col }}}}" stroke-width="1.4" stroke-linejoin="round"></path><circle cx="60" cy="60" r="3" fill="{{{{ s.col }}}}"></circle><text x="60" y="7" text-anchor="middle" font-size="9" font-weight="700" fill="var(--mute)" font-family="Inter, sans-serif">N</text></svg>
+<span style="font-size: 13px; line-height: 1.4; color: var(--mute)"><b style="display: block; font-size: 15px; font-weight: 600; color: var(--ink)">{{{{ s.roseTxt }}}}</b>Hacia dónde apunta cada antena, medido desde el norte.</span>
+</div></sc-if>
+<div class="tc" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 14px; overflow: hidden; background: var(--line); border: 1px solid var(--line)">
+<sc-for list="{{{{ s.kv }}}}" as="k" hint-placeholder-count="8"><div class="tc" style="display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; background: var(--solid); {{{{ k.span }}}}"><span style="font-size: 12px; color: var(--mute)">{{{{ k.k }}}}</span><b style="font-size: 15px; font-weight: 600">{{{{ k.v }}}}</b></div></sc-for>
+</div>
+</div></sc-if>
+<sc-if value="{{{{ s.isRec }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-end; gap: 12px"><b style="flex: none; white-space: nowrap; font-family: Outfit, sans-serif; font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--acc)">{{{{ s.pctTxt }}}}</b><span style="font-size: 13px; line-height: 1.3; color: var(--mute); padding-bottom: 4px">idoneidad del sitio<br>{{{{ s.topTxt }}}}</span></div>
+<div class="tc" style="height: 6px; border-radius: 99px; background: var(--line)"><div style="height: 100%; border-radius: 99px; background: var(--acc); width: {{{{ s.barW }}}}"></div></div>
+<div class="tc" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 14px; overflow: hidden; background: var(--line); border: 1px solid var(--line)">
+<sc-for list="{{{{ s.kv }}}}" as="k" hint-placeholder-count="6"><div class="tc" style="display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; background: var(--solid)"><span style="font-size: 12px; color: var(--mute)">{{{{ k.k }}}}</span><b style="font-size: 16px; font-weight: 600">{{{{ k.v }}}}</b></div></sc-for>
+</div>
+<b style="font-size: 14px; font-weight: 600; margin-top: 2px">Lugares cercanos</b>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{{{ s.poi }}}}" as="q" hint-placeholder-count="4"><div class="poi" style="display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 12px; font-size: 14px"><span class="tc" style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--line); color: var(--acc)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{{{ q.ic }}}}"></path></svg></span><span style="min-width: 0; line-height: 1.25"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{{{ q.n }}}}</span><span style="font-size: 12px; color: var(--mute)">{{{{ q.c }}}}</span></span><span style="font-size: 13px; color: var(--mute)">{{{{ q.d }}}}</span></div></sc-for>
+</div>
+</div></sc-if>
+</div>
+<div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px; display: flex; align-items: flex-end">
+<div class="tc" style="display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 20px; background: var(--dock); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12)">{dock}</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="tc" style="grid-column: span 2; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 24px; background: var(--solid); border: 1px solid var(--line)">
+<b style="font-size: 15px; font-weight: 600; color: var(--mute)">Colores · modo claro</b>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">{swl}</div>
+<b style="font-size: 15px; font-weight: 600; color: var(--mute); margin-top: 6px">Colores · modo oscuro, sacados del azul de la Universidad</b>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">{swd}</div>
+<span style="font-size: 14px; line-height: 1.5; color: var(--mute)">Operadoras: <b style="color: var(--claro)">Claro</b> rojo, <b style="color: var(--tigo)">Tigo</b> verde y <b style="color: var(--cnt)">CNT</b> azul, un tono más claro en modo oscuro. Los sitios recomendados son un ícono de torre sobre un círculo de su color; las radiobases actuales, la misma torre en pequeño.</span>
+</div>
+<div class="tc" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 24px; background: var(--solid); border: 1px solid var(--line)">
+<b style="font-size: 15px; font-weight: 600; color: var(--mute)">Tipografía · Outfit + Inter</b>
+<span style="font-family: Outfit, sans-serif; font-size: 44px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em">Ricaurte</span>
+<span style="font-family: Outfit, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em">82,5 % · 22 510 personas · 2589 m</span>
+<span style="font-size: 15px; line-height: 1.5; color: var(--mute)">Títulos en Outfit con interletrado −4 %; textos y cifras en Inter a 13–17 px, con números tabulares para que las columnas no bailen.</span>
+<span style="font-size: 15px; line-height: 1.5; color: var(--mute)">La idoneidad se muestra en porcentaje y con una frase corta: «Entre el 1 % más alto de la zona».</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div class="tc" style="display: flex; flex-direction: column; gap: 4px; padding: 24px; border-radius: 24px; background: var(--solid); border: 1px solid var(--line)">
+<b style="font-size: 15px; font-weight: 600; color: var(--mute); margin-bottom: 6px">Movimiento</b>
+{motl}
+</div>
+<div class="tc" style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 24px; background: var(--solid); border: 1px solid var(--line)">
+<b style="font-size: 15px; font-weight: 600; color: var(--mute)">Hover</b>
+<div style="display: flex; gap: 14px">{tiles}</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+<a href="#" class="btn" style="display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 99px; background: var(--acc); color: var(--accInk); font-size: 15px; font-weight: 600; text-decoration: none">Ver sitios recomendados</a>
+<a href="#" class="btn" style="display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 99px; background: var(--line); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none">Comparar operadoras</a>
+</div>
+<b style="font-size: 15px; font-weight: 600; color: var(--mute); margin-top: 4px">Íconos de lugares cercanos</b>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px">{icons}</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":{ROOT_H}}}}}'>
+class Component extends DCLogic {{
+constructor(p) {{
+  super(p);
+  this.state = {{ th: "light", v: "3d", selT: "rc", sel: 0, open: false, ops: {{ claro: true, tigo: true, cnt: true }}, ex: true, lim: true, lays: {{ 0: true }}, cov: {{ claro: false, tigo: false, cnt: false }}, op: 75, z: 1, px: 0, py: 0, drag: false, wh: false, panel: true }};
+  this.d = null; this._w = null; this._t = null;
+  this.onWheel = (e) => {{
+    if (e.target && e.target.closest && e.target.closest(".card")) return;
+    e.preventDefault();
+    const S = this.state, r = this._w.getBoundingClientRect(), k = {W_} / r.width;
+    const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+    const z2 = Math.min(4, Math.max(1, S.z * Math.exp(-e.deltaY * 0.0015)));
+    if (z2 === S.z) return;
+    const f = z2 / S.z;
+    clearTimeout(this._t); this._t = setTimeout(() => this.setState({{ wh: false }}), 220);
+    this.setState({{ z: z2, px: x - {CX} - (x - {CX} - S.px) * f, py: y - {CY} - (y - {CY} - S.py) * f, wh: true }});
+  }};
+  this.winRef = (el) => {{
+    if (el === this._w) return;
+    if (this._w) this._w.removeEventListener("wheel", this.onWheel);
+    this._w = el;
+    if (el) el.addEventListener("wheel", this.onWheel, {{ passive: false }});
+  }};
+}}
+componentWillUnmount() {{ if (this._w) this._w.removeEventListener("wheel", this.onWheel); clearTimeout(this._t); }}
+renderVals() {{
+const S = this.state, dark = S.th === "dark";
+const TL = {json.dumps(TL)};
+const TD = {json.dumps(TD)};
+const T = dark ? TD : TL;
+const VARS = {json.dumps(VARS)};
+const vars = VARS.map((k) => "--" + k + ": " + T[k]).join("; ");
+const M = {json.dumps(M, separators=(",", ":"))};
+const REC = {json.dumps(REC, ensure_ascii=False, separators=(",", ":"))};
+const EXD = {json.dumps(EXD, ensure_ascii=False, separators=(",", ":"))};
+const LAYERS = {json.dumps(LAYERS, ensure_ascii=False, separators=(",", ":"))};
+const COV = {json.dumps(COV, ensure_ascii=False, separators=(",", ":"))};
+const LABELS = {json.dumps(LABELS, ensure_ascii=False, separators=(",", ":"))};
+const BOX = {json.dumps(BOX)};
+const OPN = {json.dumps(OPN)};
+const v = S.v, b = BOX[v], k = v === "3d" ? 0 : 4;
+const proj = (x, y) => ({{ X: {CX} + (b[0] + x / 100 * b[2] - {CX}) * S.z + S.px, Y: {CY} + (b[1] + y / 100 * b[3] - {CY}) * S.z + S.py }});
+const mcls = S.drag ? "dr" : S.wh ? "wh" : "";
+const marks = M.map((m) => {{
+  const rc = m[6] === 1, col = T[m[7]], q = proj(m[k], m[k + 1]);
+  const vis = S.ops[m[7]] && (rc || S.ex);
+  const selNow = S.open && S.selT === (rc ? "rc" : "ex") && m[9] === S.sel;
+  const size = rc ? (selNow ? 38 : 30) : (selNow ? 28 : 20);
+  const base = "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (vis ? 1 : 0) + "; pointer-events: " + (vis ? "auto" : "none") + "; width: " + size + "px; height: " + size + "px; ";
+  const style = base + (rc ? "background: " + col + "; box-shadow: 0 0 0 " + (selNow ? 3 : 2) + "px " + (selNow ? T.ink : T.exRing) + ", 0 6px 16px rgba(0,0,0,0.3)"
+                           : "background: " + T.exRing + "; color: " + col + "; box-shadow: 0 0 0 " + (selNow ? 2.5 : 1.5) + "px " + (selNow ? T.ink : col));
+  const label = rc ? OPN[m[7]] + ", sitio recomendado " + m[8] : OPN[m[7]] + ", radiobase actual " + EXD[m[9]].title;
+  return {{ rc: rc, ex: !rc, style: style, label: label, pick: () => this.setState({{ selT: rc ? "rc" : "ex", sel: m[9], open: true }}) }};
+}});
+const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y); return {{ n: l.n, style: "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (v === "sat" && S.lim ? 1 : 0) }}; }});
+const segOn = "background: " + T.seg + "; color: " + T.ink + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)", segOff = "background: transparent; color: " + T.mute;
+const views = [["sat", "Mapa 2D"], ["3d", "Relieve 3D"]].map((x) => ({{ n: x[1], style: S.v === x[0] ? segOn : segOff, go: () => this.setState({{ v: x[0] }}) }}));
+const chips = ["claro", "tigo", "cnt"].map((o) => ({{ n: OPN[o], on: S.ops[o] ? "true" : "false",
+  style: S.ops[o] ? "background: " + T[o] + "; color: " + T.chipInk + "; border: 1px solid " + T[o] : "background: " + T.surf + "; color: " + T.mute + "; border: 1px solid " + T.line,
+  go: () => this.setState({{ ops: Object.assign({{}}, S.ops, {{ [o]: !S.ops[o] }}) }}) }}));
+const row = (on, color) => ({{ on: on ? "true" : "false", tick: on ? 1 : 0, box: on ? "background: " + color + "; border: 1.5px solid " + color : "background: transparent; border: 1.5px solid " + T.mute }});
+const items = [];
+LAYERS.forEach((L, i) => {{ if (L.g === "Modelo") items.push(Object.assign({{ g: L.g, n: L.n, go: () => this.setState({{ lays: Object.assign({{}}, S.lays, {{ [i]: !S.lays[i] }}) }}) }}, row(!!S.lays[i], T.acc))); }});
+COV.forEach((c) => items.push(Object.assign({{ g: "Cobertura 4G", n: c.n, go: () => this.setState({{ cov: Object.assign({{}}, S.cov, {{ [c.op]: !S.cov[c.op] }}) }}) }}, row(S.cov[c.op], T[c.op]))));
+LAYERS.forEach((L, i) => {{ if (L.g !== "Modelo") items.push(Object.assign({{ g: L.g, n: L.n, go: () => this.setState({{ lays: Object.assign({{}}, S.lays, {{ [i]: !S.lays[i] }}) }}) }}, row(!!S.lays[i], T.acc))); }});
+let last = "";
+const layerList = items.map((it) => {{ const head = it.g !== last; last = it.g; return Object.assign({{ head: head }}, it); }});
+const rasters = LAYERS.map((L, i) => ({{ url: L.url, op: S.lays[i] ? S.op / 100 : 0 }}));
+const covers = COV.map((c) => ({{ url: c.url, op: S.cov[c.op] ? S.op / 100 : 0 }}));
+const legends = LAYERS.filter((L, i) => S.lays[i]);
+const src = S.selT === "ex" ? EXD[S.sel] : REC[S.sel];
+const s = Object.assign({{}}, src); s.col = T[s.op];
+const panelOn = S.v === "sat" && S.panel;
+const hid = "opacity: 0; transform: translateX(24px) scale(0.98); filter: blur(6px); pointer-events: none";
+const hidL = "opacity: 0; transform: translateX(-24px) scale(0.98); filter: blur(6px); pointer-events: none";
+const shown = "opacity: 1; transform: none; filter: none";
+const is3 = v === "3d", isS = v === "sat";
+const tilt = "perspective(1600px) rotateX(55deg) rotateZ(-20deg) scale(0.85)";
+return {{
+  winRef: this.winRef,
+  vars: vars, isDark: dark ? "true" : "false", lightOp: dark ? 0 : 1, darkOp: dark ? 1 : 0,
+  themeName: dark ? "Modo oscuro" : "Modo claro", otherTheme: dark ? "modo claro" : "modo oscuro", otherThemeCap: dark ? "Modo claro" : "Modo oscuro",
+  themeIcon: dark ? "{SUN}" : "{MOON}", themeIconNow: dark ? "{MOON}" : "{SUN}", knobTf: dark ? "translateX(36px)" : "none",
+  toggleTheme: () => this.setState({{ th: dark ? "light" : "dark" }}),
+  d2img: dark ? "{B['d2_d']}" : "{B['d2_l']}",
+  stageTf: "translate(" + S.px.toFixed(1) + "px, " + S.py.toFixed(1) + "px) scale(" + S.z.toFixed(4) + ")", dragCls: mcls, cursor: S.drag ? "grabbing" : "grab",
+  isoOp: is3 ? 1 : 0, isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
+  satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt, limOp: S.lim ? 1 : 0,
+  marks: marks, labels: labels, views: views, chips: chips,
+  exOn: S.ex ? "true" : "false", exStyle: S.ex ? "background: " + T.ink + "; color: " + T.bg : "background: " + T.surf + "; color: " + T.mute,
+  toggleEx: () => this.setState({{ ex: !S.ex }}),
+  layerList: layerList, rasters: rasters, covers: covers, legends: legends, covOn: S.cov.claro || S.cov.tigo || S.cov.cnt,
+  opVal: S.op, opTxt: S.op + " %",
+  setOp: (e) => this.setState({{ op: Number(e.target.value) }}), limOn: S.lim, toggleLim: () => this.setState({{ lim: !S.lim }}),
+  panelCls: panelOn ? "" : "off", panelStyle: panelOn ? shown : hidL,
+  cardCls: S.open ? "" : "off", cardStyle: S.open ? shown : hid, s: s, close: () => this.setState({{ open: false }}),
+  center: () => this.setState({{ z: 1, px: 0, py: 0 }}),
+  layers: () => this.setState(S.v === "sat" ? {{ panel: !S.panel }} : {{ v: "sat", panel: true }}),
+  pdown: (e) => {{ const r = e.currentTarget.getBoundingClientRect(); this.d = {{ x: e.clientX, y: e.clientY, px: S.px, py: S.py, k: {W_} / r.width }}; this.setState({{ drag: true }}); }},
+  pmove: (e) => {{ const d = this.d; if (!d) return; this.setState({{ px: d.px + (e.clientX - d.x) * d.k, py: d.py + (e.clientY - d.y) * d.k }}); }},
+  pup: () => {{ if (!this.d) return; this.d = null; this.setState({{ drag: false }}); }}
+}};
+}}
+}}
+</script>
+</body>
+</html>"""
+open(os.path.join(OUTP, "Rediseno.dc.html"), "w", encoding="utf-8").write(html)
+print(len(html), len(M), len(REC))
