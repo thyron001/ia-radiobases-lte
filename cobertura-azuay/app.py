@@ -1,15 +1,15 @@
 """Visor de radiobases LTE de las parroquias periurbanas de Cuenca (tesisucuenca.com).
 
-Dos páginas, ambas estáticas (todo el cálculo está hecho de antemano):
-  /            Visor: mapa 2D satelital con las capas del modelo y la cobertura 4G, y relieve 3D,
-               con las radiobases actuales y los sitios recomendados.
-  /resultados  Resultados en 4 pasos: cobertura de hoy, modelo, propuesta (ITM) y comparación.
+Una sola página estática (todo el cálculo está hecho de antemano):
+  /  Resultados en 4 pasos: cobertura de hoy, modelo, propuesta (ITM) y comparación,
+     en mapa 2D satelital o relieve 3D, con las radiobases actuales y los sitios recomendados.
+     /resultados redirige aquí.
 
-Las páginas salen de los tableros del lienzo de diseño con tools/visor/convertir_tableros.py.
+La página sale del tablero del lienzo de diseño con tools/visor/convertir_tableros.py.
 """
 import os
 
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, redirect, send_from_directory
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PAGINAS = os.path.join(AQUI, "templates")  # HTML ya armado; no pasa por Jinja (usa {{ }} de Vue)
@@ -18,13 +18,13 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 3600
 
 
 @app.route("/")
-def visor():
-    return send_from_directory(PAGINAS, "visor.html", max_age=0)
+def resultados():
+    return send_from_directory(PAGINAS, "resultados.html", max_age=0)
 
 
 @app.route("/resultados")
-def resultados():
-    return send_from_directory(PAGINAS, "resultados.html", max_age=0)
+def resultados_viejo():
+    return redirect("/", code=301)
 
 
 @app.route("/favicon.ico")

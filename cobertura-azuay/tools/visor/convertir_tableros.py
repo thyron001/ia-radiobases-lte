@@ -110,7 +110,7 @@ def adaptar(t, nav):
     # Pie fijo (va antes de la ventana; es position: fixed)
     pie = ('<footer class="pie"><span><span class="pie-pre">Trabajo de titulación · Ingeniería en Telecomunicaciones · </span>'
            '<span class="pie-mov">Tesis · </span><b>Universidad de Cuenca</b></span><span class="pie-aut">Freddy Eduardo López Padilla · '
-           'Tyrone Miguel Novillo Bravo</span><nav class="pie-nav" aria-label="Páginas">' + nav + '</nav></footer>\n')
+           'Tyrone Miguel Novillo Bravo</span>' + nav + '</footer>\n')
     t = unico(t, '<div class="tc ventana"', pie + '<div class="tc ventana"')
     t = t.replace('class="card tc scr {{ panelCls }}"', 'class="card tc scr pnl-izq {{ panelCls }}"')
     t = unico(t, 'class="card tc {{ cardCls }}"', 'class="card tc pnl-ficha {{ cardCls }}"')
@@ -128,7 +128,7 @@ def adaptar(t, nav):
     b = t.index('<div aria-hidden="true" onPointerDown')
     t = t[:a] + '<div class="mapbox">' + t[a:b] + '</div>' + t[b:]
     c = t.index('<sc-for list="{{ labels }}"')
-    d = t.index('left: 24px; top: 24px', c)
+    d = t.index('role="tablist"', c)
     d = t.rindex('<div', c, d)
     t = t[:c] + '<div class="mapbox mapbox-top">' + t[c:d] + '</div>\n' + t[d:]
     return t
@@ -185,10 +185,8 @@ def main():
             alias = {"relieve_noche_iso.svg": "relieve_nochea_iso.svg", "relieve_noche_2d.svg": "relieve_nochea_2d.svg"}
             origen = imagenes / alias.get(f, f)
         shutil.copy2(origen, EST / f)
-    nav1 = '<a class="on" href="/">Visor</a><a href="/resultados">Resultados en 4 pasos</a>'
-    nav2 = '<a href="/">Visor</a><a class="on" href="/resultados">Resultados en 4 pasos</a>'
-    convertir(tableros / "Rediseno.dc.html", "visor.html", "Visor de radiobases LTE · Cuenca", nav1)
-    convertir(tableros / "Pasos.dc.html", "resultados.html", "Resultados en 4 pasos · Visor de radiobases LTE", nav2)
+    # Desde el 17-dic el sitio solo tiene una página: los resultados en 4 pasos (sin enlaces en el pie)
+    convertir(tableros / "Pasos.dc.html", "resultados.html", "Sitios recomendados para LTE · Parroquias de Cuenca", "")
 
 
 if __name__ == "__main__":
