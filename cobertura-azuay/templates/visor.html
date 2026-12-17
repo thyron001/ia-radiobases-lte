@@ -44,22 +44,19 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<style>html,body{margin:0;background:#F4F6F9;overflow-x:hidden}#app{width:1440px;transform-origin:0 0}#app>div{height:auto!important;padding-bottom:96px!important}#app>div>:nth-child(n+4){display:none!important}
-.navvis{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(10,45,94,.82);backdrop-filter:blur(14px);font:600 13px Inter,sans-serif}
-.navvis a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:11px;transition:background-color .25s}.navvis a:hover{background:rgba(255,255,255,.16);color:#fff}.navvis a.on{background:rgba(255,255,255,.22)}</style>
+<link rel="stylesheet" href="/static/visor/visor.css?v=d930fdfd">
 </head>
 <body>
 <div id="app"></div>
-<nav class="navvis" aria-label="Vistas del visor"><a class="on" href="/">Visor</a><a href="/resultados">Resultados en 4 pasos</a></nav>
 <script type="text/x-template" id="tpl">
 <div class="tc" :style="`width: 1440px; height: 2280px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; ${vars}`">
-<div style="display: flex; align-items: center; gap: 20px; height: 44px">
+<div class="cab" style="display: flex; align-items: center; gap: 20px; height: 44px">
 <span style="position: relative; display: block; width: 104px; height: 31px">
 <img class="fx" src="/static/visor/logo_azul.png" alt="Universidad de Cuenca" :style="`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; opacity: ${lightOp}`">
 <img class="fx" src="/static/visor/logo_blanco.png" alt="" :style="`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; opacity: ${darkOp}`">
 </span>
 <span class="tc" style="width: 1px; height: 24px; background: var(--line)"></span>
-<span style="font-size: 15px; font-weight: 600">Rediseño · Visor de radiobases LTE</span>
+<span style="font-size: 15px; font-weight: 600">Sitios recomendados para LTE en las parroquias de Cuenca</span>
 <span style="flex: 1"></span>
 <span style="font-size: 14px; color: var(--mute)">{{ themeName }}</span>
 <button class="tc" role="switch" :aria-checked="isDark" aria-label="Modo oscuro" @click="toggleTheme" style="position: relative; width: 76px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 99px; padding: 0; cursor: pointer; background: var(--track)">
@@ -70,8 +67,9 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 <h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; max-width: 1000px"><span style="display: block"><span class="w" style="animation-delay: 200ms">Sitios</span> <span class="w" style="animation-delay: 240ms">recomendados</span> <span class="w" style="animation-delay: 280ms">para</span> <span class="w" style="animation-delay: 320ms">LTE</span> </span><span class="tc" style="display: block; color: var(--mute)"><span class="w" style="animation-delay: 360ms">en</span> <span class="w" style="animation-delay: 400ms">las</span> <span class="w" style="animation-delay: 440ms">parroquias</span> <span class="w" style="animation-delay: 480ms">de</span> <span class="w" style="animation-delay: 520ms">Cuenca</span> </span></h1>
 <p style="margin: 0; max-width: 780px; font-size: 19px; line-height: 1.5; color: var(--mute)">Toca un sitio recomendado o una radiobase actual para ver su ficha. Cambia entre el mapa satelital, con las capas del modelo y la cobertura, y el relieve en 3D. Acerca o aleja con la rueda del mouse.</p>
 </div>
-<div class="tc" :ref="winRef" style="position: relative; height: 780px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
-<div :class="`stage ${dragCls}`" :style="`position: absolute; inset: 0; transform-origin: 656.0px 390.0px; transform: ${stageTf}`">
+<footer class="pie"><span><span class="pie-pre">Trabajo de titulación · Ingeniería en Telecomunicaciones · </span><span class="pie-mov">Tesis · </span><b>Universidad de Cuenca</b></span><span class="pie-aut">Freddy Eduardo López Padilla · Tyrone Miguel Novillo Bravo</span><nav class="pie-nav" aria-label="Páginas"><a class="on" href="/">Visor</a><a href="/resultados">Resultados en 4 pasos</a></nav></footer>
+<div class="tc ventana" :ref="winRef" style="position: relative; height: 780px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
+<div class="mapbox"><div :class="`stage ${dragCls}`" :style="`position: absolute; inset: 0; transform-origin: 656.0px 390.0px; transform: ${stageTf}`">
 <div class="view" :style="`position: absolute; left: -368px; top: -330px; width: 2050px; height: 1440px; opacity: ${satOp}; transform: ${satTf}`">
 <img src="/static/visor/satelite_amplio.jpg" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <template v-for="c in (covers)"><img class="fx" :src="c.url" alt="" :style="`position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${c.op}`"></template>
@@ -85,20 +83,21 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 <img class="fx" src="/static/visor/relieve_noche_iso.svg" alt="" :style="`position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${darkOp}`">
 </div>
 </div>
-<div aria-hidden="true" @pointerdown="pdown" @pointermove="pmove" @pointerup="pup" @pointerleave="pup" :style="`position: absolute; inset: 0; cursor: ${cursor}; touch-action: none`"></div>
-<template v-for="l in (labels)"><span :class="`mk ${dragCls}`" :style="`position: absolute; padding: 3px 9px; border-radius: 99px; background: rgba(5,14,28,0.62); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; ${l.style}`">{{ l.n }}</span></template>
+</div><div aria-hidden="true" @pointerdown="pdown" @pointermove="pmove" @pointerup="pup" @pointerleave="pup" :style="`position: absolute; inset: 0; cursor: ${cursor}; touch-action: none`"></div>
+<div class="mapbox mapbox-top"><template v-for="l in (labels)"><span :class="`mk ${dragCls}`" :style="`position: absolute; padding: 3px 9px; border-radius: 99px; background: rgba(5,14,28,0.62); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; ${l.style}`">{{ l.n }}</span></template>
 <template v-for="p in (marks)">
 <template v-if="p.rc"><button :class="`mk rc ${dragCls}`" :aria-label="p.label" @click="p.pick" :style="`position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; ${p.style}`"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 8.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM8 4.6a5.6 5.6 0 0 0 0 8M16 4.6a5.6 5.6 0 0 1 0 8M12 10.4v10.6M12 10.4 8.6 21M12 10.4 15.4 21M9.6 17h4.8"></path></svg></button></template>
 <template v-if="p.ex"><button :class="`mk ex ${dragCls}`" :aria-label="p.label" @click="p.pick" :style="`position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; ${p.style}`"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 8.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM8 4.6a5.6 5.6 0 0 0 0 8M16 4.6a5.6 5.6 0 0 1 0 8M12 10.4v10.6M12 10.4 8.6 21M12 10.4 15.4 21M9.6 17h4.8"></path></svg></button></template>
 </template>
-<div style="position: absolute; left: 24px; top: 24px; right: 400px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+</div>
+<div class="barra" style="position: absolute; left: 24px; top: 24px; right: 400px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <div class="tc" style="display: flex; padding: 4px; border-radius: 14px; background: var(--surf); backdrop-filter: blur(20px) saturate(180%); border: 1px solid var(--line)">
 <template v-for="b in (views)"><button class="seg" @click="b.go" :style="`border: 0; cursor: pointer; padding: 9px 16px; border-radius: 10px; font: 600 14px Inter, sans-serif; ${b.style}`">{{ b.n }}</button></template>
 </div>
 <template v-for="c in (chips)"><button class="chip" :aria-pressed="c.on" @click="c.go" :style="`cursor: pointer; padding: 9px 16px; border-radius: 99px; font: 600 14px Inter, sans-serif; backdrop-filter: blur(20px); ${c.style}`">{{ c.n }}</button></template>
 <button class="chip tc" :aria-pressed="exOn" @click="toggleEx" :style="`cursor: pointer; padding: 9px 16px; border-radius: 99px; font: 600 14px Inter, sans-serif; backdrop-filter: blur(20px); border: 1px solid var(--line); ${exStyle}`">Radiobases actuales</button>
 </div>
-<div :class="`card tc scr ${panelCls}`" :style="`position: absolute; left: 24px; top: 84px; bottom: 24px; width: 276px; display: flex; flex-direction: column; gap: 12px; padding: 16px; box-sizing: border-box; border-radius: 22px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); overflow-y: auto; ${panelStyle}`">
+<div :class="`card tc scr pnl-izq ${panelCls}`" :style="`position: absolute; left: 24px; top: 84px; bottom: 24px; width: 276px; display: flex; flex-direction: column; gap: 12px; padding: 16px; box-sizing: border-box; border-radius: 22px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); overflow-y: auto; ${panelStyle}`">
 <b style="font-family: Outfit, sans-serif; font-size: 18px; font-weight: 600">Capas</b>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <template v-for="g in (layerList)">
@@ -120,7 +119,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 <label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" :checked="limOn" @change="toggleLim" style="accent-color: var(--acc)">Límites parroquiales</label>
 </div>
 </div>
-<div :class="`card tc ${cardCls}`" :style="`position: absolute; right: 20px; top: 20px; bottom: 20px; width: 360px; display: flex; flex-direction: column; border-radius: 24px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.35); overflow: hidden; color: var(--ink); ${cardStyle}`">
+<div :class="`card tc pnl-ficha ${cardCls}`" :style="`position: absolute; right: 20px; top: 20px; bottom: 20px; width: 360px; display: flex; flex-direction: column; border-radius: 24px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.35); overflow: hidden; color: var(--ink); ${cardStyle}`">
 <div class="tc" style="position: relative; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--line)">
 <span style="font-size: 13px; color: var(--mute)"><b :style="`color: ${s.col}; font-weight: 700`">{{ s.opName }}</b> · {{ s.kind }}</span>
 <b style="font-family: Outfit, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; padding-right: 36px">{{ s.title }}</b>
@@ -148,7 +147,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 </div>
 </div></template>
 </div>
-<div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px; display: flex; align-items: flex-end">
+<div class="dock-wrap" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px; display: flex; align-items: flex-end">
 <div class="tc" style="display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 20px; background: var(--dock); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12)"><button class="dk tc" aria-label="Centrar" @click="center" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z"></path></svg><span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">Centrar</span></button><button class="dk tc" aria-label="Capas" @click="layers" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5"></path></svg><span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">Capas</span></button><button class="dk tc" :aria-label="`Cambiar a ${otherTheme}`" @click="toggleTheme" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="themeIcon"></path></svg><span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{{ otherThemeCap }}</span></button></div>
 </div>
 </div>
@@ -187,7 +186,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 </div>
 </script>
 <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-<script src="/static/visor/dc.js"></script>
+<script src="/static/visor/dc.js?v=eae203eb"></script>
 <script>
 
 class Component extends DCLogic {

@@ -6,6 +6,7 @@ la ejecuta con static/visor/dc.js. Las imágenes /_blob/<id> se reemplazan por a
 
 Uso:  python tools/visor/convertir_tableros.py <carpeta con los .dc.html> <carpeta de imágenes>
 """
+import hashlib
 import json
 import re
 import shutil
@@ -45,6 +46,7 @@ CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4",
          "a7fa2267e7808816908aa503cf6c67a0", "d6aca19fc707b4a3d6ccb70b80c04549", "d3accab1f898ab3477583fa757d84a06",
          "f823fa915a1613e663015d7356995db0", "bf44a53a200c8f747858129e7753fcf0", "969a73e5faf65d0ac271cbb785870ace"]
 BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
+TITULO = "Sitios recomendados para LTE en las parroquias de Cuenca"
 
 HOLE = re.compile(r"\{\{\s*(.*?)\s*\}\}", re.S)
 
@@ -79,6 +81,51 @@ def a_vue(t):
     return t
 
 
+def ver(f):
+    return hashlib.sha1((EST / f).read_bytes()).hexdigest()[:8]
+
+
+def unico(t, viejo, nuevo):
+    assert t.count(viejo) == 1, (viejo, t.count(viejo))
+    return t.replace(viejo, nuevo)
+
+
+def adaptar(t, nav):
+    """Marca las piezas del tablero con clases (visor.css las vuelve fluidas) y mete el mapa en cajas
+    de 1312 x 780 que se escalan dentro de la ventana."""
+    t = unico(t, '<div class="tc" ref="{{ winRef }}"', '<div class="tc ventana" ref="{{ winRef }}"')
+    t = unico(t, '<div style="display: flex; align-items: center; gap: 20px; height: 44px">',
+              '<div class="cab" style="display: flex; align-items: center; gap: 20px; height: 44px">')
+    # Encabezado fijo: solo el logo y el título
+    t = t.replace("Rediseño · Visor de radiobases LTE", TITULO)
+    t = t.replace("Resultados en 4 pasos · Visor de radiobases LTE", TITULO)
+    # Pie fijo (va antes de la ventana; es position: fixed)
+    pie = ('<footer class="pie"><span><span class="pie-pre">Trabajo de titulación · Ingeniería en Telecomunicaciones · </span>'
+           '<span class="pie-mov">Tesis · </span><b>Universidad de Cuenca</b></span><span class="pie-aut">Freddy Eduardo López Padilla · '
+           'Tyrone Miguel Novillo Bravo</span><nav class="pie-nav" aria-label="Páginas">' + nav + '</nav></footer>\n')
+    t = unico(t, '<div class="tc ventana"', pie + '<div class="tc ventana"')
+    t = t.replace('class="card tc scr {{ panelCls }}"', 'class="card tc scr pnl-izq {{ panelCls }}"')
+    t = unico(t, 'class="card tc {{ cardCls }}"', 'class="card tc pnl-ficha {{ cardCls }}"')
+    t = unico(t, '<div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px;',
+              '<div class="dock-wrap" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px;')
+    t = t.replace('<div style="position: absolute; left: 24px; top: 24px; right: 400px;',
+                  '<div class="barra" style="position: absolute; left: 24px; top: 24px; right: 400px;')
+    t = t.replace('<div class="tc" style="position: absolute; left: 24px; top: 24px; display: flex;',
+                  '<div class="tc barra-vistas" style="position: absolute; left: 24px; top: 24px; display: flex;')
+    t = t.replace('<div class="tc" role="tablist"', '<div class="tc barra-modos" role="tablist"')
+    t = t.replace('<div style="position: absolute; top: 0; bottom: 0; left: {{ cutX }}px; width: 0; pointer-events: none">',
+                  '<div class="cortina" style="position: absolute; top: 0; bottom: 0; left: {{ cutX }}px; width: 0; pointer-events: none">')
+    # caja 1: el mapa (stage); caja 2: etiquetas, marcadores y cortina
+    a = t.index('<div class="stage')
+    b = t.index('<div aria-hidden="true" onPointerDown')
+    t = t[:a] + '<div class="mapbox">' + t[a:b] + '</div>' + t[b:]
+    c = t.index('<sc-for list="{{ labels }}"')
+    d = t.index('left: 24px; top: 24px', c)
+    d = t.rindex('<div', c, d)
+    t = t[:c] + '<div class="mapbox mapbox-top">' + t[c:d] + '</div>\n' + t[d:]
+    return t
+
+
 def convertir(src, nombre, titulo, nav):
     s = src.read_text(encoding="utf-8")
     hel = s[s.index("<helmet>") + 8:s.index("</helmet>")]
@@ -88,7 +135,7 @@ def convertir(src, nombre, titulo, nav):
     for b, f in BLOBS.items():
         logica = logica.replace(f"/_blob/{b}", f"/static/visor/{f}")
         hel = hel.replace(f"/_blob/{b}", f"/static/visor/{f}")
-    plantilla = a_vue(cuerpo)
+    plantilla = a_vue(adaptar(cuerpo, nav))
     faltan = sorted(set(re.findall(r"/_blob/([0-9a-f]+)", plantilla + logica + hel)))
     if faltan:
         sys.exit(f"{src.name}: imágenes sin archivo local: {faltan}")
@@ -101,16 +148,13 @@ def convertir(src, nombre, titulo, nav):
 <meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 {hel}
-<style>html,body{{margin:0;background:#F4F6F9;overflow-x:hidden}}#app{{width:1440px;transform-origin:0 0}}#app>div{{height:auto!important;padding-bottom:96px!important}}#app>div>:nth-child(n+4){{display:none!important}}
-.navvis{{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(10,45,94,.82);backdrop-filter:blur(14px);font:600 13px Inter,sans-serif}}
-.navvis a{{color:#fff;text-decoration:none;padding:8px 12px;border-radius:11px;transition:background-color .25s}}.navvis a:hover{{background:rgba(255,255,255,.16);color:#fff}}.navvis a.on{{background:rgba(255,255,255,.22)}}</style>
+<link rel="stylesheet" href="/static/visor/visor.css?v={ver("visor.css")}">
 </head>
 <body>
 <div id="app"></div>
-<nav class="navvis" aria-label="Vistas del visor">{nav}</nav>
 <script type="text/x-template" id="tpl">{plantilla}</script>
 <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-<script src="/static/visor/dc.js"></script>
+<script src="/static/visor/dc.js?v={ver("dc.js")}"></script>
 <script>
 {logica}
 DCRun(Component, document.getElementById("tpl").innerHTML, document.getElementById("app"));

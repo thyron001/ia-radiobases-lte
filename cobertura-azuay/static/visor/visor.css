@@ -1,0 +1,91 @@
+/* Visor adaptable: el tablero de 1440 px se vuelve una página fluida.
+   Lo que viene en el tablero va en estilos en línea; aquí se sobrescribe con !important. */
+html, body { margin: 0; background: #F4F6F9; }
+body { overflow-x: hidden; }
+
+/* Página: app a pantalla completa con encabezado y pie fijos */
+:root { --cab: 60px; --pie: 34px; --mar: clamp(8px, 1.4vw, 18px); }
+#app > div {
+  width: auto !important; height: auto !important; min-height: 100vh; min-height: 100svh;
+  box-sizing: border-box !important; display: block !important;
+  padding: calc(var(--cab) + var(--mar)) var(--mar) calc(var(--pie) + var(--mar)) !important;
+}
+#app > div > :nth-child(2) { display: none !important; }      /* título grande y texto del tablero */
+.ventana ~ * { display: none !important; }                     /* notas de diseño del lienzo */
+
+/* Encabezado fijo: logo y título */
+.cab { position: fixed; z-index: 60; left: 0; right: 0; top: 0; height: var(--cab) !important; box-sizing: border-box;
+  padding: 0 clamp(14px, 2vw, 28px); gap: clamp(10px, 1.4vw, 18px) !important; background: var(--bg);
+  border-bottom: 1px solid var(--line); }
+.cab > :nth-child(n+4) { display: none !important; }
+.cab > span:nth-child(3) { font-family: Outfit, sans-serif; font-size: clamp(15px, 1.35vw, 19px) !important; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Pie fijo */
+.pie { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; height: var(--pie); box-sizing: border-box;
+  display: flex; align-items: center; gap: 14px; padding: 0 clamp(14px, 2vw, 28px);
+  background: var(--bg); border-top: 1px solid var(--line); color: var(--mute); font: 500 12px Inter, sans-serif; white-space: nowrap; }
+.pie b { color: var(--ink); font-weight: 600; }
+.pie-aut { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pie-aut::before { content: "·"; margin-right: 14px; }
+.pie-nav { display: flex; gap: 2px; }
+.pie-mov { display: none; }
+.pie-nav a { padding: 4px 10px; border-radius: 8px; color: var(--mute); text-decoration: none; font-weight: 600;
+  transition: background-color .25s, color .25s; }
+.pie-nav a:hover { color: var(--ink); background: var(--line); }
+.pie-nav a.on { color: var(--ink); background: var(--line); }
+
+/* Ventana del mapa: ocupa la pantalla; el contenido del mapa se escala dentro (cajas .mapbox) */
+.ventana { height: max(460px, calc(100vh - var(--cab) - var(--pie) - 2 * var(--mar))) !important;
+  height: max(460px, calc(100svh - var(--cab) - var(--pie) - 2 * var(--mar))) !important; border-radius: clamp(18px, 2vw, 28px) !important; }
+.mapbox { position: absolute; left: 50%; top: 50%; width: 1312px; height: 780px; margin: -390px 0 0 -656px;
+  transform: scale(var(--s, 1)); transform-origin: 50% 50%; }
+.mapbox-top { pointer-events: none; }
+.mapbox-top .mk.rc, .mapbox-top .mk.ex, .mapbox-top .knob2 { pointer-events: auto; }
+.mapbox-top .mk { scale: var(--inv, 1); }
+.mapbox-top .knob2 { scale: var(--inv, 1); }
+.mapbox-top .cortina { top: -3000px !important; bottom: -3000px !important; }
+.mapbox-top .cortina > span { top: 3124px !important; scale: var(--inv, 1); }
+.mapbox-top .cortina > span:nth-of-type(1) { transform-origin: 100% 0; }
+.mapbox-top .cortina > span:nth-of-type(2) { transform-origin: 0 0; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .pnl-izq { width: 260px !important; }
+  .pnl-ficha { width: 330px !important; }
+  .barra { right: 360px !important; }
+}
+
+/* Celular */
+@media (max-width: 760px) {
+  :root { --cab: 54px; --pie: 44px; }
+  .cab > span:first-child { width: 78px !important; flex: none; }
+  .cab > span:nth-child(3) { white-space: normal; font-size: 14px !important; line-height: 1.2; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .pie { flex-wrap: wrap; align-content: center; gap: 0 10px; font-size: 10.5px; line-height: 1.35; }
+  .pie > span:first-child { order: 1; }
+  .pie-aut { order: 3; flex-basis: 100%; }
+  .pie-aut::before { display: none; }
+  .pie-nav { order: 2; margin-left: auto; }
+  .pie-nav a { padding: 2px 7px; }
+  .pie-pre { display: none; }
+  .pie-mov { display: inline; }
+  .barra, .barra-vistas { left: 10px !important; right: 10px !important; top: 10px !important; }
+  .barra { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .barra::-webkit-scrollbar { display: none; }
+  .barra > *, .barra-vistas > * { flex: none; }
+  .barra button, .barra-vistas button, .barra-modos button { padding: 7px 11px !important; font-size: 13px !important; }
+  .barra-vistas { right: auto !important; }
+  .barra-modos { left: 10px !important; right: 10px !important; top: 58px !important; transform: none !important;
+    overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .barra-modos::-webkit-scrollbar { display: none; }
+  .barra-modos > * { flex: none; }
+
+  .pnl-izq { left: 8px !important; right: 8px !important; width: auto !important; top: auto !important; bottom: 84px !important;
+    max-height: 46% !important; border-radius: 20px !important; }
+  .pnl-ficha { left: 8px !important; right: 8px !important; width: auto !important; top: auto !important; bottom: 8px !important;
+    max-height: 66% !important; z-index: 30; background: var(--solid) !important; }
+  .pnl-izq { background: var(--solid) !important; z-index: 25; }
+  .dock-wrap { bottom: 12px !important; }
+  .dk { width: 40px !important; height: 40px !important; }
+}

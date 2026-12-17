@@ -19,12 +19,12 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 3600
 
 @app.route("/")
 def visor():
-    return send_from_directory(PAGINAS, "visor.html")
+    return send_from_directory(PAGINAS, "visor.html", max_age=0)
 
 
 @app.route("/resultados")
 def resultados():
-    return send_from_directory(PAGINAS, "resultados.html")
+    return send_from_directory(PAGINAS, "resultados.html", max_age=0)
 
 
 @app.route("/favicon.ico")
