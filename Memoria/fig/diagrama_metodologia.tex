@@ -155,14 +155,14 @@
 
 
 \node[prod=cModelo, minimum height=1.36cm] (ido) at (\colC,-11.72)
-  {\producto{Mapa de idoneidad}{Puntuación de cada celda\\ de El Valle}};
+  {\producto{Mapa de idoneidad}{Puntuación de cada celda\\ de la zona de estudio}};
 \node[caja=cModelo, minimum height=1.36cm] (sel) at (\colB,-11.72)
   {\lista{Selección por operadora}
     {\vi Déficit 4G y lejos de sus radiobases\\ \vi Ordenamiento por puntuación\\ \vi Separación mínima entre sitios}};
 \node[prod=cModelo, minimum height=1.36cm] (ubi) at (\colA,-11.72)
   % [Rev. 8-dic, obs. 4] ANTES: ...Claro, Movistar y CNT en El Valle
   % [Rev. 8-dic, obs. 4] DESPUÉS: ...Claro, Movistar (Tigo) y CNT en El Valle
-  {\producto{Ubicaciones recomendadas}{Un conjunto de sitios para Claro,\\ Tigo y CNT en El Valle}};
+  {\producto{Ubicaciones recomendadas}{Sitios para Claro, Tigo y CNT\\ en las 11 parroquias}};
 \draw[flecha] (mod) -- (ido);
 \draw[flecha] (ido) -- (sel);
 \draw[flecha] (sel) -- (ubi);
@@ -173,18 +173,18 @@
 \draw[flecha] (conA3) -- (1.75,0 |- entr.north);
 
 % ==========================================================================================
-% ETAPA 4 · EVALUACIÓN FRENTE A LA PLANIFICACIÓN TRADICIONAL (OE3)
+% ETAPA 4 · EVALUACIÓN MEDIANTE SIMULACIÓN DE COBERTURA (OE3)  [rev. 18-dic: antes, evaluación frente a la planificación tradicional]
 % ==========================================================================================
-\etapa{cEval}{cEval}{-13.35}{-18.35}{Etapa 4 (OE3)}{Evaluación frente a la\\ planificación tradicional}
+\etapa{cEval}{cEval}{-13.35}{-18.35}{Etapa 4 (OE3)}{Evaluación mediante\\ simulación de cobertura}
 \begin{scope}[yshift=-0.45cm]
 
 \node[caja=cEval, minimum height=1.64cm] (rm) at (\colA,-13.95)
-  {\lista{Configuración de Radio Mobile}
-    {\vi Modelo de Longley-Rice\\ \vi Parámetros de las radiobases\\ \vi Características del suelo\\
+  {\lista{Herramienta de simulación}
+    {\vi Modelo de Longley-Rice (ITM)\\ \vi Radio Mobile y Python\\ \vi Parámetros de las radiobases\\
      \vi Solo en la parroquia El Valle}};
 \node[caja=cEval, minimum height=1.64cm] (cal) at (\colB,-13.95)
   {\lista{Calibración de la simulación}
-    {\vi Red actual de cada operadora\\ \vi Ajuste al mapa de la operadora}};
+    {\vi Red actual de cada operadora\\ \vi Pérdida fija frente a lo declarado\\ \vi Validación cruzada por bloques}};
 \node[caja=cEval, minimum height=1.64cm] (esc) at (\colC,-13.95)
   {\lista{Escenarios de cada operadora}
     {\vi Red actual de la operadora\\ \vi Red actual más sitios del modelo}};
@@ -194,8 +194,8 @@
 
 \node[caja=cEval, minimum height=1.36cm] (comp) at (\colC,-15.85)
   {\lista{Comparación de escenarios}
-    {\vi Área con cobertura 4G\\ \vi Población y servicios cubiertos\\ \vi Nivel de señal por comunidad}};
-\node[dec=cEval] (d4) at (\colB,-15.85) {¿El modelo supera a\\ los otros escenarios?};
+    {\vi Área con cobertura 4G\\ \vi Área que sube de nivel\\ \vi Mejora media de la RSRP}};
+\node[dec=cEval] (d4) at (\colB,-15.85) {¿Es el mejor de\\ los modelos?};
 \node[prod=cEval, minimum height=1.36cm] (res) at (\colA,-15.85)
   {\producto{Resultados de la evaluación}{Mapas y métricas de cobertura\\ de cada operadora}};
 \draw[flecha] (esc) -- (comp);
@@ -207,7 +207,7 @@
 \node[con] (conA4) at (\colB,-17.75) {A};
 \draw[flecha] (d4.south) -- (conA4.north);
 \node[lbl, anchor=west] at (8.55,-17.2) {No};
-\node[nota, anchor=west] at (8.75,-17.75) {reajustar el modelo (Etapa 3)};
+\node[nota, anchor=west] at (8.75,-17.75) {probar otro modelo (Etapa 3)};
 
 % ==========================================================================================
 % ETAPA 5 · PLATAFORMA WEB INTERACTIVA (OE4)

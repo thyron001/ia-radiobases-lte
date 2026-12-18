@@ -27,7 +27,8 @@ La Etapa 1 recopila los datos y los deja en una base de datos geoespacial. La Et
 
 % [Rev. 16-nov, obs. 3] ANTES: ...plataforma web interactiva. La Etapa 1 se describe en la Sección~\ref{sec:met_etapa1}. La Etapa 2 se describe en la Sección~\ref{sec:met_etapa2}.
 % [Rev. 16-nov, obs. 3] DESPUÉS: ...plataforma web interactiva. A continuación, se detallan los procedimientos implementados en cada etapa.
-En la Etapa 4 se compara el resultado del modelo con la planificación tradicional. Para ello se simula la cobertura de El Valle con el programa \textit{Radio Mobile}, que usa el modelo de propagación \gls{ITM}, también llamado Longley-Rice. Si el modelo no supera a los otros escenarios, el diagrama regresa a la Etapa 3 para reajustarlo. Finalmente, la Etapa 5 publica los resultados en una plataforma web interactiva. A continuación, se detallan los procedimientos implementados en cada etapa.
+% [Rev. 18-dic] ANTES: En la Etapa 4 se compara el resultado del modelo con la planificación tradicional... Si el modelo no supera a los otros escenarios, el diagrama regresa a la Etapa 3 para reajustarlo.
+En la Etapa 4, se evalúan los sitios recomendados mediante simulación de cobertura en la parroquia El Valle. Para ello, se valida una herramienta en Python basada en el modelo de propagación \gls{ITM}, también llamado Longley-Rice, frente a Radio Mobile y a la cobertura declarada por las operadoras, y se simula la red actual de cada operadora con y sin los sitios recomendados. A partir de dicha simulación, se comparan los modelos entrenados en la Etapa 3 y se elige el modelo final. Finalmente, la Etapa 5 publica los resultados en una plataforma web interactiva. A continuación, se detallan los procedimientos implementados en cada etapa.
 
 \section{Etapa 1: Recopilación y estructuración de datos}
 \label{sec:met_etapa1}
@@ -654,7 +655,7 @@ La Etapa 4 consiste en evaluar, mediante simulación de cobertura, los sitios qu
 
 En esta sección, se justifica el uso de una herramienta de simulación desarrollada en Python, se describen las métricas con las que se comparó su resultado con la cobertura declarada y se presentan dichos resultados para las tres operadoras.
 
-Para simular la cobertura, se consideraron dos herramientas basadas en el modelo de propagación \gls{ITM}, también conocido como Longley-Rice. La primera es Radio Mobile, programa de libre acceso que, como se expuso en la Sección~\ref{subsec:herramientas_simulacion}, se emplea con frecuencia en estudios de cobertura \cite{tellez2013}. La segunda es una herramienta desarrollada en Python para el presente Trabajo de Integración Curricular, que emplea la implementación del \gls{ITM} publicada por la Administración Nacional de Telecomunicaciones e Información de los Estados Unidos (\textit{National Telecommunications and Information Administration}, NTIA). % PENDIENTE: cita de la implementación del ITM de NTIA (no está en referencias.bib).
+Para simular la cobertura, se consideraron dos herramientas basadas en el modelo de propagación \gls{ITM}, también conocido como Longley-Rice. La primera es Radio Mobile, programa de libre acceso que, como se expuso en la Sección~\ref{subsec:herramientas_simulacion}, se emplea con frecuencia en estudios de cobertura \cite{tellez2013}. La segunda es una herramienta desarrollada en Python para el presente Trabajo de Integración Curricular, que emplea la implementación del \gls{ITM} publicada por la Administración Nacional de Telecomunicaciones e Información de los Estados Unidos (\textit{National Telecommunications and Information Administration}, NTIA) \cite{ntia_itm, hufford1982}.
 
 Radio Mobile constituye la referencia, ya que es el tipo de herramienta que emplea un ingeniero en una planificación tradicional. Sin embargo, su operación es manual, es decir, cada mapa requiere configurar la red, ejecutar el cálculo y exportar el resultado desde la interfaz gráfica. Este procedimiento resulta inviable para la presente evaluación, que requiere cientos de mapas, ya que se simulan tres operadoras, los sitios de cuatro modelos y las pérdidas de calibración de cada red. Por esta razón, se empleó la herramienta en Python, que calcula los mismos mapas de forma automática y reproducible, previa comprobación de que su resultado es similar al de Radio Mobile.
 
@@ -688,7 +689,7 @@ Para medir cuánto se asemeja cada mapa simulado a la cobertura declarada, se em
 
 Sin embargo, una parte de la coincidencia de nivel se obtendría aun si la simulación distribuyera sus niveles aleatoriamente. Por ejemplo, en Claro, el 27.7~\% de la parroquia no tiene cobertura declarada y el 38.6~\% no la tiene en la simulación con la herramienta en Python. Si ambos mapas fueran independientes, coincidirían en el nivel sin cobertura en el 10.7~\% de los puntos ($0.277 \times 0.386$), únicamente por las proporciones de cada mapa.
 
-El índice kappa de Cohen descuenta dicha coincidencia esperada por azar, y se calcula mediante la Ecuación~\eqref{eq:met_kappa} % PENDIENTE: cita del índice kappa de Cohen (no está en referencias.bib).
+El índice kappa de Cohen \cite{cohen1960} descuenta dicha coincidencia esperada por azar, y se calcula mediante la Ecuación~\eqref{eq:met_kappa}
 \begin{equation}
     \kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_{k} p_{d,k}\, p_{s,k}
     \label{eq:met_kappa}
