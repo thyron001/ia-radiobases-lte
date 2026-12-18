@@ -1,0 +1,16 @@
+operadora,id_celda,parroquia,vecino,dist_limite_m,barrio,lat,lon,prob_sitio,altitud_m,pendiente_deg,poblacion_2km,compartido_con,cubre_solo_km2
+claro,10269,Ricaurte,True,1378.0,Molinopamba Bajo,-2.872919,-78.954744,0.61292,2508.5,1.82,17948.6,,5.24
+claro,14157,El Valle,True,13.0,Reina Del Cisne,-2.904573,-78.960083,0.56942,2625.1,11.94,6998.7,,2.38
+claro,13743,Paccha,False,0.0,La Playa,-2.900918,-78.938508,0.50423,2581.1,7.4,6433.4,cnt,7.63
+claro,9550,Nulti,True,629.0,Loma De Capilla,-2.869259,-78.930472,0.47204,2580.5,19.04,6692.6,,7.47
+claro,11692,Paccha,False,0.0,Betania,-2.884645,-78.939436,0.46358,2492.9,5.15,6765.5,,6.59
+claro,15785,El Valle,True,749.0,Guncay,-2.918127,-78.955562,0.45395,2548.4,11.85,11577.2,,1.57
+claro,12252,Paccha,False,0.0,Higospamba,-2.890093,-78.952016,0.44505,2566.6,17.82,4580.4,,1.4
+cnt,13743,Paccha,False,0.0,La Playa,-2.900918,-78.938508,0.50423,2581.1,7.4,6433.4,claro,8.44
+cnt,16328,El Valle,True,1158.0,Guncay,-2.921752,-78.960052,0.49142,2527.3,10.95,16405.7,,1.57
+cnt,13718,Paccha,False,0.0,Reina Del Cisne,-2.900959,-78.960989,0.49021,2567.4,11.73,5188.0,,0.49
+cnt,11691,Paccha,False,0.0,Betania,-2.884647,-78.940336,0.48789,2487.6,4.86,6814.3,,7.63
+movistar,10433,Ricaurte,True,1004.0,Molinopamba Bajo,-2.873817,-78.951146,0.67336,2482.4,3.29,15126.6,,6.25
+movistar,12383,Paccha,False,0.0,Naranjos,-2.890979,-78.942123,0.49119,2484.9,10.17,6183.6,,8.84
+movistar,13842,Paccha,False,0.0,Reina Del Cisne,-2.901853,-78.955592,0.4894,2638.6,14.86,5984.3,,8.39
+movistar,13866,Paccha,False,0.0,Centro Parroquial,-2.901813,-78.93401,0.39362,2634.5,12.73,5860.7,,9.65

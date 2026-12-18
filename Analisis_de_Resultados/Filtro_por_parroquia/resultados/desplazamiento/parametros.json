@@ -1,0 +1,54 @@
+{
+ "configuracion_itm": "sin_vertical",
+ "perdida_fija_db": 46.0,
+ "distancias_m": [
+  30,
+  50,
+  60,
+  71,
+  100,
+  150,
+  200,
+  300,
+  500,
+  1000
+ ],
+ "direcciones_deg": [
+  0,
+  30,
+  60,
+  90,
+  120,
+  150,
+  180,
+  210,
+  240,
+  270,
+  300,
+  330
+ ],
+ "umbrales": {
+  "coincidencia_nivel_pct": 87.1,
+  "iou_aporte": 0.705
+ },
+ "sitios_movidos": [
+  "R14157",
+  "R15785",
+  "R16476",
+  "R17999",
+  "R19530",
+  "R22149",
+  "R24973"
+ ],
+ "sitios_red_ampliada": [
+  "R19530",
+  "R16476",
+  "R14157",
+  "R22149",
+  "R17999",
+  "R20070",
+  "R24973",
+  "R15785"
+ ],
+ "sitios_recomendados_referencia": 225
+}

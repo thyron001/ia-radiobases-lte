@@ -1,0 +1,4 @@
+operadora,etapa,sitios,puntos,area_parroquia_km2,con_cobertura_pct,con_cobertura_km2,medio_o_mejor_pct,medio_o_mejor_km2,alta_pct,media_pct,baja_pct,sin_pct,cobertura_por_sitio_km2,rsrp_media_cubierto_dbm,propios,vecinos
+claro,filtro_por_parroquia,7,1128,25.38,55.14,14.0,32.62,8.28,1.33,31.29,22.52,44.86,2.0,-118.08,3,4
+cnt,filtro_por_parroquia,4,1128,25.38,43.26,10.98,36.88,9.36,2.48,34.4,6.38,56.74,2.74,-113.15,3,1
+movistar,filtro_por_parroquia,4,1128,25.38,54.79,13.9,50.18,12.74,19.41,30.76,4.61,45.21,3.48,-103.61,3,1

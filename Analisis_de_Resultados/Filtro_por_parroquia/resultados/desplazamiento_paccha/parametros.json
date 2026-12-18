@@ -1,0 +1,67 @@
+{
+ "parroquia": "Paccha",
+ "barrios": {
+  "R13842": "Reina Del Cisne",
+  "R12383": "Naranjos",
+  "R12252": "Higospamba"
+ },
+ "sitio_generico": "Claro, Sesión 3",
+ "configuracion_itm": "sin_vertical",
+ "perdida_fija_db": 46.0,
+ "red": {
+  "f_mhz": 881.5,
+  "pol": 1,
+  "eps": 15.0,
+  "sigma": 0.005,
+  "n0": 301.0,
+  "clima": 5,
+  "mdvar": 0,
+  "tiempo": 50.0,
+  "ubicaciones": 50.0,
+  "situaciones": 70.0,
+  "modo": "TLS",
+  "confianza": 50.0,
+  "confiabilidad": 50.0,
+  "diagrama_vertical": false
+ },
+ "distancias_m": [
+  30,
+  50,
+  60,
+  71,
+  100,
+  150,
+  200,
+  300,
+  500,
+  1000
+ ],
+ "direcciones_deg": [
+  0,
+  30,
+  60,
+  90,
+  120,
+  150,
+  180,
+  210,
+  240,
+  270,
+  300,
+  330
+ ],
+ "umbrales": {
+  "coincidencia_nivel_pct": 87.1
+ },
+ "sitios": [
+  "R13842",
+  "R12383",
+  "R12252"
+ ],
+ "puntos_con_cobertura_en_borde": {
+  "R13842": 81,
+  "R12383": 11,
+  "R12252": 70
+ },
+ "sitios_recomendados_referencia": 225
+}

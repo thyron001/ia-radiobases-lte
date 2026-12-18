@@ -1,0 +1,12 @@
+operadora,id_celda,parroquia,vecino,dist_limite_m,barrio,lat,lon,prob_sitio,altitud_m,pendiente_deg,poblacion_2km,compartido_con,cubre_solo_km2
+claro,9550,Nulti,False,0.0,Loma De Capilla,-2.869259,-78.930472,0.47204,2580.5,19.04,6692.6,,7.83
+claro,11692,Paccha,True,968.0,Betania,-2.884645,-78.939436,0.46358,2492.9,5.15,6765.5,,0.2
+claro,6219,Llacao,True,1197.0,Huairaloma,-2.854806,-78.937691,0.42573,2503.2,8.94,8851.2,,8.08
+claro,6671,Nulti,False,0.0,Chocarsi,-2.856482,-78.865754,0.40456,2727.4,29.08,1270.3,movistar; cnt,10.35
+claro,8470,Nulti,False,0.0,Cofradía,-2.864704,-78.911597,0.40177,2497.4,8.57,4179.6,,6.95
+cnt,8239,Nulti,False,0.0,Allpayacu,-2.863814,-78.919691,0.70781,2445.3,4.65,5373.7,,5.87
+cnt,11691,Paccha,True,992.0,Betania,-2.884647,-78.940336,0.48789,2487.6,4.86,6814.3,,0.27
+cnt,6671,Nulti,False,0.0,Chocarsi,-2.856482,-78.865754,0.40456,2727.4,29.08,1270.3,claro; movistar,10.93
+movistar,10433,Ricaurte,True,1283.0,Molinopamba Bajo,-2.873817,-78.951146,0.67336,2482.4,3.29,15126.6,,1.71
+movistar,8461,Nulti,False,0.0,Allpayacu,-2.864718,-78.91969,0.66759,2450.2,6.13,5337.5,,7.58
+movistar,6671,Nulti,False,0.0,Chocarsi,-2.856482,-78.865754,0.40456,2727.4,29.08,1270.3,claro; cnt,12.78

@@ -1,0 +1,5 @@
+percentil,umbral,claro,sin_sitio_claro,movistar,sin_sitio_movistar,cnt,sin_sitio_cnt,total,parroquias_sin_sitio,n_parroquias_sin_sitio
+70,0.305,43,,28,San Joaquín; Sayausí,43,,114,,0
+80,0.392,32,,18,Llacao; San Joaquín; Sayausí,27,Llacao,77,,0
+85,0.455,23,Llacao,11,Baños; Llacao; San Joaquín; Sayausí; Sidcay,21,Llacao; San Joaquín; Sayausí; Sidcay,55,Llacao,1
+90,0.534,13,Llacao; Nulti; Paccha; Sayausí; Sidcay,7,Baños; Llacao; Paccha; San Joaquín; Sayausí; Sidcay; Turi,13,Llacao; Paccha; San Joaquín; Sayausí; Sidcay,33,Llacao; Paccha; Sayausí; Sidcay,4
