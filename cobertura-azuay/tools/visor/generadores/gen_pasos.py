@@ -42,7 +42,7 @@ def nice(s):
     return r[:1].upper() + r[1:]
 CAT = {"residencial/barrio": ("Barrio", "casa"), "culto": ("Culto", "culto"), "recreación/deporte": ("Deporte y recreación", "deporte"),
        "educación": ("Educación", "educacion"), "turismo": ("Turismo", "turismo"), "comercio": ("Comercio", "comercio"),
-       "servicios públicos": ("Servicio público", "servicio"), "salud": ("Salud", "salud")}
+       "servicios públicos": ("Servicio público", "servicio"), "salud": ("Salud", "salud"), "transporte": ("Transporte", "transporte")}
 IC = {
  "casa": "M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5",
  "culto": "M12 2v5M10 4h4M6 21v-9l6-5 6 5v9M4 21h16M10 21v-4a2 2 0 0 1 4 0v4",
@@ -52,6 +52,7 @@ IC = {
  "comercio": "M5 8h14l-1 12H6ZM9 8V6.5a3 3 0 0 1 6 0V8",
  "servicio": "M3 9l9-5 9 5M5 10.5v7M9.5 10.5v7M14.5 10.5v7M19 10.5v7M3 20h18",
  "salud": "M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5Z",
+ "transporte": "M6 4h12a2 2 0 0 1 2 2v10H4V6a2 2 0 0 1 2-2ZM4 11h16M7.5 19.5v-3.5M16.5 19.5v-3.5M7.5 13.5h.01M16.5 13.5h.01",
 }
 from pyproj import Transformer
 _UTM = Transformer.from_crs("EPSG:4326", "EPSG:32717", always_xy=True)
@@ -62,12 +63,13 @@ def ubic(lat, lon):
     return dict(geo=f"{g(lat)}° {'S' if lat < 0 else 'N'} · {g(lon)}° {'O' if lon < 0 else 'E'}",
                 utm=f"{miles(e)} E · {miles(n)} N", gmaps=f"https://www.google.com/maps/search/?api=1&query={lat:.6f},{lon:.6f}")
 REC = []
+NREC = {k: sum(1 for r in data["rec"] if OPK[r["op"]] == k) for k in ("claro", "tigo", "cnt")}
 for r in data["rec"]:
     op = OPK[r["op"]]
     top = 100 - r["pct"]
     topTxt = "Entre el 1 % más alto de la zona" if top <= 1 else f"Entre el {math.ceil(top)} % más alto de la zona"
     REC.append(dict(
-        op=op, opName=OPN[op], rk=r["rk"], kind=f"sitio recomendado n.º {r['rk']}", title=r["par"], sub=f"Barrio {r['bar']}", isRec=True, isEx=False,
+        op=op, opName=OPN[op], rk=r["rk"], kind=f"sitio recomendado n.º {r['rk']}" + (f" · compartido con {' y '.join(OPN[OPK[c.strip()]] for c in r['comp'].split(';'))}" if r.get("comp") else ""), title=r["par"], sub=f"Barrio {r['bar']}", isRec=True, isEx=False,
         pctTxt=dec(r["p"] * 100) + " %", barW=f"{r['p']*100:.1f}%", topTxt=topTxt,
         kv=[{"k": "Personas a 2 km", "v": miles(r["pob"])}, {"k": "Personas que lo ven", "v": miles(r["vis"])},
             {"k": "Altitud", "v": f"{miles(r['alt'])} m"}, {"k": "Pendiente", "v": dec(r["pen"]) + "°"},
@@ -499,7 +501,7 @@ const C = CIF.ops[OP], nEx = M.filter((m) => m[6] === 0 && (OP === "todas" || m[
 const BIG = {{
   hoy: {{ v: dec(C.antes) + " %", lab: "de la zona de estudio tiene 4G útil (al menos −120 dBm).", ej: false,
          stats: [{{ v: String(nEx), k: "radiobases actuales" }}, {{ v: dec(CIF.zona_km2) + " km²", k: "zona de estudio" }}] }},
-  modelo: {{ v: String(C.n), lab: "sitios recomendados" + (OP === "todas" ? ", 15 por operadora." : " para " + OPN[OP] + "."), ej: false,
+  modelo: {{ v: String(C.n), lab: "sitios recomendados" + (OP === "todas" ? ": {NREC['claro']} de Claro, {NREC['tigo']} de Tigo y {NREC['cnt']} de CNT." : " para " + OPN[OP] + "."), ej: false,
          stats: [{{ v: String(nEx), k: "radiobases actuales" }}, {{ v: "100 m", k: "tamaño de celda" }}] }},
   prop: {{ v: dec(C.despues) + " %", lab: "de la zona tendría 4G útil con los sitios recomendados.", ej: true,
          stats: [{{ v: "+" + C.n, k: "sitios nuevos" }}, {{ v: "+" + dec(C.km_nuevos) + " km²", k: "con 4G útil" }}] }},

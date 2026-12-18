@@ -10,7 +10,7 @@ Resultados del trabajo de titulación: radiobases LTE actuales y sitios recomend
 - `/resultados`: redirige a `/` (desde el 17-dic ya no hay página de visor aparte).
 - `/health`: comprobación del despliegue.
 
-La cobertura con la propuesta suma a los polígonos de ARCOTEL la cobertura de los 45 sitios
+La cobertura con la propuesta suma a los polígonos de ARCOTEL la cobertura de los 77 sitios
 recomendados calculada con ITM (modelo calibrado de la sesión 6): `tools/cobertura_propuesta_itm.py`.
 
 ## Cómo se arma
