@@ -1,7 +1,7 @@
 """Figura de la Etapa 1 (Capítulo 4): radiobases LTE por operadora en las 11 parroquias periurbanas.
 
 Muestra el límite de las 11 parroquias, la zona de estudio, El Valle resaltada y las radiobases
-LTE de Claro, Movistar y CNT (junio de 2026). Sigue Memoria/ESTILO_FIGURAS.md (sección 6.6).
+LTE de Claro, Tigo y CNT (junio de 2026). Sigue Memoria/ESTILO_FIGURAS.md (sección 6.6).
 
 Uso (desde la raíz del repositorio):
     Metodologia\\pipeline\\.venv\\Scripts\\python.exe Memoria\\fig\\generar_mapa_radiobases.py
@@ -24,7 +24,7 @@ RADIOBASES = MET / "pipeline" / "00_preparacion" / "datos" / "radiobases_lte_per
 SALIDA = Path(__file__).resolve().parent / "mapa_radiobases_periurbanas.png"
 
 COLOR = {"claro": "#C0392B", "movistar": "#278642", "cnt": "#2E75B6"}
-NOMBRE = {"claro": "Claro", "movistar": "Movistar (Tigo)", "cnt": "CNT"}
+NOMBRE = {"claro": "Claro", "movistar": "Tigo", "cnt": "CNT"}
 MARCA = {"claro": "o", "movistar": "s", "cnt": "^"}
 
 plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]

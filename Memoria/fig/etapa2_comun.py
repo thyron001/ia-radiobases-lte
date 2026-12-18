@@ -36,7 +36,7 @@ VIAS = S5 / "datos" / "vias_osm.gpkg"
 # Colores del documento (ESTILO_FIGURAS.md)
 CLARO, MOVISTAR, CNT = "#C0392B", "#278642", "#2E75B6"
 OPER = {"claro": CLARO, "movistar": MOVISTAR, "cnt": CNT}
-NOMBRE_OP = {"claro": "Claro", "movistar": "Movistar (Tigo)", "cnt": "CNT"}
+NOMBRE_OP = {"claro": "Claro", "movistar": "Tigo", "cnt": "CNT"}
 NARANJA, MORADO, CIAN = "#D68910", "#7D3C98", "#148F77"
 GRIS, GRIS_CLARO, GRIS_OSC, GRIS_FONDO = "#8C8C8C", "#B3B3B3", "#666666", "#F0F0F0"
 # niveles de cobertura (semáforo, consistente entre mapas)
@@ -81,6 +81,8 @@ def titulo(ax, letra, texto="", **kw):
 def limpiar(ax):
     ax.set_xticks([])
     ax.set_yticks([])
+    ax.set_xlabel("")  # geopandas reciente rotula los ejes con el CRS
+    ax.set_ylabel("")
     for s in ax.spines.values():
         s.set_visible(False)
 

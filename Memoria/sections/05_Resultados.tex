@@ -2,14 +2,425 @@
 \label{cap:resultados}
 \glsresetall
 
-%\todo[inline]{Capítulo pendiente de redacción.}
+En este capítulo, se presentan los resultados del modelo final en la parroquia El Valle para Claro, CNT y Tigo, obtenidos con la herramienta en Python y la calibración descritas en la Sección~\ref{subsec:met_herramienta}. Para cada operadora, se compara la red actual con la red ampliada, que añade a la red actual los sitios recomendados por el modelo dentro de la parroquia y en parroquias vecinas a menos de 1.5~km de su límite, mediante los indicadores de la Sección~\ref{subsec:met_modelo_final}. En particular, las Secciones~\ref{sec:res_claro}, \ref{sec:res_cnt} y \ref{sec:res_tigo} presentan los resultados de cada operadora, mientras que la Sección~\ref{sec:res_comparacion} compara las tres operadoras y analiza la posibilidad de compartir infraestructura entre ellas. Por otra parte, la Sección~\ref{sec:res_periurbanas} evalúa los sitios recomendados en las parroquias Paccha y Nulti, las cuales no tienen estaciones dentro de su zona. Asimismo, la Sección~\ref{sec:res_desplazamiento} analiza cuánto puede desplazarse un sitio recomendado sin que cambie su cobertura simulada, en caso de que no sea posible construir en el punto exacto. Finalmente, la Sección~\ref{sec:res_plataforma} presenta dichos resultados en la plataforma web interactiva.
 
-\section{Análisis de zonas con cobertura deficiente en la parroquia El Valle}
+Es importante indicar que la red ampliada de cada operadora incluye, además de los sitios recomendados en la parroquia El Valle, los que el modelo recomienda en parroquias vecinas a menos de 1.5~km de su límite, ya que su cobertura también llega a ella (Sección~\ref{subsec:met_idoneidad}). En las tablas de sitios, dichos sitios se identifican con la parroquia a la que pertenecen y, en las figuras, con una estrella blanca. Cada sitio se simuló en el centro de su celda, sin trasladarlo a una estructura existente.
 
-\section{Escenarios de ubicación candidata generados por el modelo}
+\section{Claro}
+\label{sec:res_claro}
 
-\section{Evaluación comparativa de escenarios según cobertura proyectada, viabilidad topográfica y beneficio social}
+La red de Claro en la parroquia El Valle cuenta con tres sitios, simulados en la banda de 850~MHz con una pérdida calibrada de 46~dB. Dentro de la parroquia, el modelo final recomienda siete sitios para Claro, y uno más en Agua Santa, en la parroquia Turi, a 487~m del límite, los cuales se presentan en la Tabla~\ref{tab:res_sitios_claro} junto con el barrio más cercano, su altitud y la población en un radio de 2~km. Todos los sitios se simularon con tres sectores a 0, 120 y 240°, a 25~m de altura, con una ganancia de 16~dBi y una potencia de 43~dBm, valores típicos de la operadora en la parroquia.
 
-\section{Validación de resultados frente a simulaciones en herramientas tradicionales}
+\begin{table}[!htb]
+    \centering
+    \caption{Sitios recomendados por el modelo final para Claro en la parroquia El Valle. Fuente: elaboración propia.}
+    \label{tab:res_sitios_claro}
+    \footnotesize
+    \begin{tabular}{l l c c}
+        \toprule
+        Sitio & Barrio más cercano & Altitud (m) & Población a 2~km (hab.) \\
+        \midrule
+        19530 & San Isidro & 2679 & 14\,093 \\
+        16476 & Primero de Enero -- Castilla Cruz & 2606 & 17\,017 \\
+        14157 & Reina del Cisne & 2625 & 6999 \\
+        22149 & Victoria Alta & 2726 & 10\,982 \\
+        17999 & Corazón de Jesús & 2520 & 18\,964 \\
+        20070 (Turi) & Agua Santa & 2727 & 8423 \\
+        24973 & Pucacruz & 3029 & 1419 \\
+        15785 & Guncay & 2548 & 11\,577 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-\section{Discusión del valor diferencial del modelo propuesto}
+La Tabla~\ref{tab:res_cobertura_claro} resume la cobertura de ambas redes. Con los ocho sitios recomendados, la cobertura de la parroquia pasa de 61.4 a 82.7~\%, es decir, 9.0~km$^2$ ganan cobertura, y el área con nivel medio o mejor se duplica, al pasar de 23.8 a 52.5~\%. En total, 17.0~km$^2$ suben de nivel, lo que equivale al 40.1~\% de la parroquia y a 2.1~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 14.1~dB.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada de Claro con la red actual y con la red ampliada. Fuente: elaboración propia.}
+    \label{tab:res_cobertura_claro}
+    \footnotesize
+    \begin{tabular}{l c c}
+        \toprule
+        Indicador & Red actual & Red ampliada \\
+        \midrule
+        Sitios & 3 & 11 \\
+        Con cobertura (\%) & 61.4 & 82.7 \\
+        Nivel medio o mejor (\%) & 23.8 & 52.5 \\
+        Área que gana cobertura (km$^2$) & -- & 9.0 \\
+        Área que sube de nivel (km$^2$) & -- & 17.0 (40.1~\%) \\
+        Área que sube, por sitio nuevo (km$^2$) & -- & 2.1 \\
+        Mejora media de la RSRP (dB) & -- & 14.1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:res_claro} muestra que la zona cuyo nivel sube se concentra en el oeste de la parroquia, donde la red actual presenta nivel bajo, así como en el norte, en el noreste y en el extremo sureste, alrededor del sitio de Pucacruz. En cambio, el centro, cubierto por los sitios existentes, casi no cambia, y la franja sin cobertura que atraviesa el sur de la parroquia se reduce solo en parte, ya que el relieve la separa de la mayoría de los sitios.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_claro.png}
+    \caption{Cobertura simulada de Claro en la parroquia El Valle. (a) Red actual. (b) Red ampliada con los sitios recomendados. (c) Zona donde sube el nivel. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas. Fuente: elaboración propia.}
+    \label{fig:res_claro}
+\end{figure}
+
+\section{CNT}
+\label{sec:res_cnt}
+
+La red de CNT en la parroquia cuenta con dos sitios, simulados en la banda de 700~MHz con una pérdida calibrada de 44~dB. Dentro de la parroquia, el modelo final recomienda cinco sitios para CNT, y tres más en parroquias vecinas, dos en Turi y uno en Paccha, a menos de 1~km del límite. Todos ellos se presentan en la Tabla~\ref{tab:res_sitios_cnt} y se simularon a 30~m de altura, con una ganancia de 15.2~dBi y una potencia de 45.3~dBm.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Sitios recomendados por el modelo final para CNT en la parroquia El Valle. Fuente: elaboración propia.}
+    \label{tab:res_sitios_cnt}
+    \footnotesize
+    \begin{tabular}{l l c c}
+        \toprule
+        Sitio & Barrio más cercano & Altitud (m) & Población a 2~km (hab.) \\
+        \midrule
+        16012 & Castilla Cruz & 2601 & 15\,151 \\
+        17756 (Turi) & Asunción & 2682 & 9144 \\
+        20084 & San Isidro & 2719 & 12\,450 \\
+        22308 & Victoria Alta & 2730 & 10\,814 \\
+        16328 & Guncay & 2527 & 16\,406 \\
+        13718 (Paccha) & Reina del Cisne & 2567 & 5188 \\
+        24973 & Pucacruz & 3029 & 1419 \\
+        16458 (Turi) & San Antonio de Gapal & 2619 & 9940 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Según la Tabla~\ref{tab:res_cobertura_cnt}, con los ocho sitios recomendados la cobertura de la parroquia pasa de 64.9 a 83.4~\%, es decir, 7.8~km$^2$ ganan cobertura, y el área con nivel medio o mejor pasa de 37.3 a 61.5~\%. En total, 13.9~km$^2$ suben de nivel, lo que equivale al 32.8~\% de la parroquia y a 1.7~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 14.3~dB. Cabe destacar que los sitios vecinos de Asunción y Reina del Cisne no elevan el nivel de ningún punto de la parroquia, ya que otros sitios cubren la misma zona, lo cual reduce el área por sitio nuevo.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada de CNT con la red actual y con la red ampliada. Fuente: elaboración propia.}
+    \label{tab:res_cobertura_cnt}
+    \footnotesize
+    \begin{tabular}{l c c}
+        \toprule
+        Indicador & Red actual & Red ampliada \\
+        \midrule
+        Sitios & 2 & 10 \\
+        Con cobertura (\%) & 64.9 & 83.4 \\
+        Nivel medio o mejor (\%) & 37.3 & 61.5 \\
+        Área que gana cobertura (km$^2$) & -- & 7.8 \\
+        Área que sube de nivel (km$^2$) & -- & 13.9 (32.8~\%) \\
+        Área que sube, por sitio nuevo (km$^2$) & -- & 1.7 \\
+        Mejora media de la RSRP (dB) & -- & 14.3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En la Figura~\ref{fig:res_cnt}, se observa que la zona cuyo nivel sube se extiende por el oeste y el suroeste de la parroquia, así como por el sur y el sureste, hasta el sitio de Pucacruz, donde la red actual presenta nivel bajo o no tiene cobertura. En cambio, el norte, cubierto por los sitios existentes, casi no cambia.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_cnt.png}
+    \caption{Cobertura simulada de CNT en la parroquia El Valle. (a) Red actual. (b) Red ampliada con los sitios recomendados. (c) Zona donde sube el nivel. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas. Fuente: elaboración propia.}
+    \label{fig:res_cnt}
+\end{figure}
+
+\section{Tigo}
+\label{sec:res_tigo}
+
+La red de Tigo en la parroquia cuenta con tres sitios, simulados en la banda de 700~MHz con una pérdida calibrada de 30~dB. Dentro de la parroquia, el modelo final recomienda dos sitios para Tigo, y uno más en Reina del Cisne, en la parroquia Paccha, a 559~m del límite, los cuales se presentan en la Tabla~\ref{tab:res_sitios_tigo} y se simularon a 24~m de altura, con una ganancia de 15.3~dBi y una potencia de 44.8~dBm. Los dos sitios de la parroquia se ubican en San Miguel, en el oeste, y en Pucacruz, en su extremo sureste, a 3029~m de altitud y con una población reducida en su entorno.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Sitios recomendados por el modelo final para Tigo en la parroquia El Valle. Fuente: elaboración propia.}
+    \label{tab:res_sitios_tigo}
+    \footnotesize
+    \begin{tabular}{l l c c}
+        \toprule
+        Celda & Barrio más cercano & Altitud (m) & Población a 2~km (hab.) \\
+        \midrule
+        20417 & San Miguel & 2702 & 13\,919 \\
+        13842 (Paccha) & Reina del Cisne & 2639 & 5984 \\
+        24973 & Pucacruz & 3029 & 1419 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En cuanto a la red actual, la información declarada por Tigo contiene un solo azimut por sitio, que corresponde al sector A. Los azimuts de los otros dos sectores se obtuvieron del barrido descrito en la Sección~\ref{subsec:met_herramienta}, es decir, de la combinación cuya cobertura simulada más se acerca a la declarada, y se presentan en la Tabla~\ref{tab:res_azimuts_tigo} junto con el azimut declarado. Es importante indicar que dichos azimuts constituyen un ajuste y no necesariamente la orientación real de las antenas. En cambio, los sitios recomendados se simularon con azimuts genéricos, de 0, 120 y 240°.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Azimuts de los sectores de las radiobases actuales de Tigo en la parroquia El Valle. Fuente: elaboración propia.}
+    \label{tab:res_azimuts_tigo}
+    \footnotesize
+    \begin{tabular}{l c c c}
+        \toprule
+        Sitio & Sector A, declarado (°) & Sector B, barrido (°) & Sector C, barrido (°) \\
+        \midrule
+        S2021 El Valle & 120 & 290 & 60 \\
+        S3017 Baguanchi & 60 & 260 & 340 \\
+        S3430 El Aguacate & 330 & 70 & 270 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:res_cobertura_tigo} resume la cobertura de ambas redes. Con los tres sitios recomendados, la cobertura de la parroquia pasa de 68.6 a 85.2~\%, es decir, 7.0~km$^2$ ganan cobertura, y el área con nivel medio o mejor pasa de 57.9 a 77.8~\%. En total, 12.5~km$^2$ suben de nivel, lo que equivale al 29.5~\% de la parroquia y a 4.2~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 12.6~dB.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada de Tigo con la red actual y con la red ampliada. Fuente: elaboración propia.}
+    \label{tab:res_cobertura_tigo}
+    \footnotesize
+    \begin{tabular}{l c c}
+        \toprule
+        Indicador & Red actual & Red ampliada \\
+        \midrule
+        Sitios & 3 & 6 \\
+        Con cobertura (\%) & 68.6 & 85.2 \\
+        Nivel medio o mejor (\%) & 57.9 & 77.8 \\
+        Área que gana cobertura (km$^2$) & -- & 7.0 \\
+        Área que sube de nivel (km$^2$) & -- & 12.5 (29.5~\%) \\
+        Área que sube, por sitio nuevo (km$^2$) & -- & 4.2 \\
+        Mejora media de la RSRP (dB) & -- & 12.6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:res_tigo} muestra que la zona cuyo nivel sube se extiende por el suroeste, el sur y el sureste de la parroquia, alrededor de los sitios de San Miguel y Pucacruz, mientras que el norte, donde se ubican los sitios actuales, casi no cambia, salvo algunas zonas del noreste que alcanza el sitio de Reina del Cisne.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_tigo.png}
+    \caption{Cobertura simulada de Tigo en la parroquia El Valle. (a) Red actual. (b) Red ampliada con los sitios recomendados. (c) Zona donde sube el nivel. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas. En (a) y (b), las flechas negras indican el azimut declarado de cada radiobase actual y las naranjas, los azimuts obtenidos del barrido. Fuente: elaboración propia.}
+    \label{fig:res_tigo}
+\end{figure}
+
+\section{Comparación entre operadoras}
+\label{sec:res_comparacion}
+
+En esta sección, se comparan los resultados de las tres operadoras y se analiza la cercanía entre sus sitios. Es importante indicar que las redes, las bandas y el número de sitios recomendados son distintos en cada operadora, por lo que la comparación se limita a la mejora relativa a la red actual de cada una.
+
+La Tabla~\ref{tab:res_comparacion} resume los resultados de las tres operadoras. En todas ellas, los sitios recomendados amplían la cobertura simulada de la parroquia entre 16.6 y 21.3 puntos porcentuales y elevan el nivel de entre el 29.5 y el 40.1~\% de su área. Además, la mejora media de la \gls{RSRP} se encuentra entre 12.6 y 14.3~dB en las tres operadoras.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada con la red actual y con la red ampliada en cada operadora. Fuente: elaboración propia.}
+    \label{tab:res_comparacion}
+    \footnotesize
+    \begin{tabular}{l c c c}
+        \toprule
+        Indicador & Claro & CNT & Tigo \\
+        \midrule
+        Sitios nuevos (en la parroquia + vecinos) & 8 (7 + 1) & 8 (5 + 3) & 3 (2 + 1) \\
+        Con cobertura, red actual $\rightarrow$ ampliada (\%) & 61.4 $\rightarrow$ 82.7 & 64.9 $\rightarrow$ 83.4 & 68.6 $\rightarrow$ 85.2 \\
+        Nivel medio o mejor, red actual $\rightarrow$ ampliada (\%) & 23.8 $\rightarrow$ 52.5 & 37.3 $\rightarrow$ 61.5 & 57.9 $\rightarrow$ 77.8 \\
+        Área que sube de nivel (\% de la parroquia) & 40.1 & 32.8 & 29.5 \\
+        Área que sube, por sitio nuevo (km$^2$) & 2.1 & 1.7 & 4.2 \\
+        Mejora media de la RSRP (dB) & 14.1 & 14.3 & 12.6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Cabe destacar que el área que sube por sitio nuevo no permite comparar la calidad de los sitios entre operadoras, ya que depende de la cobertura de la red actual y del número de sitios. Por ejemplo, Claro y CNT agregan ocho sitios cada una, de modo que sus sitios comparten parte de la zona que mejoran, mientras que Tigo agrega solo tres.
+
+Por otra parte, en la parroquia El Valle las operadoras ya comparten infraestructura, ya que tres pares de radiobases de operadoras distintas se encuentran a menos de 15~m entre sí, es decir, en la misma estructura. Se trata de dos sitios compartidos por Claro y Tigo, y de uno compartido por Tigo y CNT. A dichos casos, la red ampliada añade un sitio nuevo compartido por las tres operadoras, ya que el modelo recomienda la misma celda de Pucacruz para Claro, CNT y Tigo.
+
+La Figura~\ref{fig:res_comparticion} presenta las radiobases actuales y los sitios recomendados de las tres operadoras. Un sitio nuevo se considera compartido solo cuando los sitios de dos o más operadoras caen en la misma celda de 100~m, ya que, como se muestra en la Sección~\ref{sec:res_desplazamiento}, un sitio puede desplazarse hasta unos 60~m sin que cambie su cobertura simulada. Por esta razón, aunque en el mapa algunos sitios de operadoras distintas parecen cercanos, no comparten infraestructura, ya que se encuentran más lejos que dicha distancia. Por ejemplo, los sitios de Claro y CNT en Victoria Alta se encuentran a 224~m entre sí, los de Castilla Cruz, a 300~m, y los de San Isidro, a 360~m, del mismo modo que los de CNT y Tigo en San Isidro y San Miguel, a 361~m.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig/res_comparticion.png}
+    \caption{Radiobases actuales y sitios recomendados de las tres operadoras en la parroquia El Valle. El círculo continuo marca el sitio compartido de Pucacruz, donde las tres operadoras coinciden en la misma celda, y las líneas discontinuas unen cada sitio con el sitio más cercano de otra operadora, con su distancia, cuando dicha distancia es menor que 700~m. Las radiobases que comparten estructura y los sitios de Pucacruz se desplazaron hasta 160~m para que sean visibles. Fuente: elaboración propia.}
+    \label{fig:res_comparticion}
+\end{figure}
+
+Sin embargo, dicha condición no impide que una operadora instale su estación base a más de 60~m del punto recomendado, ya que los sitios son una recomendación del modelo y no un diseño de red. Si dos operadoras quisieran unir dos sitios cercanos en una sola estructura, la ubicación común debería elegirse a partir del mapa de probabilidad del modelo (Figura~\ref{fig:met_idoneidad}) y no únicamente de la celda de mayor probabilidad, que es la que muestran los resultados. Es decir, una celda intermedia con una probabilidad algo menor, pero dentro del 20~\% superior y con déficit de ambas operadoras, puede ser una mejor opción para compartir, siempre que su cobertura se simule de nuevo.
+
+\section{Parroquias Paccha y Nulti}
+\label{sec:res_periurbanas}
+
+En esta sección, se evalúan los sitios que el modelo final recomienda en las parroquias Paccha y Nulti, con el fin de comprobar su funcionamiento fuera de la parroquia El Valle. A diferencia de las secciones anteriores, en dichas parroquias no se simuló la red actual de las operadoras, es decir, cada parroquia se consideró sin cobertura. En consecuencia, no se realizó la comparación con la cobertura declarada ni una nueva calibración, y los indicadores describen la cobertura propia de los sitios recomendados, no la mejora sobre la red existente.
+
+Con el filtro por parroquia, el modelo final recomienda sitios para las tres operadoras en ambas parroquias, ya que cada parroquia conserva los sitios de su propio déficit que superan el percentil 80, sin competir con las demás por un número fijo de sitios (Sección~\ref{subsec:met_idoneidad}). Para cada operadora, se simularon sus sitios en la parroquia y los de parroquias vecinas a menos de 1.5~km del límite, cada uno en su celda y con la antena típica de la operadora.
+
+\subsection{Paccha}
+\label{subsec:res_paccha}
+
+En la parroquia Paccha, el modelo final recomienda tres sitios para cada operadora, los cuales se presentan en la Tabla~\ref{tab:res_sitios_paccha} junto con los sitios de parroquias vecinas que también se simularon. El sitio de La Playa es compartido por Claro y CNT, ya que ambas operadoras recibieron la misma celda. En cambio, los sitios de Claro y CNT en Betania, a 100~m entre sí, y los de CNT y Tigo en Reina del Cisne, a 608~m, se encuentran en celdas distintas, por lo que no se consideran compartidos.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Sitios recomendados por el modelo final en la parroquia Paccha. Fuente: elaboración propia.}
+    \label{tab:res_sitios_paccha}
+    \footnotesize
+    \begin{tabular}{l l c c l}
+        \toprule
+        Celda & Barrio más cercano & Altitud (m) & Población a 2~km (hab.) & Recomendado a \\
+        \midrule
+        13743 & La Playa & 2581 & 6433 & Claro y CNT \\
+        11692 & Betania & 2493 & 6766 & Claro \\
+        12252 & Higospamba & 2567 & 4580 & Claro \\
+        13718 & Reina del Cisne & 2567 & 5188 & CNT \\
+        11691 & Betania & 2488 & 6814 & CNT \\
+        12383 & Naranjos & 2485 & 6184 & Tigo \\
+        13842 & Reina del Cisne & 2639 & 5984 & Tigo \\
+        13866 & Centro Parroquial & 2634 & 5861 & Tigo \\
+        10269 (Ricaurte) & Molinopamba Bajo & 2508 & 17\,949 & Claro \\
+        14157 (El Valle) & Reina del Cisne & 2625 & 6999 & Claro \\
+        9550 (Nulti) & Loma de Capilla & 2580 & 6693 & Claro \\
+        15785 (El Valle) & Guncay & 2548 & 11\,577 & Claro \\
+        16328 (El Valle) & Guncay & 2527 & 16\,406 & CNT \\
+        10433 (Ricaurte) & Molinopamba Bajo & 2482 & 15\,127 & Tigo \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Cabe destacar que algunos sitios vecinos cubren por sí solos una parte considerable de la parroquia, como el sitio de Claro en Loma de Capilla, en la parroquia Nulti, con 7.5~km$^2$, y los de Claro y Tigo en Molinopamba Bajo, en la parroquia Ricaurte, con 5.2 y 6.3~km$^2$, respectivamente. Por tanto, la cobertura de dichos sitios debe considerarse tanto en su parroquia como en Paccha.
+
+La Tabla~\ref{tab:res_cobertura_paccha} resume la cobertura simulada de cada operadora. Claro cubre el 55.1~\% de la parroquia, Tigo el 54.8~\% y CNT el 43.3~\%, mientras que el área con nivel medio o mejor varía entre el 32.6~\% en Claro y el 50.2~\% en Tigo.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada de los sitios recomendados en la parroquia Paccha. Fuente: elaboración propia.}
+    \label{tab:res_cobertura_paccha}
+    \footnotesize
+    \begin{tabular}{l c c c}
+        \toprule
+        Indicador & Claro & CNT & Tigo \\
+        \midrule
+        Sitios (en la parroquia + vecinos) & 7 (3 + 4) & 4 (3 + 1) & 4 (3 + 1) \\
+        Con cobertura (\%) & 55.1 & 43.3 & 54.8 \\
+        Con cobertura (km$^2$) & 14.0 & 11.0 & 13.9 \\
+        Nivel medio o mejor (\%) & 32.6 & 36.9 & 50.2 \\
+        Cobertura por sitio (km$^2$) & 2.0 & 2.7 & 3.5 \\
+        RSRP media donde hay cobertura (dBm) & $-118.1$ & $-113.2$ & $-103.6$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:res_paccha} muestra que, en las tres operadoras, la cobertura se concentra en el oeste, el centro y el norte de la parroquia, alrededor de los sitios recomendados, mientras que el este queda sin cobertura, ya que una cadena montañosa lo separa de dichos sitios. En el caso de Tigo, sus tres sitios alcanzan además el nivel alto en una parte del centro de la parroquia.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_paccha.png}
+    \caption{Cobertura simulada de los sitios recomendados en la parroquia Paccha. (a) Claro. (b) CNT. (c) Tigo. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas. Fuente: elaboración propia.}
+    \label{fig:res_paccha}
+\end{figure}
+
+\subsection{Nulti}
+\label{subsec:res_nulti}
+
+En la parroquia Nulti, el modelo final recomienda tres sitios para Claro y dos para CNT y Tigo, los cuales se presentan en la Tabla~\ref{tab:res_sitios_nulti} junto con los sitios de parroquias vecinas. El sitio de Chocarsi es compartido por las tres operadoras, ya que las tres recibieron la misma celda, mientras que los sitios de CNT y Tigo en Allpayacu se encuentran a 100~m entre sí, en celdas distintas, por lo que no se consideran compartidos.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Sitios recomendados por el modelo final en la parroquia Nulti. Fuente: elaboración propia.}
+    \label{tab:res_sitios_nulti}
+    \footnotesize
+    \begin{tabular}{l l c c l}
+        \toprule
+        Celda & Barrio más cercano & Altitud (m) & Población a 2~km (hab.) & Recomendado a \\
+        \midrule
+        9550 & Loma de Capilla & 2580 & 6693 & Claro \\
+        6671 & Chocarsi & 2727 & 1270 & Claro, CNT y Tigo \\
+        8470 & Cofradía & 2497 & 4180 & Claro \\
+        8239 & Allpayacu & 2445 & 5374 & CNT \\
+        8461 & Allpayacu & 2450 & 5338 & Tigo \\
+        11692 (Paccha) & Betania & 2493 & 6766 & Claro \\
+        6219 (Llacao) & Huairaloma & 2503 & 8851 & Claro \\
+        11691 (Paccha) & Betania & 2488 & 6814 & CNT \\
+        10433 (Ricaurte) & Molinopamba Bajo & 2482 & 15\,127 & Tigo \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En Nulti, el aporte de los sitios vecinos es desigual, ya que el sitio de Claro en Huairaloma, en la parroquia Llacao, cubre por sí solo 8.1~km$^2$ de la parroquia, mientras que los sitios de Betania, en Paccha, cubren menos de 0.3~km$^2$, ya que el relieve los separa de Nulti.
+
+La Tabla~\ref{tab:res_cobertura_nulti} resume la cobertura simulada de cada operadora. Claro cubre el 66.6~\% de la parroquia, Tigo el 63.0~\% y CNT el 53.2~\%, aunque el área con nivel medio o mejor es mayor en Tigo, con 48.8~\%, que en Claro y CNT, con 23.8 y 26.4~\%, respectivamente.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Cobertura simulada de los sitios recomendados en la parroquia Nulti. Fuente: elaboración propia.}
+    \label{tab:res_cobertura_nulti}
+    \footnotesize
+    \begin{tabular}{l c c c}
+        \toprule
+        Indicador & Claro & CNT & Tigo \\
+        \midrule
+        Sitios (en la parroquia + vecinos) & 5 (3 + 2) & 3 (2 + 1) & 3 (2 + 1) \\
+        Con cobertura (\%) & 66.6 & 53.2 & 63.0 \\
+        Con cobertura (km$^2$) & 18.2 & 14.5 & 17.2 \\
+        Nivel medio o mejor (\%) & 23.8 & 26.4 & 48.8 \\
+        Cobertura por sitio (km$^2$) & 3.6 & 4.8 & 5.7 \\
+        RSRP media donde hay cobertura (dBm) & $-122.1$ & $-119.6$ & $-111.7$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:res_nulti} muestra que, a diferencia de Paccha, los sitios recomendados se reparten a lo largo de la parroquia, desde el oeste hasta el este, por lo que la cobertura se extiende por la mayor parte de su territorio. Sin embargo, en Claro predomina el nivel bajo, mientras que en Tigo predomina el nivel medio, con nivel alto alrededor del sitio de Allpayacu.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_nulti.png}
+    \caption{Cobertura simulada de los sitios recomendados en la parroquia Nulti. (a) Claro. (b) CNT. (c) Tigo. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas. Fuente: elaboración propia.}
+    \label{fig:res_nulti}
+\end{figure}
+
+Cabe destacar que, en ambas parroquias, el modelo final ubica sitios en zonas con déficit de varias operadoras, de modo que un mismo sitio puede atender a más de una de ellas, como ocurre en La Playa, en Paccha, y en Chocarsi, en Nulti. Además, los sitios de parroquias vecinas aportan una parte de la cobertura, por lo que un sitio cercano al límite debe evaluarse en las dos parroquias.
+
+\section{Desplazamiento de los sitios recomendados}
+\label{sec:res_desplazamiento}
+
+Cada sitio recomendado corresponde al centro de una celda de 100~m del modelo. Sin embargo, si en dicho punto no es posible construir, por ejemplo, por permisos o por la disponibilidad de predios, la estación se instala en un lugar cercano. En esta sección, se analiza cuánto puede desplazarse un sitio sin que cambie su cobertura simulada, con el fin de contrastar la práctica habitual de desplazar un sitio hasta unos 60~m, y 100~m en el peor de los casos, sin volver a simularlo.
+
+Para ello, se desplazaron los siete sitios recomendados para Claro en la parroquia El Valle (Tabla~\ref{tab:res_sitios_claro}), los cuales se ubican en terrenos distintos, entre lomas, laderas y un fondo de valle. Cada sitio se movió en 12 direcciones, cada 30°, y a 10 distancias entre 30 y 1000~m, con un total de 840 posiciones simuladas con la herramienta en Python, la configuración y la pérdida fija de Claro, y la antena a la misma altura sobre el suelo. Cada posición se comparó con la original mediante la coincidencia de nivel de la cobertura del sitio por sí solo, contando los puntos con cobertura en al menos una de las dos posiciones. Se consideró que un sitio conserva su cobertura si dicha coincidencia es de al menos 87.1~\%, que corresponde al acuerdo entre Radio Mobile y la herramienta en Python en la parroquia (Sección~\ref{subsec:met_herramienta}), es decir, a una diferencia que la evaluación ya acepta.
+
+Para describir el terreno de cada sitio, se emplearon 12 variables de relieve de su celda. Siete de ellas forman parte del modelo final, que son la altitud media, mínima y máxima, el índice de posición topográfica a 300~m y a 1~km, la altura bajo la cumbre más alta en un radio de 2~km y el área visible. Las cinco restantes no forman parte del modelo y corresponden al desnivel dentro de la celda, la pendiente media y máxima, la rugosidad a 330~m y la prominencia a 2~km. Con dichas variables, se comparó el terreno de los sitios desplazados con el de los 77 sitios recomendados por el modelo final, con el fin de identificar los terrenos que la prueba no cubre.
+
+La Figura~\ref{fig:res_desplazamiento_caida} muestra que la coincidencia disminuye de forma continua con la distancia, sin un salto que marque un límite natural, y que la mediana de las 84 posiciones de cada distancia cruza el umbral entre 60 y 71~m. En dicho rango, la diferencia media de la \gls{RSRP} pasa de 2.5 a 2.8~dB, un valor reducido frente a los 20~dB de cada nivel, aunque suficiente para cambiar de nivel los puntos cercanos a un límite. Desde 150~m, solo 3 de las 420 posiciones cumplen el umbral, y a 1000~m la mediana de la coincidencia es de 29.0~\%.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig/res_desplazamiento_caida.png}
+    \caption{Coincidencia de nivel de la cobertura de los sitios recomendados para Claro en la parroquia El Valle, según la distancia del desplazamiento. Fuente: elaboración propia.}
+    \label{fig:res_desplazamiento_caida}
+\end{figure}
+
+Además, a una misma distancia, el resultado depende en gran medida de la dirección del desplazamiento. A 300~m, la coincidencia va de 6 a 80~\% según el sitio y la dirección, ya que cada sitio pierde más cobertura hacia donde el terreno desciende o se cierra a su alrededor. La Figura~\ref{fig:res_desplazamiento_14157} ilustra este efecto con el sitio 14157, desplazado en la dirección más desfavorable de cada distancia. A 60 y 100~m, su cobertura conserva la forma y pierde solo algunas zonas, mientras que a 300~m el sitio desciende de la loma y su cobertura en la parroquia desaparece.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_desplazamiento_14157.png}
+    \caption{Cobertura simulada del sitio 14157 en su punto original y desplazado en la dirección más desfavorable de cada distancia. De izquierda a derecha, punto original, 60~m, 100~m, 300~m y 1000~m. Fuente: elaboración propia.}
+    \label{fig:res_desplazamiento_14157}
+\end{figure}
+
+En consecuencia, la práctica habitual se confirma con una condición. Con la mediana de las 12 direcciones, cinco de los siete sitios conservan su cobertura hasta 60~m o más, mientras que los sitios 17999 y 15785, ubicados en zonas bajas del terreno, solo la conservan hasta 30~m, y con la dirección más desfavorable ningún sitio la conserva más allá de 60~m. Por tanto, un desplazamiento de hasta 60~m no requiere una nueva simulación siempre que no descienda la antena por una ladera ni la ubique detrás de un obstáculo respecto de la zona a ser cubierta, mientras que desde 100~m es necesario volver a simular el sitio. Es importante indicar que el \gls{ITM} no considera edificaciones ni vegetación, por lo que un obstáculo cercano podría modificar la cobertura con desplazamientos menores.
+
+Esta prueba se repitió con los tres sitios de Paccha cuyo terreno queda fuera del rango de los siete sitios de la parroquia El Valle (Tabla~\ref{tab:res_sitios_paccha}). Se trata del sitio de Reina del Cisne, en una ladera más empinada, del de Naranjos, en un fondo de valle más hundido que el del sitio 17999, y del de Higospamba, el más empinado de los tres, con una pendiente media de 17.8°, frente a un máximo de 13.6° en la parroquia El Valle. Los tres se simularon con la misma antena de Claro, de modo que solo cambiara el terreno.
+
+Los sitios de Reina del Cisne y Naranjos conservan su cobertura en una distancia menor que los de la parroquia El Valle. Con la mediana de las 12 direcciones, el sitio de Reina del Cisne la conserva hasta 50~m, aunque, al desplazarse ladera abajo, su coincidencia cae a 58.4~\% a esa misma distancia, y en la dirección más desfavorable no cumple el umbral ni a 30~m. Por su parte, el sitio de Naranjos solo la conserva hasta 30~m, con un cambio similar en todas las direcciones. En cambio, el sitio de Higospamba, aunque es el más empinado, se ubica en lo alto de una loma y conserva su cobertura hasta 100~m con la mediana y hasta 60~m en la dirección más desfavorable. En consecuencia, la distancia admisible no depende de la pendiente por sí sola, sino de que el desplazamiento descienda la antena por una ladera o la ubique en un fondo de valle, por lo que en dichos terrenos es necesario volver a simular el sitio o desplazarlo solo ladera arriba o a lo largo de ella.
+
+\section{Visualización en la plataforma web interactiva}
+\label{sec:res_plataforma}
+
+En esta sección, se presentan los resultados del modelo final tal como se visualizan en la plataforma web interactiva descrita en la Sección~\ref{sec:met_plataforma}, la cual reúne en un mismo mapa la cobertura actual, la idoneidad calculada por el modelo y los sitios recomendados.
+
+La Figura~\ref{fig:res_plataforma_modelo_comparar}a muestra el paso Modelo, en el que la idoneidad de cada celda se representa con una escala de color que va del morado oscuro, en las celdas menos idóneas, al amarillo claro, en las más idóneas. Sobre dicho mapa, los sitios recomendados se identifican con un ícono de torre sobre un círculo del color de su operadora, mientras que las radiobases actuales se muestran con el mismo ícono en menor tamaño. De esta manera, se aprecia que los sitios recomendados se concentran en las zonas de mayor idoneidad, alrededor de los centros poblados de cada parroquia.
+
+Por otra parte, la Figura~\ref{fig:res_plataforma_modelo_comparar}b muestra el paso Comparar, en el que una cortina divide el mapa entre la cobertura actual, a la izquierda, y la cobertura con los sitios recomendados, a la derecha. Al desplazar la cortina, el usuario identifica las zonas que pasan a contar con cobertura \gls{4G}, y el panel de la izquierda presenta el porcentaje de la zona de estudio cubierto antes y después de la propuesta para cada operadora.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig/res_plataforma_modelo_comparar.png}
+    \caption{Resultados en la plataforma web interactiva. (a) Idoneidad calculada por el modelo final con los sitios recomendados. (b) Comparación entre la cobertura actual y la cobertura con los sitios recomendados. Fuente: elaboración propia.}
+    \label{fig:res_plataforma_modelo_comparar}
+\end{figure}
+
+Además, la Figura~\ref{fig:res_plataforma_ficha_relieve}a presenta la ficha de una radiobase actual de Claro, con su ubicación en coordenadas geográficas y \gls{UTM}, el botón hacia Google Maps, las direcciones de sus antenas y sus características técnicas. En cuanto a la Figura~\ref{fig:res_plataforma_ficha_relieve}b, esta muestra la vista de relieve en tres dimensiones, en la que se observa que las radiobases actuales y los sitios recomendados se ubican en el valle y en las laderas bajas, mientras que las zonas montañosas del oeste permanecen sin infraestructura.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{fig/res_plataforma_ficha_relieve.png}
+    \caption{Detalle de la plataforma web interactiva. (a) Ficha de una radiobase actual de Claro. (b) Vista de relieve en tres dimensiones con las radiobases actuales y los sitios recomendados. Fuente: elaboración propia.}
+    \label{fig:res_plataforma_ficha_relieve}
+\end{figure}
+
+En consecuencia, la plataforma permite que un ingeniero de planificación contraste la red actual con la propuesta del modelo sin recurrir a programas especializados de información geográfica.
+
+En síntesis, los sitios recomendados por el modelo final amplían la cobertura simulada de la parroquia El Valle en las tres operadoras, con una mejora media de la \gls{RSRP} de 12.6 a 14.3~dB, y el sitio de Pucacruz puede compartirse entre las tres. Asimismo, en las parroquias Paccha y Nulti, el modelo recomienda sitios para las tres operadoras, algunos de ellos compartidos, mientras que los sitios de parroquias vecinas aportan una parte de la cobertura. A partir de los resultados expuestos, a continuación, en el Capítulo~\ref{cap:conclusiones}, se presentan las conclusiones del presente Trabajo de Integración Curricular y las recomendaciones para trabajos futuros.
