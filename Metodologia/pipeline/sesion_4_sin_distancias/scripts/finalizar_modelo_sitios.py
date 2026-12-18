@@ -6,10 +6,12 @@
    la califican modelos que no vieron su bloque de 2 km ni las etiquetas a 500 m de él. Así un buen
    sitio sin torre no pierde nota por su propia pseudo-ausencia ni por las de sus vecinas, y las
    torres tampoco brillan por haber sido memorizadas (prueba_torres_ocultas.py).
-3. Recomienda sitios nuevos por operadora (Claro, Movistar, CNT), con el mismo mapa de probabilidad:
-   celdas con déficit 4G de esa operadora (RSRP < −120 dBm, nivel de la norma) en la mayor parte
-   de la celda, a más de 1 km de toda radiobase de esa operadora, ordenadas por probabilidad y
-   separadas al menos 1,5 km entre sí (supresión de no máximos). Ver comun/recomendacion_operadora.py.
+3. Recomienda sitios nuevos por parroquia y por operadora (Claro, Movistar, CNT), con el mismo mapa
+   de probabilidad: en cada parroquia, celdas con déficit 4G de esa operadora (RSRP < −120 dBm, nivel de
+   la norma) en la mayor parte de la celda, a más de 1 km de toda radiobase de esa operadora y en el
+   20 % más probable de la zona (percentil 80), separadas al menos 1,5 km de los otros sitios de la
+   operadora en toda la zona. Si dos operadoras caen en la misma celda, comparten el sitio.
+   Ver comun/recomendacion_operadora.py.
 4. Genera los mapas HTML (mismo estilo que mapa_radiobases_periurbanas.html).
 
 Uso:  python finalizar_modelo_sitios.py
@@ -128,7 +130,7 @@ def main():
     recs, n_cand = ro.recomendar_todas(df, prob, SALIDAS, descriptivas)
     (SALIDAS / "sitios_recomendados.csv").unlink(missing_ok=True)  # la lista conjunta ya no existe
     (SALIDAS / "resumen_final.json").write_text(json.dumps(
-        {"filtro": "por operadora", "n_candidatas": n_cand,
+        {"filtro": "por parroquia y operadora (p80, 1,5 km en toda la zona, compartición en la misma celda)", "n_candidatas": n_cand,
          "n_recomendados": {op: len(r) for op, r in recs.items()}}), encoding="utf-8")
 
     # --- Mapas de simulaciones ---------------------------------------------

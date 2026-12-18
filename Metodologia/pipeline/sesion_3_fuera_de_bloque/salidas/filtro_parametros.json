@@ -1,0 +1,31 @@
+{
+  "percentil_umbral": 80,
+  "umbral_probabilidad": 0.39222,
+  "umbral_deficit_pct": 50,
+  "dist_min_torre_propia_m": 1000,
+  "separacion_m": 1500,
+  "separacion_en": "toda la zona",
+  "radio_parroquias_cercanas_m": 1500,
+  "comparticion": "misma celda",
+  "n_candidatas": {
+    "claro": {
+      "filtro": 16302,
+      "umbral": 1426
+    },
+    "movistar": {
+      "filtro": 9706,
+      "umbral": 739
+    },
+    "cnt": {
+      "filtro": 16315,
+      "umbral": 1039
+    }
+  },
+  "n_recomendados": {
+    "claro": 32,
+    "movistar": 18,
+    "cnt": 27
+  },
+  "n_sitios_fisicos": 70,
+  "n_compartidos": 5
+}

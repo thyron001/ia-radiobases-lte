@@ -30,14 +30,32 @@ Las simulaciones S01-S20 **no se vuelven a correr**: desde la sesión 2 todo par
 
 Las sesiones 3 y 4 conservan el reporte PDF ya generado; el script del reporte necesita las simulaciones de la sesión 1.
 
-## Sitios recomendados por operadora (sesiones 2 a 5)
+## Sitios recomendados por parroquia y operadora (sesiones 2 a 5)
 
-El mapa de probabilidad es uno solo, pero el filtro de recomendación se aplica por operadora
-(`comun/recomendacion_operadora.py`). Para Claro, Movistar y CNT por separado, una celda es candidata si
-tiene déficit 4G de esa operadora en al menos la mitad de la celda y está a más de 1 km de toda radiobase
-de esa misma operadora. Cada sesión escribe `salidas/sitios_recomendados_claro.csv`,
-`sitios_recomendados_movistar.csv` y `sitios_recomendados_cnt.csv`, con 15 sitios cada uno. La lista
-conjunta anterior (`sitios_recomendados.csv`, con déficit de las tres operadoras a la vez) ya no se genera.
+El mapa de probabilidad es uno solo; la recomendación se hace por parroquia y por operadora
+(`comun/recomendacion_operadora.py`):
+
+1. Se toman las celdas de cada parroquia.
+2. Para Claro, Movistar y CNT por separado, una celda pasa el filtro si tiene déficit 4G de esa operadora
+   en al menos la mitad de la celda y está a más de 1 km de toda radiobase de esa misma operadora, también
+   de las que están en otra parroquia.
+3. Solo pasan las celdas en el 20 % más probable de la zona (percentil 80 de la probabilidad de la sesión).
+4. Se eligen de mayor a menor probabilidad, separadas al menos 1,5 km de los otros sitios de la misma
+   operadora en toda la zona. No hay número fijo de sitios.
+5. Un sitio se comparte solo si las ubicaciones de distintas operadoras caen en la misma celda.
+
+Cada sesión escribe en `salidas/`: `sitios_recomendados_<op>.csv` (con `rango_parroquia`,
+`parroquias_cercanas` —otras parroquias a menos de 1,5 km, que la simulación de cobertura debe contar— y
+`compartido_con`), `sitios_por_parroquia.csv`, `sitios_compartidos.csv` y `filtro_parametros.json`.
+
+| Sesión | Umbral p80 | Claro | Movistar | CNT | Total | Celdas compartidas |
+|---|---|---|---|---|---|---|
+| 2 | 0,061 | 37 | 27 | 40 | 104 | 19 |
+| 3 | 0,392 | 32 | 18 | 27 | 77 | 5 |
+| 4 | 0,394 | 37 | 25 | 37 | 99 | 17 |
+| 5 | 0,446 | 29 | 15 | 25 | 69 | 9 |
+
+Los reportes PDF y los HTML explicativos de las sesiones siguen describiendo el filtro anterior de 15 sitios.
 
 Para rehacer solo las recomendaciones y el mapa final, sin volver a entrenar (desde la carpeta `scripts/`
 de la sesión; los mapas se importan de la sesión 1):

@@ -3,8 +3,9 @@
 Conjunto: ConVias_10_b (10 variables elegidas por ganancia de Gini; vías sin caminos de servicio). Los
 hiperparámetros salen de ajuste_rf.json. Mismo flujo de la sesión 4: positivos a 250 m, pseudo-ausencias a
 > 500 m de toda radiobase, 1 por positivo, ensamble de 20 bosques, predicción fuera de bloque (4 repartos,
-buffer 500 m); recomendación por operadora: déficit 4G de esa operadora >= 50 %, > 1 km de una torre de esa operadora,
-15 sitios a 1,5 km (comun/recomendacion_operadora.py).
+buffer 500 m); recomendación por parroquia y operadora: déficit 4G de esa operadora >= 50 %, > 1 km de una torre de esa
+operadora, percentil 80 de probabilidad, 1,5 km entre sitios de la operadora en toda la zona y compartición
+solo en la misma celda (comun/recomendacion_operadora.py).
 
 Uso:  python finalizar_modelo_sitios.py [--solo-recomendar]   (--solo-recomendar: sin volver a entrenar,
       con la probabilidad ya guardada en salidas/prediccion_celdas.csv)
@@ -113,7 +114,7 @@ def main():
     recs, n_cand = ro.recomendar_todas(df, prob, SALIDAS, descriptivas)
     (SALIDAS / "sitios_recomendados.csv").unlink(missing_ok=True)  # la lista conjunta ya no existe
     (SALIDAS / "resumen_final.json").write_text(json.dumps(
-        {"filtro": "por operadora", "n_candidatas": n_cand,
+        {"filtro": "por parroquia y operadora (p80, 1,5 km en toda la zona, compartición en la misma celda)", "n_candidatas": n_cand,
          "n_recomendados": {op: len(r) for op, r in recs.items()}}), encoding="utf-8")
 
     # --- Mapa final --------------------------------------------------------

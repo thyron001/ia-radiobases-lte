@@ -1,1 +1,1 @@
-{"filtro": "por operadora", "n_candidatas": {"claro": 16302, "movistar": 9706, "cnt": 16315}, "n_recomendados": {"claro": 15, "movistar": 15, "cnt": 15}}
+{"filtro": "por parroquia y operadora (p80, 1,5 km en toda la zona, compartici\u00f3n en la misma celda)", "n_candidatas": {"claro": {"filtro": 16302, "umbral": 1101}, "movistar": {"filtro": 9706, "umbral": 403}, "cnt": {"filtro": 16315, "umbral": 769}}, "n_recomendados": {"claro": 29, "movistar": 15, "cnt": 25}}
