@@ -132,6 +132,57 @@ def fig04(t, sitio):
     plt.close(fig)
 
 
+def fig05(t_valle):
+    """Los dos sitios de Paccha: huella según la distancia, frente a El Valle, y según la dirección."""
+    rp = RES / "paccha"
+    if not (rp / "resumen_radios.csv").exists():
+        return
+    p = json.loads((rp / "parametros.json").read_text(encoding="utf-8"))
+    umbral = p["umbrales"]["coincidencia_nivel_pct"]
+    res = pd.read_csv(rp / "resumen_radios.csv")
+    t = pd.read_csv(rp / "desplazamientos.csv")
+    adm = pd.read_csv(rp / "radio_admisible.csv").set_index("sitio")
+    desc = pd.read_csv(rp / "descriptores.csv")
+    valle = t_valle.groupby("distancia_m").coincidencia_nivel_pct.median()
+    estilos = {30: ("-", 2.0), 50: ("--", 1.6), 100: (":", 1.6)}
+    fig, axs = plt.subplots(1, 2 * len(p["sitios"]), figsize=(10.4, 3.1),
+                            gridspec_kw={"width_ratios": [1.15, 1] * len(p["sitios"])})
+    for k, s in enumerate(p["sitios"]):
+        ax, ad = axs[2 * k], axs[2 * k + 1]
+        r = res[res.sitio == s].sort_values("distancia_m")
+        eje_distancia(ax, p["distancias_m"], umbral)
+        ax.plot(valle.index, valle.values, color=TINTA3, lw=1.4, zorder=2)
+        banda(ax, r, "coincidencia_nivel_pct")
+        ax.set_ylim(0, 100)
+        v = desc[desc.id_celda == int(s[1:])].set_index("variable").valor
+        a = adm.loc[s]
+        ax.set_title(f"{s} ({p['barrios'][s]})", fontsize=9.5, loc="left", color=TINTA, pad=24)
+        ax.text(0, 1.02, f"desnivel {v['desnivel_celda_m']:.0f} m, pendiente {v['pendiente_media_deg']:.0f}°, "
+                f"TPI {v['tpi_1000m']:+.0f} m\nadmisible {a.huella_mediana_m} m (mediana), {a.huella_peor_m} m (peor)",
+                transform=ax.transAxes, fontsize=6.6, color=TINTA2, va="bottom")
+        for d, (ls, lw) in estilos.items():
+            x = t[(t.sitio == s) & (t.distancia_m == d)].sort_values("direccion_deg")
+            ad.plot(x.direccion_deg, x.coincidencia_nivel_pct, color=COLOR, ls=ls, lw=lw, marker="o", ms=3)
+        ad.axhline(umbral, color=TINTA3, lw=1, ls="--")
+        ad.set_xticks(range(0, 360, 90))
+        ad.set_xlim(-10, 340)
+        ad.set_ylim(0, 100)
+        ad.grid(axis="y", color=REJILLA, lw=0.8)
+        ad.set_xlabel("Dirección (°)")
+        ad.set_title("Según la dirección", fontsize=8.5, loc="left", color=TINTA2, pad=24)
+    axs[0].set_ylabel("Coincidencia de nivel (%)")
+    fig.legend(handles=[fc.Line2D([], [], color=COLOR, lw=2, marker="o", ms=4, label="Mediana de 12 direcciones"),
+                        fc.Patch(color=COLOR, alpha=0.18, label="Mínimo a máximo"),
+                        fc.Line2D([], [], color=COLOR, lw=0.9, ls=":", label="Peor dirección"),
+                        fc.Line2D([], [], color=TINTA3, lw=1.4, label="Mediana de los 5 sitios de El Valle"),
+                        fc.Line2D([], [], color=TINTA3, lw=1, ls="--", label=f"Umbral {umbral:.1f} %")]
+               + [fc.Line2D([], [], color=COLOR, ls=ls, lw=lw, marker="o", ms=3, label=f"Movido {d} m")
+                  for d, (ls, lw) in estilos.items()],
+               loc="lower center", ncol=4, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.26))
+    fig.savefig(FIG / "fig05_paccha.png")
+    plt.close(fig)
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     p = json.loads((RES / "parametros.json").read_text(encoding="utf-8"))
@@ -149,6 +200,7 @@ def main():
     fig03(t, p, u["coincidencia_nivel_pct"])
     peor = res[res.distancia_m == 100].sort_values("coincidencia_nivel_pct_min").sitio.iloc[0]
     fig04(t, peor)
+    fig05(t)
     print(f"Figuras en {FIG}; mapas de {peor}")
 
 

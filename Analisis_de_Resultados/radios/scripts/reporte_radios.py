@@ -134,6 +134,22 @@ def contenido():
     ed = r100[(r100.coincidencia_nivel_pct_mediana < um_c) & (r100.iou_aporte_min >= um_a)].index[0]
     ed_t = t[(t.sitio == ed) & (t.distancia_m == 100)].set_index("direccion_deg")
     ed_peor = int(ed_t.coincidencia_nivel_pct.idxmin())
+    # Los dos sitios de Paccha que salen del rango probado (desplazamiento_paccha.py), solo la huella.
+    rp = RES / "paccha"
+    pp = json.loads((rp / "parametros.json").read_text(encoding="utf-8"))
+    tp = pd.read_csv(rp / "desplazamientos.csv")
+    rpa = pd.read_csv(rp / "resumen_radios.csv")
+    adp = pd.read_csv(rp / "radio_admisible.csv").set_index("sitio")
+    dp = pd.read_csv(rp / "descriptores.csv")
+    valp = dp.pivot(index="id_celda", columns="variable", values="valor")
+    pctp = dp.pivot(index="id_celda", columns="variable", values="percentil_recomendados")
+    sp = pp["sitios"]
+    empinado = f"R{valp.pendiente_media_deg.idxmax()}"
+    hundido = f"R{valp.tpi_1000m.idxmin()}"
+    ce, ch = int(empinado[1:]), int(hundido[1:])
+    te = tp[(tp.sitio == empinado) & (tp.distancia_m == 50)].set_index("direccion_deg")
+    cae = te[te.coincidencia_nivel_pct < um_c]
+    medp = lambda s_, d: rpa[(rpa.sitio == s_) & (rpa.distancia_m == d)].iloc[0]
     c = []
 
     # ------------------------------------------------------------------ portada y resumen
@@ -155,8 +171,11 @@ def contenido():
         f"{num(med.coincidencia_nivel_pct[1000], 0)} % de su zona y comparte "
         f"{num(med.iou_aporte[1000], 2)} de su aporte.",
         "<b>Generalización.</b> Los cinco sitios abarcan lomas, laderas y un fondo de valle, pero ninguno está en el "
-        f"{num(100 - tope, 0)} % más empinado de los sitios recomendados. Para un sitio más empinado (por ejemplo, en Nulti o Paccha), "
-        "hay que repetir la prueba."])]
+        f"{num(100 - tope, 0)} % más empinado de los sitios recomendados.",
+        f"<b>Paccha.</b> Se probó la huella de los dos sitios de Paccha que salen de ese rango, y los dos aguantan "
+        f"menos: {empinado}, en una ladera más empinada, {adp.at[empinado, 'huella_mediana_m']} m en la dirección "
+        f"típica, pero ni 30 m hacia abajo de la ladera; {hundido}, en un fondo de valle más hundido, solo "
+        f"{adp.at[hundido, 'huella_mediana_m']} m. En esos terrenos, 60 m ya es demasiado para la huella."])]
 
     # ------------------------------------------------------------------ 1. pregunta y alcance
     c += [P("1. Pregunta y alcance", "h1"),
@@ -369,7 +388,8 @@ def contenido():
                 [5.0 * cm, ANCHO - 5.0 * cm], "Tabla 6. La práctica habitual frente a los resultados."),
           P("La condición que la regla no dice es la dirección. Un desplazamiento de 60 m suele ser seguro si no "
             "baja la antena por una ladera ni la pone detrás de un obstáculo respecto de la zona que se quiere cubrir. "
-            "Si lo hace, conviene volver a simular aunque la distancia sea corta.")]
+            "Si lo hace, conviene volver a simular aunque la distancia sea corta. En terreno más empinado o más "
+            "hundido que el de El Valle, la regla no vale ni para la huella típica (sección 5.4).")]
 
     # ------------------------------------------------------------------ 5. terreno y generalización
     filas = [["Variable", "En el modelo"] + sitios]
@@ -414,14 +434,52 @@ def contenido():
             f"{num(pct.area_visible_km2.min(), 0)} al {num(pct.area_visible_km2.max(), 0)}. Pero ninguno supera el "
             f"percentil {num(tope, 0)} en desnivel ni en pendiente media: el {num(100 - tope, 0)} % más empinado de "
             "los sitios recomendados no está representado."),
-          lista(["Un sitio nuevo (de otra operadora, sesión o parroquia) dentro de ese rango puede usar los radios de "
-                 "la Tabla 5 sin volver a simular.",
-                 "Uno más empinado, por ejemplo en Nulti o Paccha, necesita esta misma prueba: el script "
-                 "desplazamiento.py sirve con otra lista de sitios."])]
+          P("Un sitio nuevo (de otra operadora, sesión o parroquia) dentro de ese rango puede usar los radios de la "
+            "Tabla 5 sin volver a simular. Para uno fuera de él, hay que repetir la prueba, como se hizo con Paccha.")]
+
+    filas_p = [["", empinado, hundido]]
+    for v in ["desnivel_celda_m", "pendiente_media_deg", "pendiente_max_deg", "tpi_1000m", "area_visible_km2"]:
+        rango = f"{num(val[v].min(), 1)} a {num(val[v].max(), 1)}"
+        filas_p.append([f"{NOMBRE_VAR[v]}; en El Valle, {rango}"]
+                       + [f"{num(valp.at[i, v], 1)} (p{num(pctp.at[i, v], 0)})" for i in (ce, ch)])
+    filas_p += [["Huella admisible, dirección típica (m)"] + [str(adp.at[s_, "huella_mediana_m"]) for s_ in (empinado, hundido)],
+                ["Huella admisible, peor dirección (m)"] + [str(adp.at[s_, "huella_peor_m"]) for s_ in (empinado, hundido)]]
+    c += [P("5.4 Dos sitios de Paccha fuera del rango", "h2"),
+          P("De los sitios que el modelo final recomienda en Nulti y Paccha (cinco celdas distintas), tres quedan "
+            "dentro del rango probado. Los otros dos están en Paccha y se recomendaron a Movistar; "
+            f"{empinado}, en {pp['barrios'][empinado]}, se comparte además con Claro y CNT. Se simularon con el sitio "
+            "genérico de Claro, igual que los de El Valle, para que lo único que cambie sea el terreno y el umbral "
+            f"siga valiendo. Solo se midió la huella, porque Paccha no tiene una red actual simulada con la que medir "
+            f"el aporte. En su punto original, {empinado} cubre lo mismo dentro de Paccha que en el análisis de "
+            "Periurbanas."),
+          tabla(filas_p, [7.6 * cm, (ANCHO - 7.6 * cm) / 2, (ANCHO - 7.6 * cm) / 2],
+                "Tabla 9. Terreno y radio admisible de la huella de los dos sitios de Paccha. Entre paréntesis, el "
+                "percentil entre los sitios recomendados; la primera columna da el rango de los cinco sitios de "
+                "El Valle (radios/resultados/paccha/)."),
+          lista([f"<b>{empinado} ({pp['barrios'][empinado]})</b> es más empinado que todos los probados y está alto "
+                 f"sobre su entorno (TPI de {num(valp.at[ce, 'tpi_1000m'], 0)} m). Hacia arriba o a lo largo de la "
+                 f"ladera aguanta como los de El Valle: a 50 m coincide en {num(medp(empinado, 50).coincidencia_nivel_pct_mediana, 1)} % "
+                 f"en la dirección típica. Pero hacia {', '.join(f'{int(d)}' for d in cae.index)}°, ladera abajo "
+                 f"({num(-cae.cambio_cota_m.max(), 0)} a {num(-cae.cambio_cota_m.min(), 0)} m menos de cota), cae "
+                 f"hasta {num(cae.coincidencia_nivel_pct.min(), 1)} % a solo 50 m. En la peor dirección no cumple ni "
+                 f"a 30 m ({num(medp(empinado, 30).coincidencia_nivel_pct_min, 1)} %).",
+                 f"<b>{hundido} ({pp['barrios'][hundido]})</b> está en un fondo de valle más hundido que {plano}, el "
+                 f"sitio más sensible de El Valle (TPI de {num(valp.at[ch, 'tpi_1000m'], 0)} m), y se comporta "
+                 f"igual: solo aguanta 30 m, y a 50 m baja a {num(medp(hundido, 50).coincidencia_nivel_pct_mediana, 1)} % "
+                 "en la dirección típica. Aquí no hay una dirección mala: el cambio es parecido hacia todos lados, "
+                 "porque la cobertura depende de cómo el sitio asoma sobre las lomas que lo rodean."]),
+          figura("fig05_paccha.png",
+                 "Figura 5. Coincidencia de nivel de la huella de los dos sitios de Paccha según la distancia, "
+                 "frente a la mediana de El Valle (línea gris), y según la dirección a 30, 50 y 100 m."),
+          P("Los dos casos confirman lo que sugería El Valle: lo que más acorta el radio es la posición relativa "
+            "(un fondo de valle) y, en una ladera empinada, mover el sitio cuesta abajo. En esos terrenos, 60 m ya "
+            "cambia la huella más de lo aceptado, y conviene volver a simular aunque el movimiento sea corto, o "
+            "mover el sitio solo ladera arriba o a lo largo de ella.")]
 
     # ------------------------------------------------------------------ 6. limitaciones y archivos
     c += [P("6. Limitaciones", "h1"),
-          lista(["Son cinco sitios de una operadora y una banda (Claro, 850 MHz), con la configuración genérica.",
+          lista(["Son cinco sitios de una operadora y una banda (Claro, 850 MHz), con la configuración genérica, "
+                 "más dos de Paccha en los que solo se midió la huella.",
                  "ITM no incluye edificios ni vegetación. En la realidad, un obstáculo cercano puede cambiar la "
                  "cobertura con desplazamientos menores que los probados.",
                  "La grilla tiene un punto cada 150 m, así que no ve cambios más finos.",
@@ -434,7 +492,9 @@ def contenido():
           tabla([["Archivo", "Contenido"],
                  ["scripts/desplazamiento.py", "Simula las posiciones y calcula las métricas (unos 9 minutos; con "
                   "--sin-simular, solo las métricas)."],
-                 ["scripts/figuras_radios.py", "Figuras 1 a 4."],
+                 ["scripts/desplazamiento_paccha.py", "Lo mismo, solo la huella, con los dos sitios de Paccha "
+                  "(unos 8 minutos)."],
+                 ["scripts/figuras_radios.py", "Figuras 1 a 5."],
                  ["scripts/reporte_radios.py", "Este reporte."],
                  ["resultados/desplazamientos.csv", "Una fila por posición: punto, cota, si sigue en la celda y "
                   "métricas."],
@@ -442,8 +502,10 @@ def contenido():
                  ["resultados/radio_admisible.csv", "Tabla 5."],
                  ["resultados/descriptores.csv", "Variables de terreno y percentiles (Tabla 8)."],
                  ["resultados/rsrp.npz", "RSRP calibrada del sitio solo en cada posición."],
-                 ["resultados/parametros.json", "Configuración, umbrales y sitios."]],
-                [5.4 * cm, ANCHO - 5.4 * cm], "Tabla 9. Archivos de Analisis_de_Resultados/radios.")]
+                 ["resultados/parametros.json", "Configuración, umbrales y sitios."],
+                 ["resultados/paccha/", "Los mismos archivos para los dos sitios de Paccha, sin las métricas del "
+                  "aporte (Tabla 9)."]],
+                [5.4 * cm, ANCHO - 5.4 * cm], "Tabla 10. Archivos de Analisis_de_Resultados/radios.")]
     return c
 
 

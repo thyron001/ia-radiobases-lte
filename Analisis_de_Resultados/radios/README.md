@@ -70,7 +70,21 @@ El **radio admisible** es la mayor distancia que cumple el umbral junto con toda
 | Pendiente media | No | 9 a 59 |
 | Rugosidad | No | 5 a 63 |
 
-Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la visibilidad, pero **ninguno está en el 41 % más empinado** de los sitios recomendados. Para un sitio de Nulti o Paccha con más desnivel o pendiente que el percentil 59, conviene correr esta misma prueba antes de extenderle el resultado.
+Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la visibilidad, pero **ninguno está en el 41 % más empinado** de los sitios recomendados. Para un sitio con más desnivel o pendiente que el percentil 59, conviene correr esta misma prueba antes de extenderle el resultado.
+
+### Dos sitios de Paccha fuera del rango
+
+De las cinco celdas distintas que el modelo final recomienda en Nulti y Paccha, tres quedan dentro del rango probado. Las otras dos, ambas en Paccha, se probaron con `desplazamiento_paccha.py`. Se simularon con el sitio genérico de Claro, para que solo cambie el terreno, y se midió solo la huella, porque Paccha no tiene red actual simulada.
+
+| Sitio | Terreno | Huella, típica | Huella, peor |
+|---|---|---|---|
+| R13842 Reina Del Cisne (Movistar; compartido con Claro y CNT) | Ladera más empinada que todas las probadas: desnivel 30.6 m (p66), pendiente media 14.9° (p64), máxima 23.5° (p74) | 50 | 0 |
+| R12383 Naranjos (Movistar) | Fondo de valle más hundido que R17999: TPI a 1 km −51.7 m (p3), pendiente máxima 19.9° | 30 | 30 |
+
+- **R13842:** ladera arriba o a lo largo de ella aguanta como los de El Valle. Ladera abajo (60 a 150°, entre 9 y 16 m menos de cota), a 50 m la coincidencia cae a 58 %. En su peor dirección no cumple ni a 30 m.
+- **R12383:** se parece a R17999. Pierde por igual hacia todos los lados y solo aguanta 30 m.
+
+En esos terrenos, 60 m ya es demasiado para la huella: conviene volver a simular, o mover el sitio solo ladera arriba.
 
 ## Limitaciones
 
@@ -82,17 +96,22 @@ Los cinco sitios cubren bien la posición relativa (loma, ladera o fondo) y la v
 
 ## Archivos
 
-- `Reporte_Desplazamiento.pdf`: el reporte completo (7 páginas), con el método, los resultados, la regla de los 60 y 100 m y la generalización.
+- `Reporte_Desplazamiento.pdf`: el reporte completo (9 páginas), con el método, los resultados, la regla de los 60 y 100 m y la generalización.
 - `scripts/desplazamiento.py`: simula y calcula las métricas. Con `--sin-simular`, recalcula las métricas desde `rsrp.npz` (la simulación tarda unos 9 minutos).
+- `scripts/desplazamiento_paccha.py`: la prueba, solo de la huella, con los dos sitios de Paccha (unos 8 minutos). Guarda en `resultados/paccha/`.
 - `scripts/figuras_radios.py`: las figuras.
 - `scripts/reporte_radios.py`: el reporte. Genera antes las figuras. Necesita reportlab, que no está en el entorno del pipeline: se corre con el Python del sistema.
 - `resultados/`: `desplazamientos.csv` (una fila por posición), `resumen_radios.csv` (por sitio y distancia), `radio_admisible.csv`, `descriptores.csv`, `posiciones.csv`, `comprobacion.csv`, `rsrp.npz` y `parametros.json`.
-- `figuras/`: `fig01_huella`, `fig02_aporte`, `fig03_direcciones` y `fig04_mapas` (el sitio más sensible a 100 m, movido en su peor dirección).
+- `figuras/`: `fig01_huella`, `fig02_aporte`, `fig03_direcciones` `fig04_mapas` (el sitio más sensible a 100 m, movido en su peor dirección) y `fig05_paccha`.
 
 Uso, desde `Analisis_de_Resultados`:
 
 ```powershell
 ..\Metodologia\pipeline\.venv\Scripts\python.exe radios\scripts\desplazamiento.py
+```
+
+```powershell
+..\Metodologia\pipeline\.venv\Scripts\python.exe radios\scripts\desplazamiento_paccha.py
 ```
 
 ```powershell
