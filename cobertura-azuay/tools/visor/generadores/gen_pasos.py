@@ -183,6 +183,7 @@ a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
 .view{{transition:opacity .9s {EASE},transform .9s {EASE},filter .9s {EASE}}}
 .stage{{transition:transform .7s {EASE}}}.stage.dr{{transition:none}}.stage.wh{{transition:transform .18s ease-out}}
 .mk{{transform:translate(-50%,-50%);transition:left .7s {EASE},top .7s {EASE},opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}.mk.dr{{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
+.plbl:hover{{transform:translate(-50%,-50%) scale(1.07)}}.plbl:focus-visible{{outline:2px solid #FFFFFF;outline-offset:2px}}
 .mk.wh{{transition:left .18s ease-out,top .18s ease-out,opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
 .mk.rc:hover{{transform:translate(-50%,-50%) scale(1.18)}}.mk.ex:hover{{transform:translate(-50%,-50%) scale(1.3)}}
 .cut{{transition:none}}.knob2{{transition:transform .3s cubic-bezier(.2,.8,.2,1.15),box-shadow .3s}}.knob2:hover{{transform:scale(1.12);box-shadow:0 8px 22px rgba(0,0,0,.4)}}.knob2:active{{transform:scale(.96)}}
@@ -294,7 +295,7 @@ html = f"""<!doctype html>
 </div>
 </div>
 <div aria-hidden="true" onPointerDown="{{{{ pdown }}}}" onPointerMove="{{{{ pmove }}}}" onPointerUp="{{{{ pup }}}}" onPointerLeave="{{{{ pup }}}}" style="position: absolute; inset: 0; cursor: {{{{ cursor }}}}; touch-action: none"></div>
-<sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><span class="mk {{{{ dragCls }}}}" style="position: absolute; padding: 3px 9px; border-radius: 99px; background: rgba(5,14,28,0.62); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; {{{{ l.style }}}}">{{{{ l.n }}}}</span></sc-for>
+<sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><button class="mk plbl {{{{ dragCls }}}}" aria-pressed="{{{{ l.on }}}}" aria-label="{{{{ l.aria }}}}" onClick="{{{{ l.go }}}}" style="position: absolute; border: 0; cursor: pointer; padding: 3px 9px; border-radius: 99px; backdrop-filter: blur(8px); font: 600 12px Inter, sans-serif; white-space: nowrap; {{{{ l.style }}}}">{{{{ l.n }}}}</button></sc-for>
 <sc-for list="{{{{ marks }}}}" as="p" hint-placeholder-count="40">
 <sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><button class="mk rc {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
 <sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><button class="mk ex {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
@@ -317,6 +318,8 @@ html = f"""<!doctype html>
 <div class="tc" style="display: flex; padding: 3px; border-radius: 12px; background: var(--line)">
 <sc-for list="{{{{ opsSel }}}}" as="o" hint-placeholder-count="4"><button class="seg" aria-pressed="{{{{ o.on }}}}" onClick="{{{{ o.go }}}}" style="flex: 1 1 0; border: 0; cursor: pointer; padding: 7px 0; border-radius: 9px; font: 600 13px Inter, sans-serif; {{{{ o.style }}}}">{{{{ o.n }}}}</button></sc-for>
 </div>
+<sc-if value="{{{{ parOn }}}}" hint-placeholder-val="{{{{ false }}}}"><button class="seg" onClick="{{{{ parClear }}}}" aria-label="Volver a toda la zona" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; padding: 5px 8px 5px 11px; border-radius: 99px; background: var(--ink); color: var(--solid); font: 600 12px Inter, sans-serif">Parroquia {{{{ parName }}}}<svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if>
+<sc-if value="{{{{ parHint }}}}" hint-placeholder-val="{{{{ true }}}}"><span style="font-size: 12px; color: var(--mute)">Toca el nombre de una parroquia para ver sus cifras.</span></sc-if>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px"><b style="font-family: Outfit, sans-serif; font-size: 36px; line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; color: {{{{ big.col }}}}">{{{{ big.v }}}}</b></div>
 <span style="font-size: 13px; line-height: 1.4; color: var(--mute)">{{{{ big.lab }}}}</span>
@@ -428,7 +431,7 @@ html = f"""<!doctype html>
 class Component extends DCLogic {{
 constructor(p) {{
   super(p);
-  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", cut: {CX}, more: false, selT: "rc", sel: 0, open: false, lim: true, lays: {{}}, op: 80, z: 1, px: 0, py: 0, drag: false, wh: false, panel: true }};
+  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", cut: {CX}, more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {{}}, op: 80, z: 1, px: 0, py: 0, drag: false, wh: false, panel: true }};
   this.d = null; this.c = null; this._w = null; this._t = null;
   this.onWheel = (e) => {{
     if (e.target && e.target.closest && e.target.closest(".card")) return;
@@ -483,7 +486,11 @@ const marks = M.map((m) => {{
   const label = rc ? OPN[m[7]] + ", sitio recomendado " + m[8] : OPN[m[7]] + ", radiobase actual " + EXD[m[9]].title;
   return {{ rc: rc, ex: !rc, style: style, label: label, pick: () => this.setState({{ selT: rc ? "rc" : "ex", sel: m[9], open: true }}) }};
 }});
-const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y); return {{ n: l.n, style: "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (isSat && S.lim ? 1 : 0) }}; }});
+const labVis = isSat && S.lim;
+const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y), on = S.par === l.n;
+  return {{ n: l.n, on: on ? "true" : "false", aria: "Ver las cifras de la parroquia " + l.n, go: () => this.setState({{ par: on ? "" : l.n }}),
+    style: "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (labVis ? 1 : 0) + "; pointer-events: " + (labVis ? "auto" : "none") + "; "
+      + (on ? "background: #FFFFFF; color: #0A1B33; box-shadow: 0 0 0 2px " + bigCol + ", 0 6px 16px rgba(0,0,0,0.35); z-index: 3" : "background: rgba(5,14,28,0.62); color: #FFFFFF") }}; }});
 const segOn = "background: " + T.seg + "; color: " + T.ink + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)", segOff = "background: transparent; color: " + T.mute;
 const views = [["sat", "Mapa 2D"], ["3d", "Relieve 3D"]].map((x) => ({{ n: x[1], style: S.v === x[0] ? segOn : segOff, go: () => this.setState({{ v: x[0] }}) }}));
 const MD = {{ hoy: ["Hoy", "Cobertura 4G de hoy", "La cobertura que reportan las operadoras y sus radiobases actuales."],
@@ -497,21 +504,24 @@ const md = {{ step: "Paso " + (ORD.indexOf(MODE) + 1) + " de 4", title: MD[MODE]
 const opsSel = ["todas", "claro", "tigo", "cnt"].map((o) => ({{ n: o === "todas" ? "Todas" : OPN[o], on: OP === o ? "true" : "false",
   style: OP === o ? "background: " + T.solid + "; color: " + (o === "todas" ? T.ink : T[o]) + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)" : "background: transparent; color: " + T.mute,
   go: () => this.setState({{ opSel: o }}) }}));
-const C = CIF.ops[OP], nEx = M.filter((m) => m[6] === 0 && (OP === "todas" || m[7] === OP)).length;
+const PP = S.par ? CIF.ops[OP].parr.find((p) => p.n === S.par) : null;
+const C = PP ? {{ antes: PP.a, despues: PP.d, n: PP.ns, km_nuevos: PP.km_nuevos }} : CIF.ops[OP];
+const nEx = PP ? PP.nex : M.filter((m) => m[6] === 0 && (OP === "todas" || m[7] === OP)).length;
+const zTxt = PP ? "de la parroquia" : "de la zona", zKm = PP ? PP.km : CIF.zona_km2;
 const BIG = {{
-  hoy: {{ v: dec(C.antes) + " %", lab: "de la zona de estudio tiene 4G útil (al menos −120 dBm).", ej: false,
-         stats: [{{ v: String(nEx), k: "radiobases actuales" }}, {{ v: dec(CIF.zona_km2) + " km²", k: "zona de estudio" }}] }},
-  modelo: {{ v: String(C.n), lab: "sitios recomendados" + (OP === "todas" ? ": {NREC['claro']} de Claro, {NREC['tigo']} de Tigo y {NREC['cnt']} de CNT." : " para " + OPN[OP] + "."), ej: false,
+  hoy: {{ v: dec(C.antes) + " %", lab: (PP ? "de la parroquia" : "de la zona de estudio") + " tiene 4G útil (cobertura media o alta).", ej: false,
+         stats: [{{ v: String(nEx), k: "radiobases actuales" }}, {{ v: dec(zKm) + " km²", k: PP ? "área en la zona de estudio" : "zona de estudio" }}] }},
+  modelo: {{ v: String(C.n), lab: "sitios recomendados" + (PP ? " en " + S.par + (OP === "todas" ? "." : " para " + OPN[OP] + ".") : "") + (PP ? "" : OP === "todas" ? ": {NREC['claro']} de Claro, {NREC['tigo']} de Tigo y {NREC['cnt']} de CNT." : " para " + OPN[OP] + "."), ej: false,
          stats: [{{ v: String(nEx), k: "radiobases actuales" }}, {{ v: "100 m", k: "tamaño de celda" }}] }},
-  prop: {{ v: dec(C.despues) + " %", lab: "de la zona tendría 4G útil con los sitios recomendados.", ej: true,
+  prop: {{ v: dec(C.despues) + " %", lab: zTxt + " tendría 4G útil con los sitios recomendados.", ej: true,
          stats: [{{ v: "+" + C.n, k: "sitios nuevos" }}, {{ v: "+" + dec(C.km_nuevos) + " km²", k: "con 4G útil" }}] }},
-  comp: {{ v: dec(C.antes) + " → " + dec(C.despues) + " %", lab: "de la zona con 4G útil, hoy y con la propuesta.", ej: true,
-         stats: [{{ v: "+" + dec(C.despues - C.antes) + " pts", k: "de la zona" }}, {{ v: "+" + dec(C.km_nuevos) + " km²", k: "con 4G útil" }}] }} }};
+  comp: {{ v: dec(C.antes) + " → " + dec(C.despues) + " %", lab: zTxt + " con 4G útil, hoy y con la propuesta.", ej: true,
+         stats: [{{ v: "+" + dec(C.despues - C.antes) + " pts", k: zTxt }}, {{ v: "+" + dec(C.km_nuevos) + " km²", k: "con 4G útil" }}] }} }};
 const big = Object.assign({{ col: bigCol }}, BIG[MODE]);
 const cmpSel = [["cortina", "Cortina"], ["ganancia", "Solo lo que se gana"]].map((x) => ({{ n: x[1], on: S.cmp === x[0] ? "true" : "false",
   style: S.cmp === x[0] ? "background: " + T.solid + "; color: " + T.ink + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)" : "background: transparent; color: " + T.mute,
   go: () => this.setState({{ cmp: x[0] }}) }}));
-let pr = C.parr.slice();
+let pr = CIF.ops[OP].parr.slice();
 if (MODE === "hoy" || MODE === "modelo") pr.sort((a, b2) => a.a - b2.a);
 const parr = pr.map((p) => {{
   const a = MODE === "prop" ? p.d : p.a, g = isCmp ? Math.max(0, p.d - p.a) : 0;
@@ -552,6 +562,7 @@ return {{
   satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt, limOp: S.lim ? 1 : 0,
   go2d: () => this.setState({{ v: "sat" }}), go3d: () => this.setState({{ v: "3d" }}), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
   legOp: S.open || S.v === "3d" ? 0 : 1, legTf: S.open || S.v === "3d" ? "translateY(8px)" : "none",
+  parOn: !!PP, parName: S.par, parHint: !PP && labVis, parClear: () => this.setState({{ par: "" }}),
   marks: marks, labels: labels, views: views, modes: modes, md: md, opsSel: opsSel, big: big, cmpSel: cmpSel, cmpOn: isCmp,
   covLeg: MODE === "hoy" || MODE === "prop" || cort, ganLeg: isCmp && !cort, modLeg: MODE === "modelo", mod: LAYERS[0], legCol: opCol,
   parr: parr, parrTitle: parrTitle, satDim: "saturate(0.55) brightness(0.82)",

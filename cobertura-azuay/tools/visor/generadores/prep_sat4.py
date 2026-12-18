@@ -43,7 +43,7 @@ PARR = [(f["properties"]["parroquia"], shape(f["geometry"])) for f in grab("PARR
 zona = raster([(g, 1) for g in ZONA]) > 0
 parr = {n: (raster([(g, 1)]) > 0) & zona for n, g in PARR}
 
-rec = json.load(open(DATA, encoding="utf-8"))["rec"]
+_D = json.load(open(DATA, encoding="utf-8")); rec = _D["rec"]; EX = _D["ex"]
 OPS = {"claro": "claro", "tigo": "movistar", "cnt": "cnt"}
 COL = {"claro": (218, 41, 28), "tigo": (0, 132, 61), "cnt": (0, 98, 184), "todas": (83, 170, 255)}
 ALPHA = np.array([0, 80, 140, 200], dtype=np.uint8)
@@ -92,7 +92,10 @@ for op in list(OPS) + ["todas"]:
     st = stats[op]
     st.update(antes=pc(cur, zona), despues=pc(prop, zona),
               km_nuevos=round(((prop >= 2) & (cur < 2) & zona).sum() * A_PX, 1),
-              parr=[dict(n=n, a=pc(cur, m), d=pc(prop, m)) for n, m in parr.items()])
+              parr=[dict(n=n, a=pc(cur, m), d=pc(prop, m), km=round(m.sum() * A_PX, 1),
+                         km_nuevos=round(((prop >= 2) & (cur < 2) & m).sum() * A_PX, 1),
+                         ns=sum(1 for r in rec if r["par"] == n and (op == "todas" or OPS[op] == r["op"])),
+                         nex=sum(1 for e in EX if e["par"] == n and (op == "todas" or OPS[op] == e["op"]))) for n, m in parr.items()])
     st["parr"].sort(key=lambda p: -(p["d"] - p["a"]))
 json.dump(dict(zona_km2=round(zkm, 1), modelo="ITM calibrado (sesion 6)", ops=stats), open(f"{OUT}/cifras.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(round(zkm, 1), M_PX, {o: (v["antes"], v["despues"], v["km_nuevos"], v["n"]) for o, v in stats.items()})
