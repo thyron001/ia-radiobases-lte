@@ -35,7 +35,9 @@ En la Etapa 4, se evalúan los sitios recomendados mediante simulación de cober
 
 % [Rev. 16-nov, obs. 4] ANTES: Primero, la Sección~\ref{subsec:met_alcance} define el área de trabajo y explica por qué no se limita a El Valle.
 % [Rev. 16-nov, obs. 4] DESPUÉS: En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle.
-En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y el tipo de archivo con que se obtuvo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
+% [Rev. 20-dic, obs. 2] ANTES: ...describen cada conjunto de datos y el tipo de archivo con que se obtuvo... (la palabra "resultante." quedaba sola en la página del diagrama)
+% [Rev. 20-dic, obs. 2] DESPUÉS: ...describen cada conjunto de datos y su formato de archivo... (se acortó para que el párrafo termine en la página previa)
+En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y su formato de archivo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
 
 \subsection{Área de trabajo y parroquias periurbanas}
 \label{subsec:met_alcance}
@@ -259,7 +261,9 @@ La última operación es el recorte. La cobertura se recorta a las 11 parroquias
 \subsection{Verificación y base de datos geoespacial}
 \label{subsec:met_base}
 
-Al terminar el procesamiento, el diagrama pregunta si las capas son consistentes y completas. Se comprueba que todas estén en el mismo sistema de coordenadas y que no tengan geometrías inválidas. También se comprueba que cada barrio caiga dentro de su parroquia, que la población de cada parroquia sume el total del censo y que no queden \gls{PoI} duplicados. Si alguna capa no cumple, se vuelve al procesamiento. Si cumple, pasa a la base de datos.
+% [Rev. 20-dic, obs. 3] ANTES: ...que cada barrio caiga dentro de su parroquia...
+% [Rev. 20-dic, obs. 3] DESPUÉS: ...que cada barrio se encuentre dentro de su parroquia... (redacción del tutor)
+Al terminar el procesamiento, el diagrama pregunta si las capas son consistentes y completas. Se comprueba que todas estén en el mismo sistema de coordenadas y que no tengan geometrías inválidas. También se comprueba que cada barrio se encuentre dentro de su parroquia, que la población de cada parroquia sume el total del censo y que no queden \gls{PoI} duplicados. Si alguna capa no cumple, se vuelve al procesamiento. Si cumple, pasa a la base de datos.
 
 La base de datos geoespacial contiene las siguientes capas, todas en el sistema \gls{UTM} zona 17 sur.
 
@@ -297,7 +301,9 @@ Para el diagnóstico, cada zona de cobertura por nivel obtenida en la Etapa 1 se
     \label{fig:met_cobertura_elvalle}
 \end{figure}
 
-La Tabla~\ref{tab:met_cobertura_elvalle} resume el porcentaje del área de la parroquia en cada nivel de señal. Claro presenta el mayor déficit, con el 66.5~\% de la parroquia, seguida de CNT, con el 56.3~\%, y de Tigo, con el 43.8~\%. Al cruzar los mapas de las tres operadoras, se obtiene que el 36.5~\% del área presenta déficit en las tres a la vez. En dicha parte del territorio, un usuario no puede obtener un servicio aceptable de ninguna operadora, por lo que una nueva radiobase tendría ahí el mayor beneficio.
+% [Rev. 20-dic, obs. 4] ANTES: ...se obtiene que el 36.5~\% del área... un usuario no puede obtener un servicio aceptable de ninguna operadora, por lo que... (la última línea quedaba sola después de la Figura 4.3)
+% [Rev. 20-dic, obs. 4] DESPUÉS: ...el 36.5~\% del área... ningún usuario obtiene un servicio aceptable, por lo que... (se acortó para que el párrafo termine en la página previa)
+La Tabla~\ref{tab:met_cobertura_elvalle} resume el porcentaje del área de la parroquia en cada nivel de señal. Claro presenta el mayor déficit, con el 66.5~\% de la parroquia, seguida de CNT, con el 56.3~\%, y de Tigo, con el 43.8~\%. Al cruzar los mapas de las tres operadoras, el 36.5~\% del área presenta déficit en las tres a la vez. En dicha parte del territorio, ningún usuario obtiene un servicio aceptable, por lo que una nueva radiobase tendría ahí el mayor beneficio.
 
 \begin{table}[!htb]
     \centering
@@ -619,7 +625,9 @@ Por otra parte, el modelo se enfoca en asignar una probabilidad alta a los bueno
     \end{tabular}
 \end{table}
 
-La Tabla~\ref{tab:met_torres_ocultas} presenta los resultados. Al calificar las celdas dentro de la muestra con 10 pseudo-ausencias por positivo, solo el 10.5~\% de las radiobases ocultas quedó en el 10~\% superior, es decir, lo mismo que el azar, ya que el modelo repite la etiqueta 0 que vio en el entrenamiento. En cambio, al calificar fuera de bloque, con la franja de 500~m y una pseudo-ausencia por positivo, dicho porcentaje sube a 40.7~\%, por lo que el modelo emplea dicha configuración.
+% [Rev. 20-dic, obs. 5] ANTES: ...repite la etiqueta 0 que vio en el entrenamiento.
+% [Rev. 20-dic, obs. 5] DESPUÉS: ...que vió en el entrenamiento. (pedido del tutor; ojo: la RAE (2010) escribe "vio" sin tilde)
+La Tabla~\ref{tab:met_torres_ocultas} presenta los resultados. Al calificar las celdas dentro de la muestra con 10 pseudo-ausencias por positivo, solo el 10.5~\% de las radiobases ocultas quedó en el 10~\% superior, es decir, lo mismo que el azar, ya que el modelo repite la etiqueta 0 que vió en el entrenamiento. En cambio, al calificar fuera de bloque, con la franja de 500~m y una pseudo-ausencia por positivo, dicho porcentaje sube a 40.7~\%, por lo que el modelo emplea dicha configuración.
 
 \subsection{Mapa de idoneidad y selección de sitios}
 \label{subsec:met_idoneidad}
@@ -663,6 +671,7 @@ Con el fin de que las diferencias entre ambas herramientas se deban únicamente 
 
 La señal se calculó en una malla de puntos separados 150~m, de los cuales 1908 se encuentran en la parroquia El Valle, con el receptor a 1.5~m sobre el suelo. En cada punto, se conservó la señal del sector que llega con mayor nivel, y las áreas se obtuvieron multiplicando el número de puntos por el área que representa cada uno.
 
+% [Rev. 20-dic, obs. 6] PENDIENTE: el tutor pregunta "¿es correcto dB?" en "entre 0 y 100~dB". Por confirmar con Freddy (tarjeta en Trello, lista Tésis). Texto sin cambios.
 El \gls{ITM} no incluye las pérdidas por edificaciones ni por vegetación, y las antenas se simularon sin inclinación, ya que no se dispone de dicho dato. En consecuencia, la señal simulada resulta mayor que la declarada, por lo que a toda la \gls{RSRP} simulada se le restó una pérdida fija, que equivale a una pérdida adicional del trayecto y no a una reducción de la potencia declarada. Dicha pérdida se eligió entre 0 y 100~dB como aquella que produce la mayor coincidencia con la cobertura declarada, y se aplicó también a la red con los sitios recomendados. Finalmente, la \gls{RSRP} se clasificó en los cuatro niveles de la cobertura declarada, que son alta (desde $-100$~dBm), media (de $-120$ a $-100$~dBm), baja (de $-140$ a $-120$~dBm) y sin cobertura (menor que $-140$~dBm).
 
 La Tabla~\ref{tab:met_condiciones_simulacion} resume las condiciones de cada operadora. El contraste entre herramientas se realizó con la red de Claro en la banda de 850~MHz, presente en sus tres sitios de la parroquia, mientras que CNT y Tigo se simularon en la banda de 700~MHz únicamente con la herramienta en Python. En el caso de Tigo, la información declarada contiene un solo azimut por sitio, por lo que los dos restantes se ajustaron, probando combinaciones de azimuts y conservando aquella que más se acerca a la cobertura declarada.
@@ -689,6 +698,8 @@ Para medir cuánto se asemeja cada mapa simulado a la cobertura declarada, se em
 
 Sin embargo, una parte de la coincidencia de nivel se obtendría aun si la simulación distribuyera sus niveles aleatoriamente. Por ejemplo, en Claro, el 27.7~\% de la parroquia no tiene cobertura declarada y el 38.6~\% no la tiene en la simulación con la herramienta en Python. Si ambos mapas fueran independientes, coincidirían en el nivel sin cobertura en el 10.7~\% de los puntos ($0.277 \times 0.386$), únicamente por las proporciones de cada mapa.
 
+% [Rev. 20-dic, obs. 7] ANTES: El índice kappa de Cohen [?] (cita rota en el PDF revisado).
+% [Rev. 20-dic, obs. 7] DESPUÉS: ya resuelto en el commit b92e7c4 con \cite{cohen1960}.
 El índice kappa de Cohen \cite{cohen1960} descuenta dicha coincidencia esperada por azar, y se calcula mediante la Ecuación~\eqref{eq:met_kappa}
 \begin{equation}
     \kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_{k} p_{d,k}\, p_{s,k}
@@ -825,4 +836,6 @@ La Figura~\ref{fig:met_plataforma_hoy} presenta la interfaz de la plataforma en 
 
 Al seleccionar una radiobase actual o un sitio recomendado, se abre una ficha con su información. En el caso de las radiobases actuales, la ficha incluye el tipo de estructura, la altura de las antenas, las bandas, los azimuts y la potencia registrados en la base de datos de la Etapa 1. En cambio, la ficha de un sitio recomendado presenta su idoneidad, la población cercana, la altitud, la pendiente y los puntos de interés próximos. Además, ambas fichas muestran la ubicación del sitio en coordenadas geográficas y en coordenadas \gls{UTM} de la zona 17~S, así como un botón que abre dicha ubicación en Google Maps.
 
-Es importante indicar que, en su versión actual, la plataforma presenta resultados calculados de antemano. Para extenderla a otra parroquia, el único parámetro de entrada del aplicativo será el conjunto de datos (\textit{dataset}) de dicha parroquia, con las mismas columnas de la tabla de entrenamiento de la Etapa 2, es decir, las 21 variables del modelo final y la ubicación de cada celda de 100~m. A partir de ello, el aplicativo a ser desarrollado calificará cada celda con el modelo final y mostrará sobre el mapa los sitios recomendados para la nueva parroquia. Con la metodología descrita, a continuación, en el Capítulo~\ref{cap:resultados}, se presentan los resultados del modelo final para las tres operadoras.
+% [Rev. 20-dic, obs. 8] ANTES: ...el único parámetro de entrada del aplicativo será el conjunto de datos... A partir de ello, el aplicativo a ser desarrollado calificará cada celda con el modelo final y mostrará sobre el mapa los sitios recomendados...
+% [Rev. 20-dic, obs. 8] DESPUÉS: redactado en presente ("requiere", "califica", "muestra"), según el tutor.
+Es importante indicar que, en su versión actual, la plataforma presenta resultados calculados de antemano. Para extenderla a otra parroquia, el único parámetro de entrada que requiere el aplicativo es el conjunto de datos (\textit{dataset}) de dicha parroquia, con las mismas columnas de la tabla de entrenamiento de la Etapa 2, es decir, las 21 variables del modelo final y la ubicación de cada celda de 100~m. A partir de ello, el modelo final califica cada celda y el aplicativo muestra sobre el mapa los sitios recomendados para la nueva parroquia. Con la metodología descrita, a continuación, en el Capítulo~\ref{cap:resultados}, se presentan los resultados del modelo final para las tres operadoras.

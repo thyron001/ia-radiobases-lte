@@ -32,6 +32,8 @@ La red de Claro en la parroquia El Valle cuenta con tres sitios, simulados en la
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, obs. 9] El párrafo empezaba al pie de la página y seguía después de la Tabla 5.1; con \needspace pasa entero a la página siguiente, tras la tabla.
+\needspace{5\baselineskip}
 La Tabla~\ref{tab:res_cobertura_claro} resume la cobertura de ambas redes. Con los ocho sitios recomendados, la cobertura de la parroquia pasa de 61.4 a 82.7~\%, es decir, 9.0~km$^2$ ganan cobertura, y el área con nivel medio o mejor se duplica, al pasar de 23.8 a 52.5~\%. En total, 17.0~km$^2$ suben de nivel, lo que equivale al 40.1~\% de la parroquia y a 2.1~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 14.1~dB.
 
 \begin{table}[!htb]
@@ -229,6 +231,8 @@ La Figura~\ref{fig:res_comparticion} presenta las radiobases actuales y los siti
     \label{fig:res_comparticion}
 \end{figure}
 
+% [Rev. 20-dic, obs. 10] El párrafo quedaba partido por la Figura 5.4; con \needspace pasa entero a la página siguiente, luego de la figura.
+\needspace{9\baselineskip}
 Sin embargo, dicha condición no impide que una operadora instale su estación base a más de 60~m del punto recomendado, ya que los sitios son una recomendación del modelo y no un diseño de red. Si dos operadoras quisieran unir dos sitios cercanos en una sola estructura, la ubicación común debería elegirse a partir del mapa de probabilidad del modelo (Figura~\ref{fig:met_idoneidad}) y no únicamente de la celda de mayor probabilidad, que es la que muestran los resultados. Es decir, una celda intermedia con una probabilidad algo menor, pero dentro del 20~\% superior y con déficit de ambas operadoras, puede ser una mejor opción para compartir, siempre que su cobertura se simule de nuevo.
 
 \section{Parroquias Paccha y Nulti}
@@ -270,9 +274,13 @@ En la parroquia Paccha, el modelo final recomienda tres sitios para cada operado
     \end{tabular}
 \end{table}
 
-Cabe destacar que algunos sitios vecinos cubren por sí solos una parte considerable de la parroquia, como el sitio de Claro en Loma de Capilla, en la parroquia Nulti, con 7.5~km$^2$, y los de Claro y Tigo en Molinopamba Bajo, en la parroquia Ricaurte, con 5.2 y 6.3~km$^2$, respectivamente. Por tanto, la cobertura de dichos sitios debe considerarse tanto en su parroquia como en Paccha.
+% [Rev. 20-dic, obs. 11] ANTES: ...debe considerarse tanto en su parroquia como en Paccha. (la última línea del párrafo siguiente quedaba en otra página)
+% [Rev. 20-dic, obs. 11] DESPUÉS: ...Por tanto, su cobertura debe considerarse en ambas parroquias. (se acortó para que el párrafo de la Tabla 5.10 termine en la página previa)
+Cabe destacar que algunos sitios vecinos cubren por sí solos una parte considerable de la parroquia, como el sitio de Claro en Loma de Capilla, en la parroquia Nulti, con 7.5~km$^2$, y los de Claro y Tigo en Molinopamba Bajo, en la parroquia Ricaurte, con 5.2 y 6.3~km$^2$, respectivamente. Por tanto, su cobertura debe considerarse en ambas parroquias.
 
-La Tabla~\ref{tab:res_cobertura_paccha} resume la cobertura simulada de cada operadora. Claro cubre el 55.1~\% de la parroquia, Tigo el 54.8~\% y CNT el 43.3~\%, mientras que el área con nivel medio o mejor varía entre el 32.6~\% en Claro y el 50.2~\% en Tigo.
+% [Rev. 20-dic, obs. 11] ANTES: La Tabla 5.10 resume la cobertura simulada de cada operadora. Claro cubre... mientras que el área con nivel medio o mejor varía entre el 32.6~\% en Claro y el 50.2~\% en Tigo. (la última línea quedaba en la página siguiente)
+% [Rev. 20-dic, obs. 11] DESPUÉS: Según la Tabla 5.10, Claro cubre... y el nivel medio o mejor va del 32.6~\% en Claro al 50.2~\% en Tigo.
+Según la Tabla~\ref{tab:res_cobertura_paccha}, Claro cubre el 55.1~\% de la parroquia, Tigo el 54.8~\% y CNT el 43.3~\%, y el nivel medio o mejor va del 32.6~\% en Claro al 50.2~\% en Tigo.
 
 \begin{table}[!htb]
     \centering
@@ -305,7 +313,9 @@ La Figura~\ref{fig:res_paccha} muestra que, en las tres operadoras, la cobertura
 \subsection{Nulti}
 \label{subsec:res_nulti}
 
-En la parroquia Nulti, el modelo final recomienda tres sitios para Claro y dos para CNT y Tigo, los cuales se presentan en la Tabla~\ref{tab:res_sitios_nulti} junto con los sitios de parroquias vecinas. El sitio de Chocarsi es compartido por las tres operadoras, ya que las tres recibieron la misma celda, mientras que los sitios de CNT y Tigo en Allpayacu se encuentran a 100~m entre sí, en celdas distintas, por lo que no se consideran compartidos.
+% [Rev. 20-dic, obs. 12] ANTES: ...en Allpayacu se encuentran a 100~m entre sí, en celdas distintas, por lo que no se consideran compartidos. (la última línea quedaba tras la Figura 5.5)
+% [Rev. 20-dic, obs. 12] DESPUÉS: ...en Allpayacu, a 100~m entre sí, ocupan celdas distintas y no se consideran compartidos. (se acortó para que termine en la página previa)
+En la parroquia Nulti, el modelo final recomienda tres sitios para Claro y dos para CNT y Tigo, los cuales se presentan en la Tabla~\ref{tab:res_sitios_nulti} junto con los sitios de parroquias vecinas. El sitio de Chocarsi es compartido por las tres operadoras, ya que las tres recibieron la misma celda, mientras que los sitios de CNT y Tigo en Allpayacu, a 100~m entre sí, ocupan celdas distintas y no se consideran compartidos.
 
 \begin{table}[!htb]
     \centering
@@ -329,6 +339,8 @@ En la parroquia Nulti, el modelo final recomienda tres sitios para Claro y dos p
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] Tras los cambios, este párrafo quedaba partido por la Figura 5.5; con \needspace pasa entero después de la figura.
+\needspace{5\baselineskip}
 En Nulti, el aporte de los sitios vecinos es desigual, ya que el sitio de Claro en Huairaloma, en la parroquia Llacao, cubre por sí solo 8.1~km$^2$ de la parroquia, mientras que los sitios de Betania, en Paccha, cubren menos de 0.3~km$^2$, ya que el relieve los separa de Nulti.
 
 La Tabla~\ref{tab:res_cobertura_nulti} resume la cobertura simulada de cada operadora. Claro cubre el 66.6~\% de la parroquia, Tigo el 63.0~\% y CNT el 53.2~\%, aunque el área con nivel medio o mejor es mayor en Tigo, con 48.8~\%, que en Claro y CNT, con 23.8 y 26.4~\%, respectivamente.
@@ -352,6 +364,8 @@ La Tabla~\ref{tab:res_cobertura_nulti} resume la cobertura simulada de cada oper
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, obs. 13] El párrafo empezaba al pie de la página; con \needspace pasa entero a la página siguiente, luego de la Tabla 5.12.
+\needspace{6\baselineskip}
 La Figura~\ref{fig:res_nulti} muestra que, a diferencia de Paccha, los sitios recomendados se reparten a lo largo de la parroquia, desde el oeste hasta el este, por lo que la cobertura se extiende por la mayor parte de su territorio. Sin embargo, en Claro predomina el nivel bajo, mientras que en Tigo predomina el nivel medio, con nivel alto alrededor del sitio de Allpayacu.
 
 \begin{figure}[!htb]
@@ -381,6 +395,8 @@ La Figura~\ref{fig:res_desplazamiento_caida} muestra que la coincidencia disminu
     \label{fig:res_desplazamiento_caida}
 \end{figure}
 
+% [Rev. 20-dic, obs. 14] El tutor marcó "página anterior" en "del desplazamiento. A": el párrafo quedaba partido por la Figura 5.7. Como no cabe entero en la página previa, con \needspace pasa entero después de la figura. Confirmar con el tutor.
+\needspace{6\baselineskip}
 Además, a una misma distancia, el resultado depende en gran medida de la dirección del desplazamiento. A 300~m, la coincidencia va de 6 a 80~\% según el sitio y la dirección, ya que cada sitio pierde más cobertura hacia donde el terreno desciende o se cierra a su alrededor. La Figura~\ref{fig:res_desplazamiento_14157} ilustra este efecto con el sitio 14157, desplazado en la dirección más desfavorable de cada distancia. A 60 y 100~m, su cobertura conserva la forma y pierde solo algunas zonas, mientras que a 300~m el sitio desciende de la loma y su cobertura en la parroquia desaparece.
 
 \begin{figure}[!htb]
@@ -390,7 +406,9 @@ Además, a una misma distancia, el resultado depende en gran medida de la direcc
     \label{fig:res_desplazamiento_14157}
 \end{figure}
 
-En consecuencia, la práctica habitual se confirma con una condición. Con la mediana de las 12 direcciones, cinco de los siete sitios conservan su cobertura hasta 60~m o más, mientras que los sitios 17999 y 15785, ubicados en zonas bajas del terreno, solo la conservan hasta 30~m, y con la dirección más desfavorable ningún sitio la conserva más allá de 60~m. Por tanto, un desplazamiento de hasta 60~m no requiere una nueva simulación siempre que no descienda la antena por una ladera ni la ubique detrás de un obstáculo respecto de la zona a ser cubierta, mientras que desde 100~m es necesario volver a simular el sitio. Es importante indicar que el \gls{ITM} no considera edificaciones ni vegetación, por lo que un obstáculo cercano podría modificar la cobertura con desplazamientos menores.
+% [Rev. 20-dic, diagramación] ANTES: Es importante indicar que el ITM no considera edificaciones ni vegetación, por lo que un obstáculo cercano podría modificar la cobertura con desplazamientos menores. (tras los cambios, la última línea quedaba sola después de la Figura 5.8)
+% [Rev. 20-dic, diagramación] DESPUÉS: Además, el ITM no considera edificaciones ni vegetación, que podrían alterarla con desplazamientos menores.
+En consecuencia, la práctica habitual se confirma con una condición. Con la mediana de las 12 direcciones, cinco de los siete sitios conservan su cobertura hasta 60~m o más, mientras que los sitios 17999 y 15785, ubicados en zonas bajas del terreno, solo la conservan hasta 30~m, y con la dirección más desfavorable ningún sitio la conserva más allá de 60~m. Por tanto, un desplazamiento de hasta 60~m no requiere una nueva simulación siempre que no descienda la antena por una ladera ni la ubique detrás de un obstáculo respecto de la zona a ser cubierta, mientras que desde 100~m es necesario volver a simular el sitio. Además, el \gls{ITM} no considera edificaciones ni vegetación, que podrían alterarla con desplazamientos menores.
 
 Esta prueba se repitió con los tres sitios de Paccha cuyo terreno queda fuera del rango de los siete sitios de la parroquia El Valle (Tabla~\ref{tab:res_sitios_paccha}). Se trata del sitio de Reina del Cisne, en una ladera más empinada, del de Naranjos, en un fondo de valle más hundido que el del sitio 17999, y del de Higospamba, el más empinado de los tres, con una pendiente media de 17.8°, frente a un máximo de 13.6° en la parroquia El Valle. Los tres se simularon con la misma antena de Claro, de modo que solo cambiara el terreno.
 
