@@ -1,6 +1,7 @@
 # Desarrollo de un modelo predictivo basado en inteligencia artificial para recomendar ubicaciones de nuevas estaciones base en zonas con deficiencia de cobertura 4G (LTE)
 
 **Universidad de Cuenca** — Facultad de Ingeniería
+
 **Carrera de Ingeniería en Telecomunicaciones**
 
 Trabajo de Integración Curricular previo a la obtención del título de **Ingeniero en Telecomunicaciones**.
@@ -13,6 +14,7 @@ Trabajo de Integración Curricular previo a la obtención del título de **Ingen
 - **Tyrone Miguel Novillo Bravo**
 
 **Director:** Santiago Renán González Martínez — Universidad de Cuenca
+
 **Cotutor institucional:** Esteban Andrade — Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL)
 
 Cuenca, Ecuador — 2026
@@ -65,14 +67,38 @@ Está hecha con Flask + Gunicorn y se despliega con Docker en Dokploy cada vez q
 
 | Carpeta | Contenido |
 |---|---|
-| `Metodologia/` | Datos de entrada (radiobases, cobertura, población, puntos de interés, topografía, zona de estudio) y el [`pipeline/`](Metodologia/pipeline/README.md) del modelo, organizado por sesiones de trabajo. |
-| `Analisis de Resultados/` | Simulación de cobertura con ITM por operadora, calibración con la cobertura declarada y comparación antes/después de los sitios recomendados. |
-| `AnalisisResultados/` | Versión anterior del análisis de cobertura (red completa y 850 MHz). |
-| `cobertura-azuay/` | Aplicación web de resultados ([tesisucuenca.com](https://tesisucuenca.com)). |
-| `Estado del arte/` | Material bibliográfico de referencia. |
+| [`Metodologia/`](Metodologia) | Datos de entrada, conjunto de datos y modelo de recomendación. |
+| [`Analisis de Resultados/`](<Analisis de Resultados/README.md>) | Simulación de cobertura con ITM y evaluación de los sitios recomendados. |
+| [`cobertura-azuay/`](cobertura-azuay/README.md) | Aplicación web de resultados ([tesisucuenca.com](https://tesisucuenca.com)). |
+| [`Memoria/`](Memoria) | Memoria del trabajo en LaTeX: archivo principal `TFG.tex`, capítulos en `sections/`, figuras en `fig/` y bibliografía en `referencias.bib`. |
+| [`Estado del arte/`](<Estado del arte>) | Artículos consultados para el estado del arte. |
 
-Los datos geográficos pesados (shapefiles de cobertura, DEM y entornos virtuales de Python) **no
-se versionan** (ver `.gitignore`).
+### `Metodologia/`
+
+| Carpeta | Contenido |
+|---|---|
+| `Ubicaciones de Radiobase/` | Reportes de radiobases de las tres operadoras. |
+| `Poblacion Periurbana/` | Población por barrio o comunidad de las parroquias periurbanas. |
+| `Puntos de Interes/` | Escuelas, centros de salud y otros puntos de interés. |
+| `Topografia Periurbana/` | Relieve, curvas de nivel, hidrografía y límites parroquiales. |
+| `Zona de Estudio/` | Delimitación de la zona de estudio. |
+| `Dataset/` | Conjunto de datos de entrada del modelo, en celdas de 100 m. |
+| [`pipeline/`](Metodologia/pipeline/README.md) | Preparación de los datos y modelo Random Forest, organizado por sesiones de trabajo. |
+| `RadioMobile/` | Simulaciones de cobertura en Radio Mobile para la parroquia El Valle. |
+
+### `Analisis de Resultados/`
+
+| Carpeta | Contenido |
+|---|---|
+| `Operadoras/` | Comparación de la cobertura simulada con la declarada, y antes y después de los sitios recomendados, para Claro, CNT y Movistar (Tigo). |
+| `Periurbanas/` | Cobertura de los sitios recomendados en Paccha y Nulti. |
+| `Filtro_por_parroquia/` | Cobertura de los sitios que resultan del filtro por parroquia. |
+| `Comparticion/` | Uso de estructuras existentes de otras operadoras en lugar de sitios nuevos. |
+| `radios/` | Prueba de cuánto se puede desplazar un sitio sin alterar la cobertura. |
+| `herramienta_itm/`, `scripts/`, `datos/` | Herramienta de simulación ITM, funciones comunes y grilla de evaluación. |
+
+Los mapas de cobertura originales, los DEM de Radio Mobile y los entornos virtuales de Python **no se
+versionan** (ver `.gitignore`).
 
 ## Reproducir el modelo
 
