@@ -66,11 +66,10 @@ Está hecha con Flask + Gunicorn y se despliega con Docker en Dokploy cada vez q
 | Carpeta | Contenido |
 |---|---|
 | `Metodologia/` | Datos de entrada (radiobases, cobertura, población, puntos de interés, topografía, zona de estudio) y el [`pipeline/`](Metodologia/pipeline/README.md) del modelo, organizado por sesiones de trabajo. |
-| `Analisis_de_Resultados/` | Simulación de cobertura con ITM por operadora, calibración con la cobertura declarada y comparación antes/después de los sitios recomendados. |
+| `Analisis de Resultados/` | Simulación de cobertura con ITM por operadora, calibración con la cobertura declarada y comparación antes/después de los sitios recomendados. |
 | `AnalisisResultados/` | Versión anterior del análisis de cobertura (red completa y 850 MHz). |
 | `cobertura-azuay/` | Aplicación web de resultados ([tesisucuenca.com](https://tesisucuenca.com)). |
-| `Marco teorico/`, `Estado del arte/` | Material bibliográfico de referencia. |
-| `Documentos/` | Documentación administrativa del trabajo (denuncia del tema y diagramas). |
+| `Estado del arte/` | Material bibliográfico de referencia. |
 
 Los datos geográficos pesados (shapefiles de cobertura, DEM y entornos virtuales de Python) **no
 se versionan** (ver `.gitignore`).

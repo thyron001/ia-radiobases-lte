@@ -35,3 +35,11 @@ Memoria/TFG.tex
 /Metodologia/pipeline/.venv
 /Papelera de reciclaje/Conductividad del suelo
 /Metodologia/RadioMobile/dem/
+
+# Material local que no se publica en el repositorio
+/.claude/
+/Documentos/
+/Marco teorico/
+/Papelera de reciclaje/
+/Memoria.md
+/skill-redaccion-memoria.txt
