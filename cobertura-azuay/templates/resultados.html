@@ -46,13 +46,102 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 .tile:nth-child(2n):hover{transform:translateY(-7px) rotate(.7deg) scale(1.025)}.tile:hover img{transform:scale(1.13);filter:brightness(1.06)}
 .btn{transition:transform .45s cubic-bezier(.2,.8,.2,1.15),box-shadow .35s,background-color .5s,color .5s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(10,27,51,.5)}
 .rng{width:100%;accent-color:var(--acc)}
-.scr{scrollbar-width:thin;overscroll-behavior:contain}
+.scr{scrollbar-width:thin;overscroll-behavior:contain}.scr>*{flex-shrink:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <link rel="stylesheet" href="/static/visor/visor.css?v=e70f776c">
 </head>
 <body>
+<!-- Loader «Celdas»: el logo se arma con celdas según lo que ya cargó el mapa y luego la pantalla se deshace en cuadros -->
+<style>
+#carga{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#FAF8F5}
+#carga.sale{background:none;pointer-events:none}
+#carga .logo{width:min(600px,72vw);height:auto;overflow:visible;transition:opacity .3s}
+#carga .celdas path{opacity:0;fill:#BFE0FF;transition:opacity .12s linear,fill .5s .08s linear}
+#carga .celdas path.on{opacity:1;fill:#002856}
+#carga .celdas,#carga .nitido{transition:opacity .35s linear}
+#carga .nitido{opacity:0;fill:#002856}
+#carga.lista .celdas{opacity:0}
+#carga.lista .nitido{opacity:1}
+#carga.sale .logo{opacity:0}
+#carga .cuadros{position:absolute;inset:0;width:100%;height:100%;fill:#FAF8F5}
+#carga .cuadros path{transition:opacity .12s linear}
+#carga.sale .cuadros path{opacity:0}
+</style>
+<noscript><style>#carga{display:none}</style></noscript>
+<div id="carga" role="status" aria-label="Cargando el mapa"><svg class="logo" aria-hidden="true" viewBox="0 0 600 114"><g class="celdas"></g><g class="nitido"><path d="M0.5 2.3L26.5 2.1L27.8 2.5L28.2 79.5L29.4 83.5L31.3 86.5L32.5 87.6L36.5 89.7L40.5 90.2L46.5 89.8L51.5 87.7L54.8 84.5L56.6 79.5L57.1 2.5L58.5 2.2L82.5 2.1L83.0 2.5L83.3 74.5L82.7 83.5L80.8 92.5L78.6 97.5L74.5 103.0L68.5 107.7L64.5 109.8L59.5 111.6L49.5 113.7L39.5 114.0L32.5 113.6L23.5 111.6L16.5 108.5L11.1 104.5L8.2 101.5L5.2 97.5L2.2 90.5L1.3 86.5L0.2 77.5L0.1 3.5Z"/><path d="M136.5 0.3L146.5 0.2L153.5 1.4L161.5 4.1L165.5 6.2L168.8 8.5L168.7 9.5L160.5 20.6L152.5 16.4L148.5 15.1L144.5 14.6L140.5 14.5L136.5 15.0L130.5 17.2L125.5 20.9L122.2 24.5L120.2 27.5L117.4 33.5L115.3 41.5L114.2 50.5L114.2 63.5L115.2 72.5L118.1 82.5L120.3 86.5L122.5 89.3L127.5 93.8L130.5 95.5L136.5 97.7L143.5 98.4L150.5 97.8L156.5 95.8L162.5 92.2L171.0 103.5L170.5 104.8L161.5 109.9L155.5 111.8L150.5 112.8L140.5 113.4L132.5 112.8L127.5 111.7L119.5 108.7L113.0 104.5L109.5 101.4L105.2 96.5L100.4 88.5L98.2 83.5L96.3 77.5L94.4 66.5L94.2 53.5L95.3 43.5L98.2 32.5L100.3 27.5L103.1 22.5L110.2 13.5L116.5 8.2L125.5 3.2L131.5 1.2Z"/><path d="M180.5 2.1L197.5 2.1L198.2 2.5L198.5 3.5L198.5 76.5L199.2 84.5L201.1 90.5L202.5 92.5L204.6 94.5L206.5 95.7L209.5 96.8L217.5 97.9L225.5 96.8L229.5 94.9L233.9 90.5L235.6 87.5L236.8 83.5L237.6 76.5L237.6 3.5L237.9 2.5L238.5 2.1L254.5 2.1L255.2 2.5L255.5 3.5L255.4 82.5L255.0 87.5L252.8 95.5L249.8 100.5L245.5 105.0L241.5 107.9L235.5 110.8L227.5 112.8L218.5 113.4L207.5 112.8L198.5 110.7L192.5 107.9L188.3 104.5L184.3 99.5L181.2 92.5L180.3 88.5L179.9 84.5L179.8 3.5Z"/><path d="M268.8 2.5L269.5 2.1L327.5 2.1L328.6 2.5L327.1 17.5L326.5 18.0L287.5 18.2L287.1 19.5L287.1 46.5L287.5 47.1L318.5 47.3L319.0 48.5L319.0 61.5L318.5 62.1L288.5 62.2L287.3 62.5L287.1 95.5L288.5 96.1L328.5 96.3L328.8 97.5L328.8 110.5L328.5 111.6L269.5 111.9L268.8 111.5L268.5 110.5L268.5 3.5Z"/><path d="M340.5 2.2L364.5 2.7L374.8 22.5L385.8 45.5L391.7 59.5L396.5 73.4L397.1 71.5L397.2 2.5L398.5 2.1L413.5 2.1L414.0 2.5L414.2 110.5L413.5 111.9L398.5 111.9L397.5 111.5L358.9 31.5L357.5 29.4L357.2 30.5L357.7 46.5L357.7 110.5L357.3 111.5L356.5 111.9L340.5 111.8L340.0 111.5L339.8 3.5Z"/><path d="M466.5 0.3L476.5 0.1L483.5 1.3L491.5 4.1L495.5 6.1L499.0 8.5L498.9 9.5L490.5 20.6L482.5 16.3L479.5 15.3L474.5 14.5L470.5 14.5L466.5 15.0L460.5 17.4L457.5 19.3L454.5 22.0L450.4 27.5L447.2 34.5L445.3 42.5L444.3 53.5L444.3 60.5L445.2 71.5L446.3 76.5L448.3 82.5L451.2 87.5L453.5 90.2L457.5 93.7L463.5 96.8L467.5 97.9L473.5 98.4L480.5 97.8L484.5 96.8L488.5 94.9L492.5 92.2L493.5 92.9L501.1 103.5L501.0 104.5L494.5 108.6L489.5 110.7L480.5 112.8L470.5 113.4L462.5 112.8L458.5 111.9L451.5 109.5L443.5 104.8L436.1 97.5L432.1 91.5L429.2 85.5L427.4 80.5L425.1 70.5L424.2 57.5L425.1 45.5L427.4 35.5L429.2 30.5L432.1 24.5L435.4 19.5L441.6 12.5L446.5 8.4L451.5 5.2L455.5 3.3L461.5 1.3Z"/><path d="M543.8 2.5L544.5 2.1L563.5 2.1L564.9 2.5L594.7 95.5L599.5 111.6L580.5 111.9L579.8 111.5L579.1 110.5L570.9 84.5L569.5 84.1L535.5 84.2L526.5 111.5L525.5 111.9L509.5 111.9L508.2 111.5L508.2 110.5L543.1 3.5ZM553.5 21.5L544.8 52.5L540.2 66.5L540.5 67.8L565.5 67.9L566.6 67.5L554.7 24.5Z"/></g></svg></div>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg", caja = document.getElementById("carga"), G = 22;
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Logo en una malla de 75 x 15 celdas; cada fila va en hexadecimal
+  var FILAS = "70e0f8c19fce183c070 78e1fdc19fde18fe070 78e381c1981f19c00f0 78e301c1981f19800f8 78e701c1981f9b800d8 78e601c1981d9b80198 78e601c19f9ddb8019c 78e601c19f9cdb8018c 78e601c1981cfb803fc 78e701c1981c7b803fe 78e701c1981c79803fe 7fe380c3981c79c0706 3fe1fcff1fdc38fe607 1f80fc7e1fdc387e607 0700301800000018000".split(" ");
+  var trazar = function (padre, grupos) {
+    return grupos.map(function (d) {
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d); padre.appendChild(p); return p;
+    });
+  };
+  var vacios = function (n) { return Array.apply(null, Array(n)).map(function () { return ""; }); };
+  var gs = vacios(G);
+  FILAS.forEach(function (f, y) {
+    var b = f.split("").map(function (c) { return ("000" + parseInt(c, 16).toString(2)).slice(-4); }).join("").slice(-75);
+    for (var x = 0; x < 75; x++) if (b[x] === "1")
+      gs[Math.min(G - 1, Math.floor((x / 75 * 0.55 + Math.random() * 0.45) * G))] += "M" + (x * 8 + 0.5) + " " + (y * 8 + 0.5) + "h7v7h-7z";
+  });
+  var celdas = trazar(caja.querySelector(".celdas"), gs);
+  if (quieto) caja.classList.add("lista");
+
+  // Avance real: página armada (Vue) + imágenes del mapa; el satélite pesa más que el resto
+  var app = null, avance = function () {
+    app = app || document.getElementById("app");
+    if (!app || !app.firstElementChild) return document.readyState === "loading" ? 0.05 : 0.12;
+    var listo = 0, total = 0;
+    app.querySelectorAll("img").forEach(function (i) {
+      var peso = /satelite/.test(i.src) ? 8 : 1;
+      total += peso; if (i.complete) listo += peso;
+    });
+    return total ? 0.2 + 0.8 * listo / total : 1;
+  };
+  // Tiempo mínimo para que la animación se lea; más corto si ya se vio en esta visita
+  var visto = false;
+  try { visto = sessionStorage.getItem("carga") === "1"; sessionStorage.setItem("carga", "1"); } catch (e) {}
+  var MIN = quieto ? 0 : visto ? 900 : 1900, MAX = 15000;
+  var t0 = performance.now(), antes = t0, p = 0;
+
+  var paso = function () {
+    var t = performance.now();
+    var real = t - t0 > MAX ? 1 : avance();
+    // Mientras espera a la red sigue sumando celdas despacio, sin llegar al final
+    var meta = real >= 1 ? 1 : Math.min(0.94, real + 0.25 * (1 - Math.exp(-(t - t0) / 5000)));
+    p = MIN ? Math.min(Math.max(p, meta), p + Math.max(0, t - antes) / MIN) : meta;
+    antes = t;
+    celdas.forEach(function (c, k) { if (p >= (k + 1) / G - 1e-6) c.classList.add("on"); });
+    if (p < 1) return setTimeout(paso, 30);   // no requestAnimationFrame: se detiene en pestañas de fondo
+    if (quieto) return caja.remove();
+    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 500); }, 300);
+  };
+
+  var salir = function () {
+    var T = 16, L = Math.max(56, Math.round(innerWidth / 16)), nx = Math.ceil(innerWidth / L), ny = Math.ceil(innerHeight / L);
+    var ts = vacios(T), R = Math.hypot(nx / 2, ny / 2);
+    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var r = Math.hypot(i + 0.5 - nx / 2, j + 0.5 - ny / 2) / R;
+      ts[Math.min(T - 1, Math.floor((r * 0.6 + Math.random() * 0.4) * T))] += "M" + i * L + " " + j * L + "h" + (L + 0.6) + "v" + (L + 0.6) + "h-" + (L + 0.6) + "z";
+    }
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("class", "cuadros"); s.setAttribute("aria-hidden", "true");
+    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 42 + "ms"; });
+    caja.insertBefore(s, caja.firstChild);
+    caja.querySelector(".logo").style.position = "relative";
+    s.getBoundingClientRect();
+    caja.classList.add("sale");
+    setTimeout(function () { caja.remove(); }, T * 42 + 250);
+  };
+  paso();
+})();
+</script>
 <div id="app"></div>
 <script type="text/x-template" id="tpl">
 <div class="tc" :style="`width: 1440px; height: 2280px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; ${vars}`">
@@ -170,7 +259,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 <template v-for="k in (s.kv)"><div class="tc" :style="`display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; background: var(--solid); ${k.span}`"><span style="font-size: 12px; color: var(--mute)">{{ k.k }}</span><b style="font-size: 15px; font-weight: 600">{{ k.v }}</b></div></template>
 </div>
 </div></template>
-<template v-if="s.isRec"><div style="padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+<template v-if="s.isRec"><div class="scr" style="flex: 1; min-height: 0; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
 <div style="display: flex; align-items: flex-end; gap: 12px"><b style="flex: none; white-space: nowrap; font-family: Outfit, sans-serif; font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--acc)">{{ s.pctTxt }}</b><span style="font-size: 13px; line-height: 1.3; color: var(--mute); padding-bottom: 4px">idoneidad del sitio<br>{{ s.topTxt }}</span></div>
 <div class="tc" style="height: 6px; border-radius: 99px; background: var(--line)"><div :style="`height: 100%; border-radius: 99px; background: var(--acc); width: ${s.barW}`"></div></div>
 <div class="tc" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 14px; overflow: hidden; background: var(--line); border: 1px solid var(--line)">

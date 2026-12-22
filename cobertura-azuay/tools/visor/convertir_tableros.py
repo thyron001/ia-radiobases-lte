@@ -16,6 +16,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[2]
 TPL = APP / "templates"
 EST = APP / "static" / "visor"
+LOADER = Path(__file__).with_name("loader.html")   # pantalla de carga «Celdas»
 
 # /_blob/<id> del lienzo -> nombre del archivo local
 BLOBS = {
@@ -159,7 +160,7 @@ def convertir(src, nombre, titulo, nav):
 <link rel="stylesheet" href="/static/visor/visor.css?v={ver("visor.css")}">
 </head>
 <body>
-<div id="app"></div>
+{LOADER.read_text(encoding="utf-8")}<div id="app"></div>
 <script type="text/x-template" id="tpl">{plantilla}</script>
 <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="/static/visor/dc.js?v={ver("dc.js")}"></script>

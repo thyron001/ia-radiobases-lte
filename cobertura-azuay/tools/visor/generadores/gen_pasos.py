@@ -210,7 +210,7 @@ a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
 .tile:nth-child(2n):hover{{transform:translateY(-7px) rotate(.7deg) scale(1.025)}}.tile:hover img{{transform:scale(1.13);filter:brightness(1.06)}}
 .btn{{transition:transform .45s cubic-bezier(.2,.8,.2,1.15),box-shadow .35s,background-color .5s,color .5s}}.btn:hover{{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(10,27,51,.5)}}
 .rng{{width:100%;accent-color:var(--acc)}}
-.scr{{scrollbar-width:thin;overscroll-behavior:contain}}
+.scr{{scrollbar-width:thin;overscroll-behavior:contain}}.scr>*{{flex-shrink:0}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}}}
 </style>"""
 
@@ -377,7 +377,7 @@ html = f"""<!doctype html>
 <sc-for list="{{{{ s.kv }}}}" as="k" hint-placeholder-count="8"><div class="tc" style="display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; background: var(--solid); {{{{ k.span }}}}"><span style="font-size: 12px; color: var(--mute)">{{{{ k.k }}}}</span><b style="font-size: 15px; font-weight: 600">{{{{ k.v }}}}</b></div></sc-for>
 </div>
 </div></sc-if>
-<sc-if value="{{{{ s.isRec }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{{{ s.isRec }}}}" hint-placeholder-val="{{{{ true }}}}"><div class="scr" style="flex: 1; min-height: 0; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
 <div style="display: flex; align-items: flex-end; gap: 12px"><b style="flex: none; white-space: nowrap; font-family: Outfit, sans-serif; font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--acc)">{{{{ s.pctTxt }}}}</b><span style="font-size: 13px; line-height: 1.3; color: var(--mute); padding-bottom: 4px">idoneidad del sitio<br>{{{{ s.topTxt }}}}</span></div>
 <div class="tc" style="height: 6px; border-radius: 99px; background: var(--line)"><div style="height: 100%; border-radius: 99px; background: var(--acc); width: {{{{ s.barW }}}}"></div></div>
 <div class="tc" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 14px; overflow: hidden; background: var(--line); border: 1px solid var(--line)">
