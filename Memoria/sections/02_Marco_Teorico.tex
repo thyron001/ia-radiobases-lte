@@ -26,16 +26,20 @@ En un escenario móvil real, la señal llega al receptor a través de varios cam
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.85\textwidth]{fig/mecanismos_propagacion_generado.png}
-    \caption{Mecanismos de propagación en un escenario móvil típico. Fuente: elaboración propia, con base en \cite{desilva2011}.}
+    \caption[{Mecanismos de propagación en un escenario móvil típico.}]{Mecanismos de propagación en un escenario móvil típico. Fuente: elaboración propia, con base en \cite{desilva2011}.}
     \label{fig:mecanismos}
 \end{figure}
 
-La existencia de una trayectoria directa define dos condiciones de propagación. Cuando las antenas se ven entre sí, el enlace opera en condición de \gls{LOS}. Cuando un obstáculo bloquea esa trayectoria, el enlace opera en condición \gls{NLOS} \cite{rappaport1996}. La visibilidad radioeléctrica es más exigente que la visual. Alrededor de la trayectoria directa se forma un volumen elipsoidal, conocido como primera zona de Fresnel, que concentra la mayor parte de la energía. La Figura~\ref{fig:fresnel} ilustra las tres primeras zonas de Fresnel alrededor del trayecto de \gls{LOS} entre dos antenas. Si un obstáculo invade la primera zona, aparecen pérdidas adicionales aunque exista visibilidad óptica. Como criterio práctico, se recomienda mantener despejado al menos el 60~\% del radio de esta zona \cite{rappaport1996, hernando1997}. En territorios con relieve irregular, como los valles interandinos, el terreno invade con frecuencia la primera zona de Fresnel. En estos casos, la difracción se convierte en el mecanismo dominante y el perfil del terreno pasa a ser el factor que decide la cobertura \cite{hernando1997}.
+% [Rev. 20-dic, diagramación] ANTES: La Figura 2.2 ilustra las tres primeras zonas de Fresnel alrededor del trayecto de LOS entre dos antenas. ... al menos el 60 % del radio de esta zona [6,7]. En territorios... (un solo párrafo, partido por la Figura 2.1)
+% [Rev. 20-dic, diagramación] DESPUÉS: "se forma un elipsoide, la primera zona de Fresnel" (antes "un volumen elipsoidal, conocido como primera zona de Fresnel"), frase de la figura acortada, "60 % de su radio" y el párrafo dividido en dos desde "En territorios con relieve irregular".
+La existencia de una trayectoria directa define dos condiciones de propagación. Cuando las antenas se ven entre sí, el enlace opera en condición de \gls{LOS}. Cuando un obstáculo bloquea esa trayectoria, el enlace opera en condición \gls{NLOS} \cite{rappaport1996}. La visibilidad radioeléctrica es más exigente que la visual. Alrededor de la trayectoria directa se forma un elipsoide, la primera zona de Fresnel, que concentra la mayor parte de la energía. La Figura~\ref{fig:fresnel} ilustra las tres primeras zonas de Fresnel. Si un obstáculo invade la primera zona, aparecen pérdidas adicionales aunque exista visibilidad óptica. Como criterio práctico, se recomienda mantener despejado al menos el 60~\% de su radio \cite{rappaport1996, hernando1997}.
+
+En territorios con relieve irregular, como los valles interandinos, el terreno invade con frecuencia la primera zona de Fresnel. En estos casos, la difracción se convierte en el mecanismo dominante y el perfil del terreno pasa a ser el factor que decide la cobertura \cite{hernando1997}.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.7\textwidth]{fig/fresnel_regenerado.png}
-    \caption{Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente: elaboración propia, con base en \cite{plockelman2025}.}
+    \caption[{Zonas de Fresnel alrededor del trayecto directo entre dos antenas.}]{Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente: elaboración propia, con base en \cite{plockelman2025}.}
     \label{fig:fresnel}
 \end{figure}
 
@@ -67,7 +71,7 @@ La potencia recibida en un canal móvil varía en tres escalas distintas \cite{r
         \draw[black!55, thin] (7.1,3.65) -- (7.75,3.65);
         \node[anchor=west, font=\footnotesize, align=left] at (7.85,3.65) {Desvanecimiento de pequeña\\escala (variación rápida)};
     \end{tikzpicture}
-    \caption{Variación de la potencia recibida en función de la distancia. Fuente: elaboración propia, con base en \cite{rappaport1996}.}
+    \caption[{Variación de la potencia recibida en función de la distancia.}]{Variación de la potencia recibida en función de la distancia. Fuente: elaboración propia, con base en \cite{rappaport1996}.}
     \label{fig:variaciones}
 \end{figure}
 
@@ -80,7 +84,7 @@ donde $\overline{L}(d)$ es la pérdida media a la distancia $d$, $d_0$ es una di
 
 \begin{table}[H]
     \centering
-    \caption{Valores típicos del exponente de pérdida de trayectoria según el entorno. Fuente: adaptada de \cite{rappaport1996}.}
+    \caption[{Valores típicos del exponente de pérdida de trayectoria según el entorno.}]{Valores típicos del exponente de pérdida de trayectoria según el entorno. Fuente: adaptada de \cite{rappaport1996}.}
     \label{tab:exponentes}
     \begin{tabular}{lc}
         \toprule
@@ -120,7 +124,7 @@ La frecuencia influye de dos maneras. Por un lado, la pérdida básica crece con
         \includegraphics[width=0.45\textwidth]{fig/cobertura_conecel_cuenca_4g.png}%
         \label{fig:cobertura_conecel_4g}%
     }
-    \caption{Comparación de los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca, clasificados por niveles. (a) Cobertura 2G. (b) Cobertura 3G. (c) Cobertura 4G (LTE). Fuente: elaboración propia a partir de datos de ARCOTEL.}
+    \caption[{Comparación de los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca, clasificados por niveles.}]{Comparación de los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca, clasificados por niveles. (a) Cobertura 2G. (b) Cobertura 3G. (c) Cobertura 4G (LTE). Fuente: elaboración propia a partir de datos de ARCOTEL.}
     \label{fig:cobertura_conecel}
 \end{figure}
 
@@ -133,6 +137,8 @@ Por último, el suelo participa de forma directa en la propagación. Una parte d
 
 El nivel de señal se expresa en dBm, es decir, en decibelios con referencia a un milivatio. Esta escala logarítmica facilita el manejo del amplio rango de potencias presente en un enlace móvil, desde vatios en el transmisor hasta valores cercanos a $10^{-12}$ vatios en el receptor \cite{hernando1997}.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
 El balance de enlace es la herramienta que relaciona la potencia transmitida con la potencia recibida. Parte de la \gls{PIRE}, que combina la potencia del transmisor con la ganancia de su antena, y descuenta las pérdidas del trayecto, como se muestra en la Ecuación~\eqref{eq:balance} \cite{hernando1997}:
 \begin{equation}
     P_{RX} = \mathrm{PIRE} - L_{b} + G_{RX}
@@ -144,7 +150,7 @@ Cada generación de telefonía móvil utiliza su propia métrica para medir el n
 
 \begin{table}[]
     \centering
-    \caption{Métricas de nivel de señal por generación de telefonía móvil. Fuente: elaboración propia, con base en \cite{hernando1997, tgpp36214}.}
+    \caption[{Métricas de nivel de señal por generación de telefonía móvil.}]{Métricas de nivel de señal por generación de telefonía móvil. Fuente: elaboración propia, con base en \cite{hernando1997, tgpp36214}.}
     \label{tab:metricas}
     \begin{tabular}{llp{6.8cm}}
         \toprule
@@ -270,10 +276,12 @@ Todo esto se complementa con el OMC (\textit{Operations and Maintenance Center})
         \draw[black!45, line width=0.6pt, dashed] (6.77,7.71) -- (11.71,7.71);
         \node[itf, anchor=west] at (11.85,7.71) {Q3};
     \end{tikzpicture}
-    \caption{Arquitectura de la red GSM con sus principales subsistemas e interfaces. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
+    \caption[{Arquitectura de la red GSM con sus principales subsistemas e interfaces.}]{Arquitectura de la red GSM con sus principales subsistemas e interfaces. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_gsm}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{10\baselineskip}
 Del lado del usuario se encuentra la MS (\textit{Mobile Station}), que es el teléfono junto con la tarjeta SIM (\textit{Subscriber Identity Module}). La SIM fue una de las grandes innovaciones de GSM, ya que separa la identidad del abonado del equipo físico: en ella se guardan la identidad del usuario, las claves de autenticación y datos como los contactos, lo que permite cambiar de teléfono simplemente moviendo la tarjeta \cite{redl1998gsm, mobilecomm}. En materia de seguridad, GSM introdujo mecanismos que los sistemas analógicos no tenían: la red autentica al usuario mediante un desafío criptográfico basado en la clave almacenada en la SIM y en el AuC, y además cifra la comunicación por la interfaz de radio, protegiendo la privacidad de las conversaciones y reduciendo drásticamente la clonación y el fraude \cite{redl1998gsm, mobilecomm}.
 
 Dos capacidades hicieron de GSM un sistema verdaderamente móvil a nivel internacional: el \textit{handover} y el \textit{roaming}. El \textit{handover} es el procedimiento por el cual una llamada en curso se transfiere de una celda a otra sin cortarse mientras el usuario se desplaza, y existen varios tipos dependiendo si el cambio ocurre entre BTS de una misma BSC, entre BSC distintas o incluso entre MSC diferentes. El \textit{roaming}, por su parte, permite que un abonado utilice su teléfono en redes de otros operadores o países gracias a la interacción entre el HLR de su red de origen y el VLR de la red visitada, siempre que existan acuerdos entre operadores \cite{mobilecomm, penttinen2015}.
@@ -356,11 +364,14 @@ En cuanto a la arquitectura, UMTS mantiene lo desarrollado en GSM pero renueva p
         \draw[enl] (12.02,4.45) -- (nube);
         \draw[enl] (12.02,0.80) -- (nube);
     \end{tikzpicture}
-    \caption{Arquitectura básica del sistema UMTS con las interfaces de la UTRAN. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
+    \caption[{Arquitectura básica del sistema UMTS con las interfaces de la UTRAN.}]{Arquitectura básica del sistema UMTS con las interfaces de la UTRAN. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_umts}
 \end{figure}
 
-En sus inicios, UMTS ofrecía velocidades de hasta 384~kbps, con la promesa teórica de llegar a 2~Mbps, lo que ya representaba un salto enorme frente a los aproximadamente 60~kbps reales de GPRS y los 220~kbps de EDGE \cite{penttinen2015, sauter2011gsm}. Sin embargo, las mejoras más importantes llegaron después, con la familia de tecnologías conocida como HSPA (\textit{High Speed Packet Access}). La primera fue HSDPA (\textit{High Speed Downlink Packet Access}), estandarizada en el \textit{Release} 5 en marzo de 2002, que mejoró drásticamente la descarga de datos gracias a tres ideas clave: mover el planificador de recursos desde el RNC hacia el \textit{Node B} para que las decisiones se tomen mucho más rápido, introducir retransmisiones rápidas HARQ directamente en la capa física, y usar la modulación 16QAM, que duplica los bits por símbolo frente a la modulación anterior. Con esto las velocidades pasaron de 1.8~Mbps iniciales a 3.6, 7.2 y más de 10~Mbps \cite{holma2006hspa}. Luego, el \textit{Release} 6, estandarizado en diciembre de 2004, trajo HSUPA (\textit{High Speed Uplink Packet Access}), que aplicó ideas similares al enlace de subida (HARQ rápido, planificación en el \textit{Node B} e intervalos de transmisión más cortos), alcanzando entre 1 y 4~Mbps \cite{holma2006hspa}. La evolución no se detuvo ahí: mejoras posteriores incorporaron la modulación 64QAM, las antenas MIMO (varias antenas transmitiendo en paralelo), la conectividad continua de paquetes y la agregación de varias portadoras, hasta el punto de que HSPA en su \textit{Release} 11 puede alcanzar teóricamente 336~Mbps combinando 8 portadoras con MIMO $4\times4$ \cite{penttinen2015, holma2006hspa}.
+En sus inicios, UMTS ofrecía velocidades de hasta 384~kbps, con la promesa teórica de llegar a 2~Mbps, lo que ya representaba un salto enorme frente a los aproximadamente 60~kbps reales de GPRS y los 220~kbps de EDGE \cite{penttinen2015, sauter2011gsm}.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después del flotante que la cortaba.
+Sin embargo, las mejoras más importantes llegaron después, con la familia de tecnologías conocida como HSPA (\textit{High Speed Packet Access}). La primera fue HSDPA (\textit{High Speed Downlink Packet Access}), estandarizada en el \textit{Release} 5 en marzo de 2002, que mejoró drásticamente la descarga de datos gracias a tres ideas clave: mover el planificador de recursos desde el RNC hacia el \textit{Node B} para que las decisiones se tomen mucho más rápido, introducir retransmisiones rápidas HARQ directamente en la capa física, y usar la modulación 16QAM, que duplica los bits por símbolo frente a la modulación anterior. Con esto las velocidades pasaron de 1.8~Mbps iniciales a 3.6, 7.2 y más de 10~Mbps \cite{holma2006hspa}. Luego, el \textit{Release} 6, estandarizado en diciembre de 2004, trajo HSUPA (\textit{High Speed Uplink Packet Access}), que aplicó ideas similares al enlace de subida (HARQ rápido, planificación en el \textit{Node B} e intervalos de transmisión más cortos), alcanzando entre 1 y 4~Mbps \cite{holma2006hspa}. La evolución no se detuvo ahí: mejoras posteriores incorporaron la modulación 64QAM, las antenas MIMO (varias antenas transmitiendo en paralelo), la conectividad continua de paquetes y la agregación de varias portadoras, hasta el punto de que HSPA en su \textit{Release} 11 puede alcanzar teóricamente 336~Mbps combinando 8 portadoras con MIMO $4\times4$ \cite{penttinen2015, holma2006hspa}.
 
 En conjunto, las mejoras de UMTS sobre 2G pueden resumirse en velocidades de datos decenas de veces mayores, una latencia mucho menor que la de GPRS y EDGE, la capacidad de cursar voz y datos simultáneamente, un uso más eficiente del espectro gracias a las portadoras anchas de 5~MHz, y una plataforma pensada desde el inicio para servicios multimedia como videollamadas y navegación web en el celular \cite{penttinen2015, sauter2011gsm}.
 
@@ -457,12 +468,19 @@ Como la voz ya no tiene una red de circuitos propia, las llamadas se cursan como
         \draw[enl] (7.91,6.72) -- (7.91,2.76) -- (7.30,1.81);
         \node[itf, anchor=west] at (8.03,3.53) {S4};
     \end{tikzpicture}
-    \caption{Elementos e interfaces del EPS y su interconexión con las redes de acceso 2G y 3G. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
+    \caption[{Elementos e interfaces del EPS y su interconexión con las redes de acceso 2G y 3G.}]{Elementos e interfaces del EPS y su interconexión con las redes de acceso 2G y 3G. Fuente: elaboración propia, con base en \cite{penttinen2015}.}
     \label{fig:arquitectura_lte}
 \end{figure}
 
-Las mejoras de LTE continuaron a través de los \textit{releases} del 3GPP. El \textit{Release} 9 añadió refinamientos como las celdas domésticas (\textit{Home eNodeB} o femtoceldas) y mejoras de \textit{beamforming}, mientras que el \textit{Release} 10 dio origen a LTE-Advanced, la versión que cumplió formalmente los requisitos de la cuarta generación según la UIT. LTE-Advanced introdujo la agregación de portadoras, que permite combinar varias portadoras hasta sumar 100~MHz de ancho de banda, elevó el MIMO hasta configuraciones de $8\times8$ en bajada y $4\times4$ en subida, e incorporó técnicas de coordinación entre celdas como CoMP y eICIC para reducir la interferencia en los bordes. Con ello, las velocidades objetivo superaron 1~Gbps de bajada y 500~Mbps de subida \cite{penttinen2015, sesia2011lte}. Otras capacidades notables son las funciones de configuración y optimización automáticas de la red (SON), que reducen los costos de operación al automatizar tareas que antes requerían intervención manual \cite{penttinen2015}.
+% [Rev. 20-dic, diagramación] ANTES: Otras capacidades notables son las funciones de configuración y optimización automáticas de la red (SON), que reducen los costos de operación al automatizar tareas que antes requerían intervención manual. (la última línea quedaba sola después de la Figura 2.7)
+% [Rev. 20-dic, diagramación] DESPUÉS: Además, las funciones de autoorganización de la red (SON) reducen los costos de operación al automatizar tareas que antes eran manuales.
+Las mejoras de LTE continuaron a través de los \textit{releases} del 3GPP. El \textit{Release} 9 añadió refinamientos como las celdas domésticas (\textit{Home eNodeB} o femtoceldas) y mejoras de \textit{beamforming}, mientras que el \textit{Release} 10 dio origen a LTE-Advanced, la versión que cumplió formalmente los requisitos de la cuarta generación según la UIT.
 
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después del flotante que la cortaba.
+LTE-Advanced introdujo la agregación de portadoras, que permite combinar varias portadoras hasta sumar 100~MHz de ancho de banda, elevó el MIMO hasta configuraciones de $8\times8$ en bajada y $4\times4$ en subida, e incorporó técnicas de coordinación entre celdas como CoMP y eICIC para reducir la interferencia en los bordes. Con ello, las velocidades objetivo superaron 1~Gbps de bajada y 500~Mbps de subida \cite{penttinen2015, sesia2011lte}. Además, las funciones de autoorganización de la red (SON) reducen los costos de operación al automatizar tareas que antes eran manuales \cite{penttinen2015}.
+
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 En resumen, frente a UMTS, las mejoras de LTE fueron evidentes: velocidades de decenas a cientos de veces mayores, latencias de unos pocos milisegundos, una red completamente IP con menos nodos y menor costo, anchos de banda flexibles que facilitan el despliegue en distintos espectros, y una plataforma que convirtió al teléfono en una verdadera terminal de banda ancha móvil \cite{sesia2011lte, penttinen2015}.
 
 Sin embargo, hacia mediados de la década de 2010 empezó a quedar claro que ni siquiera LTE-Advanced bastaría para las posteriores aplicaciones. El tráfico de datos móviles crecía de forma explosiva, y al mismo tiempo emergían necesidades muy distintas entre sí como el Internet de las cosas (IoT) con miles de millones de dispositivos sencillos y de bajo consumo, las aplicaciones críticas como los vehículos autónomos y la industria, que exigen latencias de apenas un milisegundo y confiabilidad extrema, y la demanda de velocidades de varios gigabits que obligaba a explorar frecuencias mucho más altas, como las ondas milimétricas, junto con celdas más densas y antenas masivas. 
@@ -541,7 +559,7 @@ Las primeras concesiones de telefonía móvil celular del país se otorgaron en 
         \node[hito=colestatal] at (6.46,0) {};
         \node[etq, anchor=south] at (6.46,0.18) {\textbf{2010}\\Fusión en CNT EP};
     \end{tikzpicture}
-    \caption{Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con sus cambios de propiedad y de marca. Fuente: elaboración propia, con base en \cite{estupinan2019, millicom2025}.}
+    \caption[{Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con sus cambios de propiedad y de marca.}]{Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con sus cambios de propiedad y de marca. Fuente: elaboración propia, con base en \cite{estupinan2019, millicom2025}.}
     \label{fig:linea_operadoras}
 \end{figure}
 
@@ -576,7 +594,7 @@ El cambio más reciente ocurrió en OTECEL. En octubre de 2025, Telefónica vend
         \draw[black!55, line width=0.9pt] (-0.14,0.44) -- (0.14,0.44);
         \draw[black!55, line width=0.9pt] (0,-0.44) circle (0.05);
     \end{tikzpicture}
-    \caption{Participación de mercado del servicio móvil avanzado por operadora, a febrero de 2026. Fuente: elaboración propia, con base en \cite{arcotel2026}.}
+    \caption[{Participación de mercado del servicio móvil avanzado por operadora, a febrero de 2026.}]{Participación de mercado del servicio móvil avanzado por operadora, a febrero de 2026. Fuente: elaboración propia, con base en \cite{arcotel2026}.}
     \label{fig:participacion_sma}
 \end{figure}
 
@@ -641,7 +659,7 @@ Esa infraestructura de las primeras generaciones sigue en servicio. Al cierre de
         \node[font=\scriptsize] at (6.1,-0.35) {4G};
         \node[font=\scriptsize] at (8.6,-0.35) {5G};
     \end{tikzpicture}
-    \caption{Radiobases instaladas por tecnología y por operadora, a diciembre de 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
+    \caption[{Radiobases instaladas por tecnología y por operadora, a diciembre de 2024.}]{Radiobases instaladas por tecnología y por operadora, a diciembre de 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
     \label{fig:rbs_tecnologia}
 \end{figure}
 
@@ -720,11 +738,16 @@ El despliegue de \acrshort{4G} estuvo ligado a la entrega de espectro. La Figura
         \node[anchor=west, font=\scriptsize\bfseries, colestatal] at (11.72,2.33) {CNT EP};
         \node[anchor=west, font=\scriptsize\bfseries, colotecel] at (11.72,1.85) {OTECEL};
     \end{tikzpicture}
-    \caption{Evolución de las radiobases 4G por operadora, período 2013 a 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
+    \caption[{Evolución de las radiobases 4G por operadora, período 2013 a 2024.}]{Evolución de las radiobases 4G por operadora, período 2013 a 2024. Fuente: elaboración propia, con base en \cite{arcotel2024}.}
     \label{fig:rbs_4g}
 \end{figure}
 
-La quinta generación se encuentra en su etapa inicial. Durante 2024, \gls{ARCOTEL} autorizó a \gls{CNT} el rango de 3400 a 3450~MHz y otorgó autorizaciones temporales de uso experimental en la banda de 3.5~GHz a las tres operadoras, destinadas a pruebas \acrshort{5G} \cite{mintel5g2024}. En diciembre de ese año, \gls{CNT} instaló la primera radiobase \acrshort{5G} del país, en la provincia de Pichincha \cite{arcotel2024}. En octubre de 2025, la misma operadora anunció el despliegue comercial de su red \acrshort{5G} en la banda de 3.5~GHz, con 422 radiobases previstas, un inicio en Quito y Guayaquil y una meta de cobertura nacional para mediados de 2026 \cite{primicias2025}. En paralelo, durante 2025 se concretó la renovación de los títulos habilitantes del \gls{SMA} de CONECEL y OTECEL, y en noviembre de ese año se adjudicó espectro adicional a CONECEL para la introducción de nuevas tecnologías \cite{arcotel_rc2025}. Las redes \acrshort{5G} requerirán una densidad de radiobases mayor que la de las generaciones previas \cite{andrews2014}.
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{8\baselineskip}
+La quinta generación se encuentra en su etapa inicial. Durante 2024, \gls{ARCOTEL} autorizó a \gls{CNT} el rango de 3400 a 3450~MHz y otorgó autorizaciones temporales de uso experimental en la banda de 3.5~GHz a las tres operadoras, destinadas a pruebas \acrshort{5G} \cite{mintel5g2024}. En diciembre de ese año, \gls{CNT} instaló la primera radiobase \acrshort{5G} del país, en la provincia de Pichincha \cite{arcotel2024}. En octubre de 2025, la misma operadora anunció el despliegue comercial de su red \acrshort{5G} en la banda de 3.5~GHz, con 422 radiobases previstas, un inicio en Quito y Guayaquil y una meta de cobertura nacional para mediados de 2026 \cite{primicias2025}.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después de la Figura 2.11.
+En paralelo, durante 2025 se concretó la renovación de los títulos habilitantes del \gls{SMA} de CONECEL y OTECEL, y en noviembre de ese año se adjudicó espectro adicional a CONECEL para la introducción de nuevas tecnologías \cite{arcotel_rc2025}. Las redes \acrshort{5G} requerirán una densidad de radiobases mayor que la de las generaciones previas \cite{andrews2014}.
 
 La Figura~\ref{fig:bandas_sma} resume las principales bandas de frecuencia del \gls{SMA} en el Ecuador y las operadoras que las utilizan. Las bandas bajas, como las de 700 y 850~MHz, favorecen el alcance de cada radiobase, mientras que las bandas altas, como la de 3.5~GHz, aportan capacidad, conforme a lo expuesto en la Sección~\ref{subsec:factores_entorno}.
 
@@ -766,7 +789,7 @@ La Figura~\ref{fig:bandas_sma} resume las principales bandas de frecuencia del \
         \node[chip=colestatal] at (11.975,1.55) {CNT};
         \node[font=\scriptsize, black!60, align=center] at (11.975,0.5) {5G\\2024--2025};
     \end{tikzpicture}
-    \caption{Principales bandas de frecuencia del servicio móvil avanzado en el Ecuador, con las operadoras que las utilizan y la generación que soportan. Fuente: elaboración propia, con base en \cite{camacho2009, guayanlema2018, arcotel2024, mintel5g2024}.}
+    \caption[{Principales bandas de frecuencia del servicio móvil avanzado en el Ecuador, con las operadoras que las utilizan y la generación que soportan.}]{Principales bandas de frecuencia del servicio móvil avanzado en el Ecuador, con las operadoras que las utilizan y la generación que soportan. Fuente: elaboración propia, con base en \cite{camacho2009, guayanlema2018, arcotel2024, mintel5g2024}.}
     \label{fig:bandas_sma}
 \end{figure}
 
@@ -809,7 +832,7 @@ Planificar una red celular consiste en decidir cuántas estaciones base se neces
         \draw[flecha] (nom.south) -- (det.north);
         \draw[flecha] (det.south) -- (opt.north);
     \end{tikzpicture}
-    \caption{Etapas del proceso tradicional de planificación de una red celular. Fuente: elaboración propia, con base en \cite{mohammed2014, cosnita2017}.}
+    \caption[{Etapas del proceso tradicional de planificación de una red celular.}]{Etapas del proceso tradicional de planificación de una red celular. Fuente: elaboración propia, con base en \cite{mohammed2014, cosnita2017}.}
     \label{fig:proceso_planificacion}
 \end{figure}
 
@@ -851,13 +874,18 @@ La siguiente etapa es la planificación nominal. Las estaciones se distribuyen d
         \node[font=\footnotesize] at (1.1,-2.65) {(a)};
         \node[font=\footnotesize] at (7.9,-2.65) {(b)};
     \end{tikzpicture}
-    \caption{Modelo de celdas de la planificación nominal. (a) La cobertura circular de cada antena deja huecos entre celdas vecinas o exige traslapes. (b) Las celdas hexagonales dividen el territorio sin huecos, con un radio $R$ igual al alcance calculado en el dimensionamiento. Fuente: elaboración propia, con base en \cite{ghazzai2015}.}
+    \caption[{Modelo de celdas de la planificación nominal.}]{Modelo de celdas de la planificación nominal. (a) La cobertura circular de cada antena deja huecos entre celdas vecinas o exige traslapes. (b) Las celdas hexagonales dividen el territorio sin huecos, con un radio $R$ igual al alcance calculado en el dimensionamiento. Fuente: elaboración propia, con base en \cite{ghazzai2015}.}
     \label{fig:rejilla_hexagonal}
 \end{figure}
 
 Durante la planificación detallada, la rejilla teórica se ajusta al territorio real. Con las herramientas que se describen en la Sección~\ref{subsec:herramientas_simulacion} se cargan la cartografía digital, las alturas del terreno y el uso del suelo, y se calculan predicciones de cobertura en cada punto del mapa \cite{mohammed2014, cosnita2017}. En esta fase se eligen los emplazamientos definitivos. La elección considera restricciones prácticas, como el acceso por carretera, la disponibilidad de energía eléctrica y las zonas donde no se permite instalar antenas \cite{tayal2019}.
 
-El proceso finaliza con la optimización, que se realiza antes y después del lanzamiento comercial de la red. Su propósito es corregir los problemas que aparecen cuando el diseño teórico se enfrenta al tráfico y a la interferencia reales \cite{mohammed2014, cosnita2017}. Encontrar la ubicación óptima de un conjunto de estaciones es un problema matemático difícil de resolver de forma exacta. Por ello, la investigación reciente recurre a técnicas como los algoritmos genéticos, que buscan soluciones cercanas al óptimo en un tiempo de cómputo razonable \cite{ghazzai2015, tayal2019}.
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{4\baselineskip}
+El proceso finaliza con la optimización, que se realiza antes y después del lanzamiento comercial de la red. Su propósito es corregir los problemas que aparecen cuando el diseño teórico se enfrenta al tráfico y a la interferencia reales \cite{mohammed2014, cosnita2017}.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo de la optimización; esta parte pasa entera después de la Figura 2.14.
+Encontrar la ubicación óptima de un conjunto de estaciones es un problema matemático difícil de resolver de forma exacta. Por ello, la investigación reciente recurre a técnicas como los algoritmos genéticos, que buscan soluciones cercanas al óptimo en un tiempo de cómputo razonable \cite{ghazzai2015, tayal2019}.
 
 Todas estas etapas dependen de información confiable sobre el territorio. En zonas rurales o montañosas, el relieve modifica la forma real de la cobertura y aleja los sitios óptimos de la rejilla teórica \cite{tellez2013}. Los instrumentos que permiten trabajar con la topografía real se presentan en la Sección~\ref{subsec:dem_gis}.
 
@@ -914,13 +942,18 @@ La planificación detallada requiere una representación digital del relieve. Es
         \node[font=\footnotesize] at (1.8,-1.15) {(a)};
         \node[font=\footnotesize] at (8.75,-1.15) {(b)};
     \end{tikzpicture}
-    \caption{Función del modelo digital de elevación en los estudios de cobertura. (a) Malla de alturas de un DEM con resolución de 30~m. (b) Perfil del terreno entre la estación base y un usuario, obtenido del DEM, en el que el relieve obstruye la línea de vista. Fuente: elaboración propia, con base en \cite{wechsler2007}.}
+    \caption[{Función del modelo digital de elevación en los estudios de cobertura.}]{Función del modelo digital de elevación en los estudios de cobertura. (a) Malla de alturas de un DEM con resolución de 30~m. (b) Perfil del terreno entre la estación base y un usuario, obtenido del DEM, en el que el relieve obstruye la línea de vista. Fuente: elaboración propia, con base en \cite{wechsler2007}.}
     \label{fig:dem_perfil}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
 La utilidad de un \gls{DEM} depende de su resolución y de su precisión vertical \cite{wechsler2007}. La resolución es el tamaño de cada celda de la malla. La precisión vertical mide qué tan cerca está la altura almacenada del valor real del terreno. Los modelos globales expresan su resolución en segundos de arco. Cerca de la línea ecuatorial, un segundo de arco equivale a unos 30~m.
 
-El ejemplo más conocido es el de la \gls{SRTM}. En el año 2000, esta misión recorrió gran parte del planeta con un radar montado en un transbordador espacial y produjo un \gls{DEM} casi global con resolución de un segundo de arco \cite{farr2007}. La misión se diseñó con una meta de error de altura de 16~m, pero las validaciones posteriores midieron errores de entre 5 y 9~m \cite{rodriguez2006}. El error crece en zonas de relieve pronunciado \cite{rodriguez2006}. Además, en áreas de vegetación densa el radar no midió el suelo desnudo, sino una altura cercana a la copa de los árboles \cite{farr2007}. Estas imprecisiones se propagan a todo cálculo que dependa del modelo, incluidas las predicciones de cobertura \cite{wechsler2007}.
+El ejemplo más conocido es el de la \gls{SRTM}. En el año 2000, esta misión recorrió gran parte del planeta con un radar montado en un transbordador espacial y produjo un \gls{DEM} casi global con resolución de un segundo de arco \cite{farr2007}.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después del flotante que la cortaba.
+La misión se diseñó con una meta de error de altura de 16~m, pero las validaciones posteriores midieron errores de entre 5 y 9~m \cite{rodriguez2006}. El error crece en zonas de relieve pronunciado \cite{rodriguez2006}. Además, en áreas de vegetación densa el radar no midió el suelo desnudo, sino una altura cercana a la copa de los árboles \cite{farr2007}. Estas imprecisiones se propagan a todo cálculo que dependa del modelo, incluidas las predicciones de cobertura \cite{wechsler2007}.
 
 Un \gls{GIS} permite combinar el \gls{DEM} con el resto de la información del territorio. Cada característica se guarda en una capa separada. Una capa puede contener la elevación, otra el uso del suelo, otra las vías de acceso y otra las restricciones legales o ambientales. Al superponer las capas se obtiene, para cada punto del mapa, una valoración de qué tan favorable es ese lugar para instalar infraestructura \cite{malczewski2004}. Este procedimiento se conoce como análisis de idoneidad (\textit{suitability analysis}) y es la base de la selección de sitios en muchos dominios, incluida la ubicación de estaciones base \cite{malczewski2004, vasdev2022}. La Figura~\ref{fig:capas_gis} ilustra la superposición. Los métodos multicriterio refinan el análisis asignando a cada capa un peso según su importancia para la decisión \cite{malczewski2004}.
 
@@ -983,10 +1016,12 @@ Un \gls{GIS} permite combinar el \gls{DEM} con el resto de la información del t
         \fill[planRojo] (3.315,0.1) -- (3.485,0.1) -- (3.4,-0.08) -- cycle;
         \fill[planRojo] (3.4,0.14) circle (0.09);
     \end{tikzpicture}
-    \caption{Análisis de idoneidad mediante capas de un GIS. Cada capa describe una característica del territorio y su superposición produce un mapa que valora cada punto como candidato para instalar infraestructura. La línea discontinua marca la evaluación de una misma ubicación a través de las capas. Fuente: elaboración propia, con base en \cite{malczewski2004}.}
+    \caption[{Análisis de idoneidad mediante capas de un GIS.}]{Análisis de idoneidad mediante capas de un GIS. Cada capa describe una característica del territorio y su superposición produce un mapa que valora cada punto como candidato para instalar infraestructura. La línea discontinua marca la evaluación de una misma ubicación a través de las capas. Fuente: elaboración propia, con base en \cite{malczewski2004}.}
     \label{fig:capas_gis}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 El presente Trabajo de Integración Curricular aprovecha el mismo principio. Las variables de entrada del modelo propuesto, como la altitud, la pendiente y la población de cada celda del territorio, se extraen de capas de un \gls{GIS}, según se detalla en la Sección~\ref{subsec:ml_geoespacial}. Ahora bien, un \gls{GIS} describe el territorio, pero no predice cómo se propaga la señal sobre él. Esa tarea corresponde a los programas de simulación de cobertura que se revisan en la Sección~\ref{subsec:herramientas_simulacion}.
 
 \subsection{Herramientas de \texorpdfstring{\textit{software}}{software} para la simulación de cobertura}
@@ -994,6 +1029,8 @@ El presente Trabajo de Integración Curricular aprovecha el mismo principio. Las
 
 Un programa de simulación de cobertura combina tres insumos. Estos son el \gls{DEM} del área de estudio, los parámetros de cada estación (potencia, altura y tipo de antena) y un modelo de propagación de los descritos en la Sección~\ref{subsec:modelos_propagacion}. A partir de ellos, se estima el nivel de señal en cada punto del mapa. Entre las herramientas comerciales más citadas en la planificación de redes \acrshort{LTE} están Atoll, ICS Telecom y Mentum Planet \cite{mohammed2014, hassan2014}. Atoll, en particular, integra todas las etapas de la Figura~\ref{fig:proceso_planificacion} dentro de un mismo entorno de trabajo \cite{mohammed2014}.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{8\baselineskip}
 En el ámbito del \textit{software} libre destaca Radio Mobile. Este programa carga de forma directa los datos de elevación de la \gls{SRTM} y no tiene costo de licencia, por lo que se emplea con frecuencia en estudios académicos y en proyectos rurales \cite{tellez2013}. Su modelo de propagación es Longley-Rice, también conocido como \gls{ITM}. En lugar de aplicar correcciones por tipo de entorno, este modelo calcula la pérdida a partir del perfil real del terreno entre el transmisor y cada punto de destino, un perfil como el del panel (b) de la Figura~\ref{fig:dem_perfil} \cite{mlinar2023}.
 
 Ningún modelo de propagación resulta el más preciso en todos los escenarios. Una comparación con mediciones de campo en las bandas \gls{VHF} y \gls{UHF} encontró que Longley-Rice fue el modelo más exacto en \gls{VHF}, con una desviación promedio de 4.1~dB, aunque tendió a sobrestimar la atenuación en los tramos sin línea de vista en \gls{UHF} \cite{mlinar2023}. Otro estudio, realizado en un campus con terreno de colinas, empleó Radio Mobile para calcular la pérdida por difracción en los puntos donde el relieve bloqueaba la línea de vista \cite{subba2021}. La elección de la herramienta debe ajustarse, por tanto, al tipo de terreno, a la banda de frecuencia y a los recursos del estudio \cite{mlinar2023}.
@@ -1057,7 +1094,7 @@ El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo dema
         \node[font=\footnotesize\bfseries, text=mlRojo, anchor=south east] at (10.7,2.32) {error de prueba};
         \node[font=\footnotesize\bfseries, text=mlVerde, anchor=south east] at (10.7,0.92) {error de entrenamiento};
     \end{tikzpicture}
-    \caption{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo. Fuente: elaboración propia.}
+    \caption[{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo.}]{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo. Fuente: elaboración propia.}
     \label{fig:sobreajuste}
 \end{figure}
 
@@ -1066,6 +1103,8 @@ El caso contrario se denomina sobreajuste (\textit{overfitting}). Un modelo dema
 
 Un árbol de decisión es un modelo que predice mediante una secuencia de preguntas sobre las características del ejemplo \cite{russell2010}. Su estructura tiene tres elementos. Los nodos internos contienen una pregunta que compara una característica con un umbral. Las ramas representan las respuestas posibles a esa pregunta. Las hojas contienen la predicción final \cite{russell2010, james2021}.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Los árboles a ser empleados en este Trabajo de Integración Curricular pertenecen a la familia de \gls{CART} \cite{duda2001}. Estos árboles son binarios, pues cada pregunta tiene solo dos respuestas posibles, y sirven tanto para clasificación como para regresión \cite{duda2001}. El árbol se construye por división recursiva del conjunto de entrenamiento. En cada nodo se evalúan las divisiones posibles y se elige la característica y el umbral que producen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro cuando sus ejemplos pertenecen en su mayoría a una misma clase.
 
 La pureza de un nodo $m$ se mide con el índice de Gini, que se calcula mediante la Ecuación~\eqref{eq:gini} \cite{james2021, duda2001}
@@ -1115,10 +1154,12 @@ La Figura~\ref{fig:arbol_particion} muestra un árbol de ejemplo construido con 
         \node[font=\small, rotate=90] at (6.42,3.1) {población (hab)};
         \node[font=\small] at (10.25,-0.35) {(b)};
     \end{tikzpicture}
-    \caption{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b). Fuente: elaboración propia.}
+    \caption[{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b).}]{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b). Fuente: elaboración propia.}
     \label{fig:arbol_particion}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 Un árbol individual presenta dos debilidades. La primera es su tendencia al sobreajuste. Si el árbol crece hasta separar todos los ejemplos, memoriza el conjunto de entrenamiento y generaliza mal \cite{james2021}. La segunda es su inestabilidad. Un cambio pequeño en los datos de entrenamiento puede producir un árbol muy distinto \cite{duda2001}. Los métodos de ensamble aprovechan esa inestabilidad para construir un modelo colectivo más preciso y estable.
 
 \subsection{Métodos de ensamble y \texorpdfstring{\textit{bagging}}{bagging}}
@@ -1196,10 +1237,12 @@ donde $\hat{f}_b(x)$ es la predicción del árbol $b$ para la entrada $x$. En cl
         \node[etiq, align=center] at (3.3,-0.85) {muestreo con\\reemplazo};
         \node[etiq, align=center] at (6.5,-0.85) {subconjunto aleatorio de\\características en cada nodo};
     \end{tikzpicture}
-    \caption{Esquema del algoritmo \textit{Random Forest}. Fuente: elaboración propia.}
+    \caption[{Esquema del algoritmo \textit{Random Forest}.}]{Esquema del algoritmo \textit{Random Forest}. Fuente: elaboración propia.}
     \label{fig:esquema_rf}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 \gls{RF} posee propiedades valiosas para este Trabajo de Integración Curricular. Su error de generalización converge a un límite cuando aumenta el número de árboles, de modo que agregar más árboles no produce sobreajuste \cite{breiman2001}. Cada pregunta del árbol compara una sola característica con un umbral propio. Por ello, el bosque admite variables en unidades y escalas distintas, como dBm, metros o habitantes, sin transformación previa. Además, la combinación de muchas divisiones permite capturar relaciones no lineales entre las variables y la respuesta \cite{james2021}.
 
 El algoritmo también reporta la importancia de cada característica (\textit{feature importance}) \cite{breiman2001}. Esta medida acumula la reducción de impureza que produce cada característica en todas sus divisiones, promediada sobre los árboles del bosque \cite{james2021}. Con ella es posible identificar qué variables pesan más en la decisión del modelo. Como contraparte, el bosque completo pierde la lectura directa de un árbol individual, pues la precisión del ensamble se obtiene a costa de interpretabilidad \cite{james2021}. Otra limitación es que el modelo no extrapola bien fuera del rango de valores con el que fue entrenado, ya que  sus predicciones provienen de promedios de los ejemplos de entrenamiento.
@@ -1237,7 +1280,7 @@ En un problema binario, los resultados sobre el conjunto de prueba se organizan 
         \node[font=\footnotesize\bfseries, anchor=east] at (-0.3,2.55) {positiva};
         \node[font=\footnotesize\bfseries, anchor=east] at (-0.3,0.8) {negativa};
     \end{tikzpicture}
-    \caption{Matriz de confusión para un problema de clasificación binaria. Fuente: elaboración propia.}
+    \caption[{Matriz de confusión para un problema de clasificación binaria.}]{Matriz de confusión para un problema de clasificación binaria. Fuente: elaboración propia.}
     \label{fig:matriz_confusion}
 \end{figure}
 

@@ -17,7 +17,7 @@ En este capítulo, se presenta la metodología diseñada para el desarrollo del 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{fig/diagrama_metodologia.pdf}
-    \caption{Diagrama de la metodología. Fuente: elaboración propia.}
+    \caption[{Diagrama de la metodología.}]{Diagrama de la metodología. Fuente: elaboración propia.}
     \label{fig:diagrama_metodologia}
 \end{figure}
 
@@ -39,6 +39,8 @@ En la Etapa 4, se evalúan los sitios recomendados mediante simulación de cober
 % [Rev. 20-dic, obs. 2] DESPUÉS: ...describen cada conjunto de datos y su formato de archivo... (se acortó para que el párrafo termine en la página previa)
 En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y su formato de archivo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
 
+% [Rev. 20-dic, diagramación] El título quedaba solo al pie de la página; con \needspace pasa con su primer párrafo.
+\needspace{9\baselineskip}
 \subsection{Área de trabajo y parroquias periurbanas}
 \label{subsec:met_alcance}
 
@@ -72,7 +74,7 @@ El resultado es una zona de estudio de 250.7~km$^2$, el 23~\% de los 1069.5~km$^
 
 \begin{table}[!htb]
     \centering
-    \caption{Parroquias periurbanas y zona de estudio. Fuente: elaboración propia.}
+    \caption[{Parroquias periurbanas y zona de estudio.}]{Parroquias periurbanas y zona de estudio. Fuente: elaboración propia.}
     \label{tab:met_parroquias}
     \small
     \begin{tabular}{l >{\raggedleft\arraybackslash}p{2.5cm} >{\raggedleft\arraybackslash}p{2.5cm} >{\raggedleft\arraybackslash}p{2.6cm} >{\raggedleft\arraybackslash}p{2.6cm}}
@@ -101,10 +103,12 @@ El resultado es una zona de estudio de 250.7~km$^2$, el 23~\% de los 1069.5~km$^
     % [Rev. 8-dic, obs. 4] ANTES: la leyenda/título de la figura decía "Movistar".
     % [Rev. 8-dic, obs. 4] DESPUÉS: la figura se regeneró con "Tigo" (rev. 18-dic) (fig/mapa_radiobases_periurbanas.png).
     \includegraphics[width=0.9\textwidth]{fig/mapa_radiobases_periurbanas.png}
-    \caption{Zona de estudio y radiobases \acrshort{LTE} de las tres operadoras en las parroquias periurbanas de Cuenca. Cuando dos operadoras comparten torre, sus símbolos se superponen. Fuente: elaboración propia.}
+    \caption[{Zona de estudio y radiobases \acrshort{LTE} de las tres operadoras en las parroquias periurbanas de Cuenca.}]{Zona de estudio y radiobases \acrshort{LTE} de las tres operadoras en las parroquias periurbanas de Cuenca. Cuando dos operadoras comparten torre, sus símbolos se superponen. Fuente: elaboración propia.}
     \label{fig:met_mapa_radiobases}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El título quedaba solo al pie de la página; con \needspace pasa con su primer párrafo.
+\needspace{9\baselineskip}
 \subsection{Fuentes de información}
 \label{subsec:met_fuentes}
 
@@ -116,7 +120,7 @@ La Tabla~\ref{tab:met_fuentes} indica, para cada dato, quién lo genera, el tipo
 
 \begin{table}[!htb]
     \centering
-    \caption{Fuentes de los datos de la Etapa 1. Fuente: elaboración propia.}
+    \caption[{Fuentes de los datos de la Etapa 1.}]{Fuentes de los datos de la Etapa 1. Fuente: elaboración propia.}
     \label{tab:met_fuentes}
     \small
     \begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{2.7cm}}
@@ -147,7 +151,7 @@ En cada archivo, los polígonos representan niveles de señal medidos con la \gl
 
 \begin{table}[!htb]
     \centering
-    \caption{Archivos de cobertura \acrshort{4G} del Azuay. Fuente: elaboración propia.}
+    \caption[{Archivos de cobertura \acrshort{4G} del Azuay.}]{Archivos de cobertura \acrshort{4G} del Azuay. Fuente: elaboración propia.}
     \label{tab:met_cobertura_archivos}
     \small
     \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.3cm}}
@@ -161,6 +165,8 @@ En cada archivo, los polígonos representan niveles de señal medidos con la \gl
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
 El mapa de CNT corresponde al último corte con el que se cuenta, que es de 2025. Los otros dos son de 2026. Esta diferencia de fechas se mantiene en el análisis. Como las tres operadoras codifican los polígonos de forma distinta, la Sección~\ref{subsec:met_procesamiento} explica cómo se unifican.
 
 \subsection{Ubicación de las radiobases}
@@ -297,7 +303,7 @@ Para el diagnóstico, cada zona de cobertura por nivel obtenida en la Etapa 1 se
     % [Rev. 8-dic, obs. 4] ANTES: la leyenda/título de la figura decía "Movistar".
     % [Rev. 8-dic, obs. 4] DESPUÉS: la figura se regeneró con "Tigo" (rev. 18-dic) (fig/met_cobertura_elvalle.png).
     \includegraphics[width=\textwidth]{fig/met_cobertura_elvalle.png}
-    \caption{Cobertura \acrshort{4G} de cada operadora en la parroquia El Valle, por nivel de \acrshort{RSRP}. Las radiobases son las \acrshort{LTE} ubicadas dentro de la parroquia. Fuente: elaboración propia.}
+    \caption[{Cobertura \acrshort{4G} de cada operadora en la parroquia El Valle, por nivel de \acrshort{RSRP}.}]{Cobertura \acrshort{4G} de cada operadora en la parroquia El Valle, por nivel de \acrshort{RSRP}. Las radiobases son las \acrshort{LTE} ubicadas dentro de la parroquia. Fuente: elaboración propia.}
     \label{fig:met_cobertura_elvalle}
 \end{figure}
 
@@ -307,7 +313,7 @@ La Tabla~\ref{tab:met_cobertura_elvalle} resume el porcentaje del área de la pa
 
 \begin{table}[!htb]
     \centering
-    \caption{Porcentaje del área de El Valle por nivel de \acrshort{RSRP} y operadora. El déficit es la suma de los niveles bajo y sin cobertura. Fuente: elaboración propia.}
+    \caption[{Porcentaje del área de El Valle por nivel de \acrshort{RSRP} y operadora.}]{Porcentaje del área de El Valle por nivel de \acrshort{RSRP} y operadora. El déficit es la suma de los niveles bajo y sin cobertura. Fuente: elaboración propia.}
     \label{tab:met_cobertura_elvalle}
     \small
     \begin{tabular}{l r r r r r}
@@ -321,6 +327,8 @@ La Tabla~\ref{tab:met_cobertura_elvalle} resume el porcentaje del área de la pa
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 Es importante indicar que los mapas son predicciones que calculan las operadoras con sus propias herramientas de planificación, y no mediciones en campo. Además, el mapa de CNT corresponde a 2025 y tiene menor precisión (Tabla~\ref{tab:met_cobertura_archivos}), por lo que las diferencias entre operadoras sirven solo como referencia. Las zonas con déficit se aplican al final del proceso como filtro de los sitios recomendados (Sección~\ref{subsec:met_seleccion}).
 
 \subsection{Procesamiento y análisis de capas de información}
@@ -331,7 +339,7 @@ En esta sección, se describe la construcción de la tabla de entrenamiento, en 
 \begin{figure}[!htb]
     \centering
     \input{fig/diagrama_etapa2_procedimiento}
-    \caption{Procedimiento de la Etapa 2, desde las capas de la Etapa 1 hasta la tabla de entrenamiento. Entre paréntesis se indica la sección que describe cada paso. Fuente: elaboración propia.}
+    \caption[{Procedimiento de la Etapa 2, desde las capas de la Etapa 1 hasta la tabla de entrenamiento.}]{Procedimiento de la Etapa 2, desde las capas de la Etapa 1 hasta la tabla de entrenamiento. Entre paréntesis se indica la sección que describe cada paso. Fuente: elaboración propia.}
     \label{fig:met_procedimiento_etapa2}
 \end{figure}
 
@@ -342,6 +350,8 @@ Como muestra la Figura~\ref{fig:met_procedimiento_etapa2}, la cobertura \gls{4G}
 
 La zona de estudio (Sección~\ref{subsec:met_alcance}) se cubrió con una malla regular de celdas de 100~m de lado, alineada con el sistema \gls{UTM} Zona 17 Sur. Una celda se incluyó en la tabla si su centro se encuentra dentro de la zona, con lo cual se obtuvieron 25\,069 celdas. Cada celda constituye un sitio candidato, ya que el modelo califica celdas completas. Además, el tamaño de 100~m es mayor que el error de las coordenadas de las radiobases, que alcanza los 30~m (Sección~\ref{subsec:met_radiobases}), de modo que una radiobase queda dentro de la celda correcta o en una vecina.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Sin embargo, el lado de la celda no es múltiplo entero de la resolución del \gls{DEM}, de 30~m, por lo que un píxel del \gls{DEM} puede quedar repartido entre dos celdas. Para resolverlo, el \gls{DEM} se remuestreó por interpolación bilineal a una submalla de 10~m alineada con las celdas, de modo que cada celda quedó con 100 subpíxeles. Las variables de relieve, de población y de cobertura se calcularon a partir de dichos subpíxeles, y el Anexo~\ref{anx:malla} detalla la interpolación con un ejemplo numérico.
 
 \subsubsection{Variables candidatas}
@@ -351,7 +361,7 @@ Se calcularon 33 variables candidatas a partir de las capas de la Etapa 1, agrup
 
 {\footnotesize\setstretch{1.15}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.9cm}}
-    \caption{Variables candidatas de la tabla de entrenamiento. Fuente: elaboración propia.}
+    \caption[{Variables candidatas de la tabla de entrenamiento.}]{Variables candidatas de la tabla de entrenamiento. Fuente: elaboración propia.}
     \label{tab:met_variables} \\
     \toprule
     Grupo (fuente) & Variable & Cálculo & Ventana o radio & Motivo de inclusión \\
@@ -416,7 +426,7 @@ Además, existen 689 positivos frente a 22\,449 pseudo-ausencias, por lo que un 
     % [Rev. 8-dic, obs. 9] ANTES: rótulos (a), (b)... arriba de cada panel, con texto descriptivo dentro de la imagen.
     % [Rev. 8-dic, obs. 9] DESPUÉS: rótulo (a), (b)... debajo de cada panel; la descripción queda solo en el caption (fig/met_etiquetado.png regenerada).
     \includegraphics[width=\textwidth]{fig/met_etiquetado.png}
-    \caption{Etiquetado de las celdas. (a) Positivos, celdas sin etiqueta y pseudo-ausencias alrededor de una radiobase. (b) Número de celdas de cada clase y pseudo-ausencias que ve un bosque. Fuente: elaboración propia.}
+    \caption[{Etiquetado de las celdas.}]{Etiquetado de las celdas. (a) Positivos, celdas sin etiqueta y pseudo-ausencias alrededor de una radiobase. (b) Número de celdas de cada clase y pseudo-ausencias que ve un bosque. Fuente: elaboración propia.}
     \label{fig:met_etiquetado}
 \end{figure}
 
@@ -432,7 +442,7 @@ La Figura~\ref{fig:met_validacion_bloques} esquematiza la validación. Los 110 b
 \begin{figure}[!htb]
     \centering
     \input{fig/diagrama_etapa2_validacion}
-    \caption{Validación por bloques de 2~km. Cada ronda emplea un pliegue como prueba, y el sorteo de pliegues se repite cuatro veces. Fuente: elaboración propia.}
+    \caption[{Validación por bloques de 2~km.}]{Validación por bloques de 2~km. Cada ronda emplea un pliegue como prueba, y el sorteo de pliegues se repite cuatro veces. Fuente: elaboración propia.}
     \label{fig:met_validacion_bloques}
 \end{figure}
 
@@ -454,7 +464,7 @@ La Figura~\ref{fig:met_seleccion} presenta el resultado. Se conservan 21 variabl
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_seleccion_variables.png}
-    \caption{Importancia por permutación de las 33 variables candidatas y de la variable de control, medida como la caída del \acrshort{AUC} fuera de bloque. Las barras rellenas son las variables que se conservan. Fuente: elaboración propia.}
+    \caption[{Importancia por permutación de las 33 variables candidatas y de la variable de control, medida como la caída del \acrshort{AUC} fuera de bloque.}]{Importancia por permutación de las 33 variables candidatas y de la variable de control, medida como la caída del \acrshort{AUC} fuera de bloque. Las barras rellenas son las variables que se conservan. Fuente: elaboración propia.}
     \label{fig:met_seleccion}
 \end{figure}
 
@@ -462,7 +472,7 @@ La Tabla~\ref{tab:met_descartadas} resume las 12 variables descartadas en la sel
 
 \begin{table}[!htb]
     \centering
-    \caption{Variables descartadas y razón del descarte. Fuente: elaboración propia.}
+    \caption[{Variables descartadas y razón del descarte.}]{Variables descartadas y razón del descarte. Fuente: elaboración propia.}
     \label{tab:met_descartadas}
     \footnotesize
     \begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{3.9cm}}
@@ -486,12 +496,20 @@ La Tabla~\ref{tab:met_descartadas} resume las 12 variables descartadas en la sel
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 La cobertura \gls{4G} también se calculó por celda, como el porcentaje de subpíxeles en cada nivel de \gls{RSRP} (Anexo~\ref{anx:cobertura}). Sin embargo, la cobertura no se emplea para predecir, ya que la señal es fuerte junto a una radiobase precisamente porque la radiobase se encuentra ahí. Este problema se conoce como fuga de información (\textit{data leakage}), y en una prueba preliminar elevó el \gls{AUC} del modelo de 0.85 a 0.985 sin mejorar su capacidad de predicción.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 Por esta razón, la cobertura se reserva para el filtro final. Una celda solo puede ser un sitio recomendado si el déficit de la operadora es de al menos 50~\% y si se encuentra a más de 1~km de una radiobase existente de dicha operadora. Por el mismo motivo, la distancia a la radiobase más cercana tampoco se emplea como variable predictora, sino solo en dicho filtro y para definir las pseudo-ausencias.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
 La reducción de variables no empeora el modelo, ya que el \gls{AUC} de la validación por bloques es de $0.821 \pm 0.019$ con las 33 candidatas y de $0.827 \pm 0.018$ con las 21 conservadas, en cinco sorteos distintos de los bloques. Esta diferencia es menor que la variación entre sorteos, por lo que el modelo con 21 variables predice de forma similar y es más simple.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
 Finalmente, con las 21 variables y la etiqueta descrita en la Sección~\ref{subsec:met_etiquetado}, queda lista la tabla de entrenamiento, con una fila por cada una de las 25\,069 celdas de 100~m. Dicha tabla se emplea para entrenar el modelo de la Etapa 3, cuyo diseño y evaluación se describen en la Sección~\ref{sec:met_modelo}.
 
 \section{Etapa 3: Modelo predictivo \textit{Random Forest}}
@@ -504,15 +522,19 @@ En esta etapa, se entrenó el modelo \gls{RF} con la tabla de entrenamiento de l
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/diagrama_etapa3.pdf}
-    \caption{Procedimiento de la Etapa 3, desde la tabla de entrenamiento hasta los sitios recomendados. Fuente: elaboración propia.}
+    \caption[{Procedimiento de la Etapa 3, desde la tabla de entrenamiento hasta los sitios recomendados.}]{Procedimiento de la Etapa 3, desde la tabla de entrenamiento hasta los sitios recomendados. Fuente: elaboración propia.}
     \label{fig:met_procedimiento_etapa3}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{6\baselineskip}
 En primer lugar, la Sección~\ref{subsec:met_entrenamiento} describe el entrenamiento del modelo con una celda de ejemplo, y la Sección~\ref{subsec:met_hiperparametros} presenta el ajuste de los hiperparámetros. A continuación, la Sección~\ref{subsec:met_evaluacion_modelo} evalúa el modelo y, finalmente, la Sección~\ref{subsec:met_idoneidad} describe el mapa de idoneidad y la selección de los sitios a ser recomendados para Claro, Tigo y CNT.
 
 \subsection{Entrenamiento del modelo}
 \label{subsec:met_entrenamiento}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{9\baselineskip}
 El modelo se construyó con el algoritmo \gls{RF} descrito en la Sección~\ref{subsec:random_forest}, mediante la biblioteca \textit{scikit-learn} de Python \cite{pedregosa2011}. Cada celda se describe con las 21 variables conservadas en la Sección~\ref{subsec:met_seleccion}, y su etiqueta indica si es un positivo o una pseudo-ausencia (Sección~\ref{subsec:met_etiquetado}). Dado que la tabla cuenta con 689 positivos y 22\,449 pseudo-ausencias, el modelo no es un solo bosque, sino un ensamble de bosques. Cada bosque se entrenó con todos los positivos y con un sorteo distinto de pseudo-ausencias del mismo tamaño, de modo que el ensamble emplea una parte amplia del fondo sin perder el equilibrio entre las dos clases \cite{barbetmassin2012}.
 
 Cada bosque tiene 300 árboles, y cada árbol se entrenó con una muestra \textit{bootstrap} de las celdas del bosque (Sección~\ref{subsec:ensamble_bagging}). Un árbol es una secuencia de preguntas del tipo <<¿variable $\leq$ umbral?>>, que cada celda responde hasta llegar a una hoja. La probabilidad que asigna un árbol a la celda es la fracción de positivos de dicha hoja, la del bosque es el promedio de sus 300 árboles (Ecuación~\eqref{eq:agregacion}) y la del ensamble es el promedio de sus bosques. En cada nodo, el árbol evaluó 4 variables sorteadas entre las 21 \cite{james2021}, las hojas debían contener al menos 5 celdas y la profundidad no se limitó.
@@ -529,7 +551,7 @@ Para ilustrar el procedimiento, se siguió a la celda de ejemplo de la Etapa~2 (
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_arbol_corte.png}
-    \caption{División del nodo raíz del primer árbol con la población a 1~km. Se presentan los positivos y las pseudo-ausencias de la muestra \textit{bootstrap}, la ganancia de Gini de cada umbral y el cálculo con el umbral escogido. Fuente: elaboración propia.}
+    \caption[{División del nodo raíz del primer árbol con la población a 1~km.}]{División del nodo raíz del primer árbol con la población a 1~km. Se presentan los positivos y las pseudo-ausencias de la muestra \textit{bootstrap}, la ganancia de Gini de cada umbral y el cálculo con el umbral escogido. Fuente: elaboración propia.}
     \label{fig:met_arbol_corte}
 \end{figure}
 
@@ -540,21 +562,27 @@ El mismo procedimiento se repitió en cada nodo, con un nuevo sorteo de variable
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_arbol_real.png}
-    \caption{Primeros cinco niveles del primer árbol del bosque. Cada nodo indica su pregunta, el número de celdas de la muestra y el porcentaje de positivos, y el borde amarillo marca el camino de la celda 19179. Fuente: elaboración propia.}
+    \caption[{Primeros cinco niveles del primer árbol del bosque.}]{Primeros cinco niveles del primer árbol del bosque. Cada nodo indica su pregunta, el número de celdas de la muestra y el porcentaje de positivos, y el borde amarillo marca el camino de la celda 19179. Fuente: elaboración propia.}
     \label{fig:met_arbol_real}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Sin embargo, un solo árbol es inestable (Sección~\ref{subsec:arboles_decision}). Como muestra la Figura~\ref{fig:met_arbol_ensamble}a, 128 de los 300 árboles del bosque asignaron a la celda una probabilidad de 0 y 92 una de 1, y el promedio se estabilizó a partir de unos 100 árboles, hasta alcanzar 0.434. Por su parte, los 40 bosques que calificaron la celda en las 20 rondas asignaron probabilidades de 0.31 a 0.75 (Figura~\ref{fig:met_arbol_ensamble}b), y su promedio de 0.502 es la probabilidad fuera de bloque de la celda.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_arbol_ensamble.png}
-    \caption{Probabilidad asignada a la celda 19179. (a) Probabilidad de cada árbol del primer bosque y promedio acumulado. (b) Probabilidad de los 40 bosques por reparto de los bloques, con el promedio de cada reparto y el promedio general. Fuente: elaboración propia.}
+    \caption[{Probabilidad asignada a la celda 19179.}]{Probabilidad asignada a la celda 19179. (a) Probabilidad de cada árbol del primer bosque y promedio acumulado. (b) Probabilidad de los 40 bosques por reparto de los bloques, con el promedio de cada reparto y el promedio general. Fuente: elaboración propia.}
     \label{fig:met_arbol_ensamble}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Finalmente, la suma de las ganancias de Gini de cada variable en todos los árboles constituye su importancia de Gini (Sección~\ref{subsec:seleccion_variables}). En el modelo final, las variables más empleadas fueron la distancia al centro de Cuenca, con 11.8~\%, y la distancia al área urbana, con 8.4~\%. Es importante indicar que dicha medida favorece a las variables continuas \cite{strobl2007}, razón por la cual la selección de variables de la Sección~\ref{subsec:met_seleccion} empleó la importancia por permutación.
 
+% [Rev. 20-dic, diagramación] El título quedaba solo al pie de la página; con \needspace pasa con su primer párrafo.
+\needspace{10\baselineskip}
 \subsection{Ajuste de hiperparámetros}
 \label{subsec:met_hiperparametros}
 
@@ -562,7 +590,7 @@ Para escoger los hiperparámetros, se entrenaron variantes del modelo en las que
 
 \begin{table}[!htb]
     \centering
-    \caption{Variantes del ajuste de hiperparámetros y \acrshort{AUC} obtenido con la partición simplificada. Las dos últimas filas emplean la configuración con las 21 variables seleccionadas, cuya referencia tiene un \acrshort{AUC} de 0.862. Fuente: elaboración propia.}
+    \caption[{Variantes del ajuste de hiperparámetros y \acrshort{AUC} obtenido con la partición simplificada.}]{Variantes del ajuste de hiperparámetros y \acrshort{AUC} obtenido con la partición simplificada. Las dos últimas filas emplean la configuración con las 21 variables seleccionadas, cuya referencia tiene un \acrshort{AUC} de 0.862. Fuente: elaboración propia.}
     \label{tab:met_hiperparametros}
     \footnotesize
     \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{2.4cm}}
@@ -581,6 +609,8 @@ Para escoger los hiperparámetros, se entrenaron variantes del modelo en las que
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 En consecuencia, los valores se escogieron por criterios de diseño. Se adoptaron hojas de al menos 5 celdas para que la probabilidad tome valores graduales, y se conservaron 300 árboles, ya que el error de \gls{RF} converge al aumentar el número de árboles \cite{breiman2001}. Por otra parte, \gls{RF} superó a \textit{Extra Trees} y al potenciado de gradiente (\textit{gradient boosting}), lo cual respalda su uso. Finalmente, el número de pseudo-ausencias por positivo se escogió con la prueba de torres ocultas de la Sección~\ref{subsec:met_evaluacion_modelo}.
 
 \subsection{Evaluación del modelo}
@@ -600,7 +630,7 @@ La Figura~\ref{fig:met_evaluacion_modelo} presenta el resultado. El modelo alcan
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_evaluacion_modelo.png}
-    \caption{Evaluación fuera de bloque del modelo final. (a) Curva \acrshort{ROC} de las 40 celdas con radiobase frente a las 22\,449 pseudo-ausencias. (b) Curva de captura, es decir, porcentaje de celdas con radiobase dentro de cada porcentaje de la zona con mayor probabilidad. Fuente: elaboración propia.}
+    \caption[{Evaluación fuera de bloque del modelo final.}]{Evaluación fuera de bloque del modelo final. (a) Curva \acrshort{ROC} de las 40 celdas con radiobase frente a las 22\,449 pseudo-ausencias. (b) Curva de captura, es decir, porcentaje de celdas con radiobase dentro de cada porcentaje de la zona con mayor probabilidad. Fuente: elaboración propia.}
     \label{fig:met_evaluacion_modelo}
 \end{figure}
 
@@ -608,7 +638,7 @@ Por otra parte, el modelo se enfoca en asignar una probabilidad alta a los bueno
 
 \begin{table}[!htb]
     \centering
-    \caption{Resultado de la prueba de torres ocultas. Los porcentajes indican cuántos de los 86 casos quedan en el 10~\% y en el 20~\% superior de la zona. Fuente: elaboración propia.}
+    \caption[{Resultado de la prueba de torres ocultas.}]{Resultado de la prueba de torres ocultas. Los porcentajes indican cuántos de los 86 casos quedan en el 10~\% y en el 20~\% superior de la zona. Fuente: elaboración propia.}
     \label{tab:met_torres_ocultas}
     \footnotesize
     \begin{tabular}{l c c c c c}
@@ -639,12 +669,18 @@ La Figura~\ref{fig:met_idoneidad} presenta el mapa de idoneidad. En la parte (a)
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_idoneidad.png}
-    \caption{Mapa de idoneidad, expresado como el percentil de la probabilidad fuera de bloque. (a) Zona de estudio, con las celdas con radiobase dentro y fuera del 10~\% superior. (b) Parroquia El Valle. Fuente: elaboración propia.}
+    \caption[{Mapa de idoneidad, expresado como el percentil de la probabilidad fuera de bloque.}]{Mapa de idoneidad, expresado como el percentil de la probabilidad fuera de bloque. (a) Zona de estudio, con las celdas con radiobase dentro y fuera del 10~\% superior. (b) Parroquia El Valle. Fuente: elaboración propia.}
     \label{fig:met_idoneidad}
 \end{figure}
 
-Finalmente, la cobertura \gls{4G} se incorporó como filtro, tal como se definió en la Sección~\ref{subsec:met_seleccion}, por separado para cada operadora y en cada una de las 11 parroquias de la zona de estudio. Una celda es candidata para una operadora si su déficit es de al menos 50~\% y si se encuentra a más de 1~km de toda radiobase de dicha operadora, incluidas las de otras parroquias. Las candidatas se recorrieron de mayor a menor probabilidad, y una celda se aceptó solo si se encuentra a 1.5~km o más de los sitios ya aceptados para dicha operadora en toda la zona, valor similar a la separación mediana entre radiobases vecinas de una misma operadora en la zona, que va de 1.3 a 2.3~km. Así, dos sitios de una misma operadora tampoco quedan a menos de 1.5~km entre sí cuando pertenecen a parroquias distintas.
+% [Rev. 20-dic, diagramación] ANTES: Así, dos sitios de una misma operadora tampoco quedan a menos de 1.5~km entre sí cuando pertenecen a parroquias distintas. (la última línea quedaba sola después de la Figura 4.13)
+% [Rev. 20-dic, diagramación] DESPUÉS: Así, dicha separación se cumple también entre parroquias distintas.
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{9\baselineskip}
+Finalmente, la cobertura \gls{4G} se incorporó como filtro, tal como se definió en la Sección~\ref{subsec:met_seleccion}, por separado para cada operadora y en cada una de las 11 parroquias de la zona de estudio. Una celda es candidata para una operadora si su déficit es de al menos 50~\% y si se encuentra a más de 1~km de toda radiobase de dicha operadora, incluidas las de otras parroquias. Las candidatas se recorrieron de mayor a menor probabilidad, y una celda se aceptó solo si se encuentra a 1.5~km o más de los sitios ya aceptados para dicha operadora en toda la zona, valor similar a la separación mediana entre radiobases vecinas de una misma operadora en la zona, que va de 1.3 a 2.3~km. Así, dicha separación se cumple también entre parroquias distintas.
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Además, solo se recomiendan los sitios con un percentil de 80 o más, que parte de la evaluación de la Sección~\ref{subsec:met_evaluacion_modelo}, en la cual el 20~\% superior de la zona contiene 21 de las 40 celdas con radiobase (Figura~\ref{fig:met_evaluacion_modelo}) y el 59.3~\% de las radiobases ocultas (Tabla~\ref{tab:met_torres_ocultas}). Es decir, el modelo ubica en el 20~\% superior la mayoría de los sitios que las operadoras ya eligieron, por lo que una celda de dicha fracción presenta características similares a las de un sitio con radiobase.
 
 Por otra parte, se comprobó el efecto del corte con los percentiles 70, 80, 85 y 90, con los cuales el modelo final recomienda 114, 77, 55 y 33 sitios entre las tres operadoras. El percentil 80 es el más alto con el que todas las parroquias cuentan con al menos un sitio, ya que con el percentil 85 la parroquia Llacao queda sin sitios y, con el percentil 90, quedan sin sitios Llacao, Paccha, Sayausí y Sidcay. En consecuencia, ambos resultados se complementan, ya que el percentil 80 conserva la fracción de la zona en la que el modelo ubica la mayoría de las radiobases existentes y, a la vez, deja al menos un sitio en cada parroquia.
@@ -686,7 +722,7 @@ La Tabla~\ref{tab:met_condiciones_simulacion} resume las condiciones de cada ope
 
 \begin{table}[!htb]
     \centering
-    \caption{Condiciones de simulación de cada operadora en la parroquia El Valle. Fuente: elaboración propia.}
+    \caption[{Condiciones de simulación de cada operadora en la parroquia El Valle.}]{Condiciones de simulación de cada operadora en la parroquia El Valle. Fuente: elaboración propia.}
     \label{tab:met_condiciones_simulacion}
     \footnotesize
     \begin{tabular}{l c c c}
@@ -719,7 +755,7 @@ En el caso de Claro con la herramienta en Python, la coincidencia de nivel es de
 
 \begin{table}[!htb]
     \centering
-    \caption{Concordancia de la cobertura simulada con la declarada, con validación cruzada e intervalo del 95~\%. Fuente: elaboración propia.}
+    \caption[{Concordancia de la cobertura simulada con la declarada, con validación cruzada e intervalo del 95~\%.}]{Concordancia de la cobertura simulada con la declarada, con validación cruzada e intervalo del 95~\%. Fuente: elaboración propia.}
     \label{tab:met_concordancia}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -739,10 +775,12 @@ En el caso de Claro con la herramienta en Python, la coincidencia de nivel es de
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.9\textwidth]{fig/met_rsrp_sin_calibrar.png}
-    \caption{RSRP simulada sin calibrar con la red de Claro en la banda de 850~MHz. (a) Radio Mobile. (b) Herramienta en Python. Los triángulos indican los sitios de Claro y la línea negra, el límite de la parroquia El Valle. Fuente: elaboración propia.}
+    \caption[{RSRP simulada sin calibrar con la red de Claro en la banda de 850~MHz.}]{RSRP simulada sin calibrar con la red de Claro en la banda de 850~MHz. (a) Radio Mobile. (b) Herramienta en Python. Los triángulos indican los sitios de Claro y la línea negra, el límite de la parroquia El Valle. Fuente: elaboración propia.}
     \label{fig:met_rsrp_sin_calibrar}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{10\baselineskip}
 La Tabla~\ref{tab:met_concordancia} presenta los resultados. Con Claro, Radio Mobile se acerca algo más a la cobertura declarada que la herramienta en Python, con una diferencia de 1.5 a 2.5 puntos en las coincidencias y de 0.03 en el índice kappa. En cambio, ambas herramientas coinciden entre sí en el nivel del 87.1~\% de la parroquia, con un índice kappa de 0.80, un acuerdo mayor que el de cualquiera de ellas con la cobertura declarada. Dicho acuerdo existe desde antes de la calibración, ya que, como muestra la Figura~\ref{fig:met_rsrp_sin_calibrar}, ambas herramientas producen mapas de \gls{RSRP} prácticamente iguales en toda la grilla. Por tanto, la diferencia entre ambas herramientas es menor que la que separa a cada una de la cobertura declarada, lo cual respalda el uso de la herramienta en Python en el resto de la evaluación.
 
 Con CNT, la herramienta en Python alcanza la mayor concordancia de las tres operadoras, con un índice kappa de 0.53, mientras que con Tigo el valor de 0.38 es similar al de Claro. Es importante indicar que el acuerdo entre herramientas se comprobó únicamente con Claro, y que ninguno de los dos mapas constituye una medición de campo, ya que la cobertura declarada también es el resultado de una predicción de la operadora.
@@ -752,7 +790,7 @@ La Figura~\ref{fig:met_declarada_simulada} compara la cobertura declarada y la s
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_declarada_simulada.png}
-    \caption{Cobertura declarada y cobertura simulada con la herramienta en Python en la parroquia El Valle. (a) a (c) Cobertura declarada de Claro, CNT y Tigo. (d) a (f) Cobertura simulada de Claro, CNT y Tigo, con su pérdida calibrada. Fuente: elaboración propia.}
+    \caption[{Cobertura declarada y cobertura simulada con la herramienta en Python en la parroquia El Valle.}]{Cobertura declarada y cobertura simulada con la herramienta en Python en la parroquia El Valle. (a) a (c) Cobertura declarada de Claro, CNT y Tigo. (d) a (f) Cobertura simulada de Claro, CNT y Tigo, con su pérdida calibrada. Fuente: elaboración propia.}
     \label{fig:met_declarada_simulada}
 \end{figure}
 
@@ -761,13 +799,18 @@ La Figura~\ref{fig:met_declarada_simulada} compara la cobertura declarada y la s
 
 En la Etapa 3, se entrenaron cuatro modelos que difieren en sus variables y en la forma de calificar las celdas. En esta sección, se describen dichos modelos, se comparan mediante métricas de clasificación y mediante la cobertura simulada de sus sitios con la red de Claro, y se justifica la elección del modelo final.
 
-El modelo base emplea las 21 variables seleccionadas por importancia por permutación, con diez pseudo-ausencias por cada celda con radiobase, y califica cada celda con bosques entrenados con todas las celdas, incluida la propia. El modelo fuera de bloque conserva las mismas 21 variables, emplea una pseudo-ausencia por cada celda con radiobase y califica cada celda con bosques que no vieron su bloque de 2~km ni las etiquetas a 500~m de él. A partir de este último, el modelo sin distancias urbanas repite la selección de variables sin la distancia al área urbana ni la distancia al centro de Cuenca, con lo que conserva 16 variables. Finalmente, el modelo con vías incorpora la longitud de vías a 500~m, 1~km y 2~km, y conserva 10 variables.
+El modelo base emplea las 21 variables seleccionadas por importancia por permutación, con diez pseudo-ausencias por cada celda con radiobase, y califica cada celda con bosques entrenados con todas las celdas, incluida la propia.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después del flotante que la cortaba.
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
+El modelo fuera de bloque conserva las mismas 21 variables, emplea una pseudo-ausencia por cada celda con radiobase y califica cada celda con bosques que no vieron su bloque de 2~km ni las etiquetas a 500~m de él. A partir de este último, el modelo sin distancias urbanas repite la selección de variables sin la distancia al área urbana ni la distancia al centro de Cuenca, con lo que conserva 16 variables. Finalmente, el modelo con vías incorpora la longitud de vías a 500~m, 1~km y 2~km, y conserva 10 variables.
 
 Los modelos se compararon, en primer lugar, con dos métricas de clasificación, que presenta la Tabla~\ref{tab:met_modelos}. El \gls{AUC} corresponde a la probabilidad de que una celda con radiobase reciba una probabilidad mayor que una pseudo-ausencia, y se calculó con la validación en bloques de 2~km de la Etapa 3. Por otra parte, la prueba de radiobases ocultas retira una quinta parte de las radiobases, de modo que sus celdas pasan a ser pseudo-ausencias, y mide el porcentaje de ellas que el modelo ubica en el 10~\% de la zona con mayor probabilidad. Esta prueba reproduce el uso previsto del modelo, ya que un buen sitio que aún no cuenta con una radiobase también se etiqueta como pseudo-ausencia, y, por azar, se esperaría un 10~\%.
 
 \begin{table}[!htb]
     \centering
-    \caption{Modelos entrenados en la Etapa 3, métricas de clasificación y sitios recomendados en la parroquia El Valle. Fuente: elaboración propia.}
+    \caption[{Modelos entrenados en la Etapa 3, métricas de clasificación y sitios recomendados en la parroquia El Valle.}]{Modelos entrenados en la Etapa 3, métricas de clasificación y sitios recomendados en la parroquia El Valle. Fuente: elaboración propia.}
     \label{tab:met_modelos}
     \footnotesize
     \setlength{\tabcolsep}{2.5pt}
@@ -784,6 +827,8 @@ Los modelos se compararon, en primer lugar, con dos métricas de clasificación,
     \end{tabular}
 \end{table}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{7\baselineskip}
 Los modelos base y fuera de bloque presentan el mismo \gls{AUC}, de 0.83, ya que comparten las variables y la validación. Sin embargo, en la prueba de radiobases ocultas, el modelo base ubica solo el 10.5~\% de ellas en el 10~\% superior, es decir, lo mismo que el azar, ya que, al calificar cada celda con bosques que vieron su etiqueta, repite la etiqueta de pseudo-ausencia que recibieron. Los otros tres modelos ubican entre el 40.7 y el 51.2~\% de ellas, aunque, con 30 radiobases en la prueba, una diferencia de 5 a 8 puntos corresponde a dos o tres radiobases.
 
 Cada modelo recomienda, para cada operadora, los sitios que superan el percentil 80 de su propia probabilidad, con el filtro descrito en la Sección~\ref{subsec:met_idoneidad}, por lo que el número de sitios cambia de un modelo a otro. En total, el modelo base recomienda 104 sitios, el modelo fuera de bloque 77, el modelo sin distancias urbanas 99 y el modelo con vías 69. En la parroquia El Valle, el número de sitios varía entre uno y ocho según el modelo y la operadora (Tabla~\ref{tab:met_modelos}).
@@ -792,7 +837,7 @@ En segundo lugar, los sitios de cada modelo en la parroquia El Valle, junto con 
 
 \begin{table}[!htb]
     \centering
-    \caption{Cobertura simulada de Claro con la red actual y con los sitios de cada modelo. Fuente: elaboración propia.}
+    \caption[{Cobertura simulada de Claro con la red actual y con los sitios de cada modelo.}]{Cobertura simulada de Claro con la red actual y con los sitios de cada modelo. Fuente: elaboración propia.}
     \label{tab:met_modelos_claro}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
@@ -811,14 +856,20 @@ En segundo lugar, los sitios de cada modelo en la parroquia El Valle, junto con 
     \end{tabular}
 \end{table}
 
-La Tabla~\ref{tab:met_modelos_claro} presenta los resultados. Con los sitios de los modelos base, fuera de bloque y sin distancias urbanas, entre 16.7 y 18.6~km$^2$ suben de nivel, es decir, alrededor del 40~\% de la parroquia, mientras que con el modelo con vías solo 9.8~km$^2$ suben de nivel. El modelo sin distancias urbanas presenta la mayor área que sube de nivel, aunque con dos sitios más que los modelos base y fuera de bloque, por lo que su mejora por sitio nuevo es menor, de 1.86~km$^2$. En cambio, el modelo fuera de bloque presenta la mayor área con nivel medio o mejor, que pasa de 23.8 a 52.5~\%, y la mayor mejora por sitio nuevo, de 2.13~km$^2$, seguido de cerca por el modelo base, con 2.09~km$^2$. En consecuencia, por área total, el orden del mejor al peor es sin distancias urbanas, fuera de bloque, base y con vías, mientras que por sitio nuevo es fuera de bloque, base, sin distancias urbanas y con vías.
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{5\baselineskip}
+La Tabla~\ref{tab:met_modelos_claro} presenta los resultados. Con los sitios de los modelos base, fuera de bloque y sin distancias urbanas, entre 16.7 y 18.6~km$^2$ suben de nivel, es decir, alrededor del 40~\% de la parroquia, mientras que con el modelo con vías solo 9.8~km$^2$ suben de nivel.
+
+% [Rev. 20-dic, diagramación] Se dividió el párrafo; esta parte pasa entera después de la Tabla 4.12.
+\needspace{6\baselineskip}
+El modelo sin distancias urbanas presenta la mayor área que sube de nivel, aunque con dos sitios más que los modelos base y fuera de bloque, por lo que su mejora por sitio nuevo es menor, de 1.86~km$^2$. En cambio, el modelo fuera de bloque presenta la mayor área con nivel medio o mejor, que pasa de 23.8 a 52.5~\%, y la mayor mejora por sitio nuevo, de 2.13~km$^2$, seguido de cerca por el modelo base, con 2.09~km$^2$. En consecuencia, por área total, el orden del mejor al peor es sin distancias urbanas, fuera de bloque, base y con vías, mientras que por sitio nuevo es fuera de bloque, base, sin distancias urbanas y con vías.
 
 La Figura~\ref{fig:met_modelos_claro} muestra el nivel de cobertura de la red actual y de la red con los sitios de cada modelo. Los sitios de los tres primeros modelos se reparten por el oeste, el centro y el norte de la parroquia, e incluyen el sitio de Pucacruz, en su extremo sureste, por lo que extienden el nivel medio hasta el borde occidental y hacia el sur. En cambio, los sitios del modelo con vías se concentran en el norte y el centro, dentro de la zona que la red actual ya cubre con nivel medio, por lo que su mejora es menor.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_modelos_claro.png}
-    \caption{Nivel de cobertura simulado de Claro en la parroquia El Valle. (a) Red actual. (b) Red con los sitios del modelo base. (c) Modelo fuera de bloque. (d) Modelo sin distancias urbanas. (e) Modelo con vías. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas a menos de 1.5~km de su límite. Fuente: elaboración propia.}
+    \caption[{Nivel de cobertura simulado de Claro en la parroquia El Valle.}]{Nivel de cobertura simulado de Claro en la parroquia El Valle. (a) Red actual. (b) Red con los sitios del modelo base. (c) Modelo fuera de bloque. (d) Modelo sin distancias urbanas. (e) Modelo con vías. Las estrellas amarillas indican los sitios recomendados en la parroquia y las blancas, los de parroquias vecinas a menos de 1.5~km de su límite. Fuente: elaboración propia.}
     \label{fig:met_modelos_claro}
 \end{figure}
 
@@ -827,7 +878,9 @@ A partir de ello, se eligió el modelo fuera de bloque como modelo final. Dicho 
 \section{Etapa 5: Plataforma web interactiva}
 \label{sec:met_plataforma}
 
-La Etapa 5 consiste en desarrollar una plataforma web interactiva que permita visualizar y comparar sobre mapas los resultados de las etapas anteriores, de modo que cualquier usuario pueda consultar los sitios recomendados por el modelo final. Dicha plataforma se publicó en el dominio tesisucuenca.com (Anexo~\ref{anx:enlaces}) y presenta los resultados de las 11 parroquias periurbanas de Cuenca, entre ellas la parroquia El Valle.
+% [Rev. 20-dic, diagramación] ANTES: ...de las 11 parroquias periurbanas de Cuenca, entre ellas la parroquia El Valle. ("Valle." quedaba sola después de la Figura 4.16)
+% [Rev. 20-dic, diagramación] DESPUÉS: ...de las 11 parroquias periurbanas de Cuenca.
+La Etapa 5 consiste en desarrollar una plataforma web interactiva que permita visualizar y comparar sobre mapas los resultados de las etapas anteriores, de modo que cualquier usuario pueda consultar los sitios recomendados por el modelo final. Dicha plataforma se publicó en el dominio tesisucuenca.com (Anexo~\ref{anx:enlaces}) y presenta los resultados de las 11 parroquias periurbanas de Cuenca.
 
 En cuanto a su implementación, la aplicación se desarrolló con Flask, un \textit{framework} web de Python, y se aloja en un servidor privado virtual (VPS, \textit{Virtual Private Server}). Los mapas, las capas y la información de cada sitio se calcularon previamente con los programas de las Etapas 2, 3 y 4, por lo que el servidor únicamente entrega dichos resultados y el navegador del usuario se encarga de dibujarlos.
 
@@ -838,10 +891,12 @@ La Figura~\ref{fig:met_plataforma_hoy} presenta la interfaz de la plataforma en 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\textwidth]{fig/met_plataforma_hoy.png}
-    \caption{Interfaz de la plataforma web interactiva en el paso Hoy, con la cobertura 4G actual de las tres operadoras y sus radiobases. Fuente: elaboración propia.}
+    \caption[{Interfaz de la plataforma web interactiva en el paso Hoy, con la cobertura 4G actual de las tres operadoras y sus radiobases.}]{Interfaz de la plataforma web interactiva en el paso Hoy, con la cobertura 4G actual de las tres operadoras y sus radiobases. Fuente: elaboración propia.}
     \label{fig:met_plataforma_hoy}
 \end{figure}
 
+% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
+\needspace{8\baselineskip}
 Al seleccionar una radiobase actual o un sitio recomendado, se abre una ficha con su información. En el caso de las radiobases actuales, la ficha incluye el tipo de estructura, la altura de las antenas, las bandas, los azimuts y la potencia registrados en la base de datos de la Etapa 1. En cambio, la ficha de un sitio recomendado presenta su idoneidad, la población cercana, la altitud, la pendiente y los puntos de interés próximos. Además, ambas fichas muestran la ubicación del sitio en coordenadas geográficas y en coordenadas \gls{UTM} de la zona 17~S, así como un botón que abre dicha ubicación en Google Maps.
 
 % [Rev. 20-dic, obs. 8] ANTES: ...el único parámetro de entrada del aplicativo será el conjunto de datos... A partir de ello, el aplicativo a ser desarrollado calificará cada celda con el modelo final y mostrará sobre el mapa los sitios recomendados...

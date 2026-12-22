@@ -9,7 +9,8 @@
 %\author{daniel.malo ; eduardo.rivas}
 %\date{January 2022}
 % Su uso y modificación es libre.
-\documentclass[12pt]{report}     % tipo de clase de documento
+% [Lineamientos Biblioteca, 22-dic] Letra Arial 11 (antes 12pt)
+\documentclass[11pt]{report}     % tipo de clase de documento
 \setlength{\marginparwidth}{2cm} 
 \setlength\headheight{48pt}
 %% just to make warning go away. Adjust the value after looking into the warning.
@@ -30,6 +31,9 @@
     %\makeflyleaf
     \renewcommand{\tablename}{Tabla}
     \renewcommand{\listtablename}{Índice de tablas}
+    % [Lineamientos Biblioteca, 22-dic] Índice de contenido, de figuras y de tablas, cada uno en página nueva
+    \renewcommand{\contentsname}{Índice de contenido}
+    \renewcommand{\listfigurename}{Índice de figuras}
     %\renewcommand{\thechapter}{\arabic{chapter}.}
     
     % Portada y secciones no numeradas
@@ -62,13 +66,11 @@
         \clearpage
         %\addcontentsline{toc}{chapter}{\contentsname}
             
-        %\cleardoublepage
-        %\listoffigures
+        \listoffigures
         \clearpage
         %\addcontentsline{toc}{chapter}{\listfigurename}
             
-        %\cleardoublepage
-        %\listoftables
+        \listoftables
         \clearpage
         %\addcontentsline{toc}{chapter}{\listtablename}
         
@@ -79,15 +81,16 @@
     \endgroup
     
 
-    %\input{sections/00_clausula01Lopez}
+    % [22-dic] Orden de autores: Novillo primero
     %\input{sections/00_clausula01Novillo}
-    %\input{sections/00_clausula02Lopez}
+    %\input{sections/00_clausula01Lopez}
     %\input{sections/00_clausula02Novillo}
+    %\input{sections/00_clausula02Lopez}
     %\input{sections/00_certifico_tutor} % OJO: actualizar tutor (ver nota)
-    %\input{sections/00_dedicatoria_Lopez}
     %\input{sections/00_dedicatoria_Novillo}
-    %\input{sections/00_agradecimientos_Lopez}
+    %\input{sections/00_dedicatoria_Lopez}
     %\input{sections/00_agradecimientos_Novillo}
+    %\input{sections/00_agradecimientos_Lopez}
     
     % ABREVIATURAS
     %\printglossary[title=Abreviaciones y Acrónimos, toctitle=List of terms]
