@@ -46,17 +46,25 @@ function DCRun(Cls, tpl, el) {
   const App = {
     setup() {
       const tick = Vue.ref(0);
+      const aplicar = (cambio) => { inst.state = Object.assign({}, inst.state, cambio); tick.value++; };
+      const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       inst.setState = (p) => {
         const cambio = typeof p === "function" ? p(inst.state) : p;
-        inst.state = Object.assign({}, inst.state, cambio);
-        tick.value++;
+        // Cambio de tema: el navegador funde una foto del antes con el después. Así no anima color por color.
+        if ("th" in cambio && document.startViewTransition && !quieto) {
+          const raiz = document.documentElement;
+          raiz.classList.add("cambia-tema");
+          const v = document.startViewTransition(() => { aplicar(cambio); return Vue.nextTick().then(fondo); });
+          const fin = () => raiz.classList.remove("cambia-tema");
+          v.finished.then(fin, fin);
+        } else aplicar(cambio);
       };
       const fondo = () => {
         const r = el.firstElementChild;
         if (r) document.documentElement.style.background = getComputedStyle(r).backgroundColor;
       };
       Vue.onMounted(() => { conectar(); fondo(); if (inst.componentDidMount) inst.componentDidMount(); });
-      Vue.onUpdated(() => { conectar(); setTimeout(fondo, 520); });
+      Vue.onUpdated(() => { conectar(); if (inst.componentDidUpdate) inst.componentDidUpdate(); setTimeout(fondo, 520); });
       Vue.onBeforeUnmount(() => { if (inst.componentWillUnmount) inst.componentWillUnmount(); });
       const cache = [];
       return () => { tick.value; return render(inst.renderVals(), cache); };

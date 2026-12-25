@@ -52,7 +52,7 @@
   // Tiempo mínimo para que la animación se lea; más corto si ya se vio en esta visita
   var visto = false;
   try { visto = sessionStorage.getItem("carga") === "1"; sessionStorage.setItem("carga", "1"); } catch (e) {}
-  var MIN = quieto ? 0 : visto ? 900 : 1900, MAX = 15000;
+  var MIN = quieto ? 0 : visto ? 400 : 1000, MAX = 15000;
   var t0 = performance.now(), antes = t0, p = 0;
 
   var paso = function () {
@@ -65,7 +65,7 @@
     celdas.forEach(function (c, k) { if (p >= (k + 1) / G - 1e-6) c.classList.add("on"); });
     if (p < 1) return setTimeout(paso, 30);   // no requestAnimationFrame: se detiene en pestañas de fondo
     if (quieto) return caja.remove();
-    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 500); }, 300);
+    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 320); }, 120);
   };
 
   var salir = function () {
@@ -77,12 +77,12 @@
     }
     var s = document.createElementNS(NS, "svg");
     s.setAttribute("class", "cuadros"); s.setAttribute("aria-hidden", "true");
-    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 42 + "ms"; });
+    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 26 + "ms"; });
     caja.insertBefore(s, caja.firstChild);
     caja.querySelector(".logo").style.position = "relative";
     s.getBoundingClientRect();
     caja.classList.add("sale");
-    setTimeout(function () { caja.remove(); }, T * 42 + 250);
+    setTimeout(function () { caja.remove(); }, T * 26 + 200);
   };
   paso();
 })();

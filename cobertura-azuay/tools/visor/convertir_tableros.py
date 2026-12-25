@@ -47,9 +47,37 @@ CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4",
          "a7fa2267e7808816908aa503cf6c67a0", "d6aca19fc707b4a3d6ccb70b80c04549", "d3accab1f898ab3477583fa757d84a06",
          "f823fa915a1613e663015d7356995db0", "bf44a53a200c8f747858129e7753fcf0", "969a73e5faf65d0ac271cbb785870ace"]
 BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
+VUE = "https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"
 TITULO = "Sitios recomendados para LTE en las parroquias de Cuenca"
 
 HOLE = re.compile(r"\{\{\s*(.*?)\s*\}\}", re.S)
+
+
+def web(f):
+    """Nombre del archivo que se sirve: las imágenes van en WebP."""
+    return re.sub(r"(\.png|(?<=_amplio)\.jpg)$", ".webp", f)
+
+
+def optimizar(f):
+    """PNG -> WebP sin pérdida. Satélite -> WebP con la saturación y el brillo ya aplicados, para que el
+    navegador no calcule un filtro CSS sobre todo el mapa en cada cuadro."""
+    from PIL import Image
+    if web(f) == f:
+        return
+    im = Image.open(EST / f)
+    if f == "satelite_amplio.jpg":
+        s, b = 0.55, 0.82      # saturate(0.55) brightness(0.82), con la matriz de la norma CSS
+        r, g, a = 0.213, 0.715, 0.072
+        m = [r + (1 - r) * s, g - g * s, a - a * s, 0, r - r * s, g + (1 - g) * s, a - a * s, 0,
+             r - r * s, g - g * s, a + (1 - a) * s, 0]
+        im.convert("RGB").convert("RGB", tuple(x * b for x in m)).save(EST / web(f), quality=74, method=6)
+    elif f.endswith(".png"):
+        im.save(EST / web(f), lossless=True, method=6, exact=False)
+
+
+def url(f):
+    """Dirección con la huella del archivo: el navegador la guarda un año y solo la vuelve a pedir si cambia."""
+    return f"/static/visor/{web(f)}?v={ver(web(f))}"
 
 
 def attr_valor(nombre, valor):
@@ -78,7 +106,7 @@ def a_vue(t):
         return re.sub(r'(?<=\s)([\w:-]+)="([^"]*\{\{[^"]*)"', lambda a: attr_valor(a.group(1), a.group(2)), tag)
     t = re.sub(r"<[a-zA-Z][^<>]*>", etiqueta, t)
     for b, f in BLOBS.items():
-        t = t.replace(f"/_blob/{b}", f"/static/visor/{f}")
+        t = t.replace(f"/_blob/{b}", url(f))
     return t
 
 
@@ -122,13 +150,13 @@ def adaptar(t, nav):
     t = t.replace('<div class="tc" style="position: absolute; left: 24px; top: 24px; display: flex;',
                   '<div class="tc barra-vistas" style="position: absolute; left: 24px; top: 24px; display: flex;')
     t = t.replace('<div class="tc" role="tablist"', '<div class="tc barra-modos" role="tablist"')
-    t = t.replace('<div style="position: absolute; top: 0; bottom: 0; left: {{ cutX }}px; width: 0; pointer-events: none">',
-                  '<div class="cortina" style="position: absolute; top: 0; bottom: 0; left: {{ cutX }}px; width: 0; pointer-events: none">')
+    t = t.replace('<div style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">',
+                  '<div class="cortina" style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">')
     # caja 1: el mapa (stage); caja 2: etiquetas, marcadores y cortina
     a = t.index('<div class="stage')
     b = t.index('<div aria-hidden="true" onPointerDown')
     t = t[:a] + '<div class="mapbox">' + t[a:b] + '</div>' + t[b:]
-    c = t.index('<sc-for list="{{ labels }}"')
+    c = t.index('<div class="puntos"')
     d = t.index('role="tablist"', c)
     d = t.rindex('<div', c, d)
     t = t[:c] + '<div class="mapbox mapbox-top">' + t[c:d] + '</div>\n' + t[d:]
@@ -142,8 +170,12 @@ def convertir(src, nombre, titulo, nav):
     logica = s[s.index("data-dc-script"):]
     logica = logica[logica.index(">") + 1:logica.rindex("</script>")]
     for b, f in BLOBS.items():
-        logica = logica.replace(f"/_blob/{b}", f"/static/visor/{f}")
-        hel = hel.replace(f"/_blob/{b}", f"/static/visor/{f}")
+        logica = logica.replace(f"/_blob/{b}", url(f))
+        hel = hel.replace(f"/_blob/{b}", url(f))
+    # Las fuentes no frenan el primer dibujo
+    hel = re.sub(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">',
+                 r'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                 r'<link href="\1" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">', hel)
     plantilla = a_vue(adaptar(cuerpo, nav))
     faltan = sorted(set(re.findall(r"/_blob/([0-9a-f]+)", plantilla + logica + hel)))
     if faltan:
@@ -156,13 +188,16 @@ def convertir(src, nombre, titulo, nav):
 <title>{titulo}</title>
 <meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="{url("satelite_amplio.jpg")}" fetchpriority="high">
+<link rel="preload" as="image" href="{url("cobertura_todas.png")}">
+<link rel="preload" as="script" href="{VUE}">
 {hel}
 <link rel="stylesheet" href="/static/visor/visor.css?v={ver("visor.css")}">
 </head>
 <body>
 {LOADER.read_text(encoding="utf-8")}<div id="app"></div>
 <script type="text/x-template" id="tpl">{plantilla}</script>
-<script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="{VUE}"></script>
 <script src="/static/visor/dc.js?v={ver("dc.js")}"></script>
 <script>
 {logica}
@@ -186,6 +221,7 @@ def main():
             alias = {"relieve_noche_iso.svg": "relieve_nochea_iso.svg", "relieve_noche_2d.svg": "relieve_nochea_2d.svg"}
             origen = imagenes / alias.get(f, f)
         shutil.copy2(origen, EST / f)
+        optimizar(f)
     # Desde el 17-dic el sitio solo tiene una página: los resultados en 4 pasos (sin enlaces en el pie)
     convertir(tableros / "Pasos.dc.html", "resultados.html", "Sitios recomendados para LTE · Parroquias de Cuenca", "")
 

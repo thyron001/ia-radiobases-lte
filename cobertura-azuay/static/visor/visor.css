@@ -41,6 +41,9 @@ body { overflow-x: hidden; }
 .mapbox { position: absolute; left: 50%; top: 50%; width: 1312px; height: 780px; margin: -390px 0 0 -656px;
   transform: scale(var(--s, 1)); transform-origin: 50% 50%; }
 .mapbox-top { pointer-events: none; }
+/* Cambio de tema: fundido único de toda la página (dc.js) */
+.cambia-tema *, .cambia-tema *::before { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
 .mapbox-top .mk.rc, .mapbox-top .mk.ex, .mapbox-top .knob2 { pointer-events: auto; }
 .mapbox-top .mk { scale: var(--inv, 1); }
 .mapbox-top .knob2 { scale: var(--inv, 1); }

@@ -129,10 +129,24 @@ LAY = [("Modelo", "Percentil de probabilidad"), ("Modelo", "Probabilidad de siti
        ("Por operadora", "Sin 4G · Claro"), ("Por operadora", "Sin 4G · Tigo"), ("Por operadora", "Sin 4G · CNT"),
        ("Terreno y población", "Altitud"), ("Terreno y población", "Pendiente"), ("Terreno y población", "Población a 2 km"), ("Terreno y población", "Población visible")]
 UNIT = ["percentil", "probabilidad", "percentil", "percentil", "percentil", "% de la celda", "% de la celda", "% de la celda", "m", "grados", "habitantes", "habitantes"]
+def barra(grad):
+    """Degradado de la leyenda como PNG de 128 x 1: la GPU tarda medio segundo en compilar un linear-gradient de 8 colores."""
+    import base64, io, re
+    from PIL import Image
+    cs = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in re.findall(r"#([0-9a-fA-F]{6})", grad)]
+    assert "deg" in grad and "%" not in grad and len(cs) > 1, grad
+    im = Image.new("RGB", (128, 1))
+    for x in range(128):
+        q = x / 127 * (len(cs) - 1); i = min(int(q), len(cs) - 2)
+        im.putpixel((x, 0), tuple(round(a + (b - a) * (q - i)) for a, b in zip(cs[i], cs[i + 1])))
+    o = io.BytesIO(); im.save(o, "PNG", optimize=True)
+    return "url(data:image/png;base64," + base64.b64encode(o.getvalue()).decode() + ") 0 0 / 100% 100%"
+
+
 LAYERS = []
 for i, (g, n) in enumerate(LAY):
     c = sat["capas"][i]
-    LAYERS.append(dict(g=g, n=n, url=B["capas"][i], grad=c["grad"], mn=c["mn"].replace(".", ","), mx=c["mx"].replace(".", ","), u=UNIT[i]))
+    LAYERS.append(dict(g=g, n=n, url=B["capas"][i], grad=barra(c["grad"]), mn=c["mn"].replace(".", ","), mx=c["mx"].replace(".", ","), u=UNIT[i]))
 LABELS = sat["labels"]
 COV = [dict(op="claro", n="Claro", url="/_blob/096ead124082f7e4a9f656f91632963f"), dict(op="tigo", n="Tigo", url="/_blob/4a853b73a06c5192a4d51e55e74a66ca"),
        dict(op="cnt", n="CNT", url="/_blob/ef238e18bc0f40924cc1d956c24629dd")]
@@ -179,17 +193,19 @@ a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
 .tc{{transition:background-color .5s {EASE},color .5s {EASE},border-color .5s {EASE},box-shadow .5s {EASE}}}
 .w{{display:inline-block;animation:rise .9s {EASE} backwards}}
 @keyframes rise{{from{{opacity:0;transform:translateY(.25em);filter:blur(6px)}}}}
-.fx{{transition:opacity .5s {EASE}}}
-.view{{transition:opacity .9s {EASE},transform .9s {EASE},filter .9s {EASE}}}
-.stage{{transition:transform .7s {EASE}}}.stage.dr{{transition:none}}.stage.wh{{transition:transform .18s ease-out}}
-.mk{{transform:translate(-50%,-50%);transition:left .7s {EASE},top .7s {EASE},opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}.mk.dr{{transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
-.plbl:hover{{transform:translate(-50%,-50%) scale(1.07)}}.plbl:focus-visible{{outline:2px solid #FFFFFF;outline-offset:2px}}
-.mk.wh{{transition:left .18s ease-out,top .18s ease-out,opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
-.mk.rc:hover{{transform:translate(-50%,-50%) scale(1.18)}}.mk.ex:hover{{transform:translate(-50%,-50%) scale(1.3)}}
+.fx{{transition:opacity .5s {EASE},visibility .5s}}
+.view{{transition:opacity .9s {EASE},transform .9s {EASE},visibility .9s}}
+.mov .stage,.mov .puntos{{will-change:transform}}.sup{{cursor:grab}}.arr .sup{{cursor:grabbing}}
+.rec{{position:absolute;inset:0;overflow:hidden;pointer-events:none}}
+.pt{{position:absolute;left:0;top:0;width:0;height:0;contain:layout style}}.pt.on{{z-index:3}}
+.mk{{left:0;top:0;translate:-50% -50%;transform:scale(var(--k,1));transition:opacity .3s,visibility .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
+.vuelo .pt{{transition:translate .7s {EASE}}}.tapa .mk{{opacity:0!important;visibility:hidden!important}}
+.plbl:hover{{transform:scale(1.07)}}.plbl:focus-visible{{outline:2px solid #FFFFFF;outline-offset:2px}}
+.mk.rc:hover{{transform:scale(calc(var(--k,1)*1.18))}}.mk.ex:hover{{transform:scale(calc(var(--k,1)*1.3))}}
 .cut{{transition:none}}.knob2{{transition:transform .3s cubic-bezier(.2,.8,.2,1.15),box-shadow .3s}}.knob2:hover{{transform:scale(1.12);box-shadow:0 8px 22px rgba(0,0,0,.4)}}.knob2:active{{transform:scale(.96)}}
-.bar span{{transition:width .6s {EASE}}}.satimg{{transition:filter .6s {EASE}}}
+.bar span{{transition:width .6s {EASE}}}
 .ck{{transition:background-color .25s,border-color .25s}}.ckrow{{background-color:transparent;transition:background-color .25s}}.ckrow:hover{{background-color:var(--line)}}
-.card{{transition:opacity .55s {EXPO},transform .55s {EXPO},filter .55s {EXPO},background-color .5s,border-color .5s,color .5s}}
+.card{{transition:opacity .55s {EXPO},transform .55s {EXPO},visibility .55s,background-color .5s,border-color .5s,color .5s}}
 .card.off{{transition-duration:.4s}}
 .chip,.seg,.lay,.tg,.xb{{transition:background-color .3s {EASE},color .3s {EASE},border-color .3s,transform .3s {EASE},box-shadow .3s}}
 .chip:hover,.tg:hover{{transform:translateY(-2px)}}.chip:active,.seg:active,.btn:active,.xb:active,.tile:active{{transform:scale(.97);transition-duration:.12s}}
@@ -203,7 +219,7 @@ a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
 .dk:hover .lb{{opacity:1;transform:translate(-50%,0)}}
 .gm{{transition:transform .35s cubic-bezier(.2,.8,.2,1.15),box-shadow .3s}}.gm:hover{{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}}.gm:active{{transform:scale(.96)}}
 .dk.dk-on{{background-color:rgba(255,255,255,0.30);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35)}}
-.leyenda{{transition:opacity .45s {EASE},transform .45s {EASE},background-color .5s {EASE},border-color .5s {EASE}}}
+.leyenda{{transition:visibility .45s,opacity .45s {EASE},transform .45s {EASE},background-color .5s {EASE},border-color .5s {EASE}}}
 .knob{{transition:transform .5s {EXPO},background-color .5s}}
 .tile{{transition:transform .45s cubic-bezier(.2,.8,.2,1.15),box-shadow .35s}}.tile img{{transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .35s}}
 .tile:hover{{transform:translateY(-7px) rotate(-.7deg) scale(1.025);box-shadow:0 18px 28px -12px rgba(10,27,51,.45);z-index:2}}
@@ -280,30 +296,30 @@ html = f"""<!doctype html>
 <p style="margin: 0; max-width: 780px; font-size: 19px; line-height: 1.5; color: var(--mute)">Cuatro pasos cuentan el resultado: la cobertura de hoy, dónde sugiere el modelo, la cobertura con la propuesta y la comparación. Toca un sitio o una radiobase para ver su ficha; la rueda del mouse acerca y aleja.</p>
 </div>
 <div class="tc" ref="{{{{ winRef }}}}" style="position: relative; height: {H_}px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
-<div class="stage {{{{ dragCls }}}}" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px; transform: {{{{ stageTf }}}}">
-<div class="view" style="position: absolute; left: {EXT[0]}px; top: {EXT[1]}px; width: {EXT[2]}px; height: {EXT[3]}px; opacity: {{{{ satOp }}}}; transform: {{{{ satTf }}}}">
-<img class="satimg" src="{SAT_WIDE}" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%; filter: {{{{ satDim }}}}">
-<sc-for list="{{{{ covers }}}}" as="c" hint-placeholder-count="12"><img class="fx" src="{{{{ c.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ c.op }}}}; {{{{ c.clip }}}}"></sc-for>
+<div class="stage" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px">
+<div class="view" style="position: absolute; left: {EXT[0]}px; top: {EXT[1]}px; width: {EXT[2]}px; height: {EXT[3]}px; opacity: {{{{ satOp }}}}; visibility: {{{{ satVis }}}}; transform: {{{{ satTf }}}}">
+<img class="satimg" src="{SAT_WIDE}" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{{{ covers }}}}" as="c" hint-placeholder-count="12"><div class="rec" data-k="{{{{ c.k }}}}"><img class="fx" src="{{{{ c.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ c.op }}}}; visibility: {{{{ c.vis }}}}"></div></sc-for>
 <div style="position: absolute; left: 25%; top: 25%; width: 50%; height: 50%">
-<sc-for list="{{{{ rasters }}}}" as="r" hint-placeholder-count="12"><img class="fx" src="{{{{ r.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ r.op }}}}"></sc-for>
+<sc-for list="{{{{ rasters }}}}" as="r" hint-placeholder-count="12"><img class="fx" src="{{{{ r.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ r.op }}}}; visibility: {{{{ r.vis }}}}"></sc-for>
 <img class="fx" src="{B['bordes']}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ limOp }}}}">
 </div>
 </div>
-<div class="view" style="position: absolute; left: {BOX['3d'][0]}px; top: {BOX['3d'][1]}px; width: {BOX['3d'][2]}px; height: {BOX['3d'][3]}px; opacity: {{{{ isoOp }}}}; transform: {{{{ isoTf }}}}">
-<img class="fx" src="{B['iso_l']}" alt="Relieve 3D con curvas de nivel" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ lightOp }}}}">
-<img class="fx" src="{B['iso_d']}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ darkOp }}}}">
+<div class="view" style="position: absolute; left: {BOX['3d'][0]}px; top: {BOX['3d'][1]}px; width: {BOX['3d'][2]}px; height: {BOX['3d'][3]}px; opacity: {{{{ isoOp }}}}; visibility: {{{{ isoVis }}}}; transform: {{{{ isoTf }}}}">
+<img class="fx" src="{{{{ isoL }}}}" alt="Relieve 3D con curvas de nivel" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ lightOp }}}}">
+<img class="fx" src="{{{{ isoD }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ darkOp }}}}">
 </div>
 </div>
-<div aria-hidden="true" onPointerDown="{{{{ pdown }}}}" onPointerMove="{{{{ pmove }}}}" onPointerUp="{{{{ pup }}}}" onPointerLeave="{{{{ pup }}}}" style="position: absolute; inset: 0; cursor: {{{{ cursor }}}}; touch-action: none"></div>
-<sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><button class="mk plbl {{{{ dragCls }}}}" aria-pressed="{{{{ l.on }}}}" aria-label="{{{{ l.aria }}}}" onClick="{{{{ l.go }}}}" style="position: absolute; border: 0; cursor: pointer; padding: 3px 9px; border-radius: 99px; backdrop-filter: blur(8px); font: 600 12px Inter, sans-serif; white-space: nowrap; {{{{ l.style }}}}">{{{{ l.n }}}}</button></sc-for>
+<div aria-hidden="true" onPointerDown="{{{{ pdown }}}}" onPointerMove="{{{{ pmove }}}}" onPointerUp="{{{{ pup }}}}" onPointerCancel="{{{{ pup }}}}" class="sup" style="position: absolute; inset: 0; touch-action: none"></div>
+<div class="puntos" style="position: absolute; left: 0; top: 0; width: 0; height: 0"><sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><div class="pt {{{{ l.cls }}}}"><button class="mk plbl" aria-pressed="{{{{ l.on }}}}" aria-label="{{{{ l.aria }}}}" onClick="{{{{ l.go }}}}" style="position: absolute; border: 0; cursor: pointer; padding: 3px 9px; border-radius: 99px; font: 600 12px Inter, sans-serif; white-space: nowrap; {{{{ l.style }}}}">{{{{ l.n }}}}</button></div></sc-for>
 <sc-for list="{{{{ marks }}}}" as="p" hint-placeholder-count="40">
-<sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><button class="mk rc {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
-<sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><button class="mk ex {{{{ dragCls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></sc-if>
-</sc-for>
-<sc-if value="{{{{ cutOn }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position: absolute; top: 0; bottom: 0; left: {{{{ cutX }}}}px; width: 0; pointer-events: none">
+<sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="pt"><button class="mk rc" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
+<sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><div class="pt"><button class="mk ex" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
+</sc-for></div>
+<sc-if value="{{{{ cutOn }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">
 <div style="position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(5,14,28,0.25)"></div>
-<span style="position: absolute; right: 14px; top: 124px; padding: 4px 10px; border-radius: 99px; background: rgba(5,14,28,0.66); backdrop-filter: blur(8px); color: #FFFFFF; font: 600 12px Inter, sans-serif; white-space: nowrap">Hoy</span>
-<span style="position: absolute; left: 14px; top: 124px; padding: 4px 10px; border-radius: 99px; background: rgba(5,14,28,0.66); backdrop-filter: blur(8px); color: #FFFFFF; font: 600 12px Inter, sans-serif; white-space: nowrap">Con la propuesta</span>
+<span style="position: absolute; right: 14px; top: 124px; padding: 4px 10px; border-radius: 99px; background: rgba(5,14,28,0.74); color: #FFFFFF; font: 600 12px Inter, sans-serif; white-space: nowrap">Hoy</span>
+<span style="position: absolute; left: 14px; top: 124px; padding: 4px 10px; border-radius: 99px; background: rgba(5,14,28,0.74); color: #FFFFFF; font: 600 12px Inter, sans-serif; white-space: nowrap">Con la propuesta</span>
 <button class="knob2" aria-label="Mover la cortina entre hoy y la propuesta" onPointerDown="{{{{ cdown }}}}" onPointerMove="{{{{ cmove }}}}" onPointerUp="{{{{ cup }}}}" onKeyDown="{{{{ ckey }}}}" style="pointer-events: auto; position: absolute; left: -21px; top: 50%; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; border: 0; padding: 0; cursor: ew-resize; touch-action: none; display: grid; place-items: center; background: #FFFFFF; color: #0A1B33; box-shadow: 0 4px 14px rgba(0,0,0,0.35)">{svg("M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M4 12h16", 20, 2.1)}</button>
 </div></sc-if>
 <div class="tc" role="tablist" aria-label="Qué mostrar" style="position: absolute; left: 50%; top: 24px; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 14px; background: var(--surf); backdrop-filter: blur(20px) saturate(180%); border: 1px solid var(--line)">
@@ -343,7 +359,7 @@ html = f"""<!doctype html>
 <label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><input type="checkbox" checked="{{{{ limOn }}}}" onChange="{{{{ toggleLim }}}}" style="accent-color: var(--acc)">Límites parroquiales</label>
 </div>
 </div>
-<div class="tc leyenda" style="position: absolute; right: 20px; bottom: 20px; width: 236px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; box-sizing: border-box; border-radius: 18px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 14px 34px -18px rgba(0,0,0,0.4); color: var(--ink); opacity: {{{{ legOp }}}}; transform: {{{{ legTf }}}}; pointer-events: none">
+<div class="tc leyenda" style="position: absolute; right: 20px; bottom: 20px; width: 236px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; box-sizing: border-box; border-radius: 18px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 14px 34px -18px rgba(0,0,0,0.4); color: var(--ink); opacity: {{{{ legOp }}}}; visibility: {{{{ legVis }}}}; transform: {{{{ legTf }}}}; pointer-events: none">
 <span style="font-size: 12px; font-weight: 600; color: var(--mute)">Leyenda</span>
 <sc-if value="{{{{ covLeg }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="display: flex; gap: 12px; font-size: 12px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ legCol }}}}; opacity: 0.85"></i>Alta</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ legCol }}}}; opacity: 0.6"></i>Media</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ legCol }}}}; opacity: 0.32"></i>Baja</span></div></sc-if>
 <sc-if value="{{{{ ganLeg }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute)"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ legCol }}}}"></i>Zona que pasa a tener 4G útil</div></sc-if>
@@ -431,18 +447,81 @@ html = f"""<!doctype html>
 class Component extends DCLogic {{
 constructor(p) {{
   super(p);
-  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", cut: {CX}, more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {{}}, op: 80, z: 1, px: 0, py: 0, drag: false, wh: false, panel: true }};
+  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {{}}, op: 80, todo: false, panel: true }};
+  // Cámara y cortina: se pintan directo sobre los nodos, un cuadro a la vez, sin volver a renderizar la interfaz
+  this.cam = {{ z: 1, px: 0, py: 0 }}; this.fin = {{ z: 1, px: 0, py: 0 }}; this.cut = {CX};
+  this.tw = null; this.twC = null; this._r = 0; this._ta = 0; this._zp = 0; this.pts = []; this.usadas = {{}};
   this.d = null; this.c = null; this._w = null; this._t = null;
+  this.quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   this.onWheel = (e) => {{
     if (e.target && e.target.closest && e.target.closest(".card")) return;
     e.preventDefault();
-    const S = this.state, r = this._w.getBoundingClientRect(), k = {W_} / r.width;
+    const F = this.fin, r = this._w.getBoundingClientRect(), k = {W_} / r.width;
     const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
-    const z2 = Math.min(4, Math.max(1, S.z * Math.exp(-e.deltaY * 0.0015)));
-    if (z2 === S.z) return;
-    const f = z2 / S.z;
-    clearTimeout(this._t); this._t = setTimeout(() => this.setState({{ wh: false }}), 220);
-    this.setState({{ z: z2, px: x - {CX} - (x - {CX} - S.px) * f, py: y - {CY} - (y - {CY} - S.py) * f, wh: true }});
+    const z2 = Math.min(4, Math.max(1, F.z * Math.exp(-e.deltaY * 0.0015)));
+    if (z2 === F.z) return;
+    const f = z2 / F.z;
+    this.tw = null;
+    this.fin = {{ z: z2, px: x - {CX} - (x - {CX} - F.px) * f, py: y - {CY} - (y - {CY} - F.py) * f }};
+    this.pedir();
+  }};
+  this.pedir = () => {{
+    if (this._r) return;
+    if (!this._ta && this._w) this._w.classList.add("mov");
+    clearTimeout(this._t);
+    this._r = requestAnimationFrame(this.cuadro);
+  }};
+  this.cuadro = (t) => {{
+    this._r = 0;
+    const c = this.cam, F = this.fin, dt = this._ta ? Math.min(50, t - this._ta) : 16; this._ta = t;
+    const sale = (k) => 1 - Math.pow(1 - k, 4);
+    let sigue = false;
+    if (this.tw) {{
+      const w = this.tw; w.t0 = w.t0 || t;
+      const k = this.quieto ? 1 : Math.min(1, (t - w.t0) / 700), e = sale(k);
+      for (const n of ["z", "px", "py"]) c[n] = w.a[n] + (F[n] - w.a[n]) * e;
+      if (k < 1) sigue = true; else this.tw = null;
+    }} else {{
+      const a = this.quieto || this.d ? 1 : 1 - Math.exp(-dt / 60);
+      for (const n of ["z", "px", "py"]) c[n] += (F[n] - c[n]) * a;
+      if (Math.abs(F.z - c.z) > 0.0005 || Math.abs(F.px - c.px) + Math.abs(F.py - c.py) > 0.1) sigue = true;
+      else Object.assign(c, F);
+    }}
+    if (this.twC) {{
+      const w = this.twC; w.t0 = w.t0 || t;
+      const k = this.quieto ? 1 : Math.min(1, (t - w.t0) / 700);
+      this.cut = w.a + (w.b - w.a) * sale(k);
+      if (k < 1) sigue = true; else this.twC = null;
+    }}
+    this.pintar(!sigue && !this.d);
+    if (sigue) this.pedir();
+    else {{ this._ta = 0; this._t = setTimeout(() => this._w && this._w.classList.remove("mov"), 180); }}
+  }};
+  // Mueve el mapa (transform), los marcadores (translate; solo cambian si cambia el zoom) y la cortina
+  this.pintar = (todo) => {{
+    const n = this.nodos; if (!n) return;
+    const c = this.cam, cort = this.cort, zNuevo = todo || c.z !== this._zp;
+    // Los que están ocultos o fuera de la ventana se ponen al día cuando el mapa se detiene
+    const fuera = (X, Y) => X < -500 || X > 1812 || Y < -120 || Y > 900;
+    n.stage.style.transform = "translate(" + c.px.toFixed(2) + "px, " + c.py.toFixed(2) + "px) scale(" + c.z.toFixed(4) + ")";
+    n.puntos.style.transform = "translate(" + c.px.toFixed(2) + "px, " + c.py.toFixed(2) + "px)";
+    for (let i = 0; i < n.mk.length; i++) {{
+      const p = this.pts[i], X = {CX} + (p.x - {CX}) * c.z;
+      if (zNuevo && (todo || p.vis)) {{
+        const Y = {CY} + (p.y - {CY}) * c.z, f = fuera(X + c.px, Y + c.py);
+        if (todo || !f || !p.f) n.mk[i].style.translate = X.toFixed(2) + "px " + Y.toFixed(2) + "px";
+        p.f = f;
+      }}
+      if (p.rc) {{ const t = cort && X + c.px < this.cut; if (t !== n.mk[i]._t) {{ n.mk[i]._t = t; n.mk[i].classList.toggle("tapa", t); }} }}
+    }}
+    this._zp = c.z;
+    if (n.cortina) n.cortina.style.transform = "translateX(" + this.cut.toFixed(2) + "px)";
+    // Recorte de la propuesta: una caja que se corre y su imagen que se corre al revés (no repinta nada)
+    const d = this.recorta ? Math.max(0, Math.min({EXT[2]}, (this.cut - {CX} - c.px) / c.z + {CX} - ({EXT[0]}))) : 0;
+    if (d !== this._d || todo) {{
+      this._d = d;
+      n.prop.forEach((r) => {{ r.style.transform = "translateX(" + d.toFixed(2) + "px)"; r.firstElementChild.style.transform = "translateX(" + (-d).toFixed(2) + "px)"; }});
+    }}
   }};
   this.winRef = (el) => {{
     if (el === this._w) return;
@@ -451,7 +530,26 @@ constructor(p) {{
     if (el) el.addEventListener("wheel", this.onWheel, {{ passive: false }});
   }};
 }}
-componentWillUnmount() {{ if (this._w) this._w.removeEventListener("wheel", this.onWheel); clearTimeout(this._t); }}
+componentWillUnmount() {{ if (this._w) this._w.removeEventListener("wheel", this.onWheel); clearTimeout(this._t); cancelAnimationFrame(this._r); }}
+componentDidMount() {{
+  this.componentDidUpdate();
+  // Las capas que no se ven al abrir se bajan cuando el mapa ya está en pantalla
+  const luego = () => setTimeout(() => document.getElementById("carga") ? luego() : this.setState({{ todo: true }}), 200);
+  if (document.readyState === "complete") luego(); else window.addEventListener("load", luego, {{ once: true }});
+}}
+componentDidUpdate() {{
+  const w = this._w; if (!w) return;
+  this.nodos = {{ stage: w.querySelector(".stage"), puntos: w.querySelector(".puntos"), mk: w.querySelectorAll(".puntos .pt"),
+    cortina: w.querySelector(".cortina"), prop: w.querySelectorAll('.rec[data-k="prop"]') }};
+  const S = this.state, cort = S.mode === "comp" && S.cmp === "cortina", antes = this._antes || {{ v: S.v, cort: cort, mode: S.mode }};
+  // La cortina entra desde el borde que corresponde a lo que ya se veía, y al salir a la propuesta termina de abrirse
+  if (cort && !antes.cort) {{ this.recorta = true; this.twC = {{ a: antes.mode === "prop" ? -400 : 1712, b: this.cutU || {CX} }}; this.cut = this.twC.a; this.pedir(); }}
+  if (!cort && antes.cort) {{ this.cutU = this.twC ? this.twC.b : this.cut; this.twC = S.mode === "prop" ? {{ a: this.cut, b: -400 }} : null; if (this.twC) this.pedir(); }}
+  this.cort = cort && S.v === "sat";
+  if (antes.v !== S.v) {{ const p = this.nodos.puntos; p.classList.add("vuelo"); clearTimeout(this._v); this._v = setTimeout(() => p.classList.remove("vuelo"), 750); }}
+  this._antes = {{ v: S.v, cort: cort, mode: S.mode }};
+  this.pintar(true);
+}}
 renderVals() {{
 const S = this.state, dark = S.th === "dark";
 const TL = {json.dumps(TL)};
@@ -469,28 +567,30 @@ const LABELS = {json.dumps(LABELS, ensure_ascii=False, separators=(",", ":"))};
 const BOX = {json.dumps(BOX)};
 const OPN = {json.dumps(OPN)};
 const v = S.v, b = BOX[v], k = v === "3d" ? 0 : 4;
-const proj = (x, y) => ({{ X: {CX} + (b[0] + x / 100 * b[2] - {CX}) * S.z + S.px, Y: {CY} + (b[1] + y / 100 * b[3] - {CY}) * S.z + S.py }});
-const mcls = S.drag ? "dr" : S.wh ? "wh" : "";
+const proj = (x, y) => ({{ x: b[0] + x / 100 * b[2], y: b[1] + y / 100 * b[3] }});
+const pts = [];
 const MODE = S.mode, OP = S.opSel, isCmp = MODE === "comp", cort = isCmp && S.cmp === "cortina", isSat = v === "sat";
 const opCol = OP === "todas" ? "#53AAFF" : T[OP], bigCol = OP === "todas" ? T.acc : T[OP];
 const dec = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(".", ",");
 const marks = M.map((m) => {{
   const rc = m[6] === 1, col = T[m[7]], q = proj(m[k], m[k + 1]);
-  let vis = (OP === "todas" || m[7] === OP) && (rc ? MODE !== "hoy" : true);
-  if (rc && cort && isSat && q.X < S.cut) vis = false;
+  const vis = (OP === "todas" || m[7] === OP) && (rc ? MODE !== "hoy" : true);
+  pts.push({{ x: q.x, y: q.y, rc: rc, vis: vis }});
   const selNow = S.open && S.selT === (rc ? "rc" : "ex") && m[9] === S.sel;
-  const size = rc ? (selNow ? 38 : 30) : (selNow ? 28 : 20);
-  const base = "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (vis ? 1 : 0) + "; pointer-events: " + (vis ? "auto" : "none") + "; width: " + size + "px; height: " + size + "px; ";
-  const style = base + (rc ? "background: " + col + "; box-shadow: 0 0 0 " + (selNow ? 3 : 2) + "px " + (selNow ? T.ink : T.exRing) + ", 0 6px 16px rgba(0,0,0,0.3)"
-                           : "background: " + T.exRing + "; color: " + col + "; box-shadow: 0 0 0 " + (selNow ? 2.5 : 1.5) + "px " + (selNow ? T.ink : col));
+  const size = rc ? 30 : 20;
+  const base = "--k: " + (selNow ? (rc ? 1.27 : 1.4) : 1) + "; opacity: " + (vis ? 1 : 0) + "; visibility: " + (vis ? "visible" : "hidden") + "; pointer-events: " + (vis ? "auto" : "none") + "; width: " + size + "px; height: " + size + "px; ";
+  const style = base + (rc ? "background: " + col + "; box-shadow: 0 0 0 " + (selNow ? 2.4 : 2) + "px " + (selNow ? T.ink : T.exRing) + ", 0 6px 16px rgba(0,0,0,0.3)"
+                           : "background: " + T.exRing + "; color: " + col + "; box-shadow: 0 0 0 " + (selNow ? 1.8 : 1.5) + "px " + (selNow ? T.ink : col));
   const label = rc ? OPN[m[7]] + ", sitio recomendado " + m[8] : OPN[m[7]] + ", radiobase actual " + EXD[m[9]].title;
   return {{ rc: rc, ex: !rc, style: style, label: label, pick: () => this.setState({{ selT: rc ? "rc" : "ex", sel: m[9], open: true }}) }};
 }});
 const labVis = isSat && S.lim;
-const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y), on = S.par === l.n;
-  return {{ n: l.n, on: on ? "true" : "false", aria: "Ver las cifras de la parroquia " + l.n, go: () => this.setState({{ par: on ? "" : l.n }}),
-    style: "left: " + q.X.toFixed(1) + "px; top: " + q.Y.toFixed(1) + "px; opacity: " + (labVis ? 1 : 0) + "; pointer-events: " + (labVis ? "auto" : "none") + "; "
-      + (on ? "background: #FFFFFF; color: #0A1B33; box-shadow: 0 0 0 2px " + bigCol + ", 0 6px 16px rgba(0,0,0,0.35); z-index: 3" : "background: rgba(5,14,28,0.62); color: #FFFFFF") }}; }});
+const lpts = [];
+const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y), on = S.par === l.n; lpts.push({{ x: q.x, y: q.y, rc: false, vis: labVis }});
+  return {{ n: l.n, cls: on ? "on" : "", on: on ? "true" : "false", aria: "Ver las cifras de la parroquia " + l.n, go: () => this.setState({{ par: on ? "" : l.n }}),
+    style: "opacity: " + (labVis ? 1 : 0) + "; visibility: " + (labVis ? "visible" : "hidden") + "; pointer-events: " + (labVis ? "auto" : "none") + "; "
+      + (on ? "background: #FFFFFF; color: #0A1B33; box-shadow: 0 0 0 2px " + bigCol + ", 0 6px 16px rgba(0,0,0,0.35)" : "background: rgba(5,14,28,0.70); color: #FFFFFF") }}; }});
+this.pts = lpts.concat(pts);
 const segOn = "background: " + T.seg + "; color: " + T.ink + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)", segOff = "background: transparent; color: " + T.mute;
 const views = [["sat", "Mapa 2D"], ["3d", "Relieve 3D"]].map((x) => ({{ n: x[1], style: S.v === x[0] ? segOn : segOff, go: () => this.setState({{ v: x[0] }}) }}));
 const MD = {{ hoy: ["Hoy", "Cobertura 4G de hoy", "La cobertura que reportan las operadoras y sus radiobases actuales."],
@@ -529,25 +629,25 @@ const parr = pr.map((p) => {{
     b1: "display: block; height: 100%; width: " + a.toFixed(1) + "%; background: " + opCol, b2: "display: block; height: 100%; width: " + g.toFixed(1) + "%; background: " + opCol + "; opacity: 0.45" }};
 }});
 const parrTitle = isCmp ? "Ganancia por parroquia" : MODE === "prop" ? "Por parroquia, con la propuesta" : "Por parroquia, hoy";
-const cx = (S.cut - {CX} - S.px) / S.z + {CX}, cutPct = Math.max(0, Math.min(100, (cx - ({EXT[0]})) / {EXT[2]} * 100));
+const vis = (o) => o ? "visible" : "hidden", src1 = (url, on) => {{ if (on || S.todo) this.usadas[url] = 1; return this.usadas[url] ? url : null; }};
 const covers = OVL.map((o) => {{
   let on = false;
   if (o.o === OP && isSat) on = o.k === "cov" ? (MODE === "hoy" || cort) : o.k === "prop" ? (MODE === "prop" || cort) : (isCmp && !cort);
-  return {{ url: o.url, op: on ? (o.k === "gan" ? 0.95 : S.op / 100) : 0, clip: o.k === "prop" && cort ? "clip-path: inset(0 0 0 " + cutPct.toFixed(2) + "%)" : "clip-path: none" }};
+  return {{ k: o.k, url: src1(o.url, on), op: on ? (o.k === "gan" ? 0.95 : S.op / 100) : 0, vis: vis(on) }};
 }});
 const row = (on, color) => ({{ on: on ? "true" : "false", tick: on ? 1 : 0, box: on ? "background: " + color + "; border: 1.5px solid " + color : "background: transparent; border: 1.5px solid " + T.mute }});
 let last = "";
 const layerList = LAYERS.map((L, i) => {{ const head = L.g !== last; last = L.g;
   return Object.assign({{ head: head, g: L.g, n: L.n, go: () => this.setState({{ lays: Object.assign({{}}, S.lays, {{ [i]: !S.lays[i] }}) }}) }}, row(!!S.lays[i], T.acc)); }});
-const rasters = LAYERS.map((L, i) => ({{ url: L.url, op: isSat && (S.lays[i] || (MODE === "modelo" && i === 0)) ? S.op / 100 : 0 }}));
+const rasters = LAYERS.map((L, i) => {{ const on = isSat && (S.lays[i] || (MODE === "modelo" && i === 0)); return {{ url: src1(L.url, on), op: on ? S.op / 100 : 0, vis: vis(on) }}; }});
 const legends = LAYERS.filter((L, i) => S.lays[i]);
 const nMore = LAYERS.filter((L, i) => S.lays[i]).length;
 const src = S.selT === "ex" ? EXD[S.sel] : REC[S.sel];
 const s = Object.assign({{}}, src); s.col = T[s.op];
 const panelOn = S.panel;
-const hid = "opacity: 0; transform: translateX(24px) scale(0.98); filter: blur(6px); pointer-events: none";
-const hidL = "opacity: 0; transform: translateX(-24px) scale(0.98); filter: blur(6px); pointer-events: none";
-const shown = "opacity: 1; transform: none; filter: none";
+const hid = "opacity: 0; transform: translateX(24px) scale(0.98); visibility: hidden; pointer-events: none";
+const hidL = "opacity: 0; transform: translateX(-24px) scale(0.98); visibility: hidden; pointer-events: none";
+const shown = "opacity: 1; transform: none; visibility: visible";
 const is3 = v === "3d", isS = v === "sat";
 const tilt = "perspective(1600px) rotateX(55deg) rotateZ(-20deg) scale(0.85)";
 return {{
@@ -557,31 +657,36 @@ return {{
   themeIcon: dark ? "{SUN}" : "{MOON}", themeIconNow: dark ? "{MOON}" : "{SUN}", knobTf: dark ? "translateX(36px)" : "none",
   toggleTheme: () => this.setState({{ th: dark ? "light" : "dark" }}),
   d2img: dark ? "{B['d2_d']}" : "{B['d2_l']}",
-  stageTf: "translate(" + S.px.toFixed(1) + "px, " + S.py.toFixed(1) + "px) scale(" + S.z.toFixed(4) + ")", dragCls: mcls, cursor: S.drag ? "grabbing" : "grab",
-  isoOp: is3 ? 1 : 0, isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
+  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satVis: vis(isS), isoL: src1("{B['iso_l']}", is3 && !dark), isoD: src1("{B['iso_d']}", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
   satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt, limOp: S.lim ? 1 : 0,
   go2d: () => this.setState({{ v: "sat" }}), go3d: () => this.setState({{ v: "3d" }}), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
-  legOp: S.open || S.v === "3d" ? 0 : 1, legTf: S.open || S.v === "3d" ? "translateY(8px)" : "none",
+  legOp: S.open || S.v === "3d" ? 0 : 1, legVis: vis(!(S.open || S.v === "3d")), legTf: S.open || S.v === "3d" ? "translateY(8px)" : "none",
   parOn: !!PP, parName: S.par, parHint: !PP && labVis, parClear: () => this.setState({{ par: "" }}),
   marks: marks, labels: labels, views: views, modes: modes, md: md, opsSel: opsSel, big: big, cmpSel: cmpSel, cmpOn: isCmp,
   covLeg: MODE === "hoy" || MODE === "prop" || cort, ganLeg: isCmp && !cort, modLeg: MODE === "modelo", mod: LAYERS[0], legCol: opCol,
-  parr: parr, parrTitle: parrTitle, satDim: "saturate(0.55) brightness(0.82)",
-  cutOn: cort && isSat, cutX: S.cut.toFixed(1),
-  cdown: (e) => {{ e.currentTarget.setPointerCapture(e.pointerId); const r = this._w.getBoundingClientRect(); this.c = {{ x: e.clientX, cut: S.cut, k: {W_} / r.width }}; }},
-  cmove: (e) => {{ const c = this.c; if (!c) return; this.setState({{ cut: Math.max(40, Math.min({W_ - 40}, c.cut + (e.clientX - c.x) * c.k)) }}); }},
+  parr: parr, parrTitle: parrTitle,
+  cutOn: cort && isSat,
+  cdown: (e) => {{ e.currentTarget.setPointerCapture(e.pointerId); const r = this._w.getBoundingClientRect(); this.c = {{ x: e.clientX, cut: this.cut, k: {W_} / r.width }}; }},
+  cmove: (e) => {{ const c = this.c; if (!c) return; this.twC = null; this.cut = Math.max(40, Math.min({W_ - 40}, c.cut + (e.clientX - c.x) * c.k)); this.pedir(); }},
   cup: () => {{ this.c = null; }},
-  ckey: (e) => {{ const d = e.key === "ArrowLeft" ? -30 : e.key === "ArrowRight" ? 30 : 0; if (!d) return; e.preventDefault(); this.setState({{ cut: Math.max(40, Math.min({W_ - 40}, S.cut + d)) }}); }},
+  ckey: (e) => {{ const d = e.key === "ArrowLeft" ? -30 : e.key === "ArrowRight" ? 30 : 0; if (!d) return; e.preventDefault(); this.twC = null; this.cut = Math.max(40, Math.min({W_ - 40}, this.cut + d)); this.pedir(); }},
   moreOn: S.more, moreTxt: S.more ? "Ocultar" : nMore ? nMore + " encendida" + (nMore > 1 ? "s" : "") : "12 capas", toggleMore: () => this.setState({{ more: !S.more }}),
   layerList: layerList, rasters: rasters, covers: covers, legends: legends,
   opVal: S.op, opTxt: S.op + " %",
   setOp: (e) => this.setState({{ op: Number(e.target.value) }}), limOn: S.lim, toggleLim: () => this.setState({{ lim: !S.lim }}),
   panelCls: panelOn ? "" : "off", panelStyle: panelOn ? shown : hidL,
   cardCls: S.open ? "" : "off", cardStyle: S.open ? shown : hid, s: s, close: () => this.setState({{ open: false }}),
-  center: () => this.setState({{ z: 1, px: 0, py: 0 }}),
+  center: () => {{ this.fin = {{ z: 1, px: 0, py: 0 }}; this.tw = {{ a: Object.assign({{}}, this.cam) }}; this.pedir(); }},
   layers: () => this.setState({{ panel: !S.panel }}),
-  pdown: (e) => {{ const r = e.currentTarget.getBoundingClientRect(); this.d = {{ x: e.clientX, y: e.clientY, px: S.px, py: S.py, k: {W_} / r.width }}; this.setState({{ drag: true }}); }},
-  pmove: (e) => {{ const d = this.d; if (!d) return; this.setState({{ px: d.px + (e.clientX - d.x) * d.k, py: d.py + (e.clientY - d.y) * d.k }}); }},
-  pup: () => {{ if (!this.d) return; this.d = null; this.setState({{ drag: false }}); }}
+  pdown: (e) => {{ const r = e.currentTarget.getBoundingClientRect(), c = this.cam; try {{ e.currentTarget.setPointerCapture(e.pointerId); }} catch (_) {{}}
+    this.tw = null; this.fin = Object.assign({{}}, c); this.d = {{ x: e.clientX, y: e.clientY, px: c.px, py: c.py, k: {W_} / r.width, h: [] }}; this._w.classList.add("arr"); }},
+  pmove: (e) => {{ const d = this.d; if (!d) return; this.fin = {{ z: this.cam.z, px: d.px + (e.clientX - d.x) * d.k, py: d.py + (e.clientY - d.y) * d.k }};
+    d.h.push([e.timeStamp, this.fin.px, this.fin.py]); if (d.h.length > 6) d.h.shift(); this.pedir(); }},
+  pup: (e) => {{ const d = this.d; if (!d) return; this.d = null; this._w.classList.remove("arr");
+    // Al soltar en movimiento, el mapa se desliza un poco y frena
+    const h = d.h, a = h[0], b = h[h.length - 1]; if (this.quieto || !a || b[0] - a[0] < 8 || e.timeStamp - b[0] > 60) return;
+    const f = 90 / (b[0] - a[0]), lim = (v) => Math.max(-160, Math.min(160, v));
+    this.fin = {{ z: this.fin.z, px: b[1] + lim((b[1] - a[1]) * f), py: b[2] + lim((b[2] - a[2]) * f) }}; this.pedir(); }}
 }};
 }}
 }}
