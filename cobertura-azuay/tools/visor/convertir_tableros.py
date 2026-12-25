@@ -49,7 +49,12 @@ CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4",
 BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
 PREVIA = "satelite_previa.webp"
 VUE = "https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"
-TITULO = "Sitios recomendados para LTE en las parroquias de Cuenca"
+TITULO = "Sitios recomendados para LTE"
+REPO = "https://github.com/thyron001/ia-radiobases-lte"
+AUTORES = [("Tyrone Novillo", "https://github.com/thyron001"), ("Freddy López", "https://github.com/fredloop")]
+GITHUB = ("M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 "
+          "5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 "
+          "3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22")
 
 HOLE = re.compile(r"\{\{\s*(.*?)\s*\}\}", re.S)
 
@@ -123,6 +128,31 @@ def unico(t, viejo, nuevo):
     return t.replace(viejo, nuevo)
 
 
+def externo(url_, clase, etiqueta, dentro):
+    return f'<a class="{clase}" href="{url_}" target="_blank" rel="noopener noreferrer" aria-label="{etiqueta}">{dentro}</a>'
+
+
+def encabezado():
+    """Logo, título, los 4 pasos con su indicador y el enlace al repositorio."""
+    icono = (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" '
+             f'stroke-linecap="round" stroke-linejoin="round"><path d="{GITHUB}"></path></svg><span class="lb">Ver el repositorio en GitHub</span>')
+    return ('<header class="cab"><div class="cab-izq"><img class="cab-logo" src="/_blob/5ddd3c9e885cb84613c7cf5eb3c94633" alt="Universidad de Cuenca">'
+            f'<h1>{TITULO}</h1></div>'
+            '<div class="pildora pasos" role="tablist" aria-label="Qué mostrar"><span class="ind" aria-hidden="true"></span>'
+            '<sc-for list="{{ modes }}" as="m"><button class="paso" role="tab" aria-selected="{{ m.on }}" onClick="{{ m.go }}">{{ m.n }}</button></sc-for></div>'
+            + externo(REPO, "repo", "Ver el repositorio en GitHub (abre otra ventana)", icono) + '</header>\n')
+
+
+def pie(botones, nav):
+    """Datos del trabajo, los controles del mapa (el dock del tablero) y los autores."""
+    assert len(botones) == 5, len(botones)
+    botones = [re.sub(r' style="[^"]*"', '', b) for b in botones]
+    autores = " · ".join(externo(u, "autor", f"Perfil de {n} en GitHub (abre otra ventana)", n) for n, u in AUTORES)
+    return ('<footer class="pie"><span class="pie-tes">Trabajo de titulación<span class="pie-car"> · Ingeniería en Telecomunicaciones</span></span>'
+            '<div class="pildora dock" role="group" aria-label="Controles del mapa"><span class="ind" aria-hidden="true"></span>' + "".join(botones)
+            + f'</div><span class="pie-aut">{autores}</span>' + nav + '</footer>\n')
+
+
 def adaptar(t, nav):
     """Marca las piezas del tablero con clases (visor.css las vuelve fluidas) y mete el mapa en cajas
     de 1312 x 780 que se escalan dentro de la ventana."""
@@ -135,25 +165,21 @@ def adaptar(t, nav):
     b = t.rindex('</div>')          # cierre de la raíz del tablero
     t = t[:a] + t[b:]
     t = unico(t, '<div class="tc" ref="{{ winRef }}"', '<div class="tc ventana" ref="{{ winRef }}"')
-    t = unico(t, '<div style="display: flex; align-items: center; gap: 20px; height: 44px">',
-              '<div class="cab" style="display: flex; align-items: center; gap: 20px; height: 44px">')
-    # Encabezado fijo: solo el logo y el título
-    t = t.replace("Rediseño · Visor de radiobases LTE", TITULO)
-    t = t.replace("Resultados en 4 pasos · Visor de radiobases LTE", TITULO)
-    # Pie fijo (va antes de la ventana; es position: fixed)
-    pie = ('<footer class="pie"><span><span class="pie-pre">Trabajo de titulación · Ingeniería en Telecomunicaciones · </span>'
-           '<span class="pie-mov">Tesis · </span><b>Universidad de Cuenca</b></span><span class="pie-aut">Freddy Eduardo López Padilla · '
-           'Tyrone Miguel Novillo Bravo</span>' + nav + '</footer>\n')
-    t = unico(t, '<div class="tc ventana"', pie + '<div class="tc ventana"')
+    # Encabezado y pie fijos: forman el marco azul con la ventana del mapa
+    a = t.index('<div style="display: flex; align-items: center; gap: 20px; height: 44px">')
+    b = t.index('</button>\n</div>', a) + len('</button>\n</div>')
+    t = t[:a] + encabezado() + pie(re.findall(r'<button class="dk .*?</button>', t, re.S), nav) + t[b:]
+    t = unico(t, '<div class="tc" style="width: 1440px;', '<div class="tc raiz" data-oscuro="{{ isDark }}" style="width: 1440px;')
     t = t.replace('class="card tc scr {{ panelCls }}"', 'class="card tc scr pnl-izq {{ panelCls }}"')
     t = unico(t, 'class="card tc {{ cardCls }}"', 'class="card tc pnl-ficha {{ cardCls }}"')
-    t = unico(t, '<div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px;',
-              '<div class="dock-wrap" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px;')
+    # El dock pasa al pie
+    a = t.index('<div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 64px;')
+    b = t.index('</div>\n</div>', a) + len('</div>\n</div>')
+    t = t[:a] + t[b:]
     t = t.replace('<div style="position: absolute; left: 24px; top: 24px; right: 400px;',
                   '<div class="barra" style="position: absolute; left: 24px; top: 24px; right: 400px;')
     t = t.replace('<div class="tc" style="position: absolute; left: 24px; top: 24px; display: flex;',
                   '<div class="tc barra-vistas" style="position: absolute; left: 24px; top: 24px; display: flex;')
-    t = t.replace('<div class="tc" role="tablist"', '<div class="tc barra-modos" role="tablist"')
     t = t.replace('<div style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">',
                   '<div class="cortina" style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">')
     # caja 1: el mapa (stage); caja 2: etiquetas, marcadores y cortina
@@ -163,7 +189,8 @@ def adaptar(t, nav):
     c = t.index('<div class="puntos"')
     d = t.index('role="tablist"', c)
     d = t.rindex('<div', c, d)
-    t = t[:c] + '<div class="mapbox mapbox-top">' + t[c:d] + '</div>\n' + t[d:]
+    e = t.index('</sc-for>\n</div>', d) + len('</sc-for>\n</div>')   # los pasos ya están en el encabezado
+    t = t[:c] + '<div class="mapbox mapbox-top">' + t[c:d] + '</div>\n' + t[e:]
     return t
 
 
