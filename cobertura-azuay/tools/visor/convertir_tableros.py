@@ -197,7 +197,8 @@ def convertir(src, nombre, titulo, nav):
 <link rel="preload" as="image" href="{url("cobertura_todas.png")}">
 <link rel="preload" as="script" href="{VUE}">
 {hel}
-<link rel="stylesheet" href="/static/visor/visor.css?v={ver("visor.css")}">
+<style>
+{(EST / "visor.css").read_text(encoding="utf-8")}</style>
 </head>
 <body>
 {LOADER.read_text(encoding="utf-8")}<div id="app"></div>
@@ -206,7 +207,10 @@ def convertir(src, nombre, titulo, nav):
 <script src="/static/visor/dc.js?v={ver("dc.js")}"></script>
 <script>
 {logica}
-DCRun(Component, document.getElementById("tpl").innerHTML, document.getElementById("app"));
+// Primero se pinta el loader y después se arma el mapa (el temporizador cubre las pestañas de fondo)
+let armado = false;
+const armar = () => {{ if (armado) return; armado = true; DCRun(Component, document.getElementById("tpl").innerHTML, document.getElementById("app")); }};
+requestAnimationFrame(() => setTimeout(armar, 0)); setTimeout(armar, 800);
 </script>
 </body>
 </html>
