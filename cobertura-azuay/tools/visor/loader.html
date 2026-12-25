@@ -52,7 +52,7 @@
   // Tiempo mínimo para que la animación se lea; más corto si ya se vio en esta visita
   var visto = false;
   try { visto = sessionStorage.getItem("carga") === "1"; sessionStorage.setItem("carga", "1"); } catch (e) {}
-  var MIN = quieto ? 0 : visto ? 400 : 1000, MAX = 15000;
+  var MIN = quieto ? 0 : visto ? 1000 : 1600, MAX = 15000;
   var t0 = performance.now(), antes = t0, p = 0;
 
   var paso = function () {
@@ -60,12 +60,12 @@
     var real = t - t0 > MAX ? 1 : avance();
     // Mientras espera a la red sigue sumando celdas despacio, sin llegar al final
     var meta = real >= 1 ? 1 : Math.min(0.94, real + 0.25 * (1 - Math.exp(-(t - t0) / 5000)));
-    p = MIN ? Math.min(Math.max(p, meta), p + Math.max(0, t - antes) / MIN) : meta;
+    p = MIN ? Math.min(Math.max(p, meta), p + Math.min(60, Math.max(0, t - antes)) / MIN) : meta;
     antes = t;
     celdas.forEach(function (c, k) { if (p >= (k + 1) / G - 1e-6) c.classList.add("on"); });
     if (p < 1) return setTimeout(paso, 30);   // no requestAnimationFrame: se detiene en pestañas de fondo
     if (quieto) return caja.remove();
-    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 320); }, 120);
+    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 400); }, 180);
   };
 
   var salir = function () {
@@ -77,13 +77,15 @@
     }
     var s = document.createElementNS(NS, "svg");
     s.setAttribute("class", "cuadros"); s.setAttribute("aria-hidden", "true");
-    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 26 + "ms"; });
+    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 36 + "ms"; });
     caja.insertBefore(s, caja.firstChild);
     caja.querySelector(".logo").style.position = "relative";
     s.getBoundingClientRect();
     caja.classList.add("sale");
-    setTimeout(function () { caja.remove(); }, T * 26 + 200);
+    setTimeout(function () { caja.remove(); }, T * 36 + 200);
   };
-  paso();
+  // El reloj arranca con el primer cuadro en pantalla, para que la animación se vea desde el inicio
+  var ya = false, iniciar = function () { if (ya) return; ya = true; t0 = antes = performance.now(); paso(); };
+  requestAnimationFrame(function () { requestAnimationFrame(iniciar); }); setTimeout(iniciar, 600);
 })();
 </script>

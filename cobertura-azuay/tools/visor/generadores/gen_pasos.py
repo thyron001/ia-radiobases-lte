@@ -298,7 +298,7 @@ html = f"""<!doctype html>
 <div class="tc" ref="{{{{ winRef }}}}" style="position: relative; height: {H_}px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
 <div class="stage" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px">
 <div class="view" style="position: absolute; left: {EXT[0]}px; top: {EXT[1]}px; width: {EXT[2]}px; height: {EXT[3]}px; opacity: {{{{ satOp }}}}; visibility: {{{{ satVis }}}}; transform: {{{{ satTf }}}}">
-<img class="satimg" src="{SAT_WIDE}" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img class="satimg" src="/_blob/sat-previa" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%"><img class="fx" src="{{{{ satHi }}}}" alt="" decoding="async" onLoad="{{{{ satListo }}}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ satHiOp }}}}">
 <sc-for list="{{{{ covers }}}}" as="c" hint-placeholder-count="12"><div class="rec" data-k="{{{{ c.k }}}}"><img class="fx" src="{{{{ c.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ c.op }}}}; visibility: {{{{ c.vis }}}}"></div></sc-for>
 <div style="position: absolute; left: 25%; top: 25%; width: 50%; height: 50%">
 <sc-for list="{{{{ rasters }}}}" as="r" hint-placeholder-count="12"><img class="fx" src="{{{{ r.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ r.op }}}}; visibility: {{{{ r.vis }}}}"></sc-for>
@@ -447,7 +447,7 @@ html = f"""<!doctype html>
 class Component extends DCLogic {{
 constructor(p) {{
   super(p);
-  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {{}}, op: 80, todo: false, panel: true }};
+  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {{}}, op: 80, todo: false, nitido: false, panel: true }};
   // Cámara y cortina: se pintan directo sobre los nodos, un cuadro a la vez, sin volver a renderizar la interfaz
   this.cam = {{ z: 1, px: 0, py: 0 }}; this.fin = {{ z: 1, px: 0, py: 0 }}; this.cut = {CX};
   this.tw = null; this.twC = null; this._r = 0; this._ta = 0; this._zp = 0; this.pts = []; this.usadas = {{}};
@@ -657,7 +657,7 @@ return {{
   themeIcon: dark ? "{SUN}" : "{MOON}", themeIconNow: dark ? "{MOON}" : "{SUN}", knobTf: dark ? "translateX(36px)" : "none",
   toggleTheme: () => this.setState({{ th: dark ? "light" : "dark" }}),
   d2img: dark ? "{B['d2_d']}" : "{B['d2_l']}",
-  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satVis: vis(isS), isoL: src1("{B['iso_l']}", is3 && !dark), isoD: src1("{B['iso_d']}", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
+  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satHi: S.todo ? "{SAT_WIDE}" : null, satHiOp: S.nitido ? 1 : 0, satListo: () => {{ if (!this.state.nitido) this.setState({{ nitido: true }}); }}, satVis: vis(isS), isoL: src1("{B['iso_l']}", is3 && !dark), isoD: src1("{B['iso_d']}", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
   satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt, limOp: S.lim ? 1 : 0,
   go2d: () => this.setState({{ v: "sat" }}), go3d: () => this.setState({{ v: "3d" }}), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
   legOp: S.open || S.v === "3d" ? 0 : 1, legVis: vis(!(S.open || S.v === "3d")), legTf: S.open || S.v === "3d" ? "translateY(8px)" : "none",

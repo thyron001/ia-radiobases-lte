@@ -47,6 +47,7 @@ CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4",
          "a7fa2267e7808816908aa503cf6c67a0", "d6aca19fc707b4a3d6ccb70b80c04549", "d3accab1f898ab3477583fa757d84a06",
          "f823fa915a1613e663015d7356995db0", "bf44a53a200c8f747858129e7753fcf0", "969a73e5faf65d0ac271cbb785870ace"]
 BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
+PREVIA = "satelite_previa.webp"
 VUE = "https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"
 TITULO = "Sitios recomendados para LTE en las parroquias de Cuenca"
 
@@ -70,7 +71,10 @@ def optimizar(f):
         r, g, a = 0.213, 0.715, 0.072
         m = [r + (1 - r) * s, g - g * s, a - a * s, 0, r - r * s, g + (1 - g) * s, a - a * s, 0,
              r - r * s, g - g * s, a + (1 - a) * s, 0]
-        im.convert("RGB").convert("RGB", tuple(x * b for x in m)).save(EST / web(f), quality=74, method=6)
+        im = im.convert("RGB").convert("RGB", tuple(x * b for x in m))
+        im.save(EST / web(f), quality=74, method=6)
+        # Versión ligera: abre el mapa; la nítida se baja después y se funde encima
+        im.resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS).save(EST / PREVIA, quality=60, method=6)
     elif f.endswith(".png"):
         im.save(EST / web(f), lossless=True, method=6, exact=False)
 
@@ -177,6 +181,7 @@ def convertir(src, nombre, titulo, nav):
                  r'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                  r'<link href="\1" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">', hel)
     plantilla = a_vue(adaptar(cuerpo, nav))
+    plantilla = plantilla.replace("/_blob/sat-previa", url(PREVIA))
     faltan = sorted(set(re.findall(r"/_blob/([0-9a-f]+)", plantilla + logica + hel)))
     if faltan:
         sys.exit(f"{src.name}: imágenes sin archivo local: {faltan}")
@@ -188,7 +193,7 @@ def convertir(src, nombre, titulo, nav):
 <title>{titulo}</title>
 <meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="{url("satelite_amplio.jpg")}" fetchpriority="high">
+<link rel="preload" as="image" href="{url(PREVIA)}" fetchpriority="high">
 <link rel="preload" as="image" href="{url("cobertura_todas.png")}">
 <link rel="preload" as="script" href="{VUE}">
 {hel}

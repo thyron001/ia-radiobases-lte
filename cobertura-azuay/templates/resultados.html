@@ -6,7 +6,7 @@
 <title>Sitios recomendados para LTE · Parroquias de Cuenca</title>
 <meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/static/visor/satelite_amplio.webp?v=802c13bb" fetchpriority="high">
+<link rel="preload" as="image" href="/static/visor/satelite_previa.webp?v=ab5eadf7" fetchpriority="high">
 <link rel="preload" as="image" href="/static/visor/cobertura_todas.webp?v=d93acbd7">
 <link rel="preload" as="script" href="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js">
 
@@ -113,7 +113,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
   // Tiempo mínimo para que la animación se lea; más corto si ya se vio en esta visita
   var visto = false;
   try { visto = sessionStorage.getItem("carga") === "1"; sessionStorage.setItem("carga", "1"); } catch (e) {}
-  var MIN = quieto ? 0 : visto ? 400 : 1000, MAX = 15000;
+  var MIN = quieto ? 0 : visto ? 1000 : 1600, MAX = 15000;
   var t0 = performance.now(), antes = t0, p = 0;
 
   var paso = function () {
@@ -121,12 +121,12 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
     var real = t - t0 > MAX ? 1 : avance();
     // Mientras espera a la red sigue sumando celdas despacio, sin llegar al final
     var meta = real >= 1 ? 1 : Math.min(0.94, real + 0.25 * (1 - Math.exp(-(t - t0) / 5000)));
-    p = MIN ? Math.min(Math.max(p, meta), p + Math.max(0, t - antes) / MIN) : meta;
+    p = MIN ? Math.min(Math.max(p, meta), p + Math.min(60, Math.max(0, t - antes)) / MIN) : meta;
     antes = t;
     celdas.forEach(function (c, k) { if (p >= (k + 1) / G - 1e-6) c.classList.add("on"); });
     if (p < 1) return setTimeout(paso, 30);   // no requestAnimationFrame: se detiene en pestañas de fondo
     if (quieto) return caja.remove();
-    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 320); }, 120);
+    setTimeout(function () { caja.classList.add("lista"); setTimeout(salir, 400); }, 180);
   };
 
   var salir = function () {
@@ -138,14 +138,16 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
     }
     var s = document.createElementNS(NS, "svg");
     s.setAttribute("class", "cuadros"); s.setAttribute("aria-hidden", "true");
-    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 26 + "ms"; });
+    trazar(s, ts).forEach(function (q, k) { q.style.transitionDelay = k * 36 + "ms"; });
     caja.insertBefore(s, caja.firstChild);
     caja.querySelector(".logo").style.position = "relative";
     s.getBoundingClientRect();
     caja.classList.add("sale");
-    setTimeout(function () { caja.remove(); }, T * 26 + 200);
+    setTimeout(function () { caja.remove(); }, T * 36 + 200);
   };
-  paso();
+  // El reloj arranca con el primer cuadro en pantalla, para que la animación se vea desde el inicio
+  var ya = false, iniciar = function () { if (ya) return; ya = true; t0 = antes = performance.now(); paso(); };
+  requestAnimationFrame(function () { requestAnimationFrame(iniciar); }); setTimeout(iniciar, 600);
 })();
 </script>
 <div id="app"></div>
@@ -169,7 +171,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 <div class="tc ventana" :ref="winRef" style="position: relative; height: 780px; flex: none; border-radius: 32px; overflow: hidden; background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow)">
 <div class="mapbox"><div class="stage" style="position: absolute; inset: 0; transform-origin: 656.0px 390.0px">
 <div class="view" :style="`position: absolute; left: -368px; top: -330px; width: 2050px; height: 1440px; opacity: ${satOp}; visibility: ${satVis}; transform: ${satTf}`">
-<img class="satimg" src="/static/visor/satelite_amplio.webp?v=802c13bb" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img class="satimg" src="/static/visor/satelite_previa.webp?v=ab5eadf7" alt="Mapa satelital de Cuenca y sus parroquias" style="position: absolute; inset: 0; width: 100%; height: 100%"><img class="fx" :src="satHi" alt="" decoding="async" @load="satListo" :style="`position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${satHiOp}`">
 <template v-for="c in (covers)"><div class="rec" :data-k="c.k"><img class="fx" :src="c.url" alt="" :style="`position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${c.op}; visibility: ${c.vis}`"></div></template>
 <div style="position: absolute; left: 25%; top: 25%; width: 50%; height: 50%">
 <template v-for="r in (rasters)"><img class="fx" :src="r.url" alt="" :style="`position: absolute; inset: 0; width: 100%; height: 100%; opacity: ${r.op}; visibility: ${r.vis}`"></template>
@@ -290,7 +292,7 @@ a{color:#0A2D5E}a:hover{color:#53AAFF}
 class Component extends DCLogic {
 constructor(p) {
   super(p);
-  this.state = { th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {}, op: 80, todo: false, panel: true };
+  this.state = { th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "cortina", more: false, selT: "rc", sel: 0, open: false, lim: true, par: "", lays: {}, op: 80, todo: false, nitido: false, panel: true };
   // Cámara y cortina: se pintan directo sobre los nodos, un cuadro a la vez, sin volver a renderizar la interfaz
   this.cam = { z: 1, px: 0, py: 0 }; this.fin = { z: 1, px: 0, py: 0 }; this.cut = 656.0;
   this.tw = null; this.twC = null; this._r = 0; this._ta = 0; this._zp = 0; this.pts = []; this.usadas = {};
@@ -500,7 +502,7 @@ return {
   themeIcon: dark ? "M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z" : "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z", themeIconNow: dark ? "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" : "M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z", knobTf: dark ? "translateX(36px)" : "none",
   toggleTheme: () => this.setState({ th: dark ? "light" : "dark" }),
   d2img: dark ? "/static/visor/relieve_noche_2d.svg?v=ef33cee1" : "/static/visor/relieve_atlas_2d.svg?v=74337023",
-  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satVis: vis(isS), isoL: src1("/static/visor/relieve_atlas_iso.svg?v=738c2744", is3 && !dark), isoD: src1("/static/visor/relieve_noche_iso.svg?v=69f30b28", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
+  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satHi: S.todo ? "/static/visor/satelite_amplio.webp?v=802c13bb" : null, satHiOp: S.nitido ? 1 : 0, satListo: () => { if (!this.state.nitido) this.setState({ nitido: true }); }, satVis: vis(isS), isoL: src1("/static/visor/relieve_atlas_iso.svg?v=738c2744", is3 && !dark), isoD: src1("/static/visor/relieve_noche_iso.svg?v=69f30b28", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
   satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt, limOp: S.lim ? 1 : 0,
   go2d: () => this.setState({ v: "sat" }), go3d: () => this.setState({ v: "3d" }), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
   legOp: S.open || S.v === "3d" ? 0 : 1, legVis: vis(!(S.open || S.v === "3d")), legTf: S.open || S.v === "3d" ? "translateY(8px)" : "none",
