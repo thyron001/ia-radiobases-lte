@@ -1,0 +1,282 @@
+/* Mapa base del visor: se vuelve a dibujar según el acercamiento.
+   - Satélite: teselas de Esri World Imagery (hasta el nivel 19) encima de la foto con que abre el mapa.
+   - Trazos: límites, vías y lugares como vectores en un canvas, nítidos a cualquier escala.
+   Trabaja en las coordenadas del tablero (caja del mapa de 1312 x 780) con la cámara {z, px, py} del visor. */
+const LIMITE = { color: "#FFA01F", contorno: "#002856" };   // límites parroquiales: ámbar, combina con el azul UCuenca y no es de ninguna operadora
+class Mapa {
+  constructor(ventana, cfg) {
+    Object.assign(this, cfg);                       // marco, caja, cx, cy, iconos, vias, bordes
+    this.w = ventana;
+    this.tes = ventana.querySelector(".teselas");
+    this.cv = ventana.querySelector(".trazos");
+    this.g = this.cv.getContext("2d");
+    const [lo0, la0, lo1, la1] = this.marco, c = this.caja;
+    const yn = (la) => (1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2;
+    this.K = 360 * c[2] / (lo1 - lo0);              // ancho del mundo en píxeles del tablero
+    this.Ky = c[3] / (yn(la0) - yn(la1));
+    this.X0 = c[0] - (lo0 + 180) / 360 * this.K;
+    this.Y0 = c[1] - yn(la1) * this.Ky;
+    this.niv = new Map(); this.op = { sat: true, lim: true, vias: true }; this.evitar = () => [];
+    this.v = []; this.p = []; this.lim = []; this.rot = []; this.r = null; this.costo = 0; this.tT = this.tC = this.tR = 0;
+    this.ico = this.iconos.map((d) => new Path2D(d));
+    this.foco = null; this.par = ""; this.velo = 0; this.cargarBordes();
+    this.ro = new ResizeObserver(() => { this.r = null; if (this.cam) this.mover(this.cam, true); });
+    this.ro.observe(ventana);
+  }
+  fin() { cancelAnimationFrame(this.fv); this.ro.disconnect(); clearTimeout(this.tt); }
+
+  async cargarBordes() {
+    const t = new DOMParser().parseFromString(await (await fetch(this.bordes)).text(), "image/svg+xml");
+    const vb = t.documentElement.getAttribute("viewBox").split(" ").map(Number), c = this.caja;
+    this.lim = [...t.querySelectorAll("path")].map((p) => {
+      const q = new Path2D(); q.addPath(new Path2D(p.getAttribute("d")), new DOMMatrix([c[2] / vb[2], 0, 0, c[3] / vb[3], c[0], c[1]]));
+      return { p: q, a: +(p.getAttribute("stroke-opacity") || 1), w: +p.getAttribute("stroke-width"), d: (p.getAttribute("stroke-dasharray") || "").split(" ").filter(Boolean).map(Number) };
+    });
+    this.repintar();
+  }
+  async cargarVias() {
+    if (this.pedidas) return; this.pedidas = true;
+    try {
+      const j = await (await fetch(this.vias)).json(), u = j.u, [bx, by] = this.caja;
+      this.v = j.v.map(([c, n, d]) => {
+        const q = new Float32Array(d.length); let x = 0, y = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        for (let i = 0; i < d.length; i += 2) {
+          x += d[i]; y += d[i + 1]; const X = q[i] = bx + x / u, Y = q[i + 1] = by + y / u;
+          if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+        }
+        return { c: c, n: n < 0 ? "" : j.n[n], q: q, x0: x0, y0: y0, x1: x1, y1: y1 };
+      });
+      this.p = j.p.map(([x, y, c, n]) => ({ x: bx + x / u, y: by + y / u, c: c, n: n }));
+      this.repintar();
+    } catch (_) { this.pedidas = false; }           // sin red: el mapa sigue con lo que ya tiene
+  }
+  /* Parroquia elegida: lo que queda fuera se apaga con un fundido corto */
+  async enfocar(n) {
+    if (n === this.par) return; this.par = n;
+    if (n && !this.parr) {
+      try {
+        const j = await (await fetch(this.parroquias)).json(), [bx, by] = this.caja; this.parr = {};
+        for (const k in j.p) {
+          const q = this.parr[k] = new Path2D();
+          for (const a of j.p[k]) { for (let i = 0; i < a.length; i += 2) q[i ? "lineTo" : "moveTo"](bx + a[i] / j.u, by + a[i + 1] / j.u); q.closePath(); }
+        }
+      } catch (_) { return; }
+      if (this.par !== n) return;
+    }
+    if (n) this.foco = this.parr[n] || null;
+    cancelAnimationFrame(this.fv);
+    const a = this.velo, b = n && this.foco ? 1 : 0, t0 = performance.now();
+    const paso = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 320)); this.velo = a + (b - a) * (1 - (1 - k) ** 3);
+      if (k === 1 && !b) this.foco = null;
+      this.repintar(); if (k < 1) this.fv = requestAnimationFrame(paso);
+    };
+    this.fv = requestAnimationFrame(paso);
+  }
+  opciones(o) { this.op = Object.assign({}, this.op, o); this.r = null; }
+  repintar() { this.r = null; if (this.cam) this.mover(this.cam, true); }
+
+  medidas() {
+    this.W = this.w.clientWidth; this.H = this.w.clientHeight;
+    this.s = parseFloat(this.w.style.getPropertyValue("--s")) || 1;
+  }
+  /* Un cuadro: quieto = el mapa ya se detuvo */
+  mover(cam, quieto) {
+    this.cam = cam = { z: cam.z, px: cam.px, py: cam.py };
+    if (!this.op.sat) return;
+    if (quieto || !this.W) this.medidas();
+    for (const n of this.niv.values()) this.colocar(n);
+    const t = performance.now();
+    if (quieto || t - this.tT > 160) { this.tT = t; this.teselar(quieto); }
+    // Los trazos se redibujan en cada cuadro si cuesta poco; si no, se estira el dibujo anterior y se rehace a ratos
+    if (quieto || !this.r || this.costo < 7 || t - this.tC > 220) { this.dibujar(quieto || t - this.tR > 260); this.tC = t; }
+    else {
+      const r = this.r, k = cam.z / r.z, s = this.s;
+      this.cv.style.transform = `translate(${((cam.px - k * r.px) * s).toFixed(2)}px, ${((cam.py - k * r.py) * s).toFixed(2)}px) scale(${k.toFixed(5)})`;
+    }
+  }
+  vista(m) {                                        // lo que se ve, en coordenadas del tablero (m: margen en píxeles)
+    const { z, px, py } = this.cam, a = (this.W / 2 + m) / this.s, b = (this.H / 2 + m) / this.s;
+    return [this.cx + (-a - px) / z, this.cy + (-b - py) / z, this.cx + (a - px) / z, this.cy + (b - py) / z];
+  }
+  nivel() { return Math.log2(this.K * this.cam.z * this.s / 256); }
+
+  // ---------- satélite ----------
+  colocar(n) {
+    const { z, px, py } = this.cam, e = 2 ** n.Z, X = this.X0 + n.ox / e * this.K, Y = this.Y0 + n.oy / e * this.Ky;
+    n.div.style.transform = `translate(${(this.cx + (X - this.cx) * z + px).toFixed(2)}px, ${(this.cy + (Y - this.cy) * z + py).toFixed(2)}px) scale(${(this.K / e * z / 256).toFixed(6)}, ${(this.Ky / e * z / 256).toFixed(6)})`;
+  }
+  teselar(quieto) {
+    const [x0, y0, x1, y1] = this.vista(0), f = this.foto;
+    const Z = Math.min(19, Math.max(12, Math.round(this.nivel() + Math.log2(Math.min(2, devicePixelRatio || 1)))));
+    // De lejos basta la foto con que abre el mapa
+    if (Z < 14 && x0 >= f[0] && y0 >= f[1] && x1 <= f[0] + f[2] && y1 <= f[1] + f[3]) { this.quitar(null); return; }
+    const e = 2 ** Z, a = Math.floor((x0 - this.X0) / this.K * e), b = Math.floor((x1 - this.X0) / this.K * e),
+      c = Math.floor((y0 - this.Y0) / this.Ky * e), d = Math.floor((y1 - this.Y0) / this.Ky * e);
+    let n = this.niv.get(Z);
+    if (!n) {
+      n = { Z: Z, ox: a, oy: c, div: document.createElement("div"), t: new Map() };
+      n.div.style.zIndex = Z; this.tes.appendChild(n.div); this.niv.set(Z, n); this.colocar(n);
+    }
+    const m = quieto ? 1 : 0, cx = (a + b) / 2, cy = (c + d) / 2, pide = [];
+    for (let y = c - m; y <= d + m; y++) for (let x = a - m; x <= b + m; x++) if (!n.t.has(x + "," + y)) pide.push([x, y]);
+    pide.sort((p, q) => Math.hypot(p[0] - cx, p[1] - cy) - Math.hypot(q[0] - cx, q[1] - cy)).forEach(([x, y]) => this.tesela(n, x, y));
+    for (const [k, t] of n.t) if (t.x < a - 4 || t.x > b + 4 || t.y < c - 4 || t.y > d + 4) { t.img.src = ""; t.el.remove(); n.t.delete(k); }
+    n.lista = () => { for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) { const t = n.t.get(x + "," + y); if (!t || !t.ok) return false; } return true; };
+    this.act = n; this.relevo();
+  }
+  relevo() { if (this.act && this.niv.get(this.act.Z) === this.act && this.act.lista()) this.quitar(this.act); }
+  quitar(queda) {                                   // el nivel anterior se queda debajo hasta que el nuevo está completo
+    for (const [Z, n] of this.niv) if (n !== queda) {
+      this.niv.delete(Z); for (const t of n.t.values()) if (!t.ok) t.img.src = "";
+      if (queda && Z < queda.Z) setTimeout(() => n.div.remove(), 320);
+      else { n.div.style.opacity = 0; setTimeout(() => n.div.remove(), 320); }
+    }
+  }
+  tesela(n, x, y) {
+    const el = document.createElement("canvas"), t = { x: x, y: y, el: el, img: new Image(), ok: false };
+    el.width = el.height = 256;
+    el.style.left = (x - n.ox) * 256 + "px"; el.style.top = (y - n.oy) * 256 + "px";
+    n.t.set(x + "," + y, t); n.div.appendChild(el);
+    const lista = () => { t.ok = true; el.classList.add("on"); this.relevo(); };
+    const pedir = (k) => {                          // sin foto a este nivel, se usa el pedazo del nivel anterior
+      const img = t.img = new Image(); img.decoding = "async";
+      img.onload = () => {
+        if (n.t.get(x + "," + y) !== t) return;
+        const g = el.getContext("2d"), l = 256 >> k, r = Math.min(1, Math.max(0, (n.Z - 13) / 4)), q = (1 << k) - 1;
+        // Mismo tono apagado de la foto de inicio; de cerca recupera color para distinguir casas y calles
+        g.filter = `saturate(${0.55 + 0.35 * r}) brightness(${0.82 + 0.12 * r})`;
+        g.drawImage(img, (x & q) * l, (y & q) * l, l, l, 0, 0, 256, 256); lista();
+      };
+      img.onerror = () => { if (n.t.get(x + "," + y) !== t || !img.getAttribute("src")) return; if (k < 4 && n.Z - k > 12) pedir(k + 1); else lista(); };
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${n.Z - k}/${y >> k}/${x >> k}?blankTile=false`;
+    };
+    pedir(0);
+  }
+
+  // ---------- límites, vías y lugares ----------
+  dibujar(rotular) {
+    const t0 = performance.now(), M = 90, dpr = Math.min(2, devicePixelRatio || 1), { z, px, py } = this.cam, s = this.s, g = this.g, cv = this.cv;
+    const w = this.W + 2 * M, h = this.H + 2 * M, bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; cv.style.width = w + "px"; cv.style.height = h + "px"; }
+    const k = z * s, ax = w / 2 + (px - this.cx * z) * s, ay = h / 2 + (py - this.cy * z) * s;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    g.lineJoin = g.lineCap = "round";
+    const N = this.nivel(), v = this.vista(M);
+    if (this.op.vias && this.v.length) {
+      const MIN = [11.8, 12.9, 14, 15.2, 16.2], A = [0.9, 0.8, 0.62, 0.5, 0.5], G = [2.1, 1.6, 1.1, 0.9, 0.8];
+      for (let c = 4; c >= 0; c--) {
+        const al = Math.min(1, (N - MIN[c]) / 0.8); if (al <= 0) continue;
+        g.beginPath();
+        for (const r of this.v) {
+          if (r.c !== c || r.x1 < v[0] || r.x0 > v[2] || r.y1 < v[1] || r.y0 > v[3]) continue;
+          const q = r.q; let ux = q[0] * k + ax, uy = q[1] * k + ay; g.moveTo(ux, uy);
+          for (let i = 2; i < q.length; i += 2) {
+            const X = q[i] * k + ax, Y = q[i + 1] * k + ay;
+            if (i < q.length - 2 && Math.abs(X - ux) + Math.abs(Y - uy) < 1.5) continue;
+            g.lineTo(X, Y); ux = X; uy = Y;
+          }
+        }
+        // De cerca la foto ya muestra la calzada: la línea engorda poco y se aclara
+        const an = G[c] * Math.min(3.2, Math.max(0.7, 2 ** ((N - 13.5) * 0.36))), cerca = 1 - 0.45 * Math.min(1, Math.max(0, (N - 16) / 2));
+        if (c < 2 && N > 13) { g.strokeStyle = "rgba(5,14,28," + 0.4 * al * cerca + ")"; g.lineWidth = an + 2; g.setLineDash([]); g.stroke(); }
+        g.setLineDash(c === 4 ? [3, 4] : []);
+        g.strokeStyle = "rgba(255,255,255," + A[c] * al * cerca + ")"; g.lineWidth = an; g.stroke();
+      }
+      g.setLineDash([]);
+    }
+    if (this.op.lim) {
+      // Ámbar con contorno azul UCuenca: no se confunde con las vías (blancas) ni con los colores de cobertura
+      g.save(); g.transform(k, 0, 0, k, ax, ay);
+      const e = Math.min(1.5, Math.max(1, Math.sqrt(z))) * Math.max(0.8, s) / k;
+      for (const [col, mas, al] of [[LIMITE.contorno, 2.6, 0.85], [LIMITE.color, 0.3, 1]]) for (const l of this.lim) {
+        g.strokeStyle = col; g.globalAlpha = al * (l.d.length ? 0.9 : 1); g.lineWidth = (l.w + mas) * e; g.setLineDash(l.d.map((x) => x * e)); g.stroke(l.p);
+      }
+      g.restore();
+    }
+    if (rotular) { this.rotular(N, k, ax, ay, w, h, v); this.tR = t0; }
+    g.lineJoin = "round"; g.textAlign = "center"; g.textBaseline = "middle";
+    for (const r of this.rot) {
+      const X = r.x * k + ax, Y = r.y * k + ay;
+      if (X < -80 || Y < -40 || X > w + 80 || Y > h + 40) continue;
+      g.save(); g.translate(X, Y); if (r.a) g.rotate(r.a);
+      if (r.i) {
+        g.save(); g.translate(-9, -20); g.scale(0.75, 0.75);
+        g.strokeStyle = "rgba(5,14,28,.8)"; g.lineWidth = 5.5; g.stroke(this.ico[r.i]); g.strokeStyle = "#FFFFFF"; g.lineWidth = 2; g.stroke(this.ico[r.i]); g.restore();
+      }
+      g.font = r.f; g.strokeStyle = "rgba(5,14,28,.82)"; g.lineWidth = 3.2; g.fillStyle = r.col;
+      r.t.forEach((l, i) => { const o = (r.i ? 7 : 0) + i * 13; g.strokeText(l, 0, o); g.fillText(l, 0, o); });
+      g.restore();
+    }
+    if (this.foco && this.velo > 0) {
+      const f = new Path2D(); f.rect(v[0] - 5, v[1] - 5, v[2] - v[0] + 10, v[3] - v[1] + 10); f.addPath(this.foco);
+      g.save(); g.transform(k, 0, 0, k, ax, ay);
+      g.fillStyle = "rgba(5,14,28," + 0.74 * this.velo + ")"; g.fill(f, "evenodd");
+      g.globalAlpha = this.velo; g.strokeStyle = LIMITE.color; g.lineWidth = 2.6 * Math.max(0.8, s) / k; g.stroke(this.foco);
+      g.restore();
+    }
+    cv.style.transform = "none";
+    this.r = { z: z, px: px, py: py };
+    this.costo = this.costo * 0.6 + (performance.now() - t0) * 0.4;
+  }
+  /* Elige qué nombres caben sin encimarse: primero barrios y lugares, después calles */
+  rotular(N, k, ax, ay, w, h, v) {
+    const g = this.g, sal = [], caj = [];
+    this.anchos = this.anchos || new Map();
+    const ancho = (t, f) => { const c = f + t; let a = this.anchos.get(c); if (a === undefined) { g.font = f; a = g.measureText(t).width; this.anchos.set(c, a); } return a; };
+    const cabe = (a, b, c, d) => { for (const q of caj) if (a < q[2] && c > q[0] && b < q[3] && d > q[1]) return false; caj.push([a, b, c, d]); return true; };
+    const dentro = (o) => o.x > v[0] && o.x < v[2] && o.y > v[1] && o.y < v[3];
+    if (this.op.vias) {
+      for (const m of this.evitar()) { const X = m.x * k + ax, Y = m.y * k + ay, r = m.an / 2; caj.push([X - r, Y - 15, X + r, Y + 15]); }
+      const FB = "600 12px Inter, sans-serif", FL = "500 11px Inter, sans-serif", FV = "500 11px Inter, sans-serif";
+      const partir = (t) => {
+        if (t.length < 20) return [t];
+        const p = t.split(" "); let a = ""; while (p.length > 1 && (a + p[0]).length <= t.length / 2 + 2) a += (a ? " " : "") + p.shift();
+        return a ? [a, p.join(" ")] : [t];
+      };
+      for (const barrio of [true, false]) {
+        if (N < (barrio ? 13.7 : 15.2)) continue;
+        for (const o of this.p) {
+          if ((o.c === 0) !== barrio || !dentro(o)) continue;
+          const f = barrio ? FB : FL, l = partir(o.n), a = Math.max(...l.map((x) => ancho(x, f))) / 2 + 5, X = o.x * k + ax, Y = o.y * k + ay;
+          if (cabe(X - a, Y - (barrio ? 9 : 22), X + a, Y + (barrio ? 9 : 16) + (l.length - 1) * 13)) sal.push({ x: o.x, y: o.y, t: l, f: f, i: o.c, col: barrio ? "#FFFFFF" : "#E8F2FF" });
+        }
+      }
+      const vistos = new Map(), MIN = [14.8, 15.2, 16, 16.8, 17.5];
+      for (let c = 0; c < 5; c++) {
+        if (N < MIN[c]) break;
+        for (const r of this.v) {
+          if (r.c !== c || !r.n || r.x1 < v[0] || r.x0 > v[2] || r.y1 < v[1] || r.y0 > v[3]) continue;
+          const T = r.r || (r.r = this.recta(r.q)), a = ancho(r.n, FV) + 14;
+          const R = this.recorte(T, k, ax, ay, w, h); if (!R || R.l < a) continue;
+          const an = vistos.get(r.n); if (an && an.some((p) => Math.hypot(p[0] - R.x, p[1] - R.y) < 300)) continue;
+          let g2 = Math.atan2(T[3] - T[1], T[2] - T[0]); if (g2 > Math.PI / 2) g2 -= Math.PI; else if (g2 <= -Math.PI / 2) g2 += Math.PI;
+          const bx = Math.abs(Math.cos(g2)) * a / 2 + 7, by = Math.abs(Math.sin(g2)) * a / 2 + 7;
+          if (!cabe(R.x - bx, R.y - by, R.x + bx, R.y + by)) continue;
+          (an || vistos.set(r.n, []).get(r.n)).push([R.x, R.y]);
+          sal.push({ x: (R.x - ax) / k, y: (R.y - ay) / k, a: g2, t: [r.n], f: FV, i: 0, col: "#FFF3D6" });
+        }
+      }
+    }
+    this.rot = sal;
+  }
+  recta(q) {                                        // el tramo casi recto más largo de una vía: ahí va su nombre
+    let m = [q[0], q[1], q[2], q[3]], L = 0;
+    for (let i = 0; i < q.length - 2;) {
+      const a = Math.atan2(q[i + 3] - q[i + 1], q[i + 2] - q[i]); let j = i + 2;
+      while (j < q.length - 2) { let d = Math.abs(Math.atan2(q[j + 3] - q[j + 1], q[j + 2] - q[j]) - a); if (d > Math.PI) d = 2 * Math.PI - d; if (d > 0.22) break; j += 2; }
+      const l = Math.hypot(q[j] - q[i], q[j + 1] - q[i + 1]); if (l > L) { L = l; m = [q[i], q[i + 1], q[j], q[j + 1]]; }
+      i = j;
+    }
+    return m;
+  }
+  recorte(T, k, ax, ay, w, h) {                     // parte visible de ese tramo y su punto medio, en píxeles
+    const x = T[0] * k + ax, y = T[1] * k + ay, dx = (T[2] - T[0]) * k, dy = (T[3] - T[1]) * k; let a = 0, b = 1;
+    for (const [p, q] of [[-dx, x - 90], [dx, w - 90 - x], [-dy, y - 90], [dy, h - 90 - y]]) {
+      if (!p) { if (q < 0) return null; continue; }
+      const r = q / p; if (p < 0) { if (r > a) a = r; } else if (r < b) b = r;
+    }
+    if (a >= b) return null;
+    const t = (a + b) / 2; return { x: x + dx * t, y: y + dy * t, l: Math.hypot(dx, dy) * (b - a) };
+  }
+}

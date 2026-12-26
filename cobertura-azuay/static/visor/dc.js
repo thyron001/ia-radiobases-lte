@@ -55,7 +55,10 @@ function DCRun(Cls, tpl, el) {
           const raiz = document.documentElement;
           raiz.classList.add("cambia-tema");
           const v = document.startViewTransition(() => { aplicar(cambio); return Vue.nextTick().then(fondo); });
-          const fin = () => raiz.classList.remove("cambia-tema");
+          // Durante el fundido el navegador no entrega los clics a los botones: se corta y se pasa el clic
+          const clic = (e) => { if (e.target !== raiz) return; v.skipTransition(); v.finished.then(() => { const b = document.elementFromPoint(e.clientX, e.clientY); if (b) b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY })); }); };
+          document.addEventListener("click", clic, true);
+          const fin = () => { raiz.classList.remove("cambia-tema"); document.removeEventListener("click", clic, true); };
           v.finished.then(fin, fin);
         } else aplicar(cambio);
       };

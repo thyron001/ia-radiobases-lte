@@ -89,6 +89,11 @@ def url(f):
     return f"/static/visor/{web(f)}?v={ver(web(f))}"
 
 
+def icono(f):
+    """Ícono de la pestaña, con su huella para que el navegador no muestre el anterior."""
+    return f"/static/{f}?v={hashlib.sha1((EST.parent / f).read_bytes()).hexdigest()[:8]}"
+
+
 def attr_valor(nombre, valor):
     """Atributo con {{ }} -> enlace de Vue."""
     m = HOLE.fullmatch(valor.strip())
@@ -133,24 +138,27 @@ def externo(url_, clase, etiqueta, dentro):
 
 
 def encabezado():
-    """Logo, título, los 4 pasos con su indicador y el enlace al repositorio."""
-    icono = (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" '
-             f'stroke-linecap="round" stroke-linejoin="round"><path d="{GITHUB}"></path></svg><span class="lb">Ver el repositorio en GitHub</span>')
+    """Logo, título, los 3 pasos con su indicador y el modo claro u oscuro."""
     return ('<header class="cab"><div class="cab-izq"><img class="cab-logo" src="/_blob/5ddd3c9e885cb84613c7cf5eb3c94633" alt="Universidad de Cuenca">'
             f'<h1>{TITULO}</h1></div>'
             '<div class="pildora pasos" role="tablist" aria-label="Qué mostrar"><span class="ind" aria-hidden="true"></span>'
             '<sc-for list="{{ modes }}" as="m"><button class="paso" role="tab" aria-selected="{{ m.on }}" onClick="{{ m.go }}">{{ m.n }}</button></sc-for></div>'
-            + externo(REPO, "repo", "Ver el repositorio en GitHub (abre otra ventana)", icono) + '</header>\n')
+            '<button class="tema" aria-label="Cambiar a {{ otherTheme }}" title="{{ otherThemeCap }}" onClick="{{ toggleTheme }}">'
+            '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="{{ themeIcon }}"></path></svg></button></header>\n')
 
 
 def pie(botones, nav):
-    """Datos del trabajo, los controles del mapa (el dock del tablero) y los autores."""
-    assert len(botones) == 5, len(botones)
-    botones = [re.sub(r' style="[^"]*"', '', b) for b in botones]
+    """Datos del trabajo, los controles del mapa (el dock del tablero), los autores y el enlace al repositorio."""
+    icono = (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" '
+             f'stroke-linecap="round" stroke-linejoin="round"><path d="{GITHUB}"></path></svg><span class="lb">Ver el repositorio en GitHub</span>')
+    repo = externo(REPO, "repo", "Ver el repositorio en GitHub (abre otra ventana)", icono)
+    botones = [re.sub(r' style="[^"]*"', '', b) for b in botones if "toggleTheme" not in b]   # el tema va en el encabezado
+    assert len(botones) == 3, len(botones)
     autores = " · ".join(externo(u, "autor", f"Perfil de {n} en GitHub (abre otra ventana)", n) for n, u in AUTORES)
-    return ('<footer class="pie"><span class="pie-tes">Trabajo de titulación<span class="pie-car"> · Ingeniería en Telecomunicaciones</span></span>'
+    return ('<footer class="pie"><span class="pie-tes">Trabajo de titulación<span class="pie-car"> · <a class="autor" href="https://www.ucuenca.edu.ec/carreras/telecomunicaciones/" target="_blank" rel="noopener">Ingeniería en Telecomunicaciones</a></span></span>'
             '<div class="pildora dock" role="group" aria-label="Controles del mapa"><span class="ind" aria-hidden="true"></span>' + "".join(botones)
-            + f'</div><span class="pie-aut">{autores}</span>' + nav + '</footer>\n')
+            + f'</div><span class="pie-aut"><span>{autores}</span>{repo}</span>' + nav + '</footer>\n')
 
 
 def adaptar(t, nav):
@@ -201,7 +209,7 @@ def convertir(src, nombre, titulo, nav):
     logica = s[s.index("data-dc-script"):]
     logica = logica[logica.index(">") + 1:logica.rindex("</script>")]
     for b, f in BLOBS.items():
-        logica = logica.replace(f"/_blob/{b}", url(f))
+        logica = logica.replace(f"/_blob/{b}", url(f)).replace("/_blob/vias", url("vias.json")).replace("/_blob/parroquias", url("parroquias.json"))
         hel = hel.replace(f"/_blob/{b}", url(f))
     # Las fuentes no frenan el primer dibujo
     hel = re.sub(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">',
@@ -219,10 +227,13 @@ def convertir(src, nombre, titulo, nav):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
 <meta name="description" content="Radiobases LTE actuales y sitios recomendados por el modelo en las parroquias periurbanas de Cuenca.">
-<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{icono("favicon.ico")}" sizes="48x48">
+<link rel="icon" href="{icono("favicon.svg")}" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{icono("apple-touch-icon.png")}">
 <link rel="preload" as="image" href="{url(PREVIA)}" fetchpriority="high">
 <link rel="preload" as="image" href="{url("cobertura_todas.png")}">
 <link rel="preload" as="script" href="{VUE}">
+<link rel="preconnect" href="https://server.arcgisonline.com">
 {hel}
 <style>
 {(EST / "visor.css").read_text(encoding="utf-8")}</style>
@@ -231,6 +242,7 @@ def convertir(src, nombre, titulo, nav):
 {LOADER.read_text(encoding="utf-8")}<div id="app"></div>
 <script type="text/x-template" id="tpl">{plantilla}</script>
 <script src="{VUE}"></script>
+<script src="/static/visor/mapa.js?v={ver("mapa.js")}"></script>
 <script src="/static/visor/dc.js?v={ver("dc.js")}"></script>
 <script>
 {logica}
@@ -258,7 +270,7 @@ def main():
             origen = imagenes / alias.get(f, f)
         shutil.copy2(origen, EST / f)
         optimizar(f)
-    # Desde el 17-dic el sitio solo tiene una página: los resultados en 4 pasos (sin enlaces en el pie)
+    # Desde el 17-dic el sitio solo tiene una página: los resultados en 3 pasos (sin enlaces en el pie)
     convertir(tableros / "Pasos.dc.html", "resultados.html", "Sitios recomendados para LTE · Parroquias de Cuenca", "")
 
 

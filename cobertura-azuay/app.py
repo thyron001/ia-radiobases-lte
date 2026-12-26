@@ -1,7 +1,7 @@
 """Visor de radiobases LTE de las parroquias periurbanas de Cuenca (tesisucuenca.com).
 
 Una sola página estática (todo el cálculo está hecho de antemano):
-  /  Resultados en 4 pasos: cobertura de hoy, modelo, propuesta (ITM) y comparación,
+  /  Resultados en 3 pasos: cobertura de hoy, modelo y propuesta (ITM) frente a lo de hoy,
      en mapa 2D satelital o relieve 3D, con las radiobases actuales y los sitios recomendados.
      /resultados redirige aquí.
 
@@ -17,7 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PAGINAS = os.path.join(AQUI, "templates")  # HTML ya armado; no pasa por Jinja (usa {{ }} de Vue)
 app = Flask(__name__)
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 3600
-TEXTO = {"text/html", "text/css", "text/javascript", "application/javascript", "image/svg+xml"}
+TEXTO = {"text/html", "text/css", "text/javascript", "application/javascript", "application/json", "image/svg+xml"}
 
 
 @lru_cache(maxsize=32)

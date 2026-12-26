@@ -1,4 +1,4 @@
-"""Cobertura propuesta con ITM (sesión 6 calibrada) en los sitios recomendados, ganancia y cifras.
+"""Cobertura propuesta con ITM (sesión 6 calibrada) en los sitios recomendados y cifras. Después va solo_nuevas.py.
 
 Marco: el mismo de prep_sat2 (satélite ampliado, 2x la zona). Niveles: 0 sin, 1 baja, 2 media, 3 alta.
 Se reemplaza cuando exista la corrida ITM de los sitios recomendados.
@@ -7,6 +7,7 @@ import json, math, sys
 import numpy as np
 from PIL import Image, ImageDraw
 import geopandas as gpd
+from paleta import pintar
 
 OUT, GPKG, SRC, DATA, NPZ = sys.argv[1:6]
 ITM = np.load(NPZ)
@@ -45,18 +46,9 @@ parr = {n: (raster([(g, 1)]) > 0) & zona for n, g in PARR}
 
 _D = json.load(open(DATA, encoding="utf-8")); rec = _D["rec"]; EX = _D["ex"]
 OPS = {"claro": "claro", "tigo": "movistar", "cnt": "cnt"}
-COL = {"claro": (218, 41, 28), "tigo": (0, 132, 61), "cnt": (0, 98, 184), "todas": (83, 170, 255)}
-ALPHA = np.array([0, 80, 140, 200], dtype=np.uint8)
 
-def png(levels, col, name):
-    a = ALPHA[levels]
-    rgba = np.zeros((CH, CW, 4), np.uint8); rgba[..., :3] = col; rgba[..., 3] = a
-    Image.fromarray(rgba, "RGBA").save(f"{OUT}/{name}.png", optimize=True)
-
-def gain_png(cur, prop, col, name):
-    g = (prop >= 2) & (cur < 2) & zona
-    rgba = np.zeros((CH, CW, 4), np.uint8); rgba[..., :3] = col; rgba[..., 3] = np.where(g, 215, 0)
-    Image.fromarray(rgba, "RGBA").save(f"{OUT}/{name}.png", optimize=True)
+def png(levels, op, name):
+    pintar(levels, op).save(f"{OUT}/{name}.png", optimize=True)
 
 cur_all = {}; prop_all = {}; stats = {}
 for op, lay in OPS.items():
@@ -85,9 +77,8 @@ zkm = zona.sum() * A_PX
 for op in list(OPS) + ["todas"]:
     cur, prop = cur_all[op], prop_all[op]
     if op == "todas":
-        png(cur, COL[op], "cobertura_todas")
-    png(prop, COL[op], f"cobertura_prop_{op}")
-    gain_png(cur, prop, COL[op], f"ganancia_{op}")
+        png(cur, op, "cobertura_todas")
+    png(prop, op, f"cobertura_prop_{op}")
     pc = lambda a, m: round(100 * ((a >= 2) & m).sum() / max(m.sum(), 1), 1)
     st = stats[op]
     st.update(antes=pc(cur, zona), despues=pc(prop, zona),
