@@ -23,9 +23,7 @@ BLOBS = {
     "6720756a260d9be36d551646658f99ad": "satelite.jpg",
     "9b0e8147bf55243d09de07ddadbcc487": "satelite_amplio.jpg",
     "c20fc452ba33995978fdd0ba582a9474": "bordes.svg",
-    "517c04791bcb298e8f9592b473da3d9d": "relieve_noche_iso.svg",
     "1036c4b166f98b1cfe4b0ada1240a105": "relieve_noche_2d.svg",
-    "869452950690227a4b8d248c966c006c": "relieve_atlas_iso.svg",
     "8b3a59125b4eba1ba252a0d727453d0e": "relieve_atlas_2d.svg",
     "6447a731cec368a9bc98cb6a6722e989": "logo_azul.png",
     "5ddd3c9e885cb84613c7cf5eb3c94633": "logo_blanco.png",
@@ -48,13 +46,24 @@ CAPAS = ["9847bd474304da9a11325fa5fb569ac6", "4a5e401235a2cce0a918e9d82490e7e4",
          "f823fa915a1613e663015d7356995db0", "bf44a53a200c8f747858129e7753fcf0", "969a73e5faf65d0ac271cbb785870ace"]
 BLOBS.update({b: f"capa_{i:02d}.png" for i, b in enumerate(CAPAS)})
 PREVIA = "satelite_previa.webp"
-VUE = "https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"
+VUE = "/static/visor/lib/vue-3.5.13.js?v=3.5.13"   # guardado en el sitio: no depende de otra página
 TITULO = "Sitios recomendados para LTE"
 REPO = "https://github.com/thyron001/ia-radiobases-lte"
 AUTORES = [("Tyrone Novillo", "https://github.com/thyron001"), ("Freddy López", "https://github.com/fredloop")]
 GITHUB = ("M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 "
           "5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 "
           "3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22")
+
+# Herramientas del mapa 3D, junto a los controles
+def herramienta(n, d, h, c, p):
+    return (f'<button class="dk {{{{ {c} }}}}" tabindex="{{{{ herrTab }}}}" aria-label="{n}" aria-pressed="{{{{ {p} }}}}" onClick="{{{{ {h} }}}}" onKeyDown="{{{{ hkey }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" '
+            f'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"></path></svg><span class="lb">{n}</span></button>')
+
+
+HERRAMIENTAS = ('<div class="pildora herr {{ herrCls }}" role="group" aria-label="Qué hace el arrastre en el mapa 3D"><span class="ind" aria-hidden="true"></span>'
+                + herramienta("Girar", "M12 4v10M8 10.4c-3 .6-5 1.8-5 3.4C3 16.1 7 18 12 18s9-1.9 9-4.2c0-1.6-2-2.8-5-3.4", "hgir", "hg", "hgp")
+                + herramienta("Mover", "M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15",
+                              "hmov", "hm", "hmp") + '</div>')
 
 HOLE = re.compile(r"\{\{\s*(.*?)\s*\}\}", re.S)
 
@@ -64,19 +73,31 @@ def web(f):
     return re.sub(r"(\.png|(?<=_amplio)\.jpg)$", ".webp", f)
 
 
+def aclarar(im):
+    """Tono claro del satélite: primero lo empareja (menos saturación y brillo) y después lo aclara y le devuelve
+    color. Los acercamientos usan el mismo: aclarar() en mapa.js y tono() en mapa3d.js."""
+    import numpy as np
+    from PIL import Image
+    luz = np.array([0.213, 0.715, 0.072], np.float32)
+
+    def satura(c, k):
+        g = (c @ luz)[..., None]
+        return g + (c - g) * k
+
+    c = np.clip(satura(np.asarray(im, np.float32) / 255, 0.55) * 0.82, 0, 1) ** 0.62
+    c = np.clip(satura(c, 1.9) * 1.2 * np.array([1.02, 1.04, 0.94], np.float32), 0, 1)
+    return Image.fromarray((c * 255 + 0.5).astype(np.uint8))
+
+
 def optimizar(f):
-    """PNG -> WebP sin pérdida. Satélite -> WebP con la saturación y el brillo ya aplicados, para que el
+    """PNG -> WebP sin pérdida. Satélite -> WebP con el tono claro ya aplicado, para que el
     navegador no calcule un filtro CSS sobre todo el mapa en cada cuadro."""
     from PIL import Image
     if web(f) == f:
         return
     im = Image.open(EST / f)
     if f == "satelite_amplio.jpg":
-        s, b = 0.55, 0.82      # saturate(0.55) brightness(0.82), con la matriz de la norma CSS
-        r, g, a = 0.213, 0.715, 0.072
-        m = [r + (1 - r) * s, g - g * s, a - a * s, 0, r - r * s, g + (1 - g) * s, a - a * s, 0,
-             r - r * s, g - g * s, a + (1 - a) * s, 0]
-        im = im.convert("RGB").convert("RGB", tuple(x * b for x in m))
+        im = aclarar(im.convert("RGB"))
         im.save(EST / web(f), quality=74, method=6)
         # Versión ligera: abre el mapa; la nítida se baja después y se funde encima
         im.resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS).save(EST / PREVIA, quality=60, method=6)
@@ -158,7 +179,7 @@ def pie(botones, nav):
     autores = " · ".join(externo(u, "autor", f"Perfil de {n} en GitHub (abre otra ventana)", n) for n, u in AUTORES)
     return ('<footer class="pie"><span class="pie-tes">Trabajo de titulación<span class="pie-car"> · <a class="autor" href="https://www.ucuenca.edu.ec/carreras/telecomunicaciones/" target="_blank" rel="noopener">Ingeniería en Telecomunicaciones</a></span></span>'
             '<div class="pildora dock" role="group" aria-label="Controles del mapa"><span class="ind" aria-hidden="true"></span>' + "".join(botones)
-            + f'</div><span class="pie-aut"><span>{autores}</span>{repo}</span>' + nav + '</footer>\n')
+            + f'</div>{HERRAMIENTAS}<span class="pie-aut"><span>{autores}</span>{repo}</span>' + nav + '</footer>\n')
 
 
 def adaptar(t, nav):
@@ -210,6 +231,7 @@ def convertir(src, nombre, titulo, nav):
     logica = logica[logica.index(">") + 1:logica.rindex("</script>")]
     for b, f in BLOBS.items():
         logica = logica.replace(f"/_blob/{b}", url(f)).replace("/_blob/vias", url("vias.json")).replace("/_blob/parroquias", url("parroquias.json"))
+        logica = logica.replace("/_blob/mapa3d", url("mapa3d.js")).replace("/_blob/hilo-3d", url("mapa3d-hilo.js")).replace("/_blob/relieve-cerca", url("relieve.webp")).replace("/_blob/relieve-lejos", url("relieve_lejos.webp"))
         hel = hel.replace(f"/_blob/{b}", url(f))
     # Las fuentes no frenan el primer dibujo
     hel = re.sub(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">',

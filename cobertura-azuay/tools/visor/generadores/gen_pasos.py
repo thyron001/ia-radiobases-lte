@@ -1,6 +1,7 @@
-"""Artboard del rediseño: modo claro/oscuro, vistas Mapa 2D, Relieve 3D y Satélite."""
+"""Artboard del rediseño: modo claro/oscuro, vistas Mapa 2D y Mapa 3D."""
 import json, math, os, sys
 from paleta import NIVELES
+from monoposte import css as css_antenas
 R = os.path.dirname(os.path.abspath(__file__))
 OUTP = os.path.join(R, "canvas", "project"); os.makedirs(OUTP, exist_ok=True)
 B = json.load(open(os.path.join(R, "blobs.json")))
@@ -24,6 +25,7 @@ for a, b in zip(marks["iso"], marks["d2"]):
     M.append([a["x"], a["y"], b["x"], b["y"], sx, sy, 1 if rc else 0, OPK[a["op"]], a["rk"] or 0, ri if rc else ei])
     if rc: ri += 1
     else: ei += 1
+M.sort(key=lambda m: m[5])   # de norte a sur: la antena de adelante tapa a la de atrás
 
 # ---------- fichas ----------
 def miles(n):
@@ -185,7 +187,10 @@ MOON = "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
 ZMAX = 60  # acercamiento máximo: unos 0,5 m por píxel
 ICONOS = [IC[k] for k in ("casa", "culto", "deporte", "educacion", "turismo", "comercio", "servicio", "salud", "transporte")]  # orden de prep_vias.py
 W_ = 1312; H_ = 780; CX, CY = W_ / 2, H_ / 2
-BOX = {"3d": [96, 118, 1120, 603], "sat": [144, 30, 1025, 720]}
+BOX = {"sat": [144, 30, 1025, 720]}
+ZORB = 20   # acercamiento con que se rodea una antena
+CAM3 = dict(z=1.12, px=0, py=0, az=-0.3, inc=0.96, rel=1)  # vista 3D de inicio: giro e inclinación en radianes
+EXAG = 1.6  # igual que en mapa3d.js
 EXT = [144 - 512, 30 - 360, 2050, 1440]  # satélite ampliado: el doble de la zona, centrado
 
 css = f"""<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,8 +207,13 @@ a{{color:#0A2D5E}}a:hover{{color:#53AAFF}}
 .rec{{position:absolute;inset:0;overflow:hidden;pointer-events:none}}
 .pt{{position:absolute;left:0;top:0;width:0;height:0;contain:layout style}}.pt.on{{z-index:3}}
 .mk{{left:0;top:0;translate:-50% -50%;transform:scale(var(--k,1));transition:opacity .3s,visibility .3s,transform .45s cubic-bezier(.2,.8,.2,1.15)}}
-.vuelo .pt{{transition:translate .7s {EASE}}}.tapa .mk{{opacity:0!important;visibility:hidden!important}}
+.tapa .mk{{opacity:0!important;visibility:hidden!important}}
 .plbl:hover{{transform:scale(1.07)}}.plbl:focus-visible{{outline:2px solid #FFFFFF;outline-offset:2px}}
+{css_antenas(dict(l=TL, d=TD))}
+.mk.rc,.mk.ex{{background:none}}.pt.nom{{z-index:5000}}
+.mk.rc::before,.mk.ex::before{{content:"";position:absolute;left:50%;bottom:50%;width:28px;height:38px;margin-left:-14px}}.mk.ex::before{{width:22px;height:29px;margin-left:-11px}}
+.pt:has(>.sel):not(.v3 *){{z-index:6000!important}}
+.mk>svg{{opacity:0;transition:opacity .3s}}.v3 .ant{{opacity:0}}.v3 .mk::before{{display:none}}
 .mk.rc:hover{{transform:scale(calc(var(--k,1)*1.18))}}.mk.ex:hover{{transform:scale(calc(var(--k,1)*1.3))}}
 .cut{{transition:none}}.knob2{{transition:transform .3s cubic-bezier(.2,.8,.2,1.15),box-shadow .3s}}.knob2:hover{{transform:scale(1.12);box-shadow:0 8px 22px rgba(0,0,0,.4)}}.knob2:active{{transform:scale(.96)}}
 .bar span{{transition:width .6s {EASE}}}
@@ -252,7 +262,7 @@ swl = "".join(sw(*x) for x in SWL); swd = "".join(sw(*x) for x in SWD)
 
 MOT = [("Entrada del título", "Las dos líneas entran igual: palabra por palabra, sube 0,25 em y se aclara un desenfoque de 6 px, 0,9 s, 40 ms entre palabras."),
        ("Ficha", "Aparece solo al tocar un sitio recomendado o una radiobase actual: llega 24 px desde la derecha con desenfoque en 0,55 s. La X la cierra con el mismo gesto al revés, en 0,4 s."),
-       ("Cambio de vista", "Mapa 2D a Relieve 3D: el mapa satelital se inclina y se desvanece mientras el relieve se posa, 0,9 s. Los marcadores viajan a su sitio en 0,7 s."),
+       ("Cambio de vista", "Mapa 2D a Mapa 3D: el mismo mapa se inclina y el relieve sale del plano, 1,5 s. Al volver se aplana igual."),
        ("Modos y cortina", "Al cambiar de paso, las capas se funden en 0,5 s. La cortina sigue al cursor sin retraso; los sitios recomendados solo aparecen del lado de la propuesta."),
        ("Zoom y arrastre", "La rueda del mouse acerca o aleja alrededor del cursor, de 1× a 4×, con una transición corta de 0,18 s. Arrastrar mueve el mapa."),
        ("Claro y oscuro", "Fondo, texto y bordes cruzan en 0,5 s; el relieve claro y el oscuro se funden uno en otro, y el interruptor desliza su perilla."),
@@ -261,7 +271,7 @@ motl = "".join(f'<div class="tc" style="display: grid; grid-template-columns: 15
 icons = "".join(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--mute); text-align: center"><span class="tc" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--line); color: var(--acc)">{svg(IC[k], 20)}</span>{n}</div>'
                 for n, k in [("Barrio", "casa"), ("Culto", "culto"), ("Deporte", "deporte"), ("Educación", "educacion"), ("Turismo", "turismo"), ("Comercio", "comercio"), ("Servicio público", "servicio"), ("Salud", "salud")])
 
-dock = "".join(f'<button class="dk tc {{{{ {c} }}}}" aria-label="{n}" aria-pressed="{{{{ {pr} }}}}" onClick="{{{{ {h} }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF">{svg(d, 22)}<span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{n}</span></button>' for n, d, h, c, pr in (("Mapa 2D", MAPA2D, "go2d", "dk2", "pr2"), ("Relieve 3D", RELIEVE3D, "go3d", "dk3", "pr3")))
+dock = "".join(f'<button class="dk tc {{{{ {c} }}}}" aria-label="{n}" aria-pressed="{{{{ {pr} }}}}" onClick="{{{{ {h} }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF">{svg(d, 22)}<span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{n}</span></button>' for n, d, h, c, pr in (("Mapa 2D", MAPA2D, "go2d", "dk2", "pr2"), ("Mapa 3D", RELIEVE3D, "go3d", "dk3", "pr3")))
 dock += '<span aria-hidden="true" style="align-self: center; width: 1px; height: 26px; margin: 0 2px; background: rgba(255,255,255,0.22)"></span>'
 dock += "".join(f'<button class="dk tc" aria-label="{n}" onClick="{{{{ {h} }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF">{svg(d, 22)}<span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{n}</span></button>' for n, d, h in DOCK)
 dock += f'<button class="dk tc" aria-label="Cambiar a {{{{ otherTheme }}}}" onClick="{{{{ toggleTheme }}}}" style="display: grid; place-items: center; flex: none; border: 0; padding: 0; cursor: pointer; border-radius: 13px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{{{ themeIcon }}}}"></path></svg><span class="lb" style="padding: 4px 9px; border-radius: 8px; background: rgba(10,27,51,0.9); color: #FFFFFF; font: 600 12px Inter, sans-serif">{{{{ otherThemeCap }}}}</span></button>'
@@ -312,19 +322,18 @@ html = f"""<!doctype html>
 <sc-for list="{{{{ rasters }}}}" as="r" hint-placeholder-count="12"><img class="fx" src="{{{{ r.url }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ r.op }}}}; visibility: {{{{ r.vis }}}}"></sc-for>
 </div>
 </div>
-<div class="view" style="position: absolute; left: {BOX['3d'][0]}px; top: {BOX['3d'][1]}px; width: {BOX['3d'][2]}px; height: {BOX['3d'][3]}px; opacity: {{{{ isoOp }}}}; visibility: {{{{ isoVis }}}}; transform: {{{{ isoTf }}}}">
-<img class="fx" src="{{{{ isoL }}}}" alt="Relieve 3D con curvas de nivel" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ lightOp }}}}">
-<img class="fx" src="{{{{ isoD }}}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{{{ darkOp }}}}">
-</div>
 </div>
 <div aria-hidden="true" onPointerDown="{{{{ pdown }}}}" onPointerMove="{{{{ pmove }}}}" onPointerUp="{{{{ pup }}}}" onPointerCancel="{{{{ pup }}}}" class="sup" style="position: absolute; inset: 0; touch-action: none"></div>
 <canvas class="trazos fx" aria-hidden="true" style="opacity: {{{{ satOp }}}}; visibility: {{{{ satVis }}}}"></canvas>
-<span class="fuentes fx" style="opacity: {{{{ satOp }}}}; visibility: {{{{ satVis }}}}">Imágenes: Esri · Vías y lugares: OpenStreetMap</span>
+<canvas class="ondas" aria-hidden="true"></canvas>
+<div class="escena" aria-hidden="true"></div>
+<span class="fuentes">{{{{ fuentes }}}}</span>
+<div class="pista" role="status"></div>
 <button class="centrar" onClick="{{{{ center }}}}">{svg(CENTRAR, 16, 2)}<span>Centrar</span></button>
-<div class="puntos" style="position: absolute; left: 0; top: 0; width: 0; height: 0"><sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><div class="pt {{{{ l.cls }}}}"><button class="mk plbl" aria-pressed="{{{{ l.on }}}}" aria-label="{{{{ l.aria }}}}" onClick="{{{{ l.go }}}}" style="position: absolute; border: 0; cursor: pointer; padding: 3px 9px; border-radius: 99px; font: 600 12px Inter, sans-serif; white-space: nowrap; {{{{ l.style }}}}">{{{{ l.n }}}}</button></div></sc-for>
+<div class="puntos" style="position: absolute; left: 0; top: 0; width: 0; height: 0"><sc-for list="{{{{ labels }}}}" as="l" hint-placeholder-count="11"><div class="pt nom {{{{ l.cls }}}}"><button class="mk plbl" aria-pressed="{{{{ l.on }}}}" aria-label="{{{{ l.aria }}}}" onClick="{{{{ l.go }}}}" style="position: absolute; border: 0; cursor: pointer; padding: 3px 9px; border-radius: 99px; font: 600 12px Inter, sans-serif; white-space: nowrap; {{{{ l.style }}}}">{{{{ l.n }}}}</button></div></sc-for>
 <sc-for list="{{{{ marks }}}}" as="p" hint-placeholder-count="40">
-<sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="pt"><button class="mk rc" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
-<sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><div class="pt"><button class="mk ex" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
+<sc-if value="{{{{ p.rc }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="pt"><button class="mk rc {{{{ p.cls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; color: #FFFFFF; {{{{ p.style }}}}"><span class="ant {{{{ p.ant }}}}"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
+<sc-if value="{{{{ p.ex }}}}" hint-placeholder-val="{{{{ true }}}}"><div class="pt"><button class="mk ex {{{{ p.cls }}}}" aria-label="{{{{ p.label }}}}" onClick="{{{{ p.pick }}}}" style="position: absolute; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; cursor: pointer; {{{{ p.style }}}}"><span class="ant {{{{ p.ant }}}}"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{TOWER}"></path></svg></button></div></sc-if>
 </sc-for></div>
 <sc-if value="{{{{ cutOn }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="position: absolute; top: 0; bottom: 0; left: 0; width: 0; pointer-events: none">
 <div style="position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(5,14,28,0.25)"></div>
@@ -372,6 +381,7 @@ html = f"""<!doctype html>
 </div>
 <div class="tc leyenda" style="position: absolute; right: 20px; bottom: 20px; width: 236px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; box-sizing: border-box; border-radius: 18px; background: var(--surf); backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 14px 34px -18px rgba(0,0,0,0.4); color: var(--ink); opacity: {{{{ legOp }}}}; visibility: {{{{ legVis }}}}; transform: {{{{ legTf }}}}; pointer-events: none">
 <span style="font-size: 12px; font-weight: 600; color: var(--mute)">Leyenda</span>
+<sc-if value="{{{{ estLeg }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="est" style="display: flex; gap: 16px; font-size: 12px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 7px"><svg aria-hidden="true" viewBox="0 0 16 20" width="14" height="18" style="overflow: visible"><path d="M4 20 6.6 7M12 20 9.4 7M5 15.5 10 10.5M11 15.5 6 10.5" fill="none" stroke="#F29A0C" stroke-width="1.8" stroke-linecap="round"></path><rect x="0" y="0" width="4" height="9" rx=".6" fill="var(--ink)"></rect><rect x="6" y="0" width="4" height="9" rx=".6" fill="var(--ink)"></rect><rect x="12" y="0" width="4" height="9" rx=".6" fill="var(--ink)"></rect></svg>Nueva</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg aria-hidden="true" viewBox="0 0 16 20" width="14" height="18" style="overflow: visible"><path d="M4 20 6.6 7M12 20 9.4 7M5 15.5 10 10.5M11 15.5 6 10.5" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-linecap="round"></path><rect x="1.5" y="2" width="3" height="3.5" rx=".6" fill="var(--ink)"></rect><rect x="1.5" y="5.5" width="3" height="3.5" rx=".6" fill="#A9B4C2"></rect><rect x="6.5" y="2" width="3" height="3.5" rx=".6" fill="var(--ink)"></rect><rect x="6.5" y="5.5" width="3" height="3.5" rx=".6" fill="#A9B4C2"></rect><rect x="11.5" y="2" width="3" height="3.5" rx=".6" fill="var(--ink)"></rect><rect x="11.5" y="5.5" width="3" height="3.5" rx=".6" fill="#A9B4C2"></rect></svg>Actual</span></div></sc-if>
 <sc-if value="{{{{ covLeg }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="display: flex; gap: 12px; font-size: 12px; color: var(--mute)"><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ nivA }}}}; box-shadow: inset 0 0 0 1px rgba(10,27,51,0.28)"></i>Alta</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ nivM }}}}; box-shadow: inset 0 0 0 1px rgba(10,27,51,0.28)"></i>Media</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 14px; height: 10px; border-radius: 3px; background: {{{{ nivB }}}}; box-shadow: inset 0 0 0 1px rgba(10,27,51,0.28)"></i>Baja</span></div></sc-if>
 <sc-if value="{{{{ modLeg }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 8px; border-radius: 4px; background: {{{{ mod.grad }}}}"></div><div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--mute)"><span>Menos idóneo</span><span>Más idóneo</span></div></div></sc-if>
 <sc-for list="{{{{ legends }}}}" as="l" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 4px; margin-top: 0">
@@ -457,27 +467,92 @@ html = f"""<!doctype html>
 class Component extends DCLogic {{
 constructor(p) {{
   super(p);
-  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "todo", more: false, selT: "rc", sel: 0, open: false, lim: true, vias: true, par: "", lays: {{}}, op: 80, todo: false, nitido: false, panel: true }};
+  this.state = {{ th: "light", v: "sat", mode: "hoy", opSel: "todas", cmp: "todo", more: false, selT: "rc", sel: 0, open: false, lim: true, vias: true, par: "", lays: {{}}, op: 80, todo: false, nitido: false, panel: true, herr: "mover" }};
+  this.en3 = false; this.paso3 = false; this.giro = false;   // en3: la escena 3D está a la vista; paso3: entrando o saliendo de ella
   // Cámara y cortina: se pintan directo sobre los nodos, un cuadro a la vez, sin volver a renderizar la interfaz
-  this.cam = {{ z: 1, px: 0, py: 0 }}; this.fin = {{ z: 1, px: 0, py: 0 }}; this.cut = {CX}; this.cutM = {CX};  // cutM: dónde quedó la cortina sobre el mapa
-  this.aX = (X) => {CX} + (X - {CX}) * this.cam.z + this.cam.px; this.deX = (x) => {CX} + (x - {CX} - this.cam.px) / this.cam.z;
+  this.cam = {{ z: 1, px: 0, py: 0, az: 0, inc: 0, rel: 0 }}; this.fin = Object.assign({{}}, this.cam);   // az, inc y rel solo se usan en 3D
+  this.ir = (o, ms) => {{ this.fin = Object.assign({{}}, this.fin, o); this.tw = ms ? {{ a: Object.assign({{}}, this.cam), ms: ms }} : null; this.pedir(); }};
+  this.cut = {CX}; this.cutM = {CX};  // cutM: dónde quedó la cortina sobre el mapa
+  this.aX = (X) => {{
+    if (!this.en3 || !this.m3.b) return {CX} + (X - {CX}) * this.cam.z + this.cam.px;
+    const p = this.cutP = this.cutP || {{ X: X, Y: {CY} - this.cam.py / this.cam.z }}, q = this.m3.proy(this.m3.b, p.X, this.m3.alto(p.X, p.Y) * this.cam.rel, p.Y);
+    return q.d > 0 ? Math.max(40, Math.min({W_ - 40}, q.x)) : this.cut;
+  }};
+  this.deX = (x) => {{   // en 3D la cortina queda sujeta al punto del terreno que tiene a media altura
+    if (!this.en3) return {CX} + (x - {CX} - this.cam.px) / this.cam.z;
+    this.cutP = this.m3.suelo(this.cam, x, {CY}) || this.cutP; return this.cutP ? this.cutP.X : {CX};
+  }};
   this.dedos = new Map(); this.pz = null;
-  this.tope = () => this.state.v === "sat" ? {ZMAX} : 4;   // el relieve 3D es una imagen: no da para más
+  this.zoom = (z) => Math.min({ZMAX}, Math.max(this.en3 ? 0.8 : 1, z));
   this.tw = null; this.twC = null; this._r = 0; this._ta = 0; this._zp = 0; this.pts = []; this.usadas = {{}};
   this.d = null; this.c = null; this._w = null; this._t = null;
   this.quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   this.onWheel = (e) => {{
     if (e.target && e.target.closest && e.target.closest(".card")) return;
-    e.preventDefault();
+    e.preventDefault(); if (this.paso3 || (this.orb && this.tw)) return;
     const F = this.fin, r = this._w.getBoundingClientRect(), k = {W_} / r.width;
     const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
-    const z2 = Math.min(this.tope(), Math.max(1, F.z * Math.exp(-e.deltaY * 0.0022)));
+    const z2 = this.zoom(F.z * Math.exp(-e.deltaY * 0.0022));
     if (z2 === F.z) return;
-    const f = z2 / F.z;
-    this.tw = null;
-    this.fin = {{ z: z2, px: x - {CX} - (x - {CX} - F.px) * f, py: y - {CY} - (y - {CY} - F.py) * f }};
-    this.pedir();
+    this.ir(this.acercar(z2, x, y));
   }};
+  // Acercar dejando quieto el punto bajo el cursor (en 3D, el punto del terreno)
+  this.acercar = (z2, x, y) => {{
+    if (this.orb) return this.centro(this.orb.X, this.orb.Y, z2);   // girando alrededor de una antena, ella no se mueve del centro
+    const F = this.fin, f = z2 / F.z;
+    if (!this.en3) return {{ z: z2, px: x - {CX} - (x - {CX} - F.px) * f, py: y - {CY} - (y - {CY} - F.py) * f }};
+    const X = {CX} - F.px / F.z, Y = {CY} - F.py / F.z, g = this.m3.suelo(F, x, y), lejos = g && Math.hypot(g.X - X, g.Y - Y) > 1.6 * {H_} / F.z;
+    const G = g && !lejos ? g : {{ X: X, Y: Y }};
+    return this.centro(G.X + (X - G.X) / f, G.Y + (Y - G.Y) / f, z2);
+  }};
+  this.centro = (X, Y, z) => {{   // el centro no se sale del satélite
+    X = Math.max({EXT[0]}, Math.min({EXT[0] + EXT[2]}, X)); Y = Math.max({EXT[1]}, Math.min({EXT[1] + EXT[3]}, Y));
+    return {{ z: z, px: ({CX} - X) * z, py: ({CY} - Y) * z }};
+  }};
+  // ---------- Girar alrededor de una antena: la cámara vuela hasta ella y se queda dando vueltas ----------
+  this.rodear = (X, Y, i) => {{
+    if (!this.en3 || this.paso3) return;
+    const z = Math.max({ZORB}, Math.min(40, this.fin.z)), az = this.cam.az + 0.45, v = this.m3.despejada(X, Y, z, az);
+    this.orb = {{ X: X, Y: Y, i: i, k: 0, inc: v }}; this.d = null; this.emitir();
+    this.ir(Object.assign(this.centro(X, Y, z), {{ az: az, inc: v, rel: 1 }}), 2400); if (this.tw) this.tw.vuelo = true;
+    this.pista("Toca el mapa para detener el giro", 6000);
+  }};
+  this.soltar = () => {{ if (!this.orb) return; this.orb = null; this.emitir(); this.tw = null; this.fin = Object.assign({{}}, this.cam); this.pista(""); this.pedir(); }};
+  // Vuelo: el acercamiento es parejo y, entre antenas lejanas, la cámara sube un poco antes de bajar
+  this.volar = (a, b, e) => {{
+    const C = (o) => [{CX} - o.px / o.z, {CY} - o.py / o.z], A = C(a), B = C(b), l = Math.log(b.z / a.z), alza = Math.max(0, Math.log(Math.hypot(B[0] - A[0], B[1] - A[1]) * Math.min(a.z, b.z) / 600));
+    const z = Math.exp(Math.log(a.z) + l * e - alza * Math.sin(Math.PI * e) ** 2), f = Math.abs(l) > 0.3 && !alza ? (1 - a.z / z) / (1 - a.z / b.z) : e;
+    return {{ z: z, px: ({CX} - A[0] - (B[0] - A[0]) * f) * z, py: ({CY} - A[1] - (B[1] - A[1]) * f) * z }};
+  }};
+  // Antena que está bajo el cursor: mientras el mapa gira sus botones no están
+  this.tocada = (x, y) => {{
+    const s = this.m3.s; let k = -1, d = 1e9;
+    this.pts.forEach((p, i) => {{ const e = this.m3.tor[i]; if (!p.t || !p.vis || !e || !e.al || e.a < 0.5 || e.d >= d || e.d < 1) return;
+      if (Math.abs(x - e.x) < Math.max(13, e.al * 0.2) / s && y > e.y - 24 / s && y < e.y + e.al / s) {{ k = i; d = e.d; }} }});
+    return k;
+  }};
+  // ---------- La antena elegida irradia: ondas que salen de ella y se ven donde su operadora llega con cobertura alta ----------
+  this.emitir = () => {{
+    const i = this.orb ? this.orb.i : this.pts.findIndex((p) => p.sel), p = i < 0 ? null : this.pts[i], k = p && p.vis ? p.x + "," + p.y + "," + p.cob : "";
+    if (k === (this._oi || "") || !this.mapa) return; this._oi = k;
+    if (k) {{ const o = this.onda = {{ X: p.x, Y: p.y, f: 0 }}; this.mapa.senal(o, p.cob).then(() => this.latir()); }} else if (this.onda) this.onda.fin = true;
+    this.latir();
+  }};
+  this.latir = () => {{
+    if (this._l || !this.onda) return;
+    this._l = requestAnimationFrame((t) => {{
+      this._l = 0; const o = this.onda; if (!o) return;
+      o.f = this.quieto ? (o.fin ? 0 : 1) : Math.max(0, Math.min(1, o.f + (o.fin ? -1 : o.cob ? 1 : 0) * Math.min(50, t - (o.t || t)) / 400)); o.t = t;
+      if (o.cob && !o.t0) o.t0 = t;
+      // Una onda cada 2 s; en la pausa entre una y otra no se dibuja nada
+      const fa = o.fase; o.fase = this.quieto ? 0.55 : Math.min(1.15, (t - (o.t0 || t)) % 2000 / 1700 * 1.15); const ya = o.fin && o.f <= 0; if (ya) this.onda = null;
+      if (fa === o.fase && !ya && !this.quieto) {{ if (o.cob || o.fin) this.latir(); return; }}
+      if (this.en3) {{ this.m3.onda = this.onda; if (!this._r) this.m3.pulso(t, ya); }}
+      else if (!this._r || ya) this.mapa.ondear(this.onda);
+      if (!ya && !this.quieto && (o.cob || o.fin)) this.latir();
+    }});
+  }};
+  this.girar = (az, inc) => {{ this.pista(""); this.ir({{ az: az, inc: Math.max(0, Math.min(1.46, inc)) }}); }};
   this.pedir = () => {{
     if (this._r) return;
     if (!this._ta && this._w) this._w.classList.add("mov");
@@ -486,18 +561,22 @@ constructor(p) {{
   }};
   this.cuadro = (t) => {{
     this._r = 0;
-    const c = this.cam, F = this.fin, dt = this._ta ? Math.min(50, t - this._ta) : 16; this._ta = t;
+    const EJES = ["z", "px", "py", "az", "inc", "rel"], c = this.cam, F = this.fin, dt = this._ta ? Math.min(50, t - this._ta) : 16; this._ta = t;
     const sale = (k) => 1 - Math.pow(1 - k, 4);
     let sigue = false;
     if (this.tw) {{
       const w = this.tw; w.t0 = w.t0 || t;
-      const k = this.quieto ? 1 : Math.min(1, (t - w.t0) / 700), e = sale(k);
-      for (const n of ["z", "px", "py"]) c[n] = w.a[n] + (F[n] - w.a[n]) * e;
-      if (k < 1) sigue = true; else this.tw = null;
+      const k = this.quieto ? 1 : Math.min(1, (t - w.t0) / (w.ms || 700)), e = w.ms > 700 ? (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2) : sale(k);
+      for (const n of EJES) c[n] = w.a[n] + (F[n] - w.a[n]) * e;
+      if (w.vuelo) Object.assign(c, this.volar(w.a, F, e));
+      if (k < 1 || (this.orb && !this.quieto)) sigue = true; if (k >= 1) this.tw = null;
     }} else {{
-      const a = this.quieto || this.d ? 1 : 1 - Math.exp(-dt / 60);
-      for (const n of ["z", "px", "py"]) c[n] += (F[n] - c[n]) * a;
-      if (Math.abs(F.z - c.z) > 0.0005 * c.z || Math.abs(F.px - c.px) + Math.abs(F.py - c.py) > 0.1) sigue = true;
+      if (this.orb && !this.d && !this.quieto) {{ const o = this.orb; o.k = Math.min(1, o.k + dt / 1200); F.az += o.k * dt * 0.00016; sigue = true;
+        // A ras del suelo; sube con suavidad antes de llegar a una loma. Si la persona cambia la inclinación, se respeta la suya
+        if (F.inc !== o.inc) o.suya = true; else if (!o.suya) o.inc = F.inc += (this.m3.despejada(o.X, o.Y, F.z, F.az + 0.2) - F.inc) * (1 - Math.exp(-dt / 700)); }}   // una vuelta cada 40 s
+      const a = this.quieto || (this.d && !this.en3) ? 1 : 1 - Math.exp(-dt / (!this.en3 ? 60 : this.d && !!this.d.g ? 35 : 90));   // en 3D la cámara tiene una inercia corta
+      for (const n of EJES) c[n] += (F[n] - c[n]) * a;
+      if (Math.abs(F.z - c.z) > 0.0005 * c.z || Math.abs(F.px - c.px) + Math.abs(F.py - c.py) > 0.1 || Math.abs(F.az - c.az) + Math.abs(F.inc - c.inc) > 0.0005) sigue = true;
       else Object.assign(c, F);
     }}
     if (this.twC) {{
@@ -506,6 +585,7 @@ constructor(p) {{
       this.cut = w.a + ((w.b === null ? this.aX(this.cutM) : w.b) - w.a) * sale(k);
       if (k < 1) sigue = true; else this.twC = null;
     }} else if (this.cort && !this.c) this.cut = this.aX(this.cutM);   // la cortina viaja con el mapa
+    if (!sigue && this.paso3) {{ this.paso3 = false; if (this.state.v === "sat") this.salir3(); }}
     this.pintar(!sigue && !this.d);
     if (sigue) this.pedir();
     else {{ this._ta = 0; this._t = setTimeout(() => this._w && this._w.classList.remove("mov"), 180); }}
@@ -513,12 +593,13 @@ constructor(p) {{
   // Mueve el mapa (transform), los marcadores (translate; solo cambian si cambia el zoom) y la cortina
   this.pintar = (todo) => {{
     const n = this.nodos; if (!n) return;
+    if (this.en3) {{ this.pintar3(todo); return; }}
     const c = this.cam, cort = this.cort, zNuevo = todo || c.z !== this._zp;
     // Los que están ocultos o fuera de la ventana se ponen al día cuando el mapa se detiene
     const fuera = (X, Y) => X < -500 || X > 1812 || Y < -120 || Y > 900;
     n.stage.forEach((e) => {{ e.style.transform = "translate(" + c.px.toFixed(2) + "px, " + c.py.toFixed(2) + "px) scale(" + c.z.toFixed(4) + ")"; }});
-    if (this.mapa) this.mapa.mover(c, todo);
-    const F = this.fin; n.centrar.classList.toggle("ver", Math.abs(F.z - 1) > 0.01 || Math.abs(F.px) + Math.abs(F.py) > 4);
+    if (this.mapa) {{ this.mapa.mover(c, todo); if (this.onda) this.mapa.ondear(this.onda); }}
+    const F = this.fin; n.centrar.classList.toggle("ver", this.state.v === "sat" && (Math.abs(F.z - 1) > 0.01 || Math.abs(F.px) + Math.abs(F.py) > 4));
     n.puntos.style.transform = "translate(" + c.px.toFixed(2) + "px, " + c.py.toFixed(2) + "px)";
     for (let i = 0; i < n.mk.length; i++) {{
       const p = this.pts[i], X = {CX} + (p.x - {CX}) * c.z;
@@ -541,13 +622,82 @@ constructor(p) {{
       n.prop.forEach((r) => {{ r.style.transform = "translateX(" + d.toFixed(2) + "px)"; r.firstElementChild.style.transform = "translateX(" + (-d).toFixed(2) + "px)"; }});
     }}
   }};
+  // ---------- Mapa 3D (static/visor/mapa3d.js): la misma cámara, con giro, inclinación y relieve ----------
+  this.INI3 = {json.dumps(CAM3)};
+  this.pista = (txt, ms) => {{ const p = this._w && this._w.querySelector(".pista"); if (!p) return; clearTimeout(this._p); if (txt) p.textContent = txt; p.classList.toggle("ver", !!txt); if (ms) this._p = setTimeout(() => this.pista(""), ms); }};
+  this.traer3 = () => this._m3 = this._m3 || import("/_blob/mapa3d").then((m) => m.Mapa3D.crear(this._w.querySelector(".escena"), {{ mapa: this.mapa, limite: LIMITE, cerca: "/_blob/relieve-cerca", lejos: "/_blob/relieve-lejos", hiloUrl: "/_blob/hilo-3d", foto: "{SAT_WIDE}",
+    ext: {json.dumps(EXT)}, quieto: this.quieto, alCambiar: () => {{ if (!this._r) this.pintar(!this.d); }}, alPerder: () => this.caer3() }})).then((m) => this.m3 = m);
+  this.caer3 = () => {{   // sin WebGL 2 o sin red: se queda en 2D
+    if (this.m3) this.m3.fin(); this.m3 = this._m3 = null; this.orb = null; this.en3 = this.paso3 = false; this.cam = {{ z: Math.max(1, this.cam.z), px: this.cam.px, py: this.cam.py, az: 0, inc: 0, rel: 0 }}; this.fin = Object.assign({{}}, this.cam); this.tw = null;
+    this._w.classList.remove("v3"); this.vista("sat"); this.pista("No se pudo abrir el mapa 3D en este navegador.", 5000);
+  }};
+  // El 3D abre sin límites ni vías (se pueden activar ahí); al volver al 2D quedan como estaban
+  this.vista = (v) => {{
+    const S = this.state; if (v === S.v) return;
+    if (v === "3d") {{ this.cap2 = {{ lim: S.lim, vias: S.vias }}; this.setState({{ v: v, lim: false, vias: false }}); }} else this.setState(Object.assign({{ v: v }}, this.cap2));
+  }};
+  // Si hay una antena elegida, entrar a 3D es ir hacia ella y quedarse girando a su alrededor
+  this.orbitar = () => {{
+    const i = this.pts.findIndex((p) => p.sel && p.vis), p = this.pts[i]; if (!p) return false;
+    this.setState(matchMedia("(max-width: 760px)").matches ? {{ herr: "girar", open: false, panel: false }} : {{ herr: "girar" }}); this.paso3 = false; this.rodear(p.x, p.y, i); return true;
+  }};
+  this.entrar3 = async () => {{
+    if (this.en3) {{ if (this.orbitar()) return; this.paso3 = true; this.ir(this.INI3 && {{ az: this.INI3.az, inc: this.INI3.inc, rel: 1 }}, 1200); return; }}
+    try {{
+      if (!this.m3) {{ this.pista("Preparando el relieve"); await this.traer3(); }}
+      if (this.state.v !== "3d" || this.en3) return;
+      // Primero se arma el mismo encuadre del 2D, plano; cuando está completo se cambia uno por otro y se inclina
+      const m = this.m3; m.visible = true; m.deUna = true; this.cutP = null; this.fin = Object.assign({{}}, this.cam); this.tw = null;
+      for (const t0 = performance.now(); performance.now() - t0 < 1500;) {{ this.pintar3(true); if (m.completo()) break; await new Promise((s) => setTimeout(s, 40)); }}
+      m.deUna = false; if (this.state.v !== "3d") {{ m.visible = false; return; }}
+      this.en3 = this.paso3 = true; this._w.classList.add("v3"); if (this.mapa) this.mapa.opciones({{ sat: false }});
+      this.paso3 = false; if (this.orbitar()) return; this.paso3 = true;
+      const c = this.cam, lejos = c.z < 1.05 && Math.abs(c.px) + Math.abs(c.py) < 4;
+      this.ir(lejos ? this.INI3 : {{ az: this.INI3.az, inc: this.INI3.inc, rel: 1 }}, 1500);
+      this.pista("Con Girar, toca una antena para dar vueltas a su alrededor", 7000);
+    }} catch (e) {{ console.error(e); this.caer3(); }}
+  }};
+  this.volver2 = () => {{
+    this.pista(""); this.orb = null; if (!this.en3) return;
+    const v = Math.PI * 2; this.cam.az -= Math.round(this.cam.az / v) * v; this.fin.az = 0; this.paso3 = true;
+    const F = this.fin, z = Math.max(1, F.z), r = z / F.z, ini = Math.abs(F.z - this.INI3.z) < 0.02 && Math.abs(F.px - this.INI3.px) + Math.abs(F.py - this.INI3.py) < 6;
+    this.ir(Object.assign(ini ? {{ z: 1, px: 0, py: 0 }} : {{ z: z, px: F.px * r, py: F.py * r }}, {{ az: 0, inc: 0, rel: 0 }}), 1100);
+  }};
+  this.salir3 = () => {{
+    if (this.cutP) this.cutM = this.cutP.X; this.en3 = false; this.cutP = null; this.m3.visible = false; this._w.classList.remove("v3"); if (this.nodos) this.nodos.mk.forEach((el) => {{ el.style.zIndex = ""; }});
+    this.mapa.opciones({{ sat: true }}); this._zp = 0;
+  }};
+  this.pintar3 = (todo) => {{
+    const m = this.m3, n = this.nodos, c = this.cam; if (!m || !n || !m.camara(c)) return;
+    if (this.cort && !this.c && !this.twC) this.cut = this.aX(this.cutM);
+    const act = !!(this.cort || this.twC); m.opciones({{ lim: this.state.lim, vias: this.state.vias }}); m.capas(this.caps3 || [], act); m.enfocar();
+    const quieta = todo && !this.tw && !this.orb;
+    m.paseo = this.orb; m.onda = this.onda; m.dibujar(this.pts, this.cut, quieta);
+    if (!this.en3) return;                          // aún se ve el 2D
+    const F = this.fin, I = this.INI3;
+    n.centrar.classList.toggle("ver", !this.paso3 && (Math.abs(F.z - I.z) > 0.02 || Math.abs(F.px - I.px) + Math.abs(F.py - I.py) > 6 || Math.abs(F.az - I.az) + Math.abs(F.inc - I.inc) > 0.03));
+    n.puntos.style.transform = "none";
+    for (let i = 0; i < n.mk.length; i++) {{
+      const p = this.pts[i], e = m.tor[i], el = n.mk[i], t = e.tapa || (p.rc && act && e.x < this.cut) || e.d < 1; if (!p.vis && !todo) continue;
+      if (p.t && !quieta && !p.sel) continue;       // la torre y su insignia van en WebGL; el botón que se toca se acomoda al detenerse
+      const f = e.x < -300 || e.x > 1612 || e.y < -120 || e.y > 1000; if (f && el._f && !todo) continue; el._f = f;
+      el.style.translate = e.x.toFixed(2) + "px " + (e.y - (p.t ? (p.rc ? 9 : 6) * m.inv * c.rel : 0)).toFixed(2) + "px";
+      if (t !== el._t) {{ el._t = t; el.classList.toggle("tapa", t); }}
+      if (quieta) el.style.zIndex = p.t ? Math.max(1, Math.round(4000 - e.d)) : 5000;   // la antena más cercana queda encima
+    }}
+    if (n.cortina) n.cortina.style.transform = "translateX(" + Math.max(-3000, Math.min(4300, this.cut)).toFixed(2) + "px)";
+  }};
   // Dos dedos: acercar y mover a la vez, alrededor del punto medio
   this.pellizco = (r) => {{
     const [a, b] = [...this.dedos.values()], k = {W_} / r.width, F = this.fin;
     const n = {{ x: ((a[0] + b[0]) / 2 - r.left) * k - {CX}, y: ((a[1] + b[1]) / 2 - r.top) * k - {CY}, l: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }}, p = this.pz;
-    this.pz = n; this.tw = null; if (!p) return;
-    const z = Math.min(this.tope(), Math.max(1, F.z * n.l / p.l)), f = z / F.z;
-    this.fin = {{ z: z, px: n.x - (p.x - F.px) * f, py: n.y - (p.y - F.py) * f }}; this.pedir();
+    n.a = Math.atan2(b[1] - a[1], b[0] - a[0]); this.pz = n; if (this.orb && this.tw) return; this.tw = null; if (!p || this.paso3) return;
+    const z = this.zoom(F.z * n.l / p.l), f = z / F.z;
+    if (this.en3) {{   // separar acerca, torcer gira y subir o bajar los dos dedos inclina
+      let g = n.a - p.a; if (g > Math.PI) g -= 2 * Math.PI; else if (g < -Math.PI) g += 2 * Math.PI;
+      this.ir(this.acercar(z, n.x + {CX}, n.y + {CY})); this.girar(this.fin.az + g, this.fin.inc - (n.y - p.y) * 0.004); return;
+    }}
+    this.ir({{ z: z, px: n.x - (p.x - F.px) * f, py: n.y - (p.y - F.py) * f }});
   }};
   this.winRef = (el) => {{
     if (el === this._w) return;
@@ -556,16 +706,20 @@ constructor(p) {{
     if (el) el.addEventListener("wheel", this.onWheel, {{ passive: false }});
   }};
 }}
-componentWillUnmount() {{ if (this._w) this._w.removeEventListener("wheel", this.onWheel); clearTimeout(this._t); cancelAnimationFrame(this._r); if (this.mapa) this.mapa.fin(); }}
+componentWillUnmount() {{ if (this._w) this._w.removeEventListener("wheel", this.onWheel); clearTimeout(this._t); cancelAnimationFrame(this._r); cancelAnimationFrame(this._l); if (this.m3) this.m3.fin(); if (this.mapa) this.mapa.fin(); }}
 componentDidMount() {{
   // Mapa que se redibuja al acercar (static/visor/mapa.js); en el lienzo de diseño no está y queda la foto
   if (typeof Mapa === "function") {{
     this.mapa = new Mapa(this._w, {{ marco: {json.dumps(sat["bounds"])}, caja: {json.dumps(BOX["sat"])}, foto: {json.dumps(EXT)}, cx: {CX}, cy: {CY}, iconos: {json.dumps(ICONOS)}, vias: "/_blob/vias", parroquias: "/_blob/parroquias", bordes: "{B['bordes']}" }});
     this.mapa.evitar = () => this.pts.filter((p) => p.vis);
   }}
+  this._w.addEventListener("contextmenu", (e) => {{ if (this.en3) e.preventDefault(); }});
   this.componentDidUpdate();
   // Las capas que no se ven al abrir se bajan cuando el mapa ya está en pantalla
-  const luego = () => setTimeout(() => document.getElementById("carga") ? luego() : this.setState({{ todo: true }}), 200);
+  const luego = () => setTimeout(() => document.getElementById("carga") ? luego() : (this.setState({{ todo: true }}), antes3()), 200);
+  // Con el mapa quieto se dejan bajados los archivos del 3D, para que abra enseguida
+  const antes3 = () => {{ const n = navigator.connection; if ((n && n.saveData) || !matchMedia("(hover: hover)").matches) return;
+    setTimeout(() => (window.requestIdleCallback || setTimeout)(() => {{ import("/_blob/mapa3d").catch(() => {{}}); ["/_blob/relieve-cerca", "/_blob/relieve-lejos"].forEach((u) => fetch(u, {{ priority: "low" }}).catch(() => {{}})); }}), 2500); }};
   if (document.readyState === "complete") luego(); else window.addEventListener("load", luego, {{ once: true }});
 }}
 componentDidUpdate() {{
@@ -579,12 +733,12 @@ componentDidUpdate() {{
     this.twC = {{ a: antes.mode === "prop" ? -400 : 1712, b: null }}; this.cut = this.twC.a; this.pedir();
   }}
   if (!cort && antes.cort) {{ this.twC = {{ a: this.cut, b: S.mode === "prop" ? -400 : 1712 }}; this.pedir(); }}
-  this.cort = cort && S.v === "sat";
-  if (antes.v !== S.v) {{ const p = this.nodos.puntos; p.classList.add("vuelo"); clearTimeout(this._v); this._v = setTimeout(() => p.classList.remove("vuelo"), 750); }}
-  if (S.v !== antes.v && this.fin.z > this.tope()) {{ this.fin = {{ z: 1, px: 0, py: 0 }}; this.cam = Object.assign({{}}, this.fin); this.tw = null; this.pedir(); }}
+  this.cort = cort;
+  w.classList.toggle("hgirar", S.v === "3d" && S.herr === "girar"); if (S.herr !== "girar") this.soltar();
+  if (antes.v !== S.v) {{ if (S.v === "3d") this.entrar3(); else this.volver2(); }}
   this._antes = {{ v: S.v, cort: cort, mode: S.mode, cmp: S.cmp }};
-  if (this.mapa) {{ this.mapa.enfocar(S.par); this.mapa.opciones({{ sat: S.v === "sat", lim: S.lim, vias: S.vias }}); if (S.todo && S.v === "sat" && S.vias) this.mapa.cargarVias(); }}
-  this.pintar(true);
+  if (this.mapa) {{ this.mapa.enfocar(S.par); this.mapa.opciones({{ sat: !this.en3, lim: S.lim, vias: S.vias }}); if (S.todo && S.vias) this.mapa.cargarVias(); }}
+  this.emitir(); this.pintar(true);
 }}
 renderVals() {{
 const S = this.state, dark = S.th === "dark";
@@ -602,28 +756,32 @@ const CIF = {json.dumps(CIF, ensure_ascii=False, separators=(",", ":"))};
 const LABELS = {json.dumps(LABELS, ensure_ascii=False, separators=(",", ":"))};
 const BOX = {json.dumps(BOX)};
 const OPN = {json.dumps(OPN)};
-const v = S.v, b = BOX[v], k = v === "3d" ? 0 : 4;
+const v = S.v, b = BOX.sat, k = 4;
 const proj = (x, y) => ({{ x: b[0] + x / 100 * b[2], y: b[1] + y / 100 * b[3] }});
 const pts = [];
-const MODE = S.mode, OP = S.opSel, isCmp = MODE === "prop", cort = isCmp && S.cmp === "cortina", isSat = v === "sat", solo = isCmp && isSat && S.cmp === "ganancia";   // solo: las estaciones nuevas, sin la cobertura ni las antenas de hoy
+const MODE = S.mode, OP = S.opSel, isCmp = MODE === "prop", cort = isCmp && S.cmp === "cortina", solo = isCmp && S.cmp === "ganancia";   // solo: las estaciones nuevas, sin la cobertura ni las antenas de hoy
 const NIV = {json.dumps(NIVELES)};
 const opCol = OP === "todas" ? "#53AAFF" : T[OP], bigCol = OP === "todas" ? T.acc : T[OP];
 const dec = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(".", ",");
 const marks = M.map((m) => {{
   const rc = m[6] === 1, col = T[m[7]], q = proj(m[k], m[k + 1]);
   const vis = (OP === "todas" || m[7] === OP) && (rc ? MODE !== "hoy" : !solo);
-  pts.push({{ x: q.x, y: q.y, rc: rc, vis: vis, an: rc ? 34 : 24 }});
   const selNow = S.open && S.selT === (rc ? "rc" : "ex") && m[9] === S.sel;
   const size = rc ? 30 : 20;
   // Con una parroquia elegida, las antenas de las demás se atenúan
   const lejos = S.par && !selNow && (rc ? REC[m[9]].title : EXD[m[9]].sub.replace("Parroquia ", "")) !== S.par;
+  const ix = LABELS.length + pts.length, pick = () => {{
+    const g = S.v === "3d" && S.herr === "girar" && this.en3, cel = g && matchMedia("(max-width: 760px)").matches;   // en el celular la ficha taparía la antena
+    this.setState(cel ? {{ selT: rc ? "rc" : "ex", sel: m[9], open: false, panel: false }} : {{ selT: rc ? "rc" : "ex", sel: m[9], open: true }}); if (g) this.rodear(q.x, q.y, ix);
+  }};
+  pts.push({{ pick: pick, cob: OVL.find((o) => o.k === (rc ? "gan" : "cov") && o.o === m[7]).url, x: q.x, y: q.y, rc: rc, vis: vis, an: rc ? 34 : 24, t: true, col: col, lejos: !!lejos, sel: selNow, aro: T.exRing }});   // t: en 3D lleva torre
   const base = "--k: " + (selNow ? (rc ? 1.27 : 1.4) : 1) + "; opacity: " + (vis ? (lejos ? 0.2 : 1) : 0) + "; visibility: " + (vis ? "visible" : "hidden") + "; pointer-events: " + (vis ? "auto" : "none") + "; width: " + size + "px; height: " + size + "px; ";
-  const style = base + (rc ? "background: " + col + "; box-shadow: 0 0 0 " + (selNow ? 2.4 : 2) + "px " + (selNow ? T.ink : T.exRing) + ", 0 6px 16px rgba(0,0,0,0.3)"
-                           : "background: " + T.exRing + "; color: " + col + "; box-shadow: 0 0 0 " + (selNow ? 1.8 : 1.5) + "px " + (selNow ? T.ink : col));
+  const style = base + (rc ? "--ins: " + col + "; --aro: 0 0 0 " + (selNow ? 2.4 : 2) + "px " + (selNow ? T.ink : T.exRing) + ", 0 6px 16px rgba(0,0,0,0.3)"
+                           : "--ins: " + T.exRing + "; color: " + col + "; --aro: 0 0 0 " + (selNow ? 1.8 : 1.5) + "px " + (selNow ? T.ink : col));
   const label = rc ? OPN[m[7]] + ", sitio recomendado " + m[8] : OPN[m[7]] + ", radiobase actual " + EXD[m[9]].title;
-  return {{ rc: rc, ex: !rc, style: style, label: label, pick: () => this.setState({{ selT: rc ? "rc" : "ex", sel: m[9], open: true }}) }};
+  return {{ rc: rc, ex: !rc, cls: selNow ? "sel" : "", ant: "ant-" + (rc ? "rc-" : "ex-") + m[7] + (S.th === "dark" ? "-d" : "-l"), style: style, label: label, pick: pick }};
 }});
-const labVis = isSat && S.lim;
+const labVis = S.lim;
 const lpts = [];
 const labels = LABELS.map((l) => {{ const q = proj(l.x, l.y), on = S.par === l.n; lpts.push({{ x: q.x, y: q.y, rc: false, vis: labVis, an: 24 + l.n.length * 7 }});
   return {{ n: l.n, cls: on ? "on" : "", on: on ? "true" : "false", aria: "Ver las cifras de la parroquia " + l.n, go: () => this.setState({{ par: on ? "" : l.n }}),
@@ -638,7 +796,7 @@ const MD = {{ hoy: ["Hoy", "Cobertura 4G de hoy", "La cobertura que reportan las
 const ORD = ["hoy", "modelo", "prop"];
 const modes = ORD.map((x, i) => ({{ i: i + 1, n: MD[x][0], on: MODE === x ? "true" : "false", style: MODE === x ? segOn : segOff,
   num: MODE === x ? "background: " + T.acc + "; color: " + T.accInk : "background: " + T.line + "; color: " + T.mute, go: () => this.setState({{ mode: x }}) }}));
-const md = {{ step: "Paso " + (ORD.indexOf(MODE) + 1) + " de 3", title: MD[MODE][1], desc: isCmp && !isSat ? "Las radiobases de hoy y los sitios recomendados sobre el relieve." : cort ? "A la izquierda, lo de hoy; a la derecha, lo de hoy más los sitios recomendados. Arrastra la cortina." : isCmp && S.cmp === "ganancia" ? "Toda la cobertura de los sitios recomendados por sí solos, sin contar la que ya existe hoy." : MD[MODE][2] }};
+const md = {{ step: "Paso " + (ORD.indexOf(MODE) + 1) + " de 3", title: MD[MODE][1], desc: cort ? "A la izquierda, lo de hoy; a la derecha, lo de hoy más los sitios recomendados. Arrastra la cortina." : isCmp && S.cmp === "ganancia" ? "Toda la cobertura de los sitios recomendados por sí solos, sin contar la que ya existe hoy." : MD[MODE][2] }};
 const opsSel = ["todas", "claro", "tigo", "cnt"].map((o) => ({{ n: o === "todas" ? "Todas" : OPN[o], on: OP === o ? "true" : "false",
   style: OP === o ? "background: " + T.solid + "; color: " + (o === "todas" ? T.ink : T[o]) + "; box-shadow: 0 1px 4px rgba(0,0,0,0.12)" : "background: transparent; color: " + T.mute,
   go: () => this.setState({{ opSel: o }}) }}));
@@ -670,14 +828,16 @@ const parrTitle = isCmp ? "Ganancia por parroquia" : "Por parroquia, hoy";
 const vis = (o) => o ? "visible" : "hidden", src1 = (url, on) => {{ if (on || S.todo) this.usadas[url] = 1; return this.usadas[url] ? url : null; }};
 const covers = OVL.map((o) => {{
   let on = false;
-  if (o.o === OP && isSat) on = o.k === "cov" ? (MODE === "hoy" || cort) : o.k === "prop" ? (isCmp && S.cmp !== "ganancia") : (isCmp && S.cmp === "ganancia");
+  if (o.o === OP) on = o.k === "cov" ? (MODE === "hoy" || cort) : o.k === "prop" ? (isCmp && S.cmp !== "ganancia") : (isCmp && S.cmp === "ganancia");
   return {{ k: o.k, url: src1(o.url, on), op: on ? S.op / 100 : 0, vis: vis(on) }};
 }});
 const row = (on, color) => ({{ on: on ? "true" : "false", tick: on ? 1 : 0, box: on ? "background: " + color + "; border: 1.5px solid " + color : "background: transparent; border: 1.5px solid " + T.mute }});
 let last = "";
 const layerList = LAYERS.map((L, i) => {{ const head = L.g !== last; last = L.g;
   return Object.assign({{ head: head, g: L.g, n: L.n, go: () => this.setState({{ lays: Object.assign({{}}, S.lays, {{ [i]: !S.lays[i] }}) }}) }}, row(!!S.lays[i], T.acc)); }});
-const rasters = LAYERS.map((L, i) => {{ const on = isSat && (S.lays[i] || (MODE === "modelo" && i === 0)); return {{ url: src1(L.url, on), op: on ? S.op / 100 : 0, vis: vis(on) }}; }});
+const rasters = LAYERS.map((L, i) => {{ const on = (S.lays[i] || (MODE === "modelo" && i === 0)); return {{ url: src1(L.url, on), op: on ? S.op / 100 : 0, vis: vis(on) }}; }});
+// Las mismas capas, con la misma opacidad, para el mapa 3D
+this.caps3 = covers.map((o) => ({{ url: o.url, op: o.op, k: o.k, caja: {json.dumps(EXT)} }})).concat(rasters.map((o) => ({{ url: o.url, op: o.op, k: "ras", caja: BOX.sat }})));
 const legends = LAYERS.filter((L, i) => S.lays[i]);
 const nMore = LAYERS.filter((L, i) => S.lays[i]).length;
 const src = S.selT === "ex" ? EXD[S.sel] : REC[S.sel];
@@ -686,8 +846,6 @@ const panelOn = S.panel;
 const hid = "opacity: 0; transform: translateX(24px) scale(0.98); visibility: hidden; pointer-events: none";
 const hidL = "opacity: 0; transform: translateX(-24px) scale(0.98); visibility: hidden; pointer-events: none";
 const shown = "opacity: 1; transform: none; visibility: visible";
-const is3 = v === "3d", isS = v === "sat";
-const tilt = "perspective(1600px) rotateX(55deg) rotateZ(-20deg) scale(0.85)";
 return {{
   winRef: this.winRef,
   vars: vars, isDark: dark ? "true" : "false", lightOp: dark ? 0 : 1, darkOp: dark ? 1 : 0,
@@ -695,15 +853,16 @@ return {{
   themeIcon: dark ? "{SUN}" : "{MOON}", themeIconNow: dark ? "{MOON}" : "{SUN}", knobTf: dark ? "translateX(36px)" : "none",
   toggleTheme: () => this.setState({{ th: dark ? "light" : "dark" }}),
   d2img: dark ? "{B['d2_d']}" : "{B['d2_l']}",
-  isoOp: is3 ? 1 : 0, isoVis: vis(is3), satHi: S.todo ? "{SAT_WIDE}" : null, satHiOp: S.nitido ? 1 : 0, satListo: () => {{ if (!this.state.nitido) this.setState({{ nitido: true }}); }}, satVis: vis(isS), isoL: src1("{B['iso_l']}", is3 && !dark), isoD: src1("{B['iso_d']}", is3 && dark), isoTf: is3 ? "none" : "perspective(1600px) rotateX(-20deg) scale(0.92)",
-  satOp: isS ? 1 : 0, satTf: isS ? "none" : tilt,
-  go2d: () => this.setState({{ v: "sat" }}), go3d: () => this.setState({{ v: "3d" }}), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
-  legOp: S.v === "3d" ? 0 : 1, legVis: vis(S.v !== "3d"), legTf: S.v === "3d" ? "translateY(8px)" : "none",
+  satHi: S.todo ? "{SAT_WIDE}" : null, satHiOp: S.nitido ? 1 : 0, satListo: () => {{ if (!this.state.nitido) this.setState({{ nitido: true }}); }}, satVis: "visible", satOp: 1, satTf: "none",
+  fuentes: "Imágenes: Esri · Vías y lugares: OpenStreetMap" + (v === "3d" ? " · Relieve ×{str(EXAG).replace(".", ",")}: Copernicus" : ""),
+  go2d: () => this.vista("sat"), go3d: () => this.vista("3d"), dk2: S.v === "sat" ? "dk-on" : "", dk3: S.v === "3d" ? "dk-on" : "", pr2: S.v === "sat" ? "true" : "false", pr3: S.v === "3d" ? "true" : "false",
+  estLeg: S.v === "3d" && MODE !== "hoy" && !solo,
+  legOp: 1, legVis: "visible", legTf: "none",
   parOn: !!PP, parName: S.par, parHint: !PP && labVis, parClear: () => this.setState({{ par: "" }}),
   marks: marks, labels: labels, views: views, modes: modes, md: md, opsSel: opsSel, big: big, cmpSel: cmpSel, cmpOn: isCmp,
   covLeg: MODE === "hoy" || isCmp, modLeg: MODE === "modelo", mod: LAYERS[0], legCol: opCol, nivB: NIV[OP][0], nivM: NIV[OP][1], nivA: NIV[OP][2],
   parr: parr, parrTitle: parrTitle,
-  cutOn: cort && isSat,
+  cutOn: cort,
   cdown: (e) => {{ e.currentTarget.setPointerCapture(e.pointerId); const r = this._w.getBoundingClientRect(); this.c = {{ x: e.clientX, cut: this.cut, k: {W_} / r.width }}; }},
   cmove: (e) => {{ const c = this.c; if (!c) return; this.twC = null; this.cut = Math.max(40, Math.min({W_ - 40}, c.cut + (e.clientX - c.x) * c.k)); this.cutM = this.deX(this.cut); this.pedir(); }},
   cup: () => {{ this.c = null; }},
@@ -714,21 +873,42 @@ return {{
   setOp: (e) => this.setState({{ op: Number(e.target.value) }}), limOn: S.lim, toggleLim: () => this.setState({{ lim: !S.lim }}), viasOn: S.vias, toggleVias: () => this.setState({{ vias: !S.vias }}),
   panelCls: panelOn ? "" : "off", panelStyle: panelOn ? shown : hidL,
   cardCls: S.open ? "" : "off", cardStyle: S.open ? shown : hid, s: s, close: () => this.setState({{ open: false }}),
-  center: () => {{ this.fin = {{ z: 1, px: 0, py: 0 }}; this.tw = {{ a: Object.assign({{}}, this.cam) }}; this.pedir(); }},
+  center: () => {{ if (this.paso3) return; this.orb = null; const v = Math.PI * 2; if (this.en3) this.cam.az -= Math.round((this.cam.az - this.INI3.az) / v) * v; this.ir(this.en3 ? this.INI3 : {{ z: 1, px: 0, py: 0 }}, this.en3 ? 900 : 700); }},
+  hgir: () => {{ this.setState({{ herr: "girar" }}); if (!this.orb) this.pista("Arrastra para girar o toca una antena para rodearla", 6000); }}, hmov: () => {{ this.setState({{ herr: "mover" }}); this.pista("Arrastra para desplazarte por el mapa", 4000); }},
+  hg: S.herr === "girar" ? "dk-on" : "", hm: S.herr !== "girar" ? "dk-on" : "", hgp: S.herr === "girar" ? "true" : "false", hmp: S.herr !== "girar" ? "true" : "false",
+  herrCls: v === "3d" ? "ver" : "", herrTab: v === "3d" ? "0" : "-1",
+  // Con las flechas del teclado, sobre Girar o Mover, el mapa gira y se inclina
+  hkey: (e) => {{ const d = {{ ArrowLeft: [0.2, 0], ArrowRight: [-0.2, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }}[e.key]; if (!d || !this.en3 || this.paso3) return; e.preventDefault(); this.girar(this.fin.az + d[0], this.fin.inc + d[1]); }},
   layers: () => this.setState({{ panel: !S.panel }}),
   pdown: (e) => {{ const r = e.currentTarget.getBoundingClientRect(), c = this.cam; try {{ e.currentTarget.setPointerCapture(e.pointerId); }} catch (_) {{}}
     this.dedos.set(e.pointerId, [e.clientX, e.clientY]);
     if (this.dedos.size === 2) {{ this.d = null; this.pz = null; this.pellizco(r); return; }}
-    this.tw = null; this.fin = Object.assign({{}}, c); this.d = {{ x: e.clientX, y: e.clientY, px: c.px, py: c.py, k: {W_} / r.width, h: [] }}; this._w.classList.add("arr"); }},
+    if (this.paso3 || (this.orb && this.tw)) return;
+    const otro = e.button === 2 || e.ctrlKey || e.shiftKey, g = this.en3 && (S.herr === "girar") !== otro;   // el clic derecho hace lo contrario de la herramienta elegida
+    this.tw = null; this.fin = Object.assign({{}}, c); this.d = {{ g: g, az: c.az, inc: c.inc, x: e.clientX, y: e.clientY, px: c.px, py: c.py, k: {W_} / r.width, h: [] }}; this._w.classList.add("arr"); }},
   pmove: (e) => {{ if (this.dedos.has(e.pointerId)) this.dedos.set(e.pointerId, [e.clientX, e.clientY]);
     if (this.dedos.size === 2) {{ this.pellizco(e.currentTarget.getBoundingClientRect()); return; }}
-    const d = this.d; if (!d) return; this.fin = {{ z: this.cam.z, px: d.px + (e.clientX - d.x) * d.k, py: d.py + (e.clientY - d.y) * d.k }};
+    const d = this.d; if (!d) {{ if (this.orb && e.pointerType === "mouse") {{ const r = e.currentTarget.getBoundingClientRect(), k = {W_} / r.width; this._w.classList.toggle("sobre", this.tocada((e.clientX - r.left) * k, (e.clientY - r.top) * k) >= 0); }} return; }}
+    if (!d.m && this.en3) {{ if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; d.m = true; if (!d.g) this.orb = null; }}   // desplazarse suelta la antena
+    if (d.g) {{ this.girar(d.az - (e.clientX - d.x) * 0.006, d.inc - (e.clientY - d.y) * 0.005); return; }}
+    if (this.en3) {{   // el punto del terreno que se agarró sigue al cursor
+      const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) * d.k, y = (e.clientY - r.top) * d.k, F = this.fin, m = 0.4 * {H_} / F.z;
+      if (!d.G) d.G = this.m3.suelo(F, (d.x - r.left) * d.k, (d.y - r.top) * d.k) || {{ no: true }};
+      const P = d.G.no ? null : this.m3.enPlano(F, x, y, d.G.h); if (!P) return;
+      const l = (v) => Math.max(-m, Math.min(m, v)); this.fin = Object.assign({{}}, F, this.centro({CX} - F.px / F.z + l(d.G.X - P.X), {CY} - F.py / F.z + l(d.G.Y - P.Y), F.z));
+    }} else this.fin = Object.assign({{}}, this.fin, {{ z: this.cam.z, px: d.px + (e.clientX - d.x) * d.k, py: d.py + (e.clientY - d.y) * d.k }});
     d.h.push([e.timeStamp, this.fin.px, this.fin.py]); if (d.h.length > 6) d.h.shift(); this.pedir(); }},
   pup: (e) => {{ this.dedos.delete(e.pointerId); this.pz = null; const d = this.d; if (!d) return; this.d = null; this._w.classList.remove("arr");
+    if (this.en3 && !d.m && e.type === "pointerup" && e.button !== 2) {{
+      const r = e.currentTarget.getBoundingClientRect(), k = this.tocada((e.clientX - r.left) * d.k, (e.clientY - r.top) * d.k);
+      if (k >= 0) {{ this.pts[k].pick(); return; }}
+      if (this.orb) {{ this.soltar(); return; }}
+    }}
+    if (this.orb) {{ this.pedir(); return; }}         // sigue girando
     // Al soltar en movimiento, el mapa se desliza un poco y frena
     const h = d.h, a = h[0], b = h[h.length - 1]; if (this.quieto || !a || b[0] - a[0] < 8 || e.timeStamp - b[0] > 60) return;
     const f = 90 / (b[0] - a[0]), lim = (v) => Math.max(-160, Math.min(160, v));
-    this.fin = {{ z: this.fin.z, px: b[1] + lim((b[1] - a[1]) * f), py: b[2] + lim((b[2] - a[2]) * f) }}; this.pedir(); }}
+    this.ir({{ px: b[1] + lim((b[1] - a[1]) * f), py: b[2] + lim((b[2] - a[2]) * f) }}); }}
 }};
 }}
 }}

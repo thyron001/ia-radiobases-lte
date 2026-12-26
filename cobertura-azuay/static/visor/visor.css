@@ -95,8 +95,40 @@ body { overflow-x: hidden; }
 .teselas canvas { position: absolute; width: 256.6px; height: 256.6px; opacity: 0; transition: opacity .25s; }
 .teselas canvas.on { opacity: 1; }
 .trazos { position: absolute; left: -90px; top: -90px; pointer-events: none; transform-origin: 50% 50%; }
+.ondas { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
 .fuentes { position: absolute; left: 20px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(5,14,28,.45);
   color: rgba(255,255,255,.85); font: 500 10.5px Inter, sans-serif; white-space: nowrap; pointer-events: none; }
+
+/* Mapa 3D (mapa3d.js): la escena reemplaza a las piezas del 2D cuando el encuadre de las dos coincide */
+.escena { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(#A9C6E2, #DCE8F2 45%, #EEF3F6); }
+.raiz[data-oscuro="true"] .escena { background: linear-gradient(#030A15, #0B2444 45%, #12305A); }
+.escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v3 .escena { opacity: 1; }
+.v3 .stage, .v3 .teselas, .v3 .trazos, .v3 .ondas { opacity: 0 !important; visibility: hidden !important; }
+/* Mientras se mueve, los botones de las antenas (invisibles: la torre va en WebGL) no cuentan para el navegador */
+.v3.mov .pt:not(.nom):not(:has(> .sel, > :focus-visible)) { display: none; }
+.mapbox-top .pt .mk { transition: opacity .3s, visibility .3s, transform .45s cubic-bezier(.2,.8,.2,1.15), scale .5s cubic-bezier(.22,1,.36,1); }
+.v3 .mapbox-top .mk.rc, .v3 .mapbox-top .mk.ex { scale: calc(var(--inv, 1) * .66); }        /* en 3D solo se ve la torre (WebGL); el botón, invisible, sirve para tocarla */
+.v3 .mk.rc::after, .v3 .mk.ex::after { content: ""; position: absolute; left: 50%; top: 100%; width: 150%; height: 240%; translate: -50% 0; }   /* la torre también se puede tocar */
+.v3 .mk:is(.rc, .ex):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.v3 .pt.nom, .v3 .pt:has(> .sel) { will-change: translate; }        /* se mueven sin volver a pintarse */
+.mapbox-top .cortina { will-change: transform; }
+.pista { position: absolute; z-index: 19; left: 50%; bottom: calc(var(--flota) + 66px); padding: 8px 14px; border-radius: 99px; background: var(--marco); color: #FFFFFF;
+  font: 500 13px Inter, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity .3s, transform .4s cubic-bezier(.22,1,.36,1); }
+.pista.ver { opacity: 1; transform: translate(-50%, 0); }
+/* Herramientas del 3D, junto a los controles: girar o mover */
+.herr { --an: 44px; --al: 42px; position: absolute; left: calc(50% + 96px); bottom: calc(var(--pie) + var(--flota)); background: var(--marco); visibility: hidden; opacity: 0; transform: translateX(-24px) scale(.8);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 4px 10px rgba(3,12,28,.3), 0 16px 36px rgba(3,12,28,.42);
+  transition: opacity .25s, transform .4s cubic-bezier(.22,1,.36,1), visibility .25s; }
+.herr.ver { visibility: visible; opacity: 1; transform: none; }
+.herr:has(.dk:nth-of-type(2).dk-on) .ind { --i: 1; }
+@media (hover: hover) { .herr:has(.dk:nth-of-type(1):hover) .ind { --i: 0; }  .herr:has(.dk:nth-of-type(2):hover) .ind { --i: 1; } }
+.hgirar .sup, .hgirar.arr .sup { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='a' stroke='%23002856' stroke-width='4.6'%3E%3Cpath d='M12 4v10M8 10.4c-3 .6-5 1.8-5 3.4C3 16.1 7 18 12 18s9-1.9 9-4.2c0-1.6-2-2.8-5-3.4'/%3E%3C/g%3E%3Cpath stroke='%23fff' stroke-width='2' d='M12 4v10M8 10.4c-3 .6-5 1.8-5 3.4C3 16.1 7 18 12 18s9-1.9 9-4.2c0-1.6-2-2.8-5-3.4'/%3E%3C/svg%3E") 15 17, grab; }
+.hgirar.sobre .sup { cursor: pointer; }
+/* La clave de estaciones nuevas y actuales suma una fila a la leyenda */
+.v3:has(.est) { --ley: 114px; }
+/* Donde no cabe al lado de la leyenda, la leyenda sube */
+@media (min-width: 761px) and (max-width: 960px) { .v3 { --ley: 150px; }  .v3:has(.est) { --ley: 180px; }  .v3 .leyenda { bottom: 78px !important; }  .v3 .pista { bottom: 196px; } }
 
 /* Centrar: una gota que cae del marco y se abre en botón cuando el mapa se movió; al centrar se cierra y vuelve a subir */
 .centrar { position: absolute; z-index: 20; left: 50%; top: 14px; display: flex; align-items: center; gap: 7px; height: 40px; margin: 0; padding: 0 16px 0 12px; border: 0;
@@ -143,13 +175,16 @@ body { overflow-x: hidden; }
   .repo { width: 32px; height: 32px; margin-right: 0; }
   .tema { width: 40px; height: 40px; margin-right: -8px; }
   .centrar { top: 56px; }
+  .v3:has(.est) .centrar { top: 80px; }
   .centrar:not(.ver) { transform: translate(-50%, -104px) scale(.55); }
   .fuentes { left: 10px; bottom: auto; top: 10px; max-width: 130px; white-space: normal; border-radius: 8px; line-height: 1.3; }
   .pasos { --an: calc((100% - 10px) / 3); --al: 38px; grid-column: 1 / -1; grid-row: 2; }
   .pasos button { width: auto; flex: 1 1 0; }
   .paso { font-size: 13.5px; }
   .pie { grid-template-columns: 1fr; align-content: center; justify-items: center; gap: 4px; font-size: 12px; }
-  .dock { --al: 40px; }
+  .dock { --al: 40px; transition: left .4s cubic-bezier(.22,1,.36,1); }
+  .pie:has(.herr.ver) .dock { --an: 44px; left: calc(50% - 52px); }
+  .herr { --an: 42px; --al: 40px; left: calc(50% + 29px); }
   .pie-tes { display: none; }
   .pie-aut { justify-self: center; }
   .barra, .barra-vistas { left: 10px !important; right: 10px !important; top: 10px !important; }

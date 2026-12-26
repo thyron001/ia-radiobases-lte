@@ -3,6 +3,19 @@
    - Trazos: límites, vías y lugares como vectores en un canvas, nítidos a cualquier escala.
    Trabaja en las coordenadas del tablero (caja del mapa de 1312 x 780) con la cámara {z, px, py} del visor. */
 const LIMITE = { color: "#FFA01F", contorno: "#002856" };   // límites parroquiales: ámbar, combina con el azul UCuenca y no es de ninguna operadora
+/* Tono claro del satélite, el mismo de la foto de inicio (aclarar() en convertir_tableros.py) y del 3D (tono() en mapa3d.js).
+   Es un filtro SVG que se aplica una sola vez a cada tesela, al llegar. r: 0 de lejos, 1 de cerca */
+function aclarar(r) {
+  const id = "claro" + Math.round(r * 4);
+  if (!document.getElementById(id)) {
+    const L = [0.213, 0.715, 0.072], a = 0.55 + 0.35 * r;
+    const m = (k, f) => f.map((v, i) => L.map((l, j) => (v * (l * (1 - k) + (i === j ? k : 0))).toFixed(5)).join(" ") + " 0 0").join(" ") + " 0 0 0 1 0", b = 0.82 + 0.12 * r;
+    const gama = ["R", "G", "B"].map((x) => `<feFunc${x} type="gamma" exponent="0.62"/>`).join("");
+    document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">` +
+      `<feColorMatrix values="${m(a, [b, b, b])}"/><feComponentTransfer>${gama}</feComponentTransfer><feColorMatrix values="${m(0.9 / a, [1.224, 1.248, 1.128])}"/></filter></svg>`);
+  }
+  return `url(#${id})`;
+}
 class Mapa {
   constructor(ventana, cfg) {
     Object.assign(this, cfg);                       // marco, caja, cx, cy, iconos, vias, bordes
@@ -30,7 +43,9 @@ class Mapa {
     const vb = t.documentElement.getAttribute("viewBox").split(" ").map(Number), c = this.caja;
     this.lim = [...t.querySelectorAll("path")].map((p) => {
       const q = new Path2D(); q.addPath(new Path2D(p.getAttribute("d")), new DOMMatrix([c[2] / vb[2], 0, 0, c[3] / vb[3], c[0], c[1]]));
-      return { p: q, a: +(p.getAttribute("stroke-opacity") || 1), w: +p.getAttribute("stroke-width"), d: (p.getAttribute("stroke-dasharray") || "").split(" ").filter(Boolean).map(Number) };
+      // Los mismos trazos como listas de puntos (el SVG solo usa M, L y Z): el mapa 3D dibuja solo el tramo que necesita
+      const l = p.getAttribute("d").split(/(?=M)/).map((s) => { const n = (s.match(/-?[\d.]+/g) || []).map((v, i) => i % 2 ? c[1] + v * c[3] / vb[3] : c[0] + v * c[2] / vb[2]); return /z/i.test(s) ? n.concat(n.slice(0, 2)) : n; }).filter((n) => n.length > 3);
+      return { p: q, l: l, a: +(p.getAttribute("stroke-opacity") || 1), w: +p.getAttribute("stroke-width"), d: (p.getAttribute("stroke-dasharray") || "").split(" ").filter(Boolean).map(Number) };
     });
     this.repintar();
   }
@@ -71,12 +86,13 @@ class Mapa {
   cargarParroquias() {
     return this.pidiendo ||= (async () => {
       try {
-        const j = await (await fetch(this.parroquias, { priority: "low" })).json(), [bx, by] = this.caja, f = {};
+        const j = await (await fetch(this.parroquias, { priority: "low" })).json(), [bx, by] = this.caja, f = {}, l = {};
         for (const k in j.p) {
           const q = f[k] = new Path2D();
+          l[k] = j.p[k].map((a) => a.concat(a.slice(0, 2)).map((v, i) => (i % 2 ? by : bx) + v / j.u));   // como puntos, para el mapa 3D
           for (const a of j.p[k]) { for (let i = 0; i < a.length; i += 2) q[i ? "lineTo" : "moveTo"](bx + a[i] / j.u, by + a[i + 1] / j.u); q.closePath(); }
         }
-        this.parr = f;
+        this.parr = f; this.parrL = l;
       } catch (_) { this.pidiendo = null; }
     })();
   }
@@ -99,7 +115,7 @@ class Mapa {
     this.fv = requestAnimationFrame(paso);
   }
   opciones(o) { this.op = Object.assign({}, this.op, o); this.r = null; this.cargarDetalle(); }
-  repintar() { this.r = null; if (this.cam) this.mover(this.cam, true); }
+  repintar() { this.r = null; if (this.cam) this.mover(this.cam, true); if (this.avisar) this.avisar(); }   // avisar: el mapa 3D usa los mismos datos
 
   medidas() {
     this.W = this.w.clientWidth; this.H = this.w.clientHeight;
@@ -171,14 +187,45 @@ class Mapa {
       img.onload = () => {
         if (n.t.get(x + "," + y) !== t) return;
         const g = el.getContext("2d"), l = 256 >> k, r = Math.min(1, Math.max(0, (n.Z - 13) / 4)), q = (1 << k) - 1;
-        // Mismo tono apagado de la foto de inicio; de cerca recupera color para distinguir casas y calles
-        g.filter = `saturate(${0.55 + 0.35 * r}) brightness(${0.82 + 0.12 * r})`;
+        g.filter = aclarar(r);
         g.drawImage(img, (x & q) * l, (y & q) * l, l, l, 0, 0, 256, 256); lista();
       };
       img.onerror = () => { if (n.t.get(x + "," + y) !== t || !img.getAttribute("src")) return; if (k < 4 && n.Z - k > 12) pedir(k + 1); else lista(); };
       img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${n.Z - k}/${y >> k}/${x >> k}?blankTile=false`;
     };
     pedir(0);
+  }
+
+  // ---------- ondas de la antena elegida ----------
+  /* Recorta de la imagen de cobertura el cuadro que rodea a la antena y deja solo el nivel alto */
+  async senal(o, url) {
+    const R = o.R = 60, f = this.foto;             // alcance máximo de las ondas, en unidades del tablero
+    const cv = document.createElement("canvas"); cv.width = cv.height = 240;
+    try {
+      const im = await createImageBitmap(await (await fetch(url)).blob()), kx = im.width / f[2], ky = im.height / f[3], g = cv.getContext("2d", { willReadFrequently: true });
+      g.drawImage(im, (o.X - R - f[0]) * kx, (o.Y - R - f[1]) * ky, 2 * R * kx, 2 * R * ky, 0, 0, 240, 240); im.close();
+      const d = g.getImageData(0, 0, 240, 240);     // la opacidad dice el nivel: baja 222, media 225, alta 228 (paleta.py)
+      for (let i = 0; i < d.data.length; i += 4) { const v = d.data[i + 3] >= 227 ? 255 : 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = d.data[i + 3] = v; }
+      g.putImageData(d, 0, 0);
+    } catch (_) { }                                 // sin la imagen no hay ondas
+    o.cob = cv;
+  }
+  /* Radio que alcanzan las ondas con el acercamiento actual, en unidades del tablero */
+  static alcance(o, z) { return Math.min(o.R, 190 / z); }
+  ondear(o) {
+    const cv = this.on = this.on || this.w.querySelector(".ondas"), g = this.go = this.go || cv.getContext("2d"), c = this.cam;
+    if (!o || !o.cob || !o.f || !c) { cv.style.opacity = 0; return; }
+    const k = Math.min(1.5, devicePixelRatio || 1) * this.s, L = Math.round(400 * k); if (cv.width !== L) { cv.width = cv.height = L; cv.style.width = cv.style.height = 400 * this.s + "px"; }
+    const A = Mapa.alcance(o, c.z), r = A * c.z * k, m = L / 2, fz = 0.4 + 0.75 * Math.max(0, 1 - A * c.z / 190), lado = o.R * c.z * k;
+    cv.style.opacity = o.f;
+    cv.style.transform = `translate(${(this.W / 2 + ((o.X - this.cx) * c.z + c.px - 200) * this.s).toFixed(2)}px, ${(this.H / 2 + ((o.Y - this.cy) * c.z + c.py - 200) * this.s).toFixed(2)}px)`;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, L, L); g.strokeStyle = "#FFFFFF";
+    // Un solo frente, tenue: borde nítido por fuera y estela por dentro (la misma cuenta está en ondas(), en mapa3d.js)
+    for (let j = 0; j < 32; j++) {
+      const q = o.fase - j * 0.0046; if (q <= 0.01 || q > 1) continue;
+      g.globalAlpha = fz * (1 - q * q) * (1 - j / 32) ** 1.6; g.lineWidth = r * 0.0048; g.beginPath(); g.arc(m, m, q * r, 0, 7); g.stroke();
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = "destination-in"; g.drawImage(o.cob, m - lado, m - lado, 2 * lado, 2 * lado); g.globalCompositeOperation = "source-over";
   }
 
   // ---------- límites, vías y lugares ----------
@@ -254,7 +301,7 @@ class Mapa {
     const cabe = (a, b, c, d) => { for (const q of caj) if (a < q[2] && c > q[0] && b < q[3] && d > q[1]) return false; caj.push([a, b, c, d]); return true; };
     const dentro = (o) => o.x > v[0] && o.x < v[2] && o.y > v[1] && o.y < v[3];
     if (this.op.vias) {
-      for (const m of this.evitar()) { const X = m.x * k + ax, Y = m.y * k + ay, r = m.an / 2; caj.push([X - r, Y - 15, X + r, Y + 15]); }
+      for (const m of this.evitar()) { const X = m.x * k + ax, Y = m.y * k + ay, r = m.an / 2, [s, i] = m.t ? (m.rc ? [36, 4] : [28, 3]) : [15, 15]; caj.push([X - r, Y - s, X + r, Y + i]); }
       const FB = "600 12px Inter, sans-serif", FL = "500 11px Inter, sans-serif", FV = "500 11px Inter, sans-serif";
       const partir = (t) => {
         if (t.length < 20) return [t];
