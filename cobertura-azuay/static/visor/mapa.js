@@ -19,7 +19,7 @@ class Mapa {
     this.niv = new Map(); this.op = { sat: true, lim: true, vias: true }; this.evitar = () => [];
     this.v = []; this.p = []; this.lim = []; this.rot = []; this.r = null; this.costo = 0; this.tT = this.tC = this.tR = 0;
     this.ico = this.iconos.map((d) => new Path2D(d));
-    this.foco = null; this.par = ""; this.velo = 0; this.cargarBordes();
+    this.foco = null; this.par = ""; this.velo = 0; this.cargarBordes(); this.cargarParroquias();
     this.ro = new ResizeObserver(() => { this.r = null; if (this.cam) this.mover(this.cam, true); });
     this.ro.observe(ventana);
   }
@@ -50,18 +50,26 @@ class Mapa {
       this.repintar();
     } catch (_) { this.pedidas = false; }           // sin red: el mapa sigue con lo que ya tiene
   }
+  /* Formas de las parroquias: se piden al abrir, en segundo plano, para que la primera elección sea inmediata */
+  cargarParroquias() {
+    return this.pidiendo ||= (async () => {
+      try {
+        const j = await (await fetch(this.parroquias, { priority: "low" })).json(), [bx, by] = this.caja, f = {};
+        for (const k in j.p) {
+          const q = f[k] = new Path2D();
+          for (const a of j.p[k]) { for (let i = 0; i < a.length; i += 2) q[i ? "lineTo" : "moveTo"](bx + a[i] / j.u, by + a[i + 1] / j.u); q.closePath(); }
+        }
+        this.parr = f;
+      } catch (_) { this.pidiendo = null; }
+    })();
+  }
   /* Parroquia elegida: lo que queda fuera se apaga con un fundido corto */
   async enfocar(n) {
     if (n === this.par) return; this.par = n;
     if (n && !this.parr) {
-      try {
-        const j = await (await fetch(this.parroquias)).json(), [bx, by] = this.caja; this.parr = {};
-        for (const k in j.p) {
-          const q = this.parr[k] = new Path2D();
-          for (const a of j.p[k]) { for (let i = 0; i < a.length; i += 2) q[i ? "lineTo" : "moveTo"](bx + a[i] / j.u, by + a[i + 1] / j.u); q.closePath(); }
-        }
-      } catch (_) { return; }
+      await this.cargarParroquias();
       if (this.par !== n) return;
+      if (!this.parr) { this.par = ""; return; }    // sin red: se vuelve a intentar en la próxima elección
     }
     if (n) this.foco = this.parr[n] || null;
     cancelAnimationFrame(this.fv);
