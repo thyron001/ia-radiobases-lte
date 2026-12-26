@@ -26,7 +26,8 @@ Eso escribe `templates/resultados.html` y las imágenes de `static/visor/`.
 La lógica de cada tablero corre en el navegador con `static/visor/dc.js` (Vue 3).
 Los generadores de los tableros están en `tools/visor/generadores/`.
 El mapa 2D se redibuja al acercar con `static/visor/mapa.js`: satélite de Esri, y encima límites, vías (OSM) y lugares
-como vectores. `static/visor/vias.json` y `parroquias.json` salen de `tools/visor/generadores/prep_vias.py`.
+como vectores. `static/visor/vias.json` (principales, al abrir), `vias_detalle.json`
+(calles, caminos y lugares, al acercar) y `parroquias.json` salen de `tools/visor/generadores/prep_vias.py`.
 Los colores de los niveles de cobertura están en `tools/visor/generadores/paleta.py`, que vuelve a pintar las imágenes.
 
 ## Despliegue

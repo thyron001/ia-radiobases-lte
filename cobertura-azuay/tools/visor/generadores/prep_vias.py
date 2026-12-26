@@ -1,4 +1,7 @@
-"""Vías (OSM, sesión 5), lugares de interés y parroquias -> vias.json y parroquias.json (static/visor/), que mapa.js dibuja.
+"""Vías (OSM, sesión 5), lugares de interés y parroquias -> static/visor/, para que mapa.js los dibuje.
+
+vias.json: solo las vías principales (clases 0 y 1), que se cargan al abrir. vias_detalle.json: las demás vías y los
+lugares, que se piden al acercar; su versión va en la clave r de vias.json. parroquias.json: formas de las parroquias.
 
 Coordenadas en el marco del mapa del visor (caja de 1025 x 720 en Mercator), en enteros de 1/50 de píxel
 (unos 0,6 m); cada vía guarda su primer punto y las diferencias siguientes.
@@ -6,6 +9,7 @@ Coordenadas en el marco del mapa del visor (caja de 1025 x 720 en Mercator), en 
 Uso:  python tools/visor/generadores/prep_vias.py
 """
 import glob
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -42,6 +46,14 @@ def titulo(s):
     return " ".join(p)
 
 
+def parte(vias, nombres, **mas):
+    """JSON de un grupo de vías, solo con los nombres que usa."""
+    idx, v = {}, []
+    for c, k, d in vias:
+        v.append([c, k if k < 0 else idx.setdefault(k, len(idx)), d])
+    return json.dumps(dict(u=U, n=[nombres[k] for k in idx], v=v, **mas), ensure_ascii=False, separators=(",", ":")).encode()
+
+
 def main():
     v = gpd.read_file(VIAS)
     v = v[v["highway"].isin(CLASE)].copy()
@@ -71,8 +83,11 @@ def main():
     p = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(POI / "*/poi_limpio.csv")))])
     lug = [[*px(lo, la), CATS.index(c), titulo(n)] for lo, la, c, n in zip(p["lon"], p["lat"], p["categoria"], p["nombre"])
            if isinstance(n, str) and lo == lo and la == la]
-    sal = APP / "static/visor/vias.json"
-    sal.write_text(json.dumps(dict(u=U, n=nombres, v=vias, p=lug), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    est = APP / "static/visor"
+    det = parte([w for w in vias if w[0] > 1], nombres, p=lug)
+    (est / "vias_detalle.json").write_bytes(det)
+    pri = parte([w for w in vias if w[0] <= 1], nombres, r=hashlib.md5(det).hexdigest()[:8])
+    (est / "vias.json").write_bytes(pri)
     s = PARR.read_text(encoding="utf-8")
     fs = json.JSONDecoder().raw_decode(s[s.index("PARR=") + 5:])[0]["features"]
     p = gpd.GeoDataFrame.from_features(fs, crs=4326).to_crs(32717)
@@ -83,7 +98,7 @@ def main():
     sp = APP / "static/visor/parroquias.json"
     sp.write_text(json.dumps(dict(u=U, p=parr), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(len(parr), "parroquias", sp.stat().st_size)
-    print(len(vias), "vías", len(nombres), "nombres", len(lug), "lugares", sal.stat().st_size)
+    print(len(vias), "vías", len(nombres), "nombres", len(lug), "lugares;", len(pri), "bytes al abrir y", len(det), "al acercar")
 
 
 if __name__ == "__main__":

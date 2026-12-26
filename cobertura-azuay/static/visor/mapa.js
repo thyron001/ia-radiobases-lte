@@ -34,21 +34,38 @@ class Mapa {
     });
     this.repintar();
   }
+  /* Al abrir, solo las vías principales (vias.json); calles, caminos y lugares (vias_detalle.json), al acercar */
   async cargarVias() {
     if (this.pedidas) return; this.pedidas = true;
     try {
-      const j = await (await fetch(this.vias)).json(), u = j.u, [bx, by] = this.caja;
-      this.v = j.v.map(([c, n, d]) => {
-        const q = new Float32Array(d.length); let x = 0, y = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-        for (let i = 0; i < d.length; i += 2) {
-          x += d[i]; y += d[i + 1]; const X = q[i] = bx + x / u, Y = q[i + 1] = by + y / u;
-          if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
-        }
-        return { c: c, n: n < 0 ? "" : j.n[n], q: q, x0: x0, y0: y0, x1: x1, y1: y1 };
-      });
-      this.p = j.p.map(([x, y, c, n]) => ({ x: bx + x / u, y: by + y / u, c: c, n: n }));
-      this.repintar();
+      const j = await (await fetch(this.vias)).json();
+      this.v = await this.trazar(j); this.detalle = this.vias.replace(/vias\.json.*/, "vias_detalle.json?v=" + j.r);
+      this.repintar(); this.cargarDetalle();
     } catch (_) { this.pedidas = false; }           // sin red: el mapa sigue con lo que ya tiene
+  }
+  async cargarDetalle() {
+    // Las calles se ven desde el nivel 14: se piden un poco antes. El mapa 3D (sat: false) las usa todas
+    if (!this.detalle || !this.op.vias || (this.op.sat && (!this.cam || this.nivel() < 12.6))) return;
+    const url = this.detalle; this.detalle = "";
+    try {
+      const j = await (await fetch(url)).json(), v = await this.trazar(j), [bx, by] = this.caja;
+      this.v = v.concat(this.v); this.p = j.p.map(([x, y, c, n]) => ({ x: bx + x / j.u, y: by + y / j.u, c: c, n: n }));
+      this.repintar();
+    } catch (_) { setTimeout(() => { this.detalle = url; }, 3000); }   // se vuelve a intentar con el siguiente movimiento
+  }
+  /* Pasa las vías a coordenadas del tablero, por tandas cortas para no trabar el mapa */
+  async trazar(j) {
+    const u = j.u, [bx, by] = this.caja, sal = []; let t = performance.now();
+    for (const [c, n, d] of j.v) {
+      if (performance.now() - t > 6) { await new Promise((r) => setTimeout(r)); t = performance.now(); }
+      const q = new Float32Array(d.length); let x = 0, y = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (let i = 0; i < d.length; i += 2) {
+        x += d[i]; y += d[i + 1]; const X = q[i] = bx + x / u, Y = q[i + 1] = by + y / u;
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      }
+      sal.push({ c: c, n: n < 0 ? "" : j.n[n], q: q, x0: x0, y0: y0, x1: x1, y1: y1 });
+    }
+    return sal;
   }
   /* Formas de las parroquias: se piden al abrir, en segundo plano, para que la primera elección sea inmediata */
   cargarParroquias() {
@@ -81,7 +98,7 @@ class Mapa {
     };
     this.fv = requestAnimationFrame(paso);
   }
-  opciones(o) { this.op = Object.assign({}, this.op, o); this.r = null; }
+  opciones(o) { this.op = Object.assign({}, this.op, o); this.r = null; this.cargarDetalle(); }
   repintar() { this.r = null; if (this.cam) this.mover(this.cam, true); }
 
   medidas() {
@@ -96,10 +113,12 @@ class Mapa {
     for (const n of this.niv.values()) this.colocar(n);
     const t = performance.now();
     if (quieto || t - this.tT > 160) { this.tT = t; this.teselar(quieto); }
-    // Los trazos se redibujan en cada cuadro si cuesta poco; si no, se estira el dibujo anterior y se rehace a ratos
-    if (quieto || !this.r || this.costo < 7 || t - this.tC > 220) { this.dibujar(quieto || t - this.tR > 260); this.tC = t; }
+    if (this.detalle) this.cargarDetalle();
+    // En movimiento, el dibujo se desplaza y se estira con el mapa; se rehace al detenerse, o si ya no cubre la ventana o se ve muy estirado
+    const r = this.r, k = r ? cam.z / r.z : 1, s = this.s;
+    const falta = r && (k > 2 || Math.abs((cam.px - k * r.px) * s) > (this.W / 2 + 90) * k - this.W / 2 || Math.abs((cam.py - k * r.py) * s) > (this.H / 2 + 90) * k - this.H / 2);
+    if (quieto || !r || (falta && t - this.tC > (this.velo > 0 ? 0 : 120))) { this.dibujar(quieto || t - this.tR > 260); this.tC = t; }
     else {
-      const r = this.r, k = cam.z / r.z, s = this.s;
       this.cv.style.transform = `translate(${((cam.px - k * r.px) * s).toFixed(2)}px, ${((cam.py - k * r.py) * s).toFixed(2)}px) scale(${k.toFixed(5)})`;
     }
   }
