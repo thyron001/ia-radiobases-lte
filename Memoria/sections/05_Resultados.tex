@@ -34,7 +34,7 @@ La red de Claro en la parroquia El Valle cuenta con tres sitios, simulados en la
 
 % [Rev. 20-dic, obs. 9] El párrafo empezaba al pie de la página y seguía después de la Tabla 5.1; con \needspace pasa entero a la página siguiente, tras la tabla.
 % [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{5\baselineskip}
+\needspace{4\baselineskip}
 La Tabla~\ref{tab:res_cobertura_claro} resume la cobertura de ambas redes. Con los ocho sitios recomendados, la cobertura de la parroquia pasa de 61.4 a 82.7~\%, es decir, 9.0~km$^2$ ganan cobertura, y el área con nivel medio o mejor se duplica, al pasar de 23.8 a 52.5~\%. En total, 17.0~km$^2$ suben de nivel, lo que equivale al 40.1~\% de la parroquia y a 2.1~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 14.1~dB.
 
 \begin{table}[!htb]
@@ -57,7 +57,8 @@ La Tabla~\ref{tab:res_cobertura_claro} resume la cobertura de ambas redes. Con l
     \end{tabular}
 \end{table}
 
-La Figura~\ref{fig:res_claro} muestra que la zona cuyo nivel sube se concentra en el oeste de la parroquia, donde la red actual presenta nivel bajo, así como en el norte, en el noreste y en el extremo sureste, alrededor del sitio de Pucacruz. En cambio, el centro, cubierto por los sitios existentes, casi no cambia, y la franja sin cobertura que atraviesa el sur de la parroquia se reduce solo en parte, ya que el relieve la separa de la mayoría de los sitios.
+La Figura~\ref{fig:res_claro} muestra que la zona cuyo nivel sube se concentra en el oeste de la parroquia, donde la red actual presenta nivel bajo, así como en el norte, en el noreste y en el extremo sureste, alrededor del sitio de Pucacruz.
+En el centro, ya cubierto por los sitios existentes, casi no hay cambios. Por otra parte, el relieve separa de la mayoría de los sitios a la franja sin cobertura que atraviesa el sur de la parroquia, por lo que esta se reduce solo en parte.
 
 \begin{figure}[!htb]
     \centering
@@ -92,8 +93,6 @@ La red de CNT en la parroquia cuenta con dos sitios, simulados en la banda de 70
     \end{tabular}
 \end{table}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{7\baselineskip}
 Según la Tabla~\ref{tab:res_cobertura_cnt}, con los ocho sitios recomendados la cobertura de la parroquia pasa de 64.9 a 83.4~\%, es decir, 7.8~km$^2$ ganan cobertura, y el área con nivel medio o mejor pasa de 37.3 a 61.5~\%. En total, 13.9~km$^2$ suben de nivel, lo que equivale al 32.8~\% de la parroquia y a 1.7~km$^2$ por sitio nuevo, con una mejora media de la \gls{RSRP} de 14.3~dB. Cabe destacar que los sitios vecinos de Asunción y Reina del Cisne no elevan el nivel de ningún punto de la parroquia, ya que otros sitios cubren la misma zona, lo cual reduce el área por sitio nuevo.
 
 \begin{table}[!htb]
@@ -221,8 +220,6 @@ La Tabla~\ref{tab:res_comparacion} resume los resultados de las tres operadoras.
     \end{tabular}
 \end{table}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{5\baselineskip}
 Cabe destacar que el área que sube por sitio nuevo no permite comparar la calidad de los sitios entre operadoras, ya que depende de la cobertura de la red actual y del número de sitios. Por ejemplo, Claro y CNT agregan ocho sitios cada una, de modo que sus sitios comparten parte de la zona que mejoran, mientras que Tigo agrega solo tres.
 
 Por otra parte, en la parroquia El Valle las operadoras ya comparten infraestructura, ya que tres pares de radiobases de operadoras distintas se encuentran a menos de 15~m entre sí, es decir, en la misma estructura. Se trata de dos sitios compartidos por Claro y Tigo, y de uno compartido por Tigo y CNT. A dichos casos, la red ampliada añade un sitio nuevo compartido por las tres operadoras, ya que el modelo recomienda la misma celda de Pucacruz para Claro, CNT y Tigo.
@@ -242,8 +239,11 @@ Sin embargo, dicha condición no impide que una operadora instale su estación b
 \section{Parroquias Paccha y Nulti}
 \label{sec:res_periurbanas}
 
-En esta sección, se evalúan los sitios que el modelo final recomienda en las parroquias Paccha y Nulti, con el fin de comprobar su funcionamiento fuera de la parroquia El Valle. A diferencia de las secciones anteriores, en dichas parroquias no se simuló la red actual de las operadoras, es decir, cada parroquia se consideró sin cobertura. En consecuencia, no se realizó la comparación con la cobertura declarada ni una nueva calibración, y los indicadores describen la cobertura propia de los sitios recomendados, no la mejora sobre la red existente.
+En esta sección, se evalúan los sitios que el modelo final recomienda en las parroquias Paccha y Nulti, con el fin de comprobar su funcionamiento fuera de la parroquia El Valle.
+En dichas parroquias no se simuló la red actual de las operadoras, como sí se hizo en las secciones anteriores. Por tanto, cada parroquia se consideró sin cobertura.
+En consecuencia, no se realizó la comparación con la cobertura declarada ni una nueva calibración, y los indicadores describen la cobertura propia de los sitios recomendados, no la mejora sobre la red existente.
 
+\needspace{4\baselineskip}
 Con el filtro por parroquia, el modelo final recomienda sitios para las tres operadoras en ambas parroquias, ya que cada parroquia conserva los sitios de su propio déficit que superan el percentil 80, sin competir con las demás por un número fijo de sitios (Sección~\ref{subsec:met_idoneidad}). Para cada operadora, se simularon sus sitios en la parroquia y los de parroquias vecinas a menos de 1.5~km del límite, cada uno en su celda y con la antena típica de la operadora.
 
 \subsection{Paccha}
@@ -305,8 +305,6 @@ Según la Tabla~\ref{tab:res_cobertura_paccha}, Claro cubre el 55.1~\% de la par
     \end{tabular}
 \end{table}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{5\baselineskip}
 La Figura~\ref{fig:res_paccha} muestra que, en las tres operadoras, la cobertura se concentra en el oeste, el centro y el norte de la parroquia, alrededor de los sitios recomendados, mientras que el este queda sin cobertura, ya que una cadena montañosa lo separa de dichos sitios. En el caso de Tigo, sus tres sitios alcanzan además el nivel alto en una parte del centro de la parroquia.
 
 \begin{figure}[!htb]
@@ -345,8 +343,6 @@ En la parroquia Nulti, el modelo final recomienda tres sitios para Claro y dos p
     \end{tabular}
 \end{table}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{4\baselineskip}
 En Nulti, el aporte de los sitios vecinos es desigual, ya que el sitio de Claro en Huairaloma, en la parroquia Llacao, cubre por sí solo 8.1~km$^2$ de la parroquia, mientras que los sitios de Betania, en Paccha, cubren menos de 0.3~km$^2$, ya que el relieve los separa de Nulti.
 
 La Tabla~\ref{tab:res_cobertura_nulti} resume la cobertura simulada de cada operadora. Claro cubre el 66.6~\% de la parroquia, Tigo el 63.0~\% y CNT el 53.2~\%, aunque el área con nivel medio o mejor es mayor en Tigo, con 48.8~\%, que en Claro y CNT, con 23.8 y 26.4~\%, respectivamente.
@@ -380,8 +376,6 @@ La Figura~\ref{fig:res_nulti} muestra que, a diferencia de Paccha, los sitios re
     \label{fig:res_nulti}
 \end{figure}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{5\baselineskip}
 Cabe destacar que, en ambas parroquias, el modelo final ubica sitios en zonas con déficit de varias operadoras, de modo que un mismo sitio puede atender a más de una de ellas, como ocurre en La Playa, en Paccha, y en Chocarsi, en Nulti. Además, los sitios de parroquias vecinas aportan una parte de la cobertura, por lo que un sitio cercano al límite debe evaluarse en las dos parroquias.
 
 \section{Desplazamiento de los sitios recomendados}
@@ -414,8 +408,6 @@ Además, a una misma distancia, el resultado depende en gran medida de la direcc
 
 % [Rev. 20-dic, diagramación] ANTES: Es importante indicar que el ITM no considera edificaciones ni vegetación, por lo que un obstáculo cercano podría modificar la cobertura con desplazamientos menores. (tras los cambios, la última línea quedaba sola después de la Figura 5.8)
 % [Rev. 20-dic, diagramación] DESPUÉS: Además, el ITM no considera edificaciones ni vegetación, que podrían alterarla con desplazamientos menores.
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{9\baselineskip}
 En consecuencia, la práctica habitual se confirma con una condición. Con la mediana de las 12 direcciones, cinco de los siete sitios conservan su cobertura hasta 60~m o más, mientras que los sitios 17999 y 15785, ubicados en zonas bajas del terreno, solo la conservan hasta 30~m, y con la dirección más desfavorable ningún sitio la conserva más allá de 60~m. Por tanto, un desplazamiento de hasta 60~m no requiere una nueva simulación siempre que no descienda la antena por una ladera ni la ubique detrás de un obstáculo respecto de la zona a ser cubierta, mientras que desde 100~m es necesario volver a simular el sitio. Además, el \gls{ITM} no considera edificaciones ni vegetación, que podrían alterarla con desplazamientos menores.
 
 Esta prueba se repitió con los tres sitios de Paccha cuyo terreno queda fuera del rango de los siete sitios de la parroquia El Valle (Tabla~\ref{tab:res_sitios_paccha}). Se trata del sitio de Reina del Cisne, en una ladera más empinada, del de Naranjos, en un fondo de valle más hundido que el del sitio 17999, y del de Higospamba, el más empinado de los tres, con una pendiente media de 17.8°, frente a un máximo de 13.6° en la parroquia El Valle. Los tres se simularon con la misma antena de Claro, de modo que solo cambiara el terreno.
@@ -447,10 +439,6 @@ Además, la Figura~\ref{fig:res_plataforma_ficha_relieve}a presenta la ficha de 
     \label{fig:res_plataforma_ficha_relieve}
 \end{figure}
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{3\baselineskip}
 En consecuencia, la plataforma permite que un ingeniero de planificación contraste la red actual con la propuesta del modelo sin recurrir a programas especializados de información geográfica.
 
-% [Rev. 20-dic, diagramación] El párrafo quedaba partido por un flotante; con \needspace pasa entero después de él.
-\needspace{8\baselineskip}
 En síntesis, los sitios recomendados por el modelo final amplían la cobertura simulada de la parroquia El Valle en las tres operadoras, con una mejora media de la \gls{RSRP} de 12.6 a 14.3~dB, y el sitio de Pucacruz puede compartirse entre las tres. Asimismo, en las parroquias Paccha y Nulti, el modelo recomienda sitios para las tres operadoras, algunos de ellos compartidos, mientras que los sitios de parroquias vecinas aportan una parte de la cobertura. A partir de los resultados expuestos, a continuación, en el Capítulo~\ref{cap:conclusiones}, se presentan las conclusiones del presente Trabajo de Integración Curricular y las recomendaciones para trabajos futuros.

@@ -309,3 +309,9 @@
 
 % Formato de fecha $dd-mm-yy$
 \renewcommand{\dateseparator}{-}
+% Líneas sueltas: ningún párrafo deja menos de tres líneas al inicio de una página ni una sola al pie, tampoco junto a figuras, tablas o ecuaciones.
+\raggedbottom
+\clubpenalty=10000
+\makeatletter\@clubpenalty=\clubpenalty\makeatother
+\widowpenalties=3 10000 10000 0
+\displaywidowpenalties=3 10000 10000 0
