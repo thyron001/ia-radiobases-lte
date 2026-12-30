@@ -38,7 +38,7 @@ En la Etapa 4, se evalúan los sitios recomendados mediante simulación de cober
 % [Rev. 16-nov, obs. 4] DESPUÉS: En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle.
 % [Rev. 20-dic, obs. 2] ANTES: ...describen cada conjunto de datos y el tipo de archivo con que se obtuvo... (la palabra "resultante." quedaba sola en la página del diagrama)
 % [Rev. 20-dic, obs. 2] DESPUÉS: ...describen cada conjunto de datos y su formato de archivo... (se acortó para que el párrafo termine en la página previa)
-En esta etapa se reúnen todos los datos que necesita el modelo y se dejan listos para usarse. En primer lugar, en la Sección~\ref{subsec:met_alcance} se define el área de trabajo y se explica por qué no se limita a la parroquia El Valle. Después, la Sección~\ref{subsec:met_fuentes} resume las fuentes de información. Las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y su formato de archivo. Por último, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y se unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
+En esta etapa se recopilan y preparan todos los datos que necesita el modelo. La Sección~\ref{subsec:met_alcance} define el área de trabajo y explica por qué abarca más que la parroquia El Valle. La Sección~\ref{subsec:met_fuentes} resume las fuentes de información, y las Secciones~\ref{subsec:met_cobertura} a~\ref{subsec:met_relieve} describen cada conjunto de datos y su formato de archivo. Finalmente, la Sección~\ref{subsec:met_procesamiento} explica cómo se limpian y unifican las capas, y la Sección~\ref{subsec:met_base} presenta la base de datos resultante.
 
 % [Rev. 20-dic, diagramación] El título quedaba solo al pie de la página; con \needspace pasa con su primer párrafo.
 \needspace{7\baselineskip}
@@ -352,8 +352,7 @@ Por esta razón, se aplicó una interpolación bilineal para remuestrear el \gls
 \subsubsection{Variables candidatas}
 \label{subsec:met_candidatas}
 
-Con las capas de la Etapa 1, se calcularon 33 variables candidatas, que se agruparon en seis temas. Detrás de cada grupo existe una hipótesis sobre la forma en que una operadora elige un sitio. Una de ellas es que una antena ubicada en una loma domina su entorno, y otra es que la red se amplía desde la ciudad hacia las parroquias que la rodean.
-La Tabla~\ref{tab:met_variables} resume cada variable, junto con su forma de cálculo, la ventana o radio que emplea y el motivo de su inclusión. Las ecuaciones y los ejemplos con una celda del centro parroquial de El Valle (identificador 19179) se presentan en los Anexos~\ref{anx:relieve} a~\ref{anx:poblacion}.
+A partir de las capas de la Etapa 1, se calcularon 33 variables candidatas y se agruparon en seis temas. Cada grupo parte de una hipótesis sobre cómo una operadora elige un sitio. Por ejemplo, una antena ubicada en una loma domina su entorno, y la red se amplía desde la ciudad hacia las parroquias cercanas. La Tabla~\ref{tab:met_variables} resume cada variable, cómo se calcula, la ventana o el radio que utiliza y el motivo por el que se incluye. Las ecuaciones y los ejemplos de una celda del centro parroquial de El Valle (identificador 19179) aparecen en los Anexos~\ref{anx:relieve} a~\ref{anx:poblacion}.
 
 {\footnotesize\setstretch{1.15}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.9cm}}
@@ -398,7 +397,7 @@ La Tabla~\ref{tab:met_variables} resume cada variable, junto con su forma de cá
 
 Cabe destacar que la visibilidad mide la línea de vista geométrica desde una antena de 27~m, valor que corresponde a la mediana de la altura de las 289 estructuras \gls{LTE} de la Etapa 1, y no la cobertura radioeléctrica.
 
-En cuanto al contexto urbano, la mitad de las celdas con radiobase se encuentra a menos de 1\,020~m del borde urbano. Si se consideran todas las celdas, la mitad se encuentra a menos de 2\,784~m. Es necesario aclarar que estas dos variables reflejan el patrón con el que las operadoras han ampliado su red y no una condición técnica del sitio.
+En el contexto urbano, la mitad de las celdas con radiobase está a menos de 1\,020~m del borde urbano. Al considerar todas las celdas, la mitad está a menos de 2\,784~m. Estas dos variables reflejan cómo las operadoras han ampliado su red, no una condición técnica del sitio.
 
 \subsubsection{Etiquetado de las celdas}
 \label{subsec:met_etiquetado}

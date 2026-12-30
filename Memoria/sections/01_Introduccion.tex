@@ -2,60 +2,60 @@
 \label{cap:introduccion}
 \glsresetall
 
-En este capítulo, se presenta el contexto en el que se desarrolla el presente Trabajo de Integración Curricular. La Sección~\ref{sec:problema} describe el problema de la desviación de cobertura en las redes móviles y explica las limitaciones de los métodos convencionales de planificación, tomando como ejemplo la situación del servicio móvil en la parroquia El Valle. Por otra parte, en la Sección~\ref{sec:propuesta}, se expone la solución propuesta junto con la justificación de su desarrollo. Finalmente, el objetivo general y los objetivos específicos que definen el trabajo se detallan en la Sección~\ref{sec:objetivos}.
+En este capítulo, se trata el déficit de cobertura \acrshort{4G} de la parroquia El Valle, donde cierta parte del territorio no recibe un servicio aceptable de ninguna de las tres operadoras. Además, se desarrolla la problemática, la propuesta y los objetivos del presente Trabajo de Integración Curricular en las Secciones~\ref{sec:problema}, \ref{sec:propuesta} y~\ref{sec:objetivos}, respectivamente.
 
 \section{Identificación del problema y antecedentes}
 \label{sec:problema}
 
-Las redes móviles cambian constantemente, por lo que deben optimizarse de forma continua para evitar que la calidad del servicio se deteriore \cite{yuliana2024}. Entre los problemas más críticos se encuentra la desviación de cobertura celular, la cual se presenta de distintas formas. Una de ellas es la cobertura cruzada, que ocurre cuando la señal de una celda sobrepasa su límite planificado e interfiere con las celdas vecinas hasta causar interrupciones. Otra es la aparición de \emph{agujeros} y de zonas de cobertura deficiente, en las que la señal no se detecta a pesar de estar dentro del área de servicio esperada \cite{yuliana2024, valavanis_lte_ga}.
+Debido a la constante evolución de las redes celulares, es necesario optimizarlas continuamente con el fin de evitar el deterioro de la calidad de servicio \cite{yuliana2024}. Uno de los problemas que la afectan es la cobertura cruzada, fenómeno en el cual la señal de una celda supera el límite para el que fue planificada, logrando interferir con las celdas vecinas, provocando interrupciones del servicio. Otro problema es la existencia de zonas de cobertura deficiente o también llamadas \emph{agujeros}, que son áreas de servicio prevista donde la señal no es recibida aunque el usuario se encuentre dentro \cite{yuliana2024, valavanis_lte_ga}.
 
-Las nuevas tecnologías de acceso han vuelto mucho más complejo este escenario, en particular la \gls{5G}, ya que sus frecuencias más altas sufren una mayor atenuación por la distancia y por los obstáculos físicos del entorno \cite{isabona2023, vasdev2022}. Por tanto, cada estación tiene un radio de cobertura mucho menor, y la cantidad de radiobases que se necesita para cubrir un territorio aumenta de manera significativa \cite{isabona2023}.
+Con la \gls{5G}, la cantidad de radiobases necesarias para cubrir un territorio aumenta, debido a que las frecuencias más altas se atenúan más con la distancia y con los obstáculos \cite{isabona2023, vasdev2022}.
 
-Sin embargo, los métodos que se usan normalmente para diseñar y ubicar las estaciones base tienen limitaciones importantes, tanto operativas como computacionales \cite{isabona2023, zhao2025}. Tradicionalmente, la planificación se apoya en modelos empíricos que simplifican el entorno. En ellos, el efecto de las edificaciones, del relieve y de las demás obstrucciones se representa con parámetros fijos o valores promedio, mientras que la pérdida de trayectoria se calcula principalmente en función de la distancia \cite{isabona2023}.
+La planificación tradicional se basa en modelos empíricos que intentan simular el entorno \cite{isabona2023, zhao2025}. En dichos modelos, los efectos de diferentes obstrucciones se representan a través de parámetros fijos o valores promedio, mientras que la pérdida de trayectoria se calcula principalmente en función de la distancia \cite{isabona2023}.
 
-Debido a ello, dichos modelos no logran reflejar las verdaderas características de propagación de cada escenario, y sus errores son significativos cuando el entorno es complejo y heterogéneo \cite{valavanis_lte_ga}. También existen enfoques más precisos desde el punto de vista físico, como la simulación mediante trazado de rayos (\textit{ray tracing}). Sin embargo, su aplicación a gran escala aún resulta inviable, ya que el tiempo de procesamiento crece considerablemente con la complejidad del área \cite{isabona2023}.
+Ahora bien, cuando el entorno se vuelve complejo y heterogéneo, estos modelos presentan errores \cite{valavanis_lte_ga}. Para representar mejor este tipo de entornos se puede optar por la simulación mediante trazado de rayos (\textit{ray tracing}). Aunque este tipo de simulación representa mejor el entorno, su tiempo de procesamiento limita su uso en grandes áreas \cite{isabona2023}, como se explica en la Sección~\ref{subsec:modelos_propagacion}.
 
-El control del servicio que ya se encuentra desplegado también tiene limitaciones. En nuestro país, la \gls{ARCOTEL} es la encargada de verificar que la cobertura real corresponda con los mapas predictivos declarados por las operadoras, y de supervisar que se cumplan los parámetros de calidad del \gls{SMA}.
+En el contexto ecuatoriano, la \gls{ARCOTEL} está encargada de verificar que la cobertura real corresponda con los mapas predictivos declarados por las operadoras, y de supervisar que se cumplan los parámetros de calidad del \gls{SMA}.
 
-Para comprobar en campo los niveles de cobertura y de calidad, la agencia utiliza principalmente los \textit{drive tests}, que son recorridos de medición realizados con equipos especializados por rutas definidas. No obstante, estas campañas abarcan solo trayectos y períodos puntuales. Por esta razón, no es posible auditar de manera continua todo el territorio ni contrastar a gran escala los mapas declarados con el estado real del servicio, especialmente en las zonas rurales y periurbanas.
+Con el fin de comprobar los niveles de cobertura y de calidad, la agencia utiliza los llamados \textit{drive tests}, los cuales son recorridos de medición realizados con equipos especializados por rutas definidas. Sin embargo, estas campañas solo abarcan trayectos y períodos puntuales. Por esta razón, el presente Trabajo de Integración Curricular utiliza los mapas declarados por las operadoras, que son predicciones basadas en modelos y no mediciones en campo.
 
-Un ejemplo de este tipo de zonas es El Valle, parroquia rural del cantón Cuenca ubicada al sureste de la ciudad y colindante con su área urbana. En el presente Trabajo de Integración Curricular, esta parroquia se plantea como escenario de análisis.
+En este Trabajo de Integración Curricular, se plantea como escenario de análisis la parroquia rural El Valle perteneciente al cantón Cuenca, ubicada al sureste de la ciudad y colindante con su área urbana. Se escogió esta parroquia, ya que en sus 43.0~km$^2$ tiene una población de 39\,269 habitantes y solo cuenta con ocho radiobases de cuarta generación de diferentes operadoras.
 
-Para evaluar este escenario, se cuenta con los mapas predictivos de cobertura de \gls{4G} de las tres operadoras del \gls{SMA}, es decir, CONECEL (Claro), OTECEL (Tigo) y la \gls{CNT}. En estos mapas, provistos por \gls{ARCOTEL}, se observa que el servicio móvil de la zona no es uniforme.
+Con el objetivo de evaluar este escenario, se cuenta con los mapas predictivos de cobertura de \gls{4G} de las tres operadoras del \gls{SMA}, las cuales son CONECEL (Claro), OTECEL (Tigo) y la \gls{CNT}. Según estos mapas, provistos por \gls{ARCOTEL}, la señal es baja o inexistente en el 66.5~\% de la parroquia para Claro, en el 56.3~\% para \gls{CNT} y en el 43.8~\% para Tigo.
 
 % [Rev. 8-dic, obs. 3] Aclaración de que Movistar (Telefónica) hoy es Tigo (Millicom); en el documento se emplea el nombre Tigo.
-Cabe destacar que, al iniciar el presente Trabajo de Integración Curricular, OTECEL pertenecía a Telefónica y operaba con la marca Movistar, bajo la cual se desplegó su infraestructura. Actualmente, la empresa pertenece al grupo Millicom y su marca comercial es Tigo, por lo que en este documento se utiliza dicho nombre para referirse a la operadora.
+Conviene mencionar que, al iniciar el presente Trabajo de Integración Curricular, OTECEL pertenecía a Telefónica y operaba con la marca Movistar, bajo la cual se desplegó su infraestructura. Actualmente, la empresa pertenece al grupo Millicom y su marca comercial es Tigo, por lo que posteriormente se usa dicho nombre para referirse a la operadora.
 
-Por ejemplo, en la Figura~\ref{fig:cobertura4g}, se muestra el mapa de Tigo. La cobertura de alta intensidad se concentra en el norte y el centro de la parroquia. En cambio, en las zonas sur, este y periféricas predomina la cobertura baja o media, con grandes áreas sin servicio. Por lo tanto, el acceso a los servicios de banda ancha móvil es limitado en la parroquia.
+La Figura~\ref{fig:cobertura4g} muestra el mapa de cobertura de la operadora Tigo. La señal alta ocupa el 13.5~\% de la parroquia y se concentra en el norte y el centro. La señal media cubre el 42.8~\% y la baja el 11.1~\%, mientras que el 32.7~\% restante no tiene servicio, principalmente en el sur, el este y la periferia de El Valle.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.85\textwidth]{fig/cobertura_4g_elvalle.png}
-	\caption[{Cobertura predictiva 4G (LTE) de la operadora Tigo en la parroquia El Valle.}]{Cobertura predictiva 4G (LTE) de la operadora Tigo en la parroquia El Valle. Fuente: ARCOTEL.}
+	\caption[{Mapa de cobertura 4G (LTE) de la operadora Tigo en la parroquia El Valle.}]{Mapa de cobertura 4G (LTE) de la operadora Tigo en la parroquia El Valle. Fuente: ARCOTEL.}
 	\label{fig:cobertura4g}
 \end{figure}
 
 \section{Propuesta y justificación}
 \label{sec:propuesta}
 
-A partir del problema descrito, en el presente Trabajo de Integración Curricular se propone diseñar e implementar un modelo predictivo basado en \gls{IA} que, a partir del análisis de datos geoespaciales, topográficos y demográficos, genere y evalúe múltiples alternativas de ubicación para nuevas estaciones base de tecnología \gls{LTE} en zonas con cobertura deficiente, tomando como caso de estudio la parroquia El Valle del cantón Cuenca.
+El presente Trabajo de Integración Curricular propone el diseño e implementación de un modelo predictivo basado en \gls{IA} que califica cada celda del territorio con el fin de recomendarla para ubicar una estación base de tecnología \gls{LTE}. Para ello, emplea datos geoespaciales, topográficos y demográficos. El caso de estudio es la parroquia El Valle del cantón Cuenca, donde se recomiendan sitios en las zonas con cobertura deficiente.
 
-Las variables de entrada del modelo serán los mapas predictivos de cobertura móvil \gls{4G}, las curvas de nivel y la información topográfica. También se emplearán las ubicaciones de infraestructuras clave, como hospitales, escuelas y urbanizaciones. El sistema se diseñará con datos institucionales y públicos, los cuales se procesarán mediante \textit{software} libre de información geográfica.
+Las variables de entrada del modelo caracterizan el relieve, la población, el contexto urbano y puntos de interés, como hospitales y escuelas. Los mapas predictivos de cobertura \gls{4G} se emplean como filtro para que los sitios se recomienden solo donde existe déficit. Los datos provienen de fuentes institucionales y públicas.
 
-Posteriormente, con esta información se entrenará un algoritmo de aprendizaje automático, cuyas recomendaciones se validarán después frente a una herramienta tradicional de simulación de cobertura. Finalmente, los resultados se publicarán en una plataforma web interactiva.
+Posteriormente, con esta información se entrena un modelo de \textit{Random Forest}, y los sitios que recomienda se evalúan con una simulación de cobertura validada frente a \textit{Radio Mobile}. Finalmente, los resultados se publican en la plataforma web interactiva tesisucuenca.com.
 
-El análisis se centra en la tecnología \gls{4G} (\gls{LTE}) por dos motivos. Por un lado, \gls{LTE} es la tecnología móvil más desplegada actualmente en el país. Por ello, ya existen datos de cobertura para entrenar el modelo, y sus resultados se pueden aplicar en una red que está en funcionamiento.
+El análisis se centra en \gls{4G} (\gls{LTE}), ya que es la tecnología móvil más desplegada actualmente en el Ecuador. Se dispone de los mapas de cobertura de las tres operadoras y de la ubicación de 57 radiobases \gls{LTE} en El Valle y las otras diez parroquias que rodean la ciudad. De esa forma, las recomendaciones se pueden aplicar en una red que está en funcionamiento.
 
-Por otro lado, los desafíos de su planificación se pueden extrapolar directamente a las redes de quinta generación. Esto se debe a que el despliegue inicial de \gls{5G} se realiza en la modalidad \gls{NSA}, en la cual la nueva red se apoya en la infraestructura \gls{LTE} existente para el plano de control y la señalización. Por lo tanto, optimizar la ubicación de las estaciones base \gls{4G} sienta las bases para una futura densificación hacia \gls{5G}.
+Los sitios recomendados para \gls{LTE} también son de utilidad para las redes de quinta generación. En el modo \gls{NSA}, descrito en la Sección~\ref{subsec:tec_5g}, la estación \gls{5G} depende de una estación \gls{LTE} para el plano de control y la señalización. Por lo tanto, optimizar la cobertura de \gls{4G} prepara el terreno para el futuro despliegue de redes \gls{5G}.
 
-El desarrollo de este modelo atiende una necesidad concreta y verificable del sector de las telecomunicaciones en Ecuador. Herramientas tradicionales, como \textit{Radio Mobile}, solamente simulan la cobertura de las ubicaciones que un ingeniero elige previamente. Por sí solas, no comparan distintas alternativas ni recomiendan cuál es la mejor a partir de los datos. La propuesta aporta un valor diferencial al automatizar la generación y la evaluación de alternativas de ubicación, incorporando variables objetivas de cobertura, topografía y demografía.
+Herramientas tradicionales, como \textit{Radio Mobile}, solamente simulan la cobertura de las ubicaciones que un ingeniero elige previamente. Por sí solas, no comparan diferentes alternativas ni recomiendan cuál es la mejor a partir de los datos. Por otra parte, el modelo propuesto genera y compara las alternativas con las mismas variables de topografía y demografía en todo el territorio, y descarta con los mapas de cobertura las zonas que ya tienen servicio.
 
-De este modo, se reduce la dependencia de criterios subjetivos y la necesidad de realizar extensas y costosas campañas de medición en campo. Además, el sistema se puede replicar en otras zonas del país. Por esta razón, sirve como herramienta de apoyo a la toma de decisiones para las operadoras móviles, así como para \gls{ARCOTEL} en sus labores de regulación y planificación.
+Además, el modelo se puede replicar en otras zonas rurales y periurbanas del país. Por esta razón, sirve como herramienta de apoyo a la toma de decisiones para las operadoras móviles, así como para \gls{ARCOTEL} en sus labores de regulación y planificación.
 
 \section{Objetivos}
 \label{sec:objetivos}
 
-En esta sección, se presenta el objetivo general del presente Trabajo de Integración Curricular, así como los objetivos específicos que permiten cumplirlo.
+En esta sección, se desarrolla el objetivo general y los objetivos específicos del Trabajo de Integración Curricular.
 
 \subsection{Objetivo general}
 

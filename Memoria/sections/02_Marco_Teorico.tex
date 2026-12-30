@@ -2,58 +2,56 @@
 \label{cap:marco_teorico}
 \glsresetall
 
-En este capítulo, se exponen los fundamentos teóricos del presente Trabajo de Integración Curricular. La Sección~\ref{sec:fund_propagacion} trata los principios de propagación de señal en redes móviles. En ella, se describen los mecanismos físicos que determinan cómo viajan las ondas de radio, las métricas de señal relevantes y los modelos tradicionales con los que se predice la cobertura.
-
-En la Sección~\ref{sec:tecnologias_moviles}, se revisa la evolución de las tecnologías de telefonía móvil desde la segunda hasta la cuarta generación, incluyendo las perspectivas hacia la quinta generación. La Sección~\ref{sec:historia_operadoras} describe la historia y el desarrollo de las operadoras móviles en Ecuador. En la Sección~\ref{sec:planificacion_tradicional}, se presentan los enfoques y las herramientas que tradicionalmente se utilizan para planificar redes celulares, y se identifican sus alcances y limitaciones. Finalmente, la Sección~\ref{sec:fundamentos_ia} introduce los fundamentos de inteligencia artificial aplicados a la predicción geoespacial.
+Este capítulo explica los fundamentos teóricos del presente Trabajo de Integración Curricular. La Sección~\ref{sec:fund_propagacion} trata los principios de propagación de señal en redes móviles. Las Secciones~\ref{sec:tecnologias_moviles} y~\ref{sec:historia_operadoras} revisan la evolución de las redes móviles, desde la segunda generación hasta las perspectivas de la quinta, y la historia de las operadoras en Ecuador. Por otra parte, las Secciones~\ref{sec:planificacion_tradicional} y~\ref{sec:fundamentos_ia} presentan la planificación tradicional de redes, con sus limitaciones, y los fundamentos de inteligencia artificial del modelo propuesto.
 
 \section{Fundamentos de propagación de señal en redes móviles}
 \label{sec:fund_propagacion}
 
-La cobertura de una red móvil depende de la forma en la que viajan las ondas de radio desde la estación base hasta el terminal del usuario. Entender este proceso es necesario para interpretar los mapas de cobertura utilizados en este Trabajo de Integración Curricular, así como para justificar las variables de entrada del modelo propuesto. La sección se divide en cinco partes. En la Sección~\ref{subsec:canal_mecanismos}, se describen el canal radioeléctrico móvil y los mecanismos básicos de propagación.
+La cobertura de una red móvil depende de la forma en la que viajan las ondas de radio desde la estación base hasta el terminal del usuario. Entender este proceso es útil para interpretar los mapas de cobertura utilizados en este Trabajo de Integración Curricular y justificar las variables de relieve y visibilidad del modelo. En la Sección~\ref{subsec:canal_mecanismos}, se describen el canal radioeléctrico móvil y los mecanismos básicos de propagación.
 
-En la Sección~\ref{subsec:perdidas_desvanecimientos}, se explica cómo varía la potencia recibida según la distancia y el entorno. El efecto de la frecuencia, del terreno y de las características eléctricas del suelo se analiza en la Sección~\ref{subsec:factores_entorno}. La Sección~\ref{subsec:balance_enlace} presenta el balance de enlace y los umbrales que definen la cobertura. Finalmente, en la Sección~\ref{subsec:modelos_propagacion}, se revisan los modelos de propagación empleados para predecir la cobertura y sus limitaciones.
+Las Secciones~\ref{subsec:perdidas_desvanecimientos} y~\ref{subsec:factores_entorno} tratan la variación de la potencia recibida y el efecto de la frecuencia, del terreno y del suelo. Finalmente, las Secciones~\ref{subsec:balance_enlace} y~\ref{subsec:modelos_propagacion} presentan los umbrales que definen la cobertura y los modelos con los que esta se predice.
 
 \subsection{El canal radioeléctrico móvil y los mecanismos de propagación}
 \label{subsec:canal_mecanismos}
 
-El canal radioeléctrico móvil es el medio por el que viaja la señal entre la estación base y el terminal del usuario. A diferencia de otros medios de transmisión, este canal no es estable, ya que el terminal cambia de posición y el entorno modifica la señal en cada punto. Dicho entorno está compuesto por el relieve, las edificaciones y la vegetación. Por esta razón, la potencia que recibe el terminal es variable tanto en el espacio como en el tiempo \cite{rappaport1996, hernando1997}.
+El canal radioeléctrico móvil es el medio por el que viaja la señal entre la estación base y el terminal del usuario. Este canal no es estable, ya que el terminal cambia de posición y el entorno modifica la señal en cada punto. Dicho entorno está compuesto por el relieve, las edificaciones y la vegetación. Por esta razón, la potencia que recibe el terminal es variable tanto en el espacio como en el tiempo \cite{rappaport1996, hernando1997}.
 
-El caso más simple de propagación ocurre en el espacio libre, cuando existe una trayectoria directa y despejada entre las antenas. Bajo esta condición, la pérdida básica de propagación está dada por la Ecuación~\eqref{eq:friis}, que se deriva del modelo de Friis \cite{hernando1997}
+En el espacio libre ocurre el caso más simple de propagación, cuando existe una trayectoria directa y despejada entre el transmisor y receptor. Bajo esta condición, la pérdida de propagación está dada por la Ecuación~\eqref{eq:friis}, que se deriva del modelo de Friis \cite{hernando1997}
 \begin{equation}
     L_{bf} = 32.45 + 20\log_{10}(f) + 20\log_{10}(d)
     \label{eq:friis}
 \end{equation}
-donde $L_{bf}$ es la pérdida básica en dB, $f$ es la frecuencia en MHz y $d$ es la distancia en km. Según esta ecuación, la pérdida aumenta con la distancia y con la frecuencia. El valor obtenido corresponde al mínimo teórico, ya que en un entorno real las pérdidas son mayores. Por esta razón, el espacio libre se utiliza como referencia de comparación \cite{rappaport1996}.
+donde $L_{bf}$ es la pérdida básica en dB, $f$ es la frecuencia en MHz y $d$ es la distancia en km. Según esta ecuación, la pérdida aumenta con la distancia y con la frecuencia. Este valor es un mínimo teórico, ya que el entorno real introduce pérdidas adicionales. Por esta razón, el espacio libre se utiliza como referencia de comparación \cite{rappaport1996}.
 
-En un escenario móvil real, la señal llega al receptor por varios caminos, los cuales se originan en tres mecanismos básicos \cite{rappaport1996}. El primero es la reflexión (\textit{reflection}), el cual se produce cuando la onda incide sobre superficies de gran tamaño en comparación con su longitud de onda, como el suelo o las fachadas de los edificios. El segundo es la difracción (\textit{diffraction}), que ocurre cuando la onda encuentra el borde de un obstáculo, como la cima de un cerro, y se curva hasta alcanzar puntos que se encuentran detrás de él.
+En un escenario móvil real, la señal llega al receptor por varios caminos, resultado de la difracción, la reflexión y la dispersión \cite{rappaport1996}. La difracción es el fenómeno físico en la que la onda encuentra el borde de un obstáculo, como la cima de un cerro, y se curva hasta alcanzar puntos que se encuentran detrás de él. Por otra parte, la reflexión se produce cuando la onda incide sobre superficies de gran tamaño en comparación con su longitud de onda, como el suelo o las fachadas de los edificios.
 
-El tercero es la dispersión (\textit{scattering}), en la que la onda choca con objetos pequeños o superficies rugosas, como la vegetación, y se distribuye en múltiples direcciones. En la Figura~\ref{fig:mecanismos}, se ilustran los tres mecanismos junto con la componente de línea de vista (\textit{line-of-sight component}) en un escenario móvil típico. De igual forma, se muestra el ensombrecimiento (\textit{shadowing}), efecto que se describe en la Sección~\ref{subsec:perdidas_desvanecimientos}.
+En la dispersión, la onda choca con objetos pequeños o superficies rugosas, como la vegetación, y se distribuye en múltiples direcciones. En la Figura~\ref{fig:mecanismos}, se observa que la unidad móvil recibe la componente de línea de vista (\textit{line-of-sight component}) y las réplicas de los tres mecanismos, y que un obstáculo produce el ensombrecimiento descrito en la Sección~\ref{subsec:perdidas_desvanecimientos}.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.85\textwidth]{fig/mecanismos_propagacion_generado.png}
-    \caption[{Mecanismos de propagación en un escenario móvil típico.}]{Mecanismos de propagación en un escenario móvil típico. Fuente: elaboración propia, con base en \cite{desilva2011}.}
+    \caption[{Fenómenos de propagación en comunicaciones móviles.}]{Fenómenos de propagación en comunicaciones móviles. Fuente: elaboración propia, con base en \cite{desilva2011}.}
     \label{fig:mecanismos}
 \end{figure}
 
-La presencia de una trayectoria directa define dos condiciones de propagación. Cuando las antenas se ven entre sí, el enlace opera en condición de \gls{LOS}, mientras que, si un obstáculo bloquea la trayectoria, el enlace opera en condición \gls{NLOS} \cite{rappaport1996}.
+Cuando las antenas se ven entre sí, el enlace opera en condición de \gls{LOS}, mientras que, si un obstáculo bloquea la trayectoria, el enlace opera en condición \gls{NLOS} \cite{rappaport1996}.
 
-Sin embargo, la visibilidad radioeléctrica es más exigente que la visual. La mayor parte de la energía se concentra en un elipsoide que se forma alrededor de la trayectoria directa, denominado primera zona de Fresnel. En la Figura~\ref{fig:fresnel}, se ilustran las tres primeras zonas de Fresnel. Cuando un obstáculo invade la primera, se producen pérdidas adicionales, incluso si existe visibilidad óptica. En la práctica, se recomienda que al menos el 60~\% de su radio se mantenga despejado \cite{rappaport1996, hernando1997}.
+La mayor parte de la energía se concentra en un elipsoide que se forma alrededor de la trayectoria directa, denominado primera zona de Fresnel (Figura~\ref{fig:fresnel}). Cuando un obstáculo invade dicha zona, se producen pérdidas adicionales, incluso si existe visibilidad óptica. En la práctica, se recomienda que al menos el 60~\% de su radio se mantenga despejado \cite{rappaport1996, hernando1997}.
 
 \needspace{4\baselineskip}
-En territorios con relieve irregular, como los valles interandinos, es frecuente que el terreno invada la primera zona de Fresnel. Cuando esto ocurre, el mecanismo dominante es la difracción, y el perfil del terreno es el factor que decide la cobertura \cite{hernando1997}.
+En la parroquia El Valle, donde la altitud va de 2483 a 3102~m, el terreno puede invadir con facilidad la primera zona de Fresnel. Cuando esto ocurre, el mecanismo dominante es la difracción, y el perfil del terreno es el factor que decide la cobertura \cite{hernando1997}.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.7\textwidth]{fig/fresnel_regenerado.png}
-    \caption[{Zonas de Fresnel alrededor del trayecto directo entre dos antenas.}]{Zonas de Fresnel alrededor del trayecto directo entre dos antenas. Fuente: elaboración propia, con base en \cite{plockelman2025}.}
+    \caption[{Zonas de Fresnel del trayecto directo entre dos antenas.}]{Zonas de Fresnel del trayecto directo entre dos antenas. Fuente: elaboración propia, con base en \cite{plockelman2025}.}
     \label{fig:fresnel}
 \end{figure}
 
 \subsection{Pérdida de trayectoria, ensombrecimiento y desvanecimientos}
 \label{subsec:perdidas_desvanecimientos}
 
-En un canal móvil, la potencia recibida varía en tres escalas distintas \cite{rappaport1996}. La pérdida de trayectoria (\textit{path loss}) es la disminución promedio de la potencia respecto a la distancia. El ensombrecimiento (\textit{shadowing}) es una variación lenta causada por los obstáculos de gran tamaño del entorno. El desvanecimiento de pequeña escala (\textit{fading}) es una variación rápida producida por la propagación multitrayecto. En la Figura~\ref{fig:variaciones}, se observa cómo estos tres efectos se superponen a medida que el receptor se aleja del transmisor.
+En un canal móvil, la potencia recibida varía en tres escalas distintas \cite{rappaport1996}. Conforme aumenta la distancia, la potencia disminuye, lo que se conoce como pérdida de trayectoria (\textit{path loss}). Por otra parte, los obstáculos de gran tamaño del entorno añaden una variación lenta, denominada ensombrecimiento (\textit{shadowing}), y la propagación multitrayecto añade una variación rápida, denominada desvanecimiento de pequeña escala (\textit{fading}). En la Figura~\ref{fig:variaciones}, se observan los tres efectos superpuestos a medida que el receptor se aleja del transmisor.
 
 \begin{figure}[H]
     \centering
@@ -87,7 +85,7 @@ La pérdida de trayectoria se representa con el modelo log-distancia de la Ecuac
     \overline{L}(d) = \overline{L}(d_0) + 10\,n\,\log_{10}\left(\frac{d}{d_0}\right)
     \label{eq:logdist}
 \end{equation}
-donde $\overline{L}(d)$ es la pérdida media a la distancia $d$, $d_0$ es una distancia de referencia y $n$ es el exponente de pérdida, el cual depende del entorno e indica qué tan rápido se atenúa la señal. En la Tabla~\ref{tab:exponentes}, se presentan sus valores típicos. Por ejemplo, $n$ vale 2 en el espacio libre y hasta 5 en entornos urbanos con obstrucciones, donde la atenuación es mucho más rápida.
+donde $\overline{L}(d)$ es la pérdida media a la distancia $d$, $d_0$ es una distancia de referencia y $n$ es el exponente de pérdida (Tabla~\ref{tab:exponentes}), el cual depende del entorno e indica qué tan rápido se atenúa la señal.
 
 \begin{table}[H]
     \centering
@@ -106,22 +104,22 @@ donde $\overline{L}(d)$ es la pérdida media a la distancia $d$, $d_0$ es una di
     \end{tabular}
 \end{table}
 
-Dos puntos que se encuentran a la misma distancia de la estación base pueden recibir diferentes niveles de señal debido al fenómeno del ensombrecimiento. La diferencia se debe a los obstáculos de cada trayecto, como cerros, árboles o edificaciones. Este efecto se modela como una variable aleatoria con distribución log-normal, con desviaciones típicas de entre 6 y 10~dB en entornos exteriores \cite{rappaport1996, hernando1997}.
+Debido al fenómeno de ensombrecimiento (\textit{shadowing}), dos ubicaciones situadas a igual distancia de la estación base pueden registrar distintos niveles de intensidad de señal. Esto se debe a los obstáculos de cada trayecto, como cerros, árboles o edificaciones y suele modelarse mediante una distribución log-normal, cuya desviación estándar está entre 6 y 10~dB en escenarios exteriores \cite{rappaport1996, hernando1997}.
 
-En la práctica, esto implica que la cobertura se define en términos estadísticos. Por tanto, el diseño de la red incluye una reserva de potencia, llamada margen de ensombrecimiento, para garantizar el servicio en un porcentaje alto de las ubicaciones, por lo general entre el 90 y el 95~\% \cite{rappaport1996}.
+Por tanto, el diseño de la red incluye un margen de ensombrecimiento, es decir, una reserva de potencia con la que se garantiza el servicio en un porcentaje alto de las ubicaciones, por lo general entre el 90 y el 95~\% \cite{rappaport1996}.
 
-En cuanto al desvanecimiento de pequeña escala, este se origina cuando las réplicas de la señal llegan por distintos caminos y se suman con fases diferentes. Por ello, el nivel de señal cambia bruscamente con desplazamientos muy cortos, del orden de la longitud de onda. La envolvente de la señal sigue una distribución de Rayleigh si no existe una componente dominante, y una distribución de Rice si existe línea de vista \cite{rappaport1996, hernando1997}. En los estudios de cobertura, se calculan la pérdida media y el ensombrecimiento. Por otra parte, el desvanecimiento rápido no se calcula en cada punto, sino que se compensa con una reserva de potencia adicional en el diseño \cite{hernando1997}.
+Respecto al desvanecimiento de pequeña escala, este se origina cuando las réplicas de la señal llegan por distintos caminos y se suman con fases diferentes. Esto provoca que el nivel de señal cambie bruscamente con desplazamientos muy cortos. La envolvente de la señal sigue una distribución de Rayleigh si no existe una componente dominante, y una distribución de Rice si existe línea de vista \cite{rappaport1996, hernando1997}. En los estudios de cobertura, este desvanecimiento no se calcula en cada punto, sino que se compensa con una reserva de potencia en el diseño \cite{hernando1997}.
 
 \subsection{Efecto de la frecuencia, del terreno y del suelo}
 \label{subsec:factores_entorno}
 
-La cobertura radioeléctrica de una estación base no depende solo de la distancia, sino también de tres factores del entorno. Estos son la frecuencia de operación, el relieve del terreno y las características eléctricas del suelo.
+La cobertura radioeléctrica de una estación base también depende de la frecuencia de operación, del relieve del terreno y de las características eléctricas del suelo.
 
-Con respecto a la frecuencia, la pérdida básica aumenta en las bandas más altas, como lo indica la Ecuación~\eqref{eq:friis}. Además, a mayor frecuencia, la difracción es más débil, por lo que los obstáculos generan sombras más severas \cite{rappaport1996, hernando1997}.
+Como lo indica la Ecuación~\eqref{eq:friis}, la pérdida de potencia aumenta en las frecuencias más altas. Además, a mayor frecuencia, la difracción es más débil, por lo que los obstáculos generan sombras considerables \cite{rappaport1996, hernando1997}.
 
-Por esta razón, las bandas bajas, como las de 700 y 850~MHz, forman celdas extensas y penetran mejor en las edificaciones. Por otra parte, las bandas medias y altas, como las de 1900 y 2100~MHz, ofrecen mayor capacidad, pero requieren más estaciones para cubrir la misma área. En consecuencia, las tecnologías desplegadas en bandas bajas suelen tener una cobertura más amplia que las que operan en bandas superiores.
+Por esta razón, las bandas bajas como las de 700 y 850~MHz forman celdas extensas y penetran mejor en las edificaciones. En cambio, las bandas medias y altas como las de 1900 y 2100~MHz ofrecen mayor capacidad, pero requieren más estaciones para cubrir la misma área. Debido a esto, las tecnologías que operan en bandas bajas tienen una cobertura más amplia que las que operan en bandas altas.
 
-Este comportamiento se observa en la Figura~\ref{fig:cobertura_conecel}, que contiene los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca. La red \acrshort{2G}, desplegada en bandas más bajas, cubre de forma casi continua el centro urbano y sus alrededores (Figura~\ref{fig:cobertura_conecel_2g}). En cambio, la cobertura de \acrshort{3G} y de \acrshort{4G} se concentra alrededor de las estaciones base, con zonas de cobertura media o baja entre ellas (Figuras~\ref{fig:cobertura_conecel_3g} y~\ref{fig:cobertura_conecel_4g}).
+Esto se observa en la Figura~\ref{fig:cobertura_conecel}, que contiene los mapas predictivos de cobertura de la operadora CONECEL en la ciudad de Cuenca. La red \acrshort{2G}, desplegada en bandas más bajas, cubre de forma casi continua el centro urbano y sus alrededores (Figura~\ref{fig:cobertura_conecel_2g}). En cambio, la cobertura de \acrshort{3G} y \acrshort{4G} se concentra alrededor de las estaciones base, con zonas de cobertura media o baja entre ellas (Figuras~\ref{fig:cobertura_conecel_3g} y~\ref{fig:cobertura_conecel_4g}).
 
 \begin{figure}[!htb]
     \centering
@@ -141,28 +139,28 @@ Este comportamiento se observa en la Figura~\ref{fig:cobertura_conecel}, que con
     \label{fig:cobertura_conecel}
 \end{figure}
 
-El relieve determina si existe línea de vista entre la estación base y el usuario. Detrás de las elevaciones se forman zonas de sombra radioeléctrica, y las pérdidas por difracción están determinadas por el perfil del terreno a lo largo del trayecto \cite{hernando1997}. La atenuación también varía entre entornos urbanos densos, suburbanos y rurales. Por esta razón, los modelos de propagación los consideran como categorías separadas \cite{rappaport1996}.
+El relieve determina si existe línea de vista entre la estación base y el usuario. Detrás de las elevaciones se forman zonas de sombra radioeléctrica, en las que la señal llega principalmente por la difracción descrita en la Sección~\ref{subsec:canal_mecanismos} \cite{hernando1997}. El modelo propuesto considera este efecto con la variable distancia bajo la cumbre (Tabla~\ref{tab:met_variables}). La atenuación también varía entre entornos urbanos densos, suburbanos y rurales. Por esta razón, los modelos de propagación los consideran como categorías separadas \cite{rappaport1996}.
 
-De igual forma, el suelo refleja una parte de la energía hacia el receptor, y la intensidad de dicha reflexión depende de la conductividad y de la permitividad del terreno \cite{rappaport1996}. Ambos parámetros cambian según el tipo de superficie, por ejemplo, suelo húmedo, suelo seco o zonas urbanizadas, y se encuentran caracterizados por frecuencia \cite{itu_p527}. Por tanto, las características del suelo se suelen considerar en los estudios de propagación y de cobertura.
+El suelo refleja una parte de la energía hacia el receptor, y la intensidad de dicha reflexión depende de la conductividad y de la permitividad del terreno \cite{rappaport1996}. Ambos parámetros cambian según el tipo de superficie, por ejemplo, suelo húmedo, suelo seco o zonas urbanizadas, y se encuentran caracterizados por frecuencia \cite{itu_p527}.
 
 \subsection{Nivel de señal, balance de enlace y umbrales de cobertura}
 \label{subsec:balance_enlace}
 
-El nivel de señal se expresa en dBm, es decir, en decibelios con referencia a un milivatio. Al ser una escala logarítmica, permite manejar con facilidad el amplio rango de potencias de un enlace móvil, que va desde vatios en el transmisor hasta valores cercanos a $10^{-12}$~vatios en el receptor \cite{hernando1997}.
+El nivel de señal se expresa en dBm, es decir, en decibelios referidos a un milivatio. Como la escala es logarítmica, facilita el manejo del amplio rango de potencias de un enlace móvil, desde los vatios del transmisor hasta valores cercanos a $10^{-12}$~vatios en el receptor \cite{hernando1997}.
 
-La relación entre la potencia transmitida y la potencia recibida se obtiene mediante el balance de enlace. Este balance parte de la \gls{PIRE}, que combina la potencia del transmisor con la ganancia de su antena, y descuenta las pérdidas del trayecto, según la Ecuación~\eqref{eq:balance} \cite{hernando1997}
+El balance de enlace permite calcular la relación entre la potencia transmitida y la recibida. Parte de la \gls{PIRE}, que combina la potencia del transmisor y la ganancia de su antena, y resta las pérdidas del trayecto, como se muestra en la Ecuación~\eqref{eq:balance} \cite{hernando1997}
 \begin{equation}
     P_{RX} = \mathrm{PIRE} - L_{b} + G_{RX}
     \label{eq:balance}
 \end{equation}
-donde $P_{RX}$ es la potencia recibida en dBm, $L_{b}$ es la pérdida total de propagación en dB y $G_{RX}$ es la ganancia de la antena receptora en dB. Para operar con una calidad aceptable, el receptor necesita un nivel mínimo de señal, conocido como sensibilidad. La pérdida máxima que tolera el enlace se determina a partir de la diferencia entre la \gls{PIRE} y la sensibilidad, a la cual se suma la ganancia de la antena receptora. Con este valor y un modelo de propagación, se obtiene el alcance de la celda \cite{rappaport1996, hernando1997}.
+donde $P_{RX}$ es la potencia recibida en dBm, $L_{b}$ es la pérdida total de propagación en dB y $G_{RX}$ es la ganancia de la antena receptora en dB. Para funcionar correctamente, el receptor requiere un nivel mínimo de señal, denominado sensibilidad. La pérdida máxima admisible del enlace se obtiene restando la sensibilidad de la \gls{PIRE} y sumando la ganancia de la antena receptora. Con este valor y un modelo de propagación se determina el alcance de la celda \cite{rappaport1996, hernando1997}.
 
-Cada generación de telefonía móvil utiliza su propia métrica para medir el nivel de señal recibido. En \acrshort{2G} se emplea RxLev; en \acrshort{3G}, la \gls{RSCP}; y en \acrshort{4G}, la \gls{RSRP}. Su descripción se presenta en la Tabla~\ref{tab:metricas} \cite{tgpp36214}. Es importante indicar que la \gls{RSRP} no se mide sobre el canal completo, sino sobre un conjunto reducido de subportadoras. Por este motivo, sus valores numéricos son más bajos que los de las métricas de \acrshort{2G} y \acrshort{3G}, y no es posible comparar de forma directa los umbrales de cobertura de tecnologías distintas \cite{tgpp36214}.
+Cada generación de telefonía móvil usa su propia métrica para medir el nivel de señal recibido: RxLev en \acrshort{2G}, \gls{RSCP} en \acrshort{3G} y \gls{RSRP} en \acrshort{4G}. La Tabla~\ref{tab:metricas} describe estas métricas \cite{tgpp36214}. La \gls{RSRP} se mide sobre un conjunto reducido de subportadoras, no sobre todo el canal. Por eso, sus valores numéricos son más bajos que los de las métricas de \acrshort{2G} y \acrshort{3G}, y los umbrales de cobertura de distintas tecnologías no se pueden comparar directamente \cite{tgpp36214}.
 
 \suppressfloats[t]
 \begin{table}[!htb]
     \centering
-    \caption[{Métricas de nivel de señal por generación de telefonía móvil.}]{Métricas de nivel de señal por generación de telefonía móvil. Fuente: elaboración propia, con base en \cite{hernando1997, tgpp36214}.}
+    \caption[{Métricas del nivel de señal según la generación de telefonía móvil.}]{Métricas del nivel de señal según la generación de telefonía móvil. Fuente: elaboración propia a partir de \cite{hernando1997, tgpp36214}.}
     \label{tab:metricas}
     \begin{tabular}{llp{6.8cm}}
         \toprule
@@ -175,20 +173,20 @@ Cada generación de telefonía móvil utiliza su propia métrica para medir el n
     \end{tabular}
 \end{table}
 
-En la práctica, se considera que un punto del territorio tiene cobertura cuando el nivel de señal estimado o medido supera un umbral definido, con una probabilidad determinada. Bajo este criterio, se elaboran mapas en los que el territorio se clasifica en niveles según rangos de potencia recibida, como cobertura alta, media y baja \cite{lan2011}. Las leyendas de la Figura~\ref{fig:cobertura_conecel} muestran esta clasificación. Las redes \acrshort{2G} y \acrshort{3G} utilizan umbrales de $-85$ a $-105$~dBm. En cambio, los umbrales de la red \acrshort{4G}, que se mide con la \gls{RSRP}, van de $-100$ a $-140$~dBm.
+En la práctica, se considera que un punto del territorio tiene cobertura cuando el nivel de señal estimado o medido supera un umbral definido con una probabilidad determinada. A partir de este criterio, se elaboran mapas que clasifican el territorio según distintos rangos de potencia recibida, clasificada como alta, media o baja \cite{lan2011}. Las leyendas de la Figura~\ref{fig:cobertura_conecel} muestran estas categorías. Las redes \acrshort{2G} y \acrshort{3G} usan umbrales de $-85$ a $-105$~dBm. En cambio, la red \acrshort{4G} se mide con la \gls{RSRP} y utiliza umbrales de $-100$ a $-140$~dBm.
 
 \subsection{Modelos de propagación para la predicción de cobertura}
 \label{subsec:modelos_propagacion}
 
-Debido a que no es práctico medir el nivel de señal en cada punto del territorio, la cobertura se estima mediante modelos de propagación. Estos modelos son expresiones que predicen la pérdida de trayectoria a partir de la frecuencia, la distancia, las alturas de las antenas y las características del entorno. Según su origen, se clasifican en empíricos, semiempíricos y deterministas \cite{rappaport1996, hernando1997}.
+Como no resulta práctico medir el nivel de señal en cada punto del territorio, la cobertura se calcula con modelos de propagación. Estas expresiones predicen la pérdida de trayectoria según la frecuencia, la distancia, la altura de las antenas y las características del entorno. Según su origen, los modelos se clasifican en empíricos, semiempíricos y deterministas \cite{rappaport1996, hernando1997}.
 
-Los modelos empíricos se construyen a partir de campañas de medición y usan fórmulas ajustadas a los datos obtenidos. El más difundido es el modelo de Okumura-Hata, que convierte las curvas experimentales de Okumura en expresiones matemáticas. Este modelo es válido para frecuencias de 150 a 1500~MHz y distancias de 1 a 20~km, e incluye correcciones para entornos urbanos, suburbanos y rurales \cite{rappaport1996, hernando1997}.
+Los modelos empíricos se basan en campañas de medición y utilizan fórmulas ajustadas a los datos obtenidos. El modelo más conocido es el de Okumura-Hata, que expresa en fórmulas matemáticas las curvas experimentales de Okumura. Es válido para frecuencias de 150 a 1500~MHz y distancias de 1 a 20~km, e incluye correcciones para entornos urbanos, suburbanos y rurales \cite{rappaport1996, hernando1997}.
 
-El modelo COST 231 extiende este rango hasta 2000~MHz, lo que permite cubrir las bandas de 1800 y 1900~MHz \cite{hernando1997}. Por otro lado, los modelos semiempíricos combinan formulaciones teóricas, como la difracción sobre los tejados, con ajustes experimentales \cite{hernando1997}. La principal ventaja de estos dos tipos de modelos es su bajo costo computacional.
+El modelo COST 231 amplía el rango hasta 2000~MHz y permite cubrir las bandas de 1800 y 1900~MHz \cite{hernando1997}. Los modelos semiempíricos, por su parte, combinan formulaciones teóricas, como la difracción sobre los tejados, con ajustes experimentales \cite{hernando1997}. Ambos tipos de modelos requieren poco costo computacional.
 
-Por otra parte, los modelos deterministas calculan la propagación en cada sitio a partir del entorno físico. El más representativo es el trazado de rayos (\textit{ray tracing}), el cual reconstruye las trayectorias de reflexión y difracción sobre un modelo en tres dimensiones del terreno y de las edificaciones. Debido a que necesita información muy detallada del entorno y su tiempo de cómputo aumenta con la complejidad del área, no es viable aplicarlo a gran escala \cite{isabona2023}.
+Por otra parte, los modelos deterministas calculan la propagación en cada sitio según el entorno físico. El más representativo es el trazado de rayos (\textit{ray tracing}), que reconstruye las trayectorias de reflexión y difracción sobre un modelo tridimensional del terreno y las edificaciones. Como requiere información muy detallada del entorno y el tiempo de cálculo aumenta con la complejidad del área, no es viable aplicarlo a gran escala \cite{isabona2023}.
 
-Estos enfoques tienen limitaciones que han llevado a proponer otras alternativas. En los modelos empíricos, el entorno se representa con parámetros fijos o valores promedio. Por esta razón, no capturan la heterogeneidad real del relieve ni de las edificaciones, y sus errores son significativos en escenarios complejos \cite{valavanis_lte_ga, isabona2023}. Los modelos deterministas, a su vez, trasladan el problema al costo computacional \cite{isabona2023}. En cambio, los modelos basados en datos aprenden de ejemplos la relación entre las variables del entorno y el nivel de señal, con una buena precisión y un menor costo de cálculo \cite{yuliana2024, obiefuna2024}.
+Estos enfoques tienen limitaciones que han impulsado la búsqueda de alternativas. Los modelos empíricos representan el entorno mediante parámetros fijos o valores promedio. Por eso, no reflejan la heterogeneidad real del relieve ni de las edificaciones y presentan errores significativos en escenarios complejos \cite{valavanis_lte_ga, isabona2023}. Los modelos deterministas, por su parte, requieren un alto costo computacional \cite{isabona2023}. En cambio, los modelos basados en datos aprenden de ejemplos la relación entre las variables del entorno y el nivel de señal, y ofrecen buena precisión con un menor costo de cálculo \cite{yuliana2024, obiefuna2024}.
 
 \section{Tecnologías de telefonía móvil: evolución de 2G a 4G y perspectivas hacia 5G}
 \label{sec:tecnologias_moviles}
@@ -517,11 +515,11 @@ Los elementos y las interfaces del EPS se ilustran en la Figura~\ref{fig:arquite
 
 LTE continuó mejorando con los \textit{releases} del 3GPP. En el \textit{Release} 9, se añadieron nuevas funciones como las celdas domésticas (\textit{Home eNodeB} o femtoceldas) y mejoras de \textit{beamforming}. Posteriormente, el \textit{Release} 10 dio origen a LTE-Advanced, que es la versión que cumplió formalmente los requisitos de la cuarta generación según la UIT.
 
-En LTE-Advanced, se introdujo la agregación de portadoras, con la cual se combinan varias portadoras hasta sumar 100~MHz de ancho de banda. Además, el MIMO se elevó hasta configuraciones de $8\times8$ en bajada y $4\times4$ en subida, y se incorporaron técnicas de coordinación entre celdas, como CoMP y eICIC, para reducir la interferencia en los bordes. A partir de ello, las velocidades objetivo superaron 1~Gbps de bajada y 500~Mbps de subida \cite{penttinen2015, sesia2011lte}. Por otra parte, con las funciones de autoorganización de la red (SON), se automatizan tareas que antes eran manuales y se reducen los costos de operación \cite{penttinen2015}.
+En LTE-Advanced se introdujo la agregación de portadoras, que combina varias portadoras hasta alcanzar 100~MHz de ancho de banda. El MIMO también pasó a configuraciones de $8\times8$ en bajada y $4\times4$ en subida. Además, se incorporaron técnicas de coordinación entre celdas, como CoMP y eICIC, para reducir la interferencia en los bordes. Con estos cambios, las velocidades objetivo superaron 1~Gbps de bajada y 500~Mbps de subida \cite{penttinen2015, sesia2011lte}. Por otra parte, las funciones de autoorganización de la red (SON) automatizan tareas que antes se hacían manualmente y reducen los costos de operación \cite{penttinen2015}.
 
 Frente a UMTS, LTE aumentó las velocidades de decenas a cientos de veces y redujo las latencias a unos pocos milisegundos. La red pasó a ser completamente IP, y cuenta con menos nodos y un menor costo. Además, sus anchos de banda flexibles facilitan el despliegue en distintos espectros. A partir de LTE, el teléfono funciona como una terminal de banda ancha móvil \cite{penttinen2015, sesia2011lte}.
 
-A pesar de ello, hacia mediados de la década de 2010 se observó que LTE-Advanced no sería suficiente para las aplicaciones posteriores. El tráfico de datos móviles crecía con rapidez y las nuevas necesidades eran muy distintas entre sí. El Internet de las cosas (IoT) requería conectar miles de millones de dispositivos sencillos y de bajo consumo. Las aplicaciones críticas, como los vehículos autónomos y la industria, necesitaban latencias de un milisegundo y una confiabilidad muy alta. Además, para alcanzar velocidades de varios gigabits, se debían explorar frecuencias mucho más altas, como las ondas milimétricas, así como celdas más densas y antenas masivas.
+Aun así, hacia mediados de la década de 2010 quedó claro que LTE-Advanced no bastaría para las aplicaciones futuras. El tráfico de datos móviles crecía rápidamente y las nuevas necesidades eran muy diversas. El Internet de las cosas (IoT) exigía conectar miles de millones de dispositivos sencillos y de bajo consumo. Las aplicaciones críticas, como los vehículos autónomos y la industria, requerían latencias de un milisegundo y una confiabilidad muy alta. Para alcanzar velocidades de varios gigabits, también había que explorar frecuencias mucho más altas, como las ondas milimétricas, además de usar celdas más densas y antenas masivas.
 
 Para atender escenarios tan diversos, eran necesarias una nueva red y una nueva interfaz de radio. Por ello, en la red móvil de quinta generación se introdujo NR (\textit{New Radio}) \cite{andrews2014}.
 
@@ -536,38 +534,38 @@ Dichas perspectivas se concretaron cuando el 3GPP estandarizó, en el \textit{Re
 
 Para ello, cuenta con una numerología flexible, es decir, los espaciamientos de subportadora y las duraciones de trama se ajustan según la banda y el servicio. Además, opera en dos rangos de frecuencia. FR1 corresponde a las bandas tradicionales y FR2, a las ondas milimétricas (24.25 a 52.6~GHz), en las que el \textit{beamforming} es indispensable para lograr cobertura y rendimiento \cite{3gpp2019r15}.
 
-Con los \textit{releases} posteriores, el alcance de NR se amplió hacia los escenarios previstos en la visión de 5G. En el \textit{Release} 16, se añadieron, entre otros, mejoras de confiabilidad para el URLLC industrial, comunicaciones vehiculares mediante \textit{sidelink}, operación en espectro no licenciado y posicionamiento \cite{etsi2020r16}. Por su parte, en el \textit{Release} 17, se incorporaron los dispositivos de capacidad reducida (RedCap) para IoT, las redes no terrestres (NTN) para comunicación satelital y mejoras de cobertura y MIMO \cite{etsi2022r17}.
+Con los \textit{releases} posteriores, NR amplió su alcance para cubrir los escenarios previstos en la visión de 5G. El \textit{Release} 16 añadió, entre otras mejoras, mayor confiabilidad para el URLLC industrial, comunicaciones vehiculares mediante \textit{sidelink}, operación en espectro no licenciado y posicionamiento \cite{etsi2020r16}. En el \textit{Release} 17 se incorporaron dispositivos de capacidad reducida (RedCap) para IoT, redes no terrestres (NTN) para comunicación satelital y mejoras de cobertura y MIMO \cite{etsi2022r17}.
 
-En el despliegue de 5G, un aspecto clave es la arquitectura \textit{Non-Standalone} (NSA), que se definió en el \textit{Release} 15. En este modo de operación, NR no funciona sola, sino que se apoya en la infraestructura 4G existente. Las estaciones base 5G (llamadas en-gNB) no se conectan a un núcleo 5G propio, sino al núcleo de red de LTE, el EPC.
+En el despliegue de 5G, la arquitectura \textit{Non-Standalone} (NSA), definida en el \textit{Release} 15, es un aspecto clave. En este modo, NR se apoya en la infraestructura 4G existente. Las estaciones base 5G, llamadas en-gNB, se conectan al núcleo de red LTE, el EPC, en lugar de a un núcleo 5G propio.
 
-Su funcionamiento se basa en la conectividad dual EN-DC (\textit{E-UTRAN NR Dual Connectivity}), con la que el teléfono se comunica simultáneamente con dos estaciones. El eNodeB de 4G es el nodo maestro y se encarga de la señalización y el control de la conexión. Por otro lado, el nodo 5G es el nodo secundario y su capacidad se utiliza para acelerar la transferencia de datos \cite{3gpp2019r15}.
+Funciona mediante la conectividad dual EN-DC (\textit{E-UTRAN NR Dual Connectivity}), que permite al teléfono comunicarse a la vez con dos estaciones. El eNodeB de 4G actúa como nodo maestro y gestiona la señalización y el control de la conexión. El nodo 5G, en cambio, es el secundario y aporta capacidad para acelerar la transferencia de datos \cite{3gpp2019r15}.
 
-Esta estructura es práctica y económica para los operadores, que pueden ofrecer las ventajas inmediatas de NR, como mayor capacidad y velocidad, sin reemplazar toda su red central, ya que se reutilizan la cobertura, la gestión de movilidad y la inversión ya realizada en LTE. Por ello, NSA se concibió como el paso intermedio del despliegue \cite{3gpp2019r15}.
+Esta estructura resulta práctica y económica para los operadores: les permite ofrecer ventajas inmediatas de NR, como mayor capacidad y velocidad, sin sustituir toda su red central, pues reutiliza la cobertura, la gestión de movilidad y la inversión existente en LTE. Por eso, NSA se concibió como una etapa intermedia del despliegue \cite{3gpp2019r15}.
 
 \section{Historia y evolución de operadoras móviles en Ecuador}
 \label{sec:historia_operadoras}
 
-Una vez descritas las tecnologías móviles, en esta sección se presenta su despliegue en Ecuador, que dependió de la evolución de sus operadoras y de su marco regulatorio. En la Sección~\ref{subsec:marco_institucional}, se describe la evolución de las instituciones que regulan las telecomunicaciones en el país, desde la apertura del sector en la década de 1990 hasta la creación de \acrshort{ARCOTEL}.
+Tras describir las tecnologías móviles, esta sección aborda su despliegue en Ecuador, que dependió de la evolución de las operadoras y del marco regulatorio. La Sección~\ref{subsec:marco_institucional} describe cómo evolucionaron las instituciones que regulan las telecomunicaciones en el país, desde la apertura del sector en la década de 1990 hasta la creación de \acrshort{ARCOTEL}.
 
-En la Sección~\ref{subsec:operadoras}, se presenta el origen de las tres operadoras del país, así como sus cambios de propiedad y de marca. Por último, en la Sección~\ref{subsec:generaciones_ecuador}, se revisa el despliegue de cada generación en el país, la infraestructura instalada y las bandas de frecuencia en las que opera el servicio.
+En la Sección~\ref{subsec:operadoras} se presenta el origen de las tres operadoras del país y los cambios de propiedad y marca que han tenido. En la Sección~\ref{subsec:generaciones_ecuador} se revisan el despliegue de cada generación en el país, la infraestructura instalada y las bandas de frecuencia en las que opera el servicio.
 
 \subsection{Marco institucional y regulatorio de las telecomunicaciones en Ecuador}
 \label{subsec:marco_institucional}
 
-Actualmente, el sector de telecomunicaciones ecuatoriano es el resultado de una serie de reformas legales. La primera fue la Ley Especial de Telecomunicaciones, expedida en agosto de 1992, que reguló la prestación de los servicios de telecomunicaciones en el país. A raíz de esta ley, se creó también la \gls{SUPERTEL}, como organismo técnico de control del sector \cite{ley184_1992}. Bajo este marco, se otorgaron las primeras concesiones de telefonía móvil celular del Ecuador.
+El sector de telecomunicaciones ecuatoriano actual es resultado de varias reformas legales. La primera fue la Ley Especial de Telecomunicaciones, expedida en agosto de 1992, que reguló la prestación de estos servicios en el país. A raíz de esta ley, también se creó la \gls{SUPERTEL}, organismo técnico encargado de controlar el sector \cite{ley184_1992}. Bajo este marco se otorgaron las primeras concesiones de telefonía móvil celular en Ecuador.
 
-En 1995, una ley reformatoria reorganizó la administración del sector \cite{ley94_1995}. Como consecuencia, se creó el \gls{CONATEL}, que se encargaba de administrar y regular las telecomunicaciones en representación del Estado. De igual manera, se creó la \gls{SENATEL}, responsable de ejecutar la política del sector. La \gls{SUPERTEL} mantuvo las funciones de supervisión y control. Durante las dos décadas siguientes, el sector se rigió por este esquema de tres organismos.
+En 1995, una ley reformatoria reorganizó la administración del sector \cite{ley94_1995}. A raíz de ello, se creó el \gls{CONATEL}, encargado de administrar y regular las telecomunicaciones en representación del Estado. También se creó la \gls{SENATEL}, responsable de ejecutar la política del sector. La \gls{SUPERTEL} conservó las funciones de supervisión y control. Durante las dos décadas siguientes, el sector se rigió por este esquema de tres organismos.
 
-A partir de 2008, se definió la estructura institucional vigente. En la Constitución de ese año, las telecomunicaciones se declararon como un sector estratégico y como un servicio público, cuya provisión es responsabilidad del Estado \cite{constitucion2008}. Por esta razón, en 2009, mediante el Decreto Ejecutivo No.~8, se creó el \gls{MINTEL}, que desde entonces se encarga de la rectoría de las políticas públicas del sector \cite{decreto8_2009}.
+A partir de 2008, se estableció la estructura institucional vigente. La Constitución de ese año declaró las telecomunicaciones un sector estratégico y un servicio público cuya provisión es responsabilidad del Estado \cite{constitucion2008}. Por ello, en 2009, mediante el Decreto Ejecutivo No.~8 se creó el \gls{MINTEL}, que desde entonces dirige las políticas públicas del sector \cite{decreto8_2009}.
 
-Posteriormente, en febrero de 2015, se publicó la \gls{LOT}, que derogó la ley de 1992 y constituye el marco normativo actual \cite{lot2015}. En el artículo 142 de dicha ley, se creó la \gls{ARCOTEL} como entidad adscrita al \gls{MINTEL}. De esta forma, las funciones del \gls{CONATEL}, de la \gls{SENATEL} y de la \gls{SUPERTEL} se reunieron en un solo organismo.
+En febrero de 2015 se publicó la \gls{LOT}, que derogó la ley de 1992 y estableció el marco normativo vigente \cite{lot2015}. El artículo 142 creó la \gls{ARCOTEL}, adscrita al \gls{MINTEL}. Así, las funciones del \gls{CONATEL}, la \gls{SENATEL} y la \gls{SUPERTEL} quedaron reunidas en un solo organismo.
 
-Entre sus competencias están la administración y el control del espectro radioeléctrico, el otorgamiento de títulos habilitantes y el control de la calidad del servicio y de las obligaciones de los prestadores. La agencia también mantiene y publica las estadísticas del sector y determina la información que deben reportar los prestadores \cite{lot2015}.
+Entre sus competencias figuran administrar y controlar el espectro radioeléctrico, otorgar títulos habilitantes y supervisar la calidad del servicio y el cumplimiento de las obligaciones de los prestadores. La agencia también recopila y publica estadísticas del sector, y determina qué información deben reportar los prestadores \cite{lot2015}.
 
 \subsection{Origen y evolución de las operadoras}
 \label{subsec:operadoras}
 
-En 1993, se otorgaron las primeras concesiones de telefonía móvil celular del país, cada una con una duración de 15 años \cite{estupinan2019}. Una de ellas fue para el Consorcio Ecuatoriano de Telecomunicaciones (CONECEL S.A.), que operó con la marca Porta, y la otra para OTECEL S.A., cuya marca inicial fue Celular Power. La Figura~\ref{fig:linea_operadoras} resume los cambios de propiedad y de marca que han tenido las operadoras del país desde ese año.
+En 1993 se otorgaron las primeras concesiones de telefonía móvil celular del país, cada una por 15 años \cite{estupinan2019}. Una se concedió al Consorcio Ecuatoriano de Telecomunicaciones (CONECEL S.A.), que operó bajo la marca Porta; la otra fue para OTECEL S.A., cuya marca inicial era Celular Power. La Figura~\ref{fig:linea_operadoras} resume los cambios de propiedad y marca de las operadoras del país desde entonces.
 
 \begin{figure}[!htb]
     \centering
@@ -613,17 +611,17 @@ En 1993, se otorgaron las primeras concesiones de telefonía móvil celular del 
         \node[hito=colestatal] at (6.46,0) {};
         \node[etq, anchor=south] at (6.46,0.18) {\textbf{2010}\\Fusión en CNT EP};
     \end{tikzpicture}
-    \caption[{Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con sus cambios de propiedad y de marca.}]{Línea de tiempo de las operadoras del servicio móvil en el Ecuador, con sus cambios de propiedad y de marca. Fuente: elaboración propia, con base en \cite{estupinan2019, millicom2025}.}
+    \caption[{Línea de tiempo de las operadoras del servicio móvil en Ecuador y sus cambios de propiedad y marca.}]{Línea de tiempo de las operadoras del servicio móvil en Ecuador y sus cambios de propiedad y marca. Fuente: elaboración propia a partir de \cite{estupinan2019, millicom2025}.}
     \label{fig:linea_operadoras}
 \end{figure}
 
-En los años siguientes, ambas concesionarias cambiaron de propietario. La empresa estadounidense BellSouth adquirió el 61~\% de las acciones de OTECEL en 1997, y el servicio empezó a prestarse bajo esa marca. Por otra parte, la mexicana Telmex adquirió el 60~\% de CONECEL en 2000 \cite{estupinan2019}. En 2004, la totalidad de las acciones de OTECEL fue comprada por la española Telefónica, y la operadora adoptó la marca Movistar. En el caso de CONECEL, la marca Porta fue reemplazada en marzo de 2011 por Claro \cite{estupinan2019}.
+En los años siguientes, ambas concesionarias cambiaron de propietario. En 1997, la empresa estadounidense BellSouth adquirió el 61~\% de las acciones de OTECEL, que empezó a prestar el servicio bajo esa marca. En 2000, la mexicana Telmex adquirió el 60~\% de CONECEL \cite{estupinan2019}. En 2004, la española Telefónica compró todas las acciones de OTECEL y la operadora adoptó la marca Movistar. En marzo de 2011, CONECEL reemplazó la marca Porta por Claro \cite{estupinan2019}.
 
-La tercera operadora tiene su origen en el sector estatal. Las empresas estatales de telefonía fija Andinatel S.A. y Pacifictel S.A. constituyeron TELECSA S.A. en 2003. Esta empresa recibió una concesión del \gls{SMA} y entró al mercado bajo la marca Alegro \cite{estupinan2019}. Andinatel y Pacifictel se fusionaron en 2008, con lo cual se formó la \gls{CNT}, que en 2010 se transformó en empresa pública y absorbió a TELECSA. Desde entonces, presta el servicio móvil como tercera operadora del país \cite{estupinan2019}.
+La tercera operadora surgió del sector estatal. En 2003, las empresas estatales de telefonía fija Andinatel S.A. y Pacifictel S.A. crearon TELECSA S.A. Esta empresa obtuvo una concesión para ofrecer el \gls{SMA} y entró al mercado con la marca Alegro \cite{estupinan2019}. Andinatel y Pacifictel se fusionaron en 2008 y formaron la \gls{CNT}. En 2010, esta se convirtió en empresa pública y absorbió a TELECSA. Desde entonces, presta el servicio móvil como la tercera operadora del país \cite{estupinan2019}.
 
-El cambio más reciente ocurrió con OTECEL, ya que en octubre de 2025 Telefónica vendió su filial ecuatoriana al grupo Millicom por 380 millones de dólares. En América Latina, dicho grupo opera bajo la marca Tigo \cite{millicom2025}.
+El cambio más reciente se produjo en OTECEL: en octubre de 2025, Telefónica vendió su filial ecuatoriana al grupo Millicom por 380 millones de dólares. En América Latina, Millicom opera bajo la marca Tigo \cite{millicom2025}.
 
-Dado que la empresa mantiene su razón social, en los registros de \gls{ARCOTEL} las tres operadoras constan como CONECEL S.A., OTECEL S.A. y \acrshort{CNT}~EP. A febrero de 2026, el servicio suma más de 18 millones de líneas activas. La Figura~\ref{fig:participacion_sma} muestra la participación de mercado. CONECEL concentra el 52.7~\% de las líneas, OTECEL el 29.6~\% y \gls{CNT} el 17.7~\% \cite{arcotel2026}.
+Como la empresa conserva su razón social, en los registros de \gls{ARCOTEL} las tres operadoras aparecen como CONECEL S.A., OTECEL S.A. y \acrshort{CNT}~EP. En febrero de 2026, el servicio suma más de 18 millones de líneas activas. La Figura~\ref{fig:participacion_sma} muestra la participación de mercado: CONECEL tiene el 52.7~\% de las líneas, OTECEL el 29.6~\% y \gls{CNT} el 17.7~\% \cite{arcotel2026}.
 
 \begin{figure}[!htb]
     \centering
@@ -857,12 +855,12 @@ La Figura~\ref{fig:bandas_sma} resume las principales bandas de frecuencia del \
 
 La selección de ubicaciones para nuevas estaciones base es una tarea de la planificación de redes celulares y constituye el objetivo del modelo propuesto en este Trabajo de Integración Curricular. Por esta razón, en esta sección se explica cómo se realiza con los métodos tradicionales y cuáles son sus limitaciones.
 
-En la Sección~\ref{subsec:proceso_planificacion}, se describe el proceso clásico de planificación, desde el dimensionamiento hasta la optimización. En la Sección~\ref{subsec:dem_gis}, se explica la utilidad de los modelos digitales de elevación y los sistemas de información geográfica al analizar el territorio. Las herramientas de \textit{software} con las que se simula la cobertura se revisan en la Sección~\ref{subsec:herramientas_simulacion}. Finalmente, en la Sección~\ref{subsec:limitaciones_tradicional}, se resumen las limitaciones del enfoque tradicional, las cuales motivan el modelo propuesto.
+En la Sección~\ref{subsec:proceso_planificacion} se describe el proceso clásico de planificación, desde el dimensionamiento hasta la optimización. La Sección~\ref{subsec:dem_gis} explica cómo los modelos digitales de elevación y los sistemas de información geográfica ayudan a analizar el territorio. La Sección~\ref{subsec:herramientas_simulacion} revisa las herramientas de \textit{software} usadas para simular la cobertura. Por último, la Sección~\ref{subsec:limitaciones_tradicional} resume las limitaciones del enfoque tradicional que motivan el modelo propuesto.
 
 \subsection{Proceso de planificación de una red celular}
 \label{subsec:proceso_planificacion}
 
-La planificación de una red celular consiste en decidir cuántas estaciones base se necesitan, en qué lugares deben instalarse y con qué parámetros deben operar. Este proceso se divide en varias etapas \cite{mohammed2014, cosnita2017}, las cuales se resumen en la Figura~\ref{fig:proceso_planificacion}.
+La planificación de una red celular consiste en determinar cuántas estaciones base hacen falta, dónde instalarlas y con qué parámetros deben operar. El proceso se divide en varias etapas \cite{mohammed2014, cosnita2017}, resumidas en la Figura~\ref{fig:proceso_planificacion}.
 
 \begin{figure}[!htb]
     \centering
@@ -893,19 +891,19 @@ La planificación de una red celular consiste en decidir cuántas estaciones bas
         \draw[flecha] (nom.south) -- (det.north);
         \draw[flecha] (det.south) -- (opt.north);
     \end{tikzpicture}
-    \caption[{Etapas del proceso tradicional de planificación de una red celular.}]{Etapas del proceso tradicional de planificación de una red celular. Fuente: elaboración propia, con base en \cite{mohammed2014, cosnita2017}.}
+    \caption[{Etapas del proceso tradicional de planificación de una red celular.}]{Etapas del proceso tradicional de planificación de una red celular. Fuente: elaboración propia basada en \cite{mohammed2014, cosnita2017}.}
     \label{fig:proceso_planificacion}
 \end{figure}
 
-El proceso inicia con los requisitos del proyecto, es decir, la zona que se desea cubrir, la banda de frecuencia disponible, la tasa de datos objetivo y el nivel de servicio esperado. También se considera la información del entorno, por ejemplo, el tipo de terreno, la densidad de población y el crecimiento previsto del tráfico \cite{mohammed2014, jha2017}. A partir de estos datos, se determinan el modelo de propagación más conveniente y la exigencia del resto del diseño.
+El proceso comienza con los requisitos del proyecto: la zona que se desea cubrir, la banda de frecuencia disponible, la tasa de datos objetivo y el nivel de servicio esperado. También se toma en cuenta la información del entorno, como el tipo de terreno, la densidad de población y el crecimiento previsto del tráfico \cite{mohammed2014, jha2017}. Con estos datos, se determina el modelo de propagación más adecuado y los requisitos del resto del diseño.
 
-Una vez definidos los requisitos, se realiza el dimensionamiento, con el cual se obtiene una primera estimación del número de estaciones necesarias \cite{mohammed2014}. Para esta estimación existen dos caminos independientes. El primero es la planificación por cobertura, en la que se calcula cuánta señal se puede perder, como máximo, entre la estación base y el usuario sin que se interrumpa la comunicación. Esta pérdida máxima se obtiene con el balance de enlace descrito en la Sección~\ref{subsec:balance_enlace}. Con un modelo de propagación empírico, como Okumura-Hata, dicha pérdida se convierte en un radio de celda \cite{jha2017, hassan2014}. Luego, la superficie del área de estudio se divide entre el área que cubre una celda, y el resultado es el número de sitios que garantiza la cobertura \cite{ghazzai2015}.
+Una vez definidos los requisitos, se dimensiona la red para obtener una primera estimación del número de estaciones necesarias \cite{mohammed2014}. Para ello, se puede seguir uno de dos caminos independientes. El primero es planificar por cobertura y calcular la pérdida máxima de señal que puede haber entre la estación base y el usuario sin interrumpir la comunicación. El balance de enlace descrito en la Sección~\ref{subsec:balance_enlace} permite obtener esta pérdida máxima. Con un modelo de propagación empírico, como el modelo Okumura-Hata, esa pérdida se convierte en un radio de celda \cite{jha2017, hassan2014}. Después, se divide la superficie del área de estudio entre la que cubre una celda. El resultado indica cuántos sitios garantizan la cobertura \cite{ghazzai2015}.
 
-El segundo camino, opuesto al anterior, es la planificación por capacidad. En este caso, se parte de la cantidad de usuarios esperados y de la tasa de datos que se les quiere ofrecer. Con ello, se determina cuántos usuarios puede atender una celda y cuántos sitios se requieren para servir a toda la población \cite{jha2017}. El número definitivo de sitios es el mayor de los dos valores, el de cobertura o el de capacidad, dependiendo de cuál de las dos condiciones sea más exigente \cite{ghazzai2015}.
+El segundo camino, opuesto al anterior, consiste en planificar por capacidad. Se parte del número de usuarios esperados y de la tasa de datos que se les quiere ofrecer. Así se determina cuántos usuarios puede atender cada celda y cuántos sitios se necesitan para dar servicio a toda la población \cite{jha2017}. El número final de sitios corresponde al mayor de los dos valores, el de cobertura o el de capacidad, según cuál de las condiciones sea más exigente \cite{ghazzai2015}.
 
-A continuación, se realiza la planificación nominal, en la que las estaciones se distribuyen de forma teórica sobre el mapa. Para ello, se sigue una rejilla regular de celdas hexagonales, con un sitio en el centro de cada una \cite{ghazzai2015}. Se utiliza el hexágono debido a que es la figura más similar al círculo de cobertura de una antena y, al mismo tiempo, permite dividir el territorio sin dejar huecos.
+A continuación, se lleva a cabo la planificación nominal, que distribuye las estaciones de forma teórica sobre el mapa. Para ello, se usa una rejilla regular de celdas hexagonales, con un sitio en el centro de cada celda \cite{ghazzai2015}. Se elige el hexágono porque se parece más que otras figuras al círculo de cobertura de una antena y permite dividir el territorio sin dejar huecos.
 
-Esta idea se ilustra en la Figura~\ref{fig:rejilla_hexagonal}. En la rejilla nominal, se asume que el terreno es homogéneo y que el radio de todas las celdas es el mismo. Dicho supuesto es adecuado en zonas urbanas planas, pero deja de ser válido en territorios con relieve irregular \cite{tellez2013}. Por tanto, la rejilla se utiliza como punto de partida para estimar costos y guiar la búsqueda de sitios, sin que con ella se defina la ubicación final de las estaciones \cite{tellez2013}.
+La Figura~\ref{fig:rejilla_hexagonal} ilustra esta idea. La rejilla nominal supone que el terreno es homogéneo y que todas las celdas tienen el mismo radio. Este supuesto es adecuado en zonas urbanas planas, pero no en territorios con relieve irregular \cite{tellez2013}. Por eso, la rejilla sirve como punto de partida para estimar costos y orientar la búsqueda de sitios, pero no define la ubicación final de las estaciones \cite{tellez2013}.
 
 \begin{figure}[!htb]
     \centering
@@ -937,24 +935,26 @@ Esta idea se ilustra en la Figura~\ref{fig:rejilla_hexagonal}. En la rejilla nom
         \node[font=\footnotesize] at (1.1,-2.65) {(a)};
         \node[font=\footnotesize] at (7.9,-2.65) {(b)};
     \end{tikzpicture}
-    \caption[{Modelo de celdas de la planificación nominal.}]{Modelo de celdas de la planificación nominal. (a) La cobertura circular de cada antena deja huecos entre celdas vecinas o exige traslapes. (b) Las celdas hexagonales dividen el territorio sin huecos, con un radio $R$ igual al alcance calculado en el dimensionamiento. Fuente: elaboración propia, con base en \cite{ghazzai2015}.}
+    \caption[{Modelo de celdas de la planificación nominal.}]{Modelo de celdas de la planificación nominal. (a) La cobertura circular de cada antena deja huecos entre celdas vecinas o requiere traslapes. (b) Las celdas hexagonales dividen el territorio sin dejar huecos y tienen un radio $R$ igual al alcance calculado durante el dimensionamiento. Fuente: elaboración propia, con base en \cite{ghazzai2015}.}
     \label{fig:rejilla_hexagonal}
 \end{figure}
 
-En la planificación detallada, la rejilla teórica se adapta al territorio real. Para ello, la cartografía digital, las alturas del terreno y el uso del suelo se cargan en las herramientas descritas en la Sección~\ref{subsec:herramientas_simulacion}, con las cuales se predice la cobertura en cada punto del mapa \cite{mohammed2014, cosnita2017}. Los emplazamientos definitivos se eligen en esta fase, según restricciones prácticas como el acceso por carretera, la disponibilidad de energía eléctrica y las zonas en las que no se permite instalar antenas \cite{tayal2019}.
+En la planificación detallada, la rejilla teórica se ajusta al territorio real. Para ello, se cargan la cartografía digital, las alturas del terreno y el uso del suelo en las herramientas descritas en la Sección~\ref{subsec:herramientas_simulacion}, que permiten predecir la cobertura en cada punto del mapa \cite{mohammed2014, cosnita2017}.
 
-La última etapa es la optimización, en la cual se corrigen los problemas que surgen cuando el diseño teórico se enfrenta al tráfico y a la interferencia reales \cite{mohammed2014, cosnita2017}.
+En esta fase se eligen los emplazamientos definitivos según restricciones prácticas, como el acceso por carretera, la disponibilidad de energía eléctrica y las zonas donde no se permite instalar antenas \cite{tayal2019}.
 
-Determinar la ubicación óptima de un conjunto de estaciones es un problema matemático difícil de resolver de forma exacta. Por esta razón, en investigaciones recientes se utilizan técnicas como los algoritmos genéticos, con las que se buscan soluciones cercanas al óptimo en un tiempo de cómputo razonable \cite{ghazzai2015, tayal2019}.
+La etapa final es la optimización, donde se corrigen los problemas que aparecen al someter el diseño teórico al tráfico y a la interferencia reales \cite{mohammed2014, cosnita2017}.
 
-En todas estas etapas, se requiere información confiable sobre el territorio, ya que el relieve de las zonas rurales o montañosas modifica la forma real de la cobertura, y los sitios óptimos se alejan de la rejilla teórica \cite{tellez2013}. En la Sección~\ref{subsec:dem_gis}, se presentan los instrumentos con los que es posible trabajar con la topografía real.
+Determinar la ubicación óptima de un conjunto de estaciones es un problema matemático difícil de resolver exactamente. Por eso, investigaciones recientes recurren a técnicas como los algoritmos genéticos para encontrar soluciones cercanas al óptimo en un tiempo de cómputo razonable \cite{ghazzai2015, tayal2019}.
+
+En todas estas etapas se necesita información confiable sobre el territorio, porque el relieve de las zonas rurales o montañosas cambia la forma real de la cobertura y aleja los sitios óptimos de la rejilla teórica \cite{tellez2013}. La Sección~\ref{subsec:dem_gis} presenta los instrumentos que permiten trabajar con la topografía real.
 
 \subsection{Modelos digitales de elevación y sistemas de información geográfica}
 \label{subsec:dem_gis}
 
-Para la planificación detallada, se necesita representar el relieve de forma digital. Con este fin, se emplea el \gls{DEM}, que es una malla regular de celdas, cada una de las cuales almacena la altura del terreno en ese punto \cite{wechsler2007}.
+Para planificar con detalle, se necesita representar digitalmente el relieve. Para ello se utiliza el \gls{DEM}, una malla regular de celdas que almacena la altura del terreno en cada punto \cite{wechsler2007}.
 
-Dicha estructura se muestra en el panel (a) de la Figura~\ref{fig:dem_perfil}. De la malla se obtienen otros productos, por ejemplo, la pendiente y el perfil de elevación entre dos puntos. Con el perfil se determina si existe línea de vista entre una antena y el usuario, como se ilustra en el panel (b) de la misma figura. Por tanto, el \gls{DEM} es el insumo central cuando la cobertura se calcula sobre terreno real \cite{wechsler2007}.
+Esta estructura se muestra en el panel (a) de la Figura~\ref{fig:dem_perfil}. A partir de la malla se obtienen otros productos, como la pendiente y el perfil de elevación entre dos puntos. El perfil permite determinar si hay línea de vista entre una antena y el usuario, como muestra el panel (b) de la misma figura. Por ello, el \gls{DEM} es el insumo principal para calcular la cobertura sobre terreno real \cite{wechsler2007}.
 
 \begin{figure}[!htb]
     \centering
@@ -1004,13 +1004,13 @@ Dicha estructura se muestra en el panel (a) de la Figura~\ref{fig:dem_perfil}. D
         \node[font=\footnotesize] at (1.8,-1.15) {(a)};
         \node[font=\footnotesize] at (8.75,-1.15) {(b)};
     \end{tikzpicture}
-    \caption[{Función del modelo digital de elevación en los estudios de cobertura.}]{Función del modelo digital de elevación en los estudios de cobertura. (a) Malla de alturas de un DEM con resolución de 30~m. (b) Perfil del terreno entre la estación base y un usuario, obtenido del DEM, en el que el relieve obstruye la línea de vista. Fuente: elaboración propia, con base en \cite{wechsler2007}.}
+    \caption[{Función del modelo digital de elevación en los estudios de cobertura.}]{Función del modelo digital de elevación en los estudios de cobertura. (a) Malla de elevaciones de un DEM con resolución de 30~m. (b) Perfil del terreno entre la estación base y un usuario, obtenido del DEM, donde el relieve obstruye la línea de vista. Fuente: elaboración propia a partir de \cite{wechsler2007}.}
     \label{fig:dem_perfil}
 \end{figure}
 
-La utilidad de un \gls{DEM} depende de su resolución y de su precisión vertical \cite{wechsler2007}. La resolución corresponde al tamaño de cada celda de la malla, mientras que la precisión vertical indica qué tan cerca se encuentra la altura almacenada del valor real del terreno. En los modelos globales, la resolución se expresa en segundos de arco. Un segundo de arco equivale a unos 30~m cerca de la línea ecuatorial.
+La utilidad de un \gls{DEM} depende de su resolución y precisión vertical \cite{wechsler2007}. La resolución indica el tamaño de cada celda de la malla, mientras que la precisión vertical mide cuánto se aproxima la altura almacenada al valor real del terreno. En los modelos globales, la resolución se expresa en segundos de arco. Cerca de la línea ecuatorial, un segundo de arco equivale a unos 30~m.
 
-Entre estos modelos, el ejemplo más conocido es el de la \gls{SRTM}. Dicha misión recorrió gran parte del planeta en el año 2000 con un radar montado en un transbordador espacial, y a partir de ella se obtuvo un \gls{DEM} casi global con una resolución de un segundo de arco \cite{farr2007}.
+Entre estos modelos, el más conocido es el de la \gls{SRTM}. En 2000, esta misión cubrió gran parte del planeta con un radar instalado en un transbordador espacial. A partir de sus datos se obtuvo un \gls{DEM} casi global, con una resolución de un segundo de arco \cite{farr2007}.
 
 En su diseño, se fijó una meta de error de altura de 16~m. No obstante, en las validaciones posteriores se midieron errores de entre 5 y 9~m, que aumentan en zonas de relieve pronunciado \cite{rodriguez2006}. Además, donde la vegetación es densa, el radar no midió el suelo desnudo, sino una altura cercana a la copa de los árboles \cite{farr2007}. Dichas imprecisiones se trasladan a todos los cálculos que dependen del modelo, entre ellos las predicciones de cobertura \cite{wechsler2007}.
 
@@ -1126,15 +1126,15 @@ Por otra parte, en la Sección~\ref{subsec:evaluacion_clasificacion}, se definen
 \subsection{Aprendizaje automático supervisado}
 \label{subsec:aprendizaje_supervisado}
 
-Las técnicas con las que un computador puede resolver tareas asociadas a la inteligencia humana se agrupan bajo el nombre de \gls{IA} \cite{russell2010}. Una de sus ramas es el \gls{ML}, en el que el computador aprende a partir de datos, sin que se programen reglas de forma explícita \cite{russell2010}. El aprendizaje supervisado es el enfoque más utilizado dentro de esta rama.
+Las técnicas que permiten a un computador resolver tareas relacionadas con la inteligencia humana se conocen como \gls{IA} \cite{russell2010}. Una de sus ramas es el \gls{ML}, en el que el computador aprende de los datos sin que se le programen reglas explícitas \cite{russell2010}. Dentro de esta rama, el enfoque más utilizado es el aprendizaje supervisado.
 
-En este enfoque, el algoritmo emplea ejemplos que constan de variables de entrada, conocidas como características (\textit{features}), y de una respuesta correcta conocida, denominada etiqueta (\textit{label}) \cite{russell2010}. Con dichos ejemplos, el algoritmo aprende una función que relaciona las entradas con la salida, la cual se utiliza después para predecir la respuesta de casos nuevos \cite{russell2010}.
+En este enfoque, el algoritmo utiliza ejemplos con variables de entrada, llamadas características (\textit{features}), y una respuesta correcta conocida, llamada etiqueta (\textit{label}) \cite{russell2010}. A partir de esos ejemplos, aprende una función que relaciona las entradas con la salida y luego la usa para predecir la respuesta en casos nuevos \cite{russell2010}.
 
-Dependiendo de su salida, los problemas supervisados son de dos tipos \cite{james2021}. En la clasificación, la salida es una categoría. En el modelo propuesto, por ejemplo, se decide si una celda del territorio es adecuada o no adecuada para una radiobase. En la regresión, en cambio, la salida es un valor numérico continuo, por ejemplo, una puntuación de aptitud. Con \gls{RF} se pueden resolver ambos tipos de problema \cite{breiman2001}.
+Según la salida, los problemas supervisados se dividen en dos tipos \cite{james2021}. En clasificación, la salida es una categoría. Por ejemplo, el modelo propuesto determina si una celda del territorio es adecuada o no para una radiobase. En regresión, la salida es un valor numérico continuo, como una puntuación de aptitud. \gls{RF} puede resolver ambos tipos de problemas \cite{breiman2001}.
 
-Un modelo supervisado tiene como objetivo generalizar, es decir, realizar buenas predicciones sobre datos que no se utilizaron en su aprendizaje \cite{james2021}. Por ello, los ejemplos disponibles se separan en dos conjuntos. Con el conjunto de entrenamiento se ajusta el modelo, y con el conjunto de prueba se estima su error real \cite{james2021}. Cuando el modelo es demasiado simple, no captura la relación entre las variables y sus errores son altos en ambos conjuntos. A este problema se lo conoce como subajuste (\textit{underfitting}) \cite{james2021}.
+Un modelo supervisado busca generalizar, es decir, hacer buenas predicciones con datos que no se usaron durante el entrenamiento \cite{james2021}. Para ello, los ejemplos disponibles se dividen en dos conjuntos: el de entrenamiento, que se usa para ajustar el modelo, y el de prueba, que permite estimar su error real \cite{james2021}. Si el modelo es demasiado simple, no logra captar la relación entre las variables y sus errores son altos en ambos conjuntos. Este problema se conoce como subajuste (\textit{underfitting}) \cite{james2021}.
 
-En el caso contrario, denominado sobreajuste (\textit{overfitting}), el modelo es demasiado complejo. Como consecuencia, memoriza los ejemplos de entrenamiento, incluido su ruido, y su capacidad de generalización disminuye \cite{russell2010, james2021}. Este comportamiento se ilustra en la Figura~\ref{fig:sobreajuste}. Conforme aumenta la complejidad del modelo, el error de entrenamiento disminuye de forma continua, mientras que el error de prueba se reduce hasta un punto óptimo y después vuelve a crecer. Para controlar el sobreajuste, el algoritmo \gls{RF} cuenta con mecanismos específicos, los cuales se explican en la Sección~\ref{subsec:random_forest}.
+En el caso opuesto, conocido como sobreajuste (\textit{overfitting}), el modelo es demasiado complejo. Por ello, memoriza los ejemplos de entrenamiento, incluido el ruido, y pierde capacidad de generalización \cite{russell2010, james2021}. La Figura~\ref{fig:sobreajuste} ilustra este comportamiento. A medida que aumenta la complejidad del modelo, el error de entrenamiento disminuye continuamente, mientras que el error de prueba baja hasta alcanzar un punto óptimo y luego vuelve a aumentar. El algoritmo \gls{RF} cuenta con mecanismos específicos para controlar el sobreajuste, que se explican en la Sección~\ref{subsec:random_forest}.
 
 \begin{figure}[!htb]
     \centering
@@ -1157,25 +1157,25 @@ En el caso contrario, denominado sobreajuste (\textit{overfitting}), el modelo e
         \node[font=\footnotesize\bfseries, text=mlRojo, anchor=south east] at (10.7,2.32) {error de prueba};
         \node[font=\footnotesize\bfseries, text=mlVerde, anchor=south east] at (10.7,0.92) {error de entrenamiento};
     \end{tikzpicture}
-    \caption[{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo.}]{Comportamiento del error de entrenamiento y del error de prueba en función de la complejidad del modelo. Fuente: elaboración propia.}
+    \caption[{Comportamiento del error de entrenamiento y de prueba según la complejidad del modelo.}]{Comportamiento del error de entrenamiento y de prueba según la complejidad del modelo. Fuente: elaboración propia.}
     \label{fig:sobreajuste}
 \end{figure}
 
 \subsection{Árboles de decisión}
 \label{subsec:arboles_decision}
 
-Un árbol de decisión realiza sus predicciones a partir de una secuencia de preguntas sobre las características del ejemplo \cite{russell2010}. En cada nodo interno, una pregunta compara una característica con un umbral, y cada respuesta posible corresponde a una rama. El recorrido finaliza en una hoja, que contiene la predicción \cite{russell2010, james2021}.
+Un árbol de decisión predice mediante una secuencia de preguntas sobre las características del ejemplo \cite{russell2010}. En cada nodo interno, una pregunta compara una característica con un umbral y cada respuesta posible lleva a una rama. El recorrido termina en una hoja, donde se encuentra la predicción \cite{russell2010, james2021}.
 
-En este Trabajo de Integración Curricular, los árboles a ser empleados son de la familia de \gls{CART} \cite{duda2001}. Son árboles binarios, ya que cada pregunta admite solo dos respuestas, y se pueden utilizar tanto en clasificación como en regresión \cite{duda2001}. Para construir el árbol, el conjunto de entrenamiento se divide de forma recursiva. En cada nodo, se evalúan las divisiones posibles, y se eligen la característica y el umbral con los que se obtienen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro si la mayoría de sus ejemplos son de una misma clase.
+En este Trabajo de Integración Curricular se emplearán \gls{CART} \cite{duda2001}. Son árboles binarios porque cada pregunta tiene solo dos respuestas, y se pueden utilizar tanto en clasificación como en regresión \cite{duda2001}. Para construir el árbol, el conjunto de entrenamiento se divide de manera recursiva. En cada nodo se evalúan las divisiones posibles y se seleccionan la característica y el umbral que producen los subconjuntos más puros \cite{james2021}. Un subconjunto es puro cuando la mayoría de sus ejemplos pertenece a la misma clase.
 
-Para medir la pureza de un nodo $m$, se utiliza el índice de Gini, dado por la Ecuación~\eqref{eq:gini} \cite{james2021, duda2001}
+Para medir la pureza de un nodo $m$, se usa el índice de Gini, definido en la Ecuación~\eqref{eq:gini} \cite{james2021, duda2001}
 \begin{equation}
     G_m = \sum_{k=1}^{K} \hat{p}_{mk}\,(1 - \hat{p}_{mk})
     \label{eq:gini}
 \end{equation}
-donde $K$ es el número de clases y $\hat{p}_{mk}$ es la proporción de ejemplos de la clase $k$ en el nodo $m$. En un nodo puro, el índice tiene valores cercanos a cero \cite{james2021}, por lo que en cada división se busca reducirlo lo máximo posible. También es habitual utilizar la entropía como medida con el mismo propósito \cite{russell2010, duda2001}. El proceso de división finaliza cuando se cumple un criterio de parada, por ejemplo, un número mínimo de ejemplos por hoja \cite{duda2001}.
+donde $K$ es el número de clases y $\hat{p}_{mk}$ representa la proporción de ejemplos de la clase $k$ en el nodo $m$. En un nodo puro, el índice se acerca a cero \cite{james2021}, así que en cada división se intenta reducirlo al máximo. También se suele usar la entropía con el mismo fin \cite{russell2010, duda2001}. Las divisiones terminan cuando se cumple un criterio de parada, como alcanzar un número mínimo de ejemplos por hoja \cite{duda2001}.
 
-En la Figura~\ref{fig:arbol_particion}, se muestra un árbol de ejemplo que se construyó con dos variables del modelo propuesto. Estas son la pendiente del terreno y la población de la celda. Las preguntas y las hojas del árbol constan en el panel (a), mientras que el efecto geométrico del modelo se presenta en el panel (b). El espacio de características se divide en rectángulos con cada pregunta, y cada hoja asigna una predicción constante al rectángulo que le corresponde \cite{james2021}. Debido a esta estructura, las reglas del árbol se leen directamente y su interpretación es sencilla \cite{james2021}.
+La Figura~\ref{fig:arbol_particion} muestra un árbol de ejemplo construido con dos variables del modelo propuesto: la pendiente del terreno y la población de la celda. El panel (a) presenta las preguntas y las hojas del árbol; el panel (b), el efecto geométrico del modelo. Cada pregunta divide el espacio de características en rectángulos, y cada hoja asigna una predicción constante al rectángulo correspondiente \cite{james2021}. Por esta estructura, las reglas del árbol se leen directamente y son fáciles de interpretar \cite{james2021}.
 
 \begin{figure}[!htb]
     \centering
@@ -1215,20 +1215,20 @@ En la Figura~\ref{fig:arbol_particion}, se muestra un árbol de ejemplo que se c
         \node[font=\small, rotate=90] at (6.42,3.1) {población (hab)};
         \node[font=\small] at (10.25,-0.35) {(b)};
     \end{tikzpicture}
-    \caption[{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b).}]{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características inducida por sus divisiones (b). Fuente: elaboración propia.}
+    \caption[{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características generada por sus divisiones (b).}]{Árbol de decisión de ejemplo para clasificar una celda candidata (a) y partición del espacio de características generada por sus divisiones (b). Fuente: elaboración propia.}
     \label{fig:arbol_particion}
 \end{figure}
 
-Un solo árbol tiende al sobreajuste. Cuando crece hasta separar todos los ejemplos, termina por memorizar el conjunto de entrenamiento, y su generalización es deficiente \cite{james2021}. Además, es inestable, ya que con un cambio pequeño en los datos de entrenamiento se puede obtener un árbol muy distinto \cite{duda2001}. Dicha inestabilidad se aprovecha en los métodos de ensamble, con los que se construye un modelo colectivo más preciso y estable.
+Un solo árbol suele sobreajustarse. Si crece hasta separar todos los ejemplos, acaba memorizando el conjunto de entrenamiento y generaliza mal \cite{james2021}. También es inestable: un pequeño cambio en los datos de entrenamiento puede producir un árbol muy distinto \cite{duda2001}. Los métodos de ensamble aprovechan esta inestabilidad para construir un modelo colectivo más preciso y estable.
 
 \subsection{Métodos de ensamble y \texorpdfstring{\textit{bagging}}{bagging}}
 \label{subsec:ensamble_bagging}
 
-En un método de ensamble (\textit{ensemble}), se combinan las predicciones de varios modelos individuales \cite{russell2010}. Cuando un modelo se equivoca, los aciertos de los demás tienden a compensar el error, por lo que en general la predicción colectiva es más precisa que la de cualquiera de sus miembros \cite{russell2010, duda2001}. Para ello, es necesario que los modelos que se combinan sean diferentes entre sí \cite{duda2001}.
+En un método de ensamble (\textit{ensemble}), se combinan las predicciones de varios modelos individuales \cite{russell2010}. Los aciertos de los demás modelos tienden a compensar los errores de uno, por lo que la predicción colectiva suele ser más precisa que la de cualquiera de sus miembros \cite{russell2010, duda2001}. Para lograrlo, los modelos combinados deben ser diferentes entre sí \cite{duda2001}.
 
-En la técnica de \textit{bagging}, abreviatura de \textit{bootstrap aggregating}, esta diversidad se obtiene a partir de los datos \cite{duda2001}. En primer lugar, se generan $B$ muestras \textit{bootstrap}, que son muestras aleatorias con reemplazo, cuyo tamaño es igual al del conjunto de entrenamiento \cite{james2021}. Debido al reemplazo, en cada muestra se repiten algunos ejemplos y otros no se incluyen. A continuación, con cada muestra se entrena un árbol, y las predicciones se combinan por promedio en regresión o por votación mayoritaria en clasificación \cite{james2021}. Con esta agregación, la varianza del modelo disminuye, lo que beneficia especialmente a los árboles debido a su carácter inestable \cite{james2021, duda2001}.
+En la técnica de \textit{bagging}, abreviatura de \textit{bootstrap aggregating}, la diversidad se obtiene de los datos \cite{duda2001}. Primero se generan $B$ muestras \textit{bootstrap}, es decir, muestras aleatorias con reemplazo y del mismo tamaño que el conjunto de entrenamiento \cite{james2021}. Por el muestreo con reemplazo, algunos ejemplos aparecen varias veces y otros quedan fuera. Después, se entrena un árbol con cada muestra y se combinan las predicciones mediante el promedio en regresión o la votación mayoritaria en clasificación \cite{james2021}. Esta agregación reduce la varianza del modelo, lo que resulta especialmente útil en los árboles por su carácter inestable \cite{james2021, duda2001}.
 
-Como las muestras se toman con reemplazo, cada árbol se entrena sin utilizar alrededor de un tercio de los ejemplos \cite{james2021}. Dichos ejemplos se denominan observaciones \gls{OOB} de dicho árbol. Dado que el árbol no los utilizó para aprender, con ellos se puede comprobar qué tan bien predice casos nuevos, sin reservar otro conjunto de prueba \cite{james2021, breiman2001}. El error que se obtiene de esta manera se denomina error \gls{OOB}.
+Como las muestras se extraen con reemplazo, cada árbol se entrena sin usar aproximadamente un tercio de los ejemplos \cite{james2021}. Estos ejemplos se denominan observaciones \gls{OOB} para ese árbol. Como el árbol no los usó durante el entrenamiento, sirven para evaluar qué tan bien predice casos nuevos sin reservar otro conjunto de prueba \cite{james2021, breiman2001}. El error obtenido de este modo se denomina error \gls{OOB}.
 
 Sin embargo, el \textit{bagging} tiene una limitación. Cuando una característica es muy dominante, casi todos los árboles la utilizan en sus primeras divisiones y, por tanto, resultan similares entre sí \cite{james2021}. Si los árboles son similares, sus errores están correlacionados y la agregación es menos eficaz. Para resolver este problema, surge el algoritmo \gls{RF}.
 
