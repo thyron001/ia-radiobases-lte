@@ -4,7 +4,7 @@
 \usepackage[table,xcdraw,dvipsnames]{xcolor}
 %\usepackage[dvipsnames]{xcolor}
 %\usepackage{color}
-\usepackage[spanish]{babel}
+\usepackage[english,spanish]{babel} % el último es el idioma principal; inglés solo para el Abstract
 \usepackage{graphicx}
 \usepackage{subfigure}
 %\usepackage{subcaption}
@@ -76,6 +76,15 @@
 % Arial
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
+% [Lineamientos Biblioteca, 31-dic] Arial de Windows incrustada en el PDF. Si no está instalada (por ejemplo, en Overleaf), queda Helvetica.
+\IfFileExists{C:/Windows/Fonts/arial.ttf}{%
+  \usepackage{uarial}
+  \pdfmapline{=ua1r8r ArialMT " ArialBaseUni ReEncodeFont " <etc/arial8r.enc <C:/Windows/Fonts/arial.ttf}
+  \pdfmapline{=ua1b8r Arial-BoldMT " ArialBaseUni ReEncodeFont " <etc/arial8r.enc <C:/Windows/Fonts/arialbd.ttf}
+  \pdfmapline{=ua1ri8r Arial-ItalicMT " ArialBaseUni ReEncodeFont " <etc/arial8r.enc <C:/Windows/Fonts/ariali.ttf}
+  \pdfmapline{=ua1bi8r Arial-BoldItalicMT " ArialBaseUni ReEncodeFont " <etc/arial8r.enc <C:/Windows/Fonts/arialbi.ttf}
+  \input{glyphtounicode}\pdfgentounicode=1
+}{}
 \usepackage{setspace}
 \renewcommand{\familydefault}{\sfdefault}
 

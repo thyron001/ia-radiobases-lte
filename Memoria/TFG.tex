@@ -132,6 +132,9 @@
     % [10-dic] Anexo A (detalle de los cálculos de la Etapa 2)
     \appendix
     \renewcommand{\appendixname}{Anexo}
+    % [Lineamientos Biblioteca, 31-dic] En el índice, "Anexo A" y "Anexo B" en lugar de "A" y "B"
+    \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Anexo }}
+    \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{5em}}
     \input{sections/07_Anexo_Etapa2}
     \input{sections/08_Anexo_Enlaces}
 
